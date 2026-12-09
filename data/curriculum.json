@@ -3,7 +3,7 @@
   "model": "Gemini 4 Carbon (High)",
   "queue": [
     { "id": "em-1", "code": "EM-1", "mode": "basic", "category": "electromagnetism", "topic": "ベクトル解析（勾配・発散・回転とガウスの発散定理）", "status": "done", "setFile": "./data/sets/basic-em-vector-calculus.json", "completedAt": "2026-12-09" },
-    { "id": "ec-1", "code": "EC-1", "mode": "basic", "category": "circuits", "topic": "正弦波交流回路・フェーザ法（RLC直列インピーダンスと位相差）", "status": "pending" },
+    { "id": "ec-1", "code": "EC-1", "mode": "basic", "category": "circuits", "topic": "正弦波交流回路・フェーザ法（RLC直列インピーダンスと位相差）", "status": "done", "setFile": "./data/sets/basic-circuits-rlc-phasor.json", "completedAt": "2026-12-10" },
     { "id": "em-2", "code": "EM-2", "mode": "basic", "category": "electromagnetism", "topic": "静電界（一様帯電絶縁球のガウスの法則と電位・電気影像法）", "status": "pending" },
     { "id": "ec-2", "code": "EC-2", "mode": "basic", "category": "circuits", "topic": "交流電力（力率改善コンデンサと最大電力供給条件）", "status": "pending" },
     { "id": "em-3", "code": "EM-3", "mode": "basic", "category": "electromagnetism", "topic": "誘電体中の静電界（2層誘電体コンデンサのD・E・Pと分極電荷）", "status": "pending" },

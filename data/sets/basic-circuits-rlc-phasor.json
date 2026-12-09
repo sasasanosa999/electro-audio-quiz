@@ -1,0 +1,207 @@
+{
+  "id": "basic-circuits-rlc-phasor-01",
+  "mode": "basic",
+  "category": "circuits",
+  "title": "EC-1：正弦波交流回路・フェーザ法（RLC直列インピーダンスと位相差）",
+  "createdAt": "2026-12-10",
+  "diagram": "./assets/diagrams/basic-circuits-rlc-phasor.svg",
+  "examPrompt": "定常正弦波交流状態にあるRLC直列回路において、抵抗 $R$ [$\\Omega$]、自己インダクタンス $L$ [H]、静電容量 $C$ [F] が直列に接続され、電源電圧 $e(t) = \\sqrt{2}E\\sin(\\omega t)$ [V]（$E > 0$ は実効値 [V]、$\\omega > 0$ は角周波数 [rad/s]）が印加されている。基準フェーザを $\\dot{E} = E\\angle 0^\\circ = E$ [V]（虚数単位を $j$ とする）、電流の正の向きを受動符号規約に従って回路を時計回りに流れる向きにとる。(1) 合成インピーダンス $\\dot{Z}$ [$\\Omega$]、大きさ $|\\dot{Z}|$、偏角 $\\theta = \\arg(\\dot{Z})$、アドミタンス $\\dot{Y} = 1/\\dot{Z}$ [S] を求めよ。(2) 電流フェーザ $\\dot{I}$ [A]、瞬時電流 $i(t)$ [A]、および各素子の実効値電圧フェーザ $\\dot{V}_R, \\dot{V}_L, \\dot{V}_C$ [V] の位相関係を求めよ。(3) $R = 30\\ \\Omega$、$L = 90\\ \\text{mH}$、$C = 20\\ \\mu\\text{F}$、$\\omega = 1000\\ \\text{rad/s}$、$E = 100\\ \\text{V}$ のときの各値を求め、KVL・極限条件（$\\omega \\to 0, \\omega \\to \\infty$）・次元を検算せよ。",
+  "audioTip": "スピーカーユニットのボイスコイル（抵抗 $R$＋インダクタンス $L$）やパッシブクロスオーバー回路（コンデンサ $C$）の振る舞いはまさにRLC回路そのもの！周波数でインピーダンス $|\\dot{Z}|$ と位相角 $\\theta$ が大きく変動するため、アンプの負荷余裕や位相管理の設計にはフェーザ法が必須です。",
+  "lesson": {
+    "headline": "微積分を『$j\\omega$ の四則演算』に変える魔法：フェーザ法とRLC直列回路",
+    "summary": "定常正弦波交流（角周波数 $\\omega$）では、時間領域の微分・積分方程式を解く代わりに、複素数（フェーザ）へ写すだけで直流回路と同じオームの法則・キルヒホッフの法則がそのまま使えます。コイル $j\\omega L$ とコンデンサ $\\frac{1}{j\\omega C} = -\\frac{j}{\\omega C}$ の符号が逆向きになる点と、複素数の大きさ・偏角・共役有理化を1ステップずつ正確に押さえましょう。",
+    "keyPoints": [
+      {
+        "title": "フェーザ領域のインピーダンス",
+        "formula": "$\\dot{Z}_R = R,\\quad \\dot{Z}_L = j\\omega L,\\quad \\dot{Z}_C = \\frac{1}{j\\omega C} = -\\frac{j}{\\omega C}$",
+        "body": "時間微分 $\\frac{d}{dt} \\leftrightarrow j\\omega$、積分 $\\int dt \\leftrightarrow \\frac{1}{j\\omega}$ に置き換わります。$\\frac{1}{j} = -j$ より、誘導性リアクタンス $X_L = \\omega L$ と容量性リアクタンス $X_C = \\frac{1}{\\omega C}$ は逆符号で打ち消し合います。"
+      },
+      {
+        "title": "極形式・アドミタンスと位相差",
+        "formula": "$\\dot{Z} = R + jX = |\\dot{Z}|e^{j\\theta},\\quad \\dot{I} = \\frac{\\dot{E}}{\\dot{Z}} = \\frac{E}{|\\dot{Z}|}e^{-j\\theta},\\quad \\dot{Y} = \\frac{1}{\\dot{Z}} = \\frac{R - jX}{R^2 + X^2}$",
+        "body": "正味リアクタンス $X = \\omega L - \\frac{1}{\\omega C}$ が正（誘導性）なら $\\theta > 0$ となり、電流は電圧より位相角 $\\theta$ だけ遅れます（$i(t) = \\sqrt{2}I\\sin(\\omega t - \\theta)$）。"
+      },
+      {
+        "title": "ベクトル和KVLと極限検算",
+        "formula": "$\\dot{V}_R + \\dot{V}_L + \\dot{V}_C = \\dot{E},\\quad \\omega\\to 0: |\\dot{Z}|\\to\\infty,\\quad \\omega\\to\\infty: |\\dot{Z}|\\to\\infty$",
+        "body": "交流では実効値のスカラー和 $|\\dot{V}_R|+|\\dot{V}_L|+|\\dot{V}_C|$ ではなく複素ベクトル和が $\\dot{E}$ に一致します。$\\dot{V}_L$ と $\\dot{V}_C$ は $180^\\circ$ 逆相で打ち消し合うため、個別の電圧が電源電圧 $E$ を超えることもあります！"
+      }
+    ],
+    "roadmap": [
+      "Step 1〜3：各素子のインピーダンスから合成インピーダンス $\\dot{Z}$、大きさ $|\\dot{Z}|$、偏角 $\\theta$ を導く",
+      "Step 4〜6：アドミタンス $\\dot{Y}$ を有理化し、電流フェーザ $\\dot{I}$・瞬時値 $i(t)$ と各素子電圧の位相関係を整理する",
+      "Step 7〜9：具体値（$R=30\\ \\Omega, L=90\\ \\text{mH}, C=20\\ \\mu\\text{F}, \\omega=1000\\ \\text{rad/s}, E=100\\ \\text{V}$）を代入して $\\dot{Z}, \\dot{Y}, \\dot{I}, i(t)$ を求める",
+      "Step 10〜12：各素子の電圧フェーザ $\\dot{V}_R, \\dot{V}_L, \\dot{V}_C$ を算出し、KVL・極限条件・次元の検算を完了する"
+    ]
+  },
+  "questions": [
+    {
+      "id": "ec-rlc-01-q1",
+      "stepLabel": "Step 1 / 12：各素子の複素インピーダンス",
+      "question": "角周波数 $\\omega$ [rad/s] の定常正弦波交流において、抵抗 $R$・コイル $L$・コンデンサ $C$ の時間領域の関係（$v_R=Ri,\\; v_L=L\\frac{di}{dt},\\; v_C=\\frac{1}{C}\\int i\\,dt$）をフェーザ変換した複素インピーダンス $\\dot{Z}_R, \\dot{Z}_L, \\dot{Z}_C$ [$\\Omega$] の組はどれ？",
+      "choices": [
+        "$\\dot{Z}_R = R,\\quad \\dot{Z}_L = j\\omega L,\\quad \\dot{Z}_C = \\frac{1}{j\\omega C} = -\\frac{j}{\\omega C}$",
+        "$\\dot{Z}_R = R,\\quad \\dot{Z}_L = \\frac{1}{j\\omega L},\\quad \\dot{Z}_C = j\\omega C$",
+        "$\\dot{Z}_R = R,\\quad \\dot{Z}_L = j\\omega L,\\quad \\dot{Z}_C = +\\frac{j}{\\omega C}$",
+        "$\\dot{Z}_R = \\frac{1}{R},\\quad \\dot{Z}_L = j\\omega L,\\quad \\dot{Z}_C = -\\frac{j}{\\omega C}$"
+      ],
+      "answer": 0,
+      "noteLine": "$\\dot{Z}_R = R,\\quad \\dot{Z}_L = j\\omega L,\\quad \\dot{Z}_C = \\frac{1}{j\\omega C} = -\\frac{j}{\\omega C}$",
+      "explanation": "フェーザ表現 $i(t) = \\text{Im}[\\sqrt{2}\\dot{I}e^{j\\omega t}]$ より $\\frac{d}{dt} \\leftrightarrow j\\omega$、$\\int dt \\leftrightarrow \\frac{1}{j\\omega}$ となります。$\\frac{1}{j} = \\frac{j}{j^2} = -j$ なので $\\dot{Z}_C = -\\frac{j}{\\omega C}$ です。次元も $[\\omega L] = \\text{s}^{-1}\\cdot\\text{H} = \\Omega$、$[1/(\\omega C)] = \\Omega$ で一致します。"
+    },
+    {
+      "id": "ec-rlc-01-q2",
+      "stepLabel": "Step 2 / 12：RLC直列の合成インピーダンス $\\dot{Z}$",
+      "question": "Step 1 の3素子を直列接続した合成インピーダンス $\\dot{Z} = \\dot{Z}_R + \\dot{Z}_L + \\dot{Z}_C$ を実部（抵抗分）と虚部（リアクタンス分）に整理した式はどれ？",
+      "choices": [
+        "$\\dot{Z} = R + j\\left(\\omega L - \\frac{1}{\\omega C}\\right)$",
+        "$\\dot{Z} = R + j\\left(\\omega L + \\frac{1}{\\omega C}\\right)$",
+        "$\\dot{Z} = R - j\\left(\\omega L - \\frac{1}{\\omega C}\\right)$",
+        "$\\dot{Z} = \\frac{1}{R} + j\\left(\\omega L - \\frac{1}{\\omega C}\\right)$"
+      ],
+      "answer": 0,
+      "noteLine": "$\\dot{Z} = R + j\\left(\\omega L - \\frac{1}{\\omega C}\\right) = R + jX\\ \\text{[}\\Omega\\text{]}$",
+      "explanation": "直列接続はインピーダンスの単純和です。誘導性リアクタンス $X_L = \\omega L$ と容量性リアクタンス $X_C = \\frac{1}{\\omega C}$ はそれぞれ $+j$ と $-j$ の係数を持つため、正味のリアクタンス $X = \\omega L - \\frac{1}{\\omega C}$ と引き算になるのがポイントです！"
+    },
+    {
+      "id": "ec-rlc-01-q3",
+      "stepLabel": "Step 3 / 12：インピーダンスの大きさ $|\\dot{Z}|$ と偏角 $\\theta$",
+      "question": "Step 2 の $\\dot{Z} = R + j\\left(\\omega L - \\frac{1}{\\omega C}\\right)$（$R > 0$）を極形式 $\\dot{Z} = |\\dot{Z}|e^{j\\theta}$ で表すとき、大きさ $|\\dot{Z}|$ [$\\Omega$] と偏角 $\\theta = \\arg(\\dot{Z})$ [rad] の組はどれ？",
+      "choices": [
+        "$|\\dot{Z}| = \\sqrt{R^2 + \\left(\\omega L - \\frac{1}{\\omega C}\\right)^2},\\quad \\theta = \\arctan\\left(\\frac{\\omega L - 1/(\\omega C)}{R}\\right)$",
+        "$|\\dot{Z}| = R + \\omega L - \\frac{1}{\\omega C},\\quad \\theta = \\arctan\\left(\\frac{R}{\\omega L - 1/(\\omega C)}\\right)$",
+        "$|\\dot{Z}| = \\sqrt{R^2 - \\left(\\omega L - \\frac{1}{\\omega C}\\right)^2},\\quad \\theta = \\arctan\\left(\\frac{\\omega L - 1/(\\omega C)}{R}\\right)$",
+        "$|\\dot{Z}| = \\sqrt{R^2 + \\left(\\omega L + \\frac{1}{\\omega C}\\right)^2},\\quad \\theta = -\\arctan\\left(\\frac{\\omega L - 1/(\\omega C)}{R}\\right)$"
+      ],
+      "answer": 0,
+      "noteLine": "$|\\dot{Z}| = \\sqrt{R^2 + X^2},\\quad \\theta = \\arctan\\left(\\frac{X}{R}\\right)$",
+      "explanation": "複素数 $R + jX$（実部 $R > 0$）の大きさはピタゴラスの定理で $\\sqrt{R^2 + X^2}$、偏角は第1または第4象限にあるため $\\theta = \\arctan(X/R) \\in (-\\frac{\\pi}{2}, \\frac{\\pi}{2})$ と一意に定まります。$\\arctan$ の分子と分母を逆にするミスに注意！"
+    },
+    {
+      "id": "ec-rlc-01-q4",
+      "stepLabel": "Step 4 / 12：アドミタンス $\\dot{Y} = 1/\\dot{Z}$ の導出",
+      "question": "Step 2 の $\\dot{Z} = R + jX$（$X = \\omega L - \\frac{1}{\\omega C}$）の逆数であるアドミタンス $\\dot{Y} = \\frac{1}{\\dot{Z}} = G + jB$ [S] を、複素共役を用いて実部・虚部に分けた式はどれ？",
+      "choices": [
+        "$\\dot{Y} = \\frac{R}{R^2 + X^2} - j\\frac{X}{R^2 + X^2}$",
+        "$\\dot{Y} = \\frac{R}{R^2 + X^2} + j\\frac{X}{R^2 + X^2}$",
+        "$\\dot{Y} = \\frac{1}{R} - j\\frac{1}{X}$",
+        "$\\dot{Y} = \\frac{R}{R^2 - X^2} - j\\frac{X}{R^2 - X^2}$"
+      ],
+      "answer": 0,
+      "noteLine": "$\\dot{Y} = \\frac{1}{\\dot{Z}} = \\frac{R}{R^2 + X^2} - j\\frac{X}{R^2 + X^2}\\ \\text{[S]}$",
+      "explanation": "分母・分子に複素共役 $\\dot{Z}^* = R - jX$ を掛けると、分母は $(R+jX)(R-jX) = R^2 - j^2 X^2 = R^2 + X^2 = |\\dot{Z}|^2$ になります。直列回路のアドミタンスで $\\frac{1}{R+jX} = \\frac{1}{R} + \\frac{1}{jX}$ としてしまうのが典型的な誤答なので要注意！"
+    },
+    {
+      "id": "ec-rlc-01-q5",
+      "stepLabel": "Step 5 / 12：電流フェーザ $\\dot{I}$ と瞬時値 $i(t)$",
+      "question": "電源電圧フェーザを $\\dot{E} = E\\angle 0^\\circ = E$ [V]（$e(t) = \\sqrt{2}E\\sin(\\omega t)$）、Step 3 の $\\dot{Z} = |\\dot{Z}|e^{j\\theta}$ とするとき、電流フェーザ $\\dot{I} = \\dot{E}/\\dot{Z}$ [A] と瞬時電流 $i(t)$ [A] の組はどれ？",
+      "choices": [
+        "$\\dot{I} = \\frac{E}{|\\dot{Z}|}e^{-j\\theta},\\quad i(t) = \\sqrt{2}\\,\\frac{E}{|\\dot{Z}|}\\sin(\\omega t - \\theta)$",
+        "$\\dot{I} = \\frac{E}{|\\dot{Z}|}e^{+j\\theta},\\quad i(t) = \\sqrt{2}\\,\\frac{E}{|\\dot{Z}|}\\sin(\\omega t + \\theta)$",
+        "$\\dot{I} = \\frac{E}{|\\dot{Z}|}e^{-j\\theta},\\quad i(t) = \\frac{E}{|\\dot{Z}|}\\sin(\\omega t - \\theta)$",
+        "$\\dot{I} = E|\\dot{Z}|e^{-j\\theta},\\quad i(t) = \\sqrt{2}\\,E|\\dot{Z}|\\sin(\\omega t - \\theta)$"
+      ],
+      "answer": 0,
+      "noteLine": "$\\dot{I} = \\frac{E}{|\\dot{Z}|}e^{-j\\theta},\\quad i(t) = \\sqrt{2}\\,\\frac{E}{|\\dot{Z}|}\\sin(\\omega t - \\theta)\\ \\text{[A]}$",
+      "explanation": "$\\dot{I} = \\frac{E e^{j0}}{|\\dot{Z}|e^{j\\theta}} = \\frac{E}{|\\dot{Z}|}e^{-j\\theta}$ より、偏角が $-\\theta$ になります。したがって $X_L > X_C$（$\\theta > 0$：誘導性）のとき電流は電圧より $\\theta$ だけ遅れます。また実効値フェーザから瞬時値へ戻すときは最大値にするため $\\sqrt{2}$ 倍が必要です！"
+    },
+    {
+      "id": "ec-rlc-01-q6",
+      "stepLabel": "Step 6 / 12：各素子の電圧フェーザの位相関係",
+      "question": "直列回路の共通電流フェーザ $\\dot{I}$ に対して、各素子の電圧フェーザ $\\dot{V}_R = R\\dot{I},\\; \\dot{V}_L = j\\omega L\\dot{I},\\; \\dot{V}_C = -\\frac{j}{\\omega C}\\dot{I}$ が持つ電流に対する位相差の組はどれ？",
+      "choices": [
+        "$\\dot{V}_R$: 同相($0^\\circ$)、$\\dot{V}_L$: $+90^\\circ$進み、$\\dot{V}_C$: $-90^\\circ$遅れ（$\\dot{V}_L$ と $\\dot{V}_C$ は逆位相）",
+        "$\\dot{V}_R$: 同相($0^\\circ$)、$\\dot{V}_L$: $-90^\\circ$遅れ、$\\dot{V}_C$: $+90^\\circ$進み（$\\dot{V}_L$ と $\\dot{V}_C$ は逆位相）",
+        "$\\dot{V}_R$: 同相($0^\\circ$)、$\\dot{V}_L$: $+90^\\circ$進み、$\\dot{V}_C$: $+90^\\circ$進み（$\\dot{V}_L$ と $\\dot{V}_C$ は同相）",
+        "$\\dot{V}_R$: $+90^\\circ$進み、$\\dot{V}_L$: 同相($0^\\circ$)、$\\dot{V}_C$: $-90^\\circ$遅れ"
+      ],
+      "answer": 0,
+      "noteLine": "$\\dot{V}_R$: 同相($0^\\circ$),\\ $\\dot{V}_L$: $+90^\\circ$進み,\\ $\\dot{V}_C$: $-90^\\circ$遅れ",
+      "explanation": "$j = e^{j\\pi/2}$ を掛けると位相が $+90^\\circ$ 進み、$-j = e^{-j\\pi/2}$ を掛けると $-90^\\circ$ 遅れます。つまり $\\dot{V}_L$ と $\\dot{V}_C$ は複素平面上でちょうど一直線上の逆向き（$180^\\circ$ 逆位相）になり、互いに打ち消し合います！"
+    },
+    {
+      "id": "ec-rlc-01-q7",
+      "stepLabel": "Step 7 / 12：数値計算① リアクタンス $X_L, X_C$",
+      "question": "問題(3)の数値を代入します。$L = 90\\ \\text{mH}$、$C = 20\\ \\mu\\text{F}$、$\\omega = 1000\\ \\text{rad/s}$ のとき、誘導性リアクタンス $X_L = \\omega L$ と容量性リアクタンス $X_C = \\frac{1}{\\omega C}$ [$\\Omega$] はいくら？",
+      "choices": [
+        "$X_L = 90\\ \\Omega,\\quad X_C = 50\\ \\Omega$",
+        "$X_L = 90\\ \\Omega,\\quad X_C = 20\\ \\Omega$",
+        "$X_L = 90000\\ \\Omega,\\quad X_C = 0.05\\ \\Omega$",
+        "$X_L = 0.09\\ \\Omega,\\quad X_C = 50000\\ \\Omega$"
+      ],
+      "answer": 0,
+      "noteLine": "$X_L = 90\\ \\Omega,\\quad X_C = 50\\ \\Omega\\quad (X = X_L - X_C = +40\\ \\Omega)$",
+      "explanation": "まずSI基本単位へ変換します：$L = 90\\ \\text{mH} = 0.09\\ \\text{H}$ より $X_L = 1000 \\times 0.09 = 90\\ \\Omega$。$C = 20\\ \\mu\\text{F} = 20 \\times 10^{-6}\\ \\text{F}$ より $\\omega C = 0.02\\ \\text{S}$ なので $X_C = 1/0.02 = 50\\ \\Omega$ です。$X_L > X_C$ のため誘導性回路となります。"
+    },
+    {
+      "id": "ec-rlc-01-q8",
+      "stepLabel": "Step 8 / 12：数値計算② $\\dot{Z}, |\\dot{Z}|, \\dot{Y}$",
+      "question": "$R = 30\\ \\Omega$ と Step 7 の $X_L = 90\\ \\Omega,\\; X_C = 50\\ \\Omega$ を Step 2〜4 の式に代入して得られる $\\dot{Z}$、$|\\dot{Z}|$、$\\dot{Y}$ の組はどれ？",
+      "choices": [
+        "$\\dot{Z} = 30 + j40\\ \\Omega,\\quad |\\dot{Z}| = 50\\ \\Omega,\\quad \\dot{Y} = 0.012 - j0.016\\ \\text{S}$",
+        "$\\dot{Z} = 30 + j40\\ \\Omega,\\quad |\\dot{Z}| = 70\\ \\Omega,\\quad \\dot{Y} = 0.012 + j0.016\\ \\text{S}$",
+        "$\\dot{Z} = 30 - j40\\ \\Omega,\\quad |\\dot{Z}| = 50\\ \\Omega,\\quad \\dot{Y} = 0.012 + j0.016\\ \\text{S}$",
+        "$\\dot{Z} = 30 + j140\\ \\Omega,\\quad |\\dot{Z}| = 143.2\\ \\Omega,\\quad \\dot{Y} = 0.0015 - j0.0068\\ \\text{S}$"
+      ],
+      "answer": 0,
+      "noteLine": "$\\dot{Z} = 30 + j40\\ \\Omega\\ (|\\dot{Z}| = 50\\ \\Omega),\\quad \\dot{Y} = 0.012 - j0.016\\ \\text{S}$",
+      "explanation": "$X = 90 - 50 = 40\\ \\Omega$ より $\\dot{Z} = 30 + j40\\ \\Omega$。$3:4:5$ の直角三角形から $|\\dot{Z}| = \\sqrt{30^2 + 40^2} = 50\\ \\Omega$ です！さらに $\\dot{Y} = \\frac{30 - j40}{50^2} = \\frac{30 - j40}{2500} = 0.012 - j0.016\\ \\text{S}$。検算：$\\dot{Z}\\dot{Y} = (30+j40)(0.012-j0.016) = 0.36 + 0.64 + j(-0.48 + 0.48) = 1$！"
+    },
+    {
+      "id": "ec-rlc-01-q9",
+      "stepLabel": "Step 9 / 12：数値計算③ 電流フェーザ $\\dot{I}$ と瞬時電流 $i(t)$",
+      "question": "$\\dot{E} = 100\\angle 0^\\circ\\ \\text{V}$ のとき、Step 8 の結果から求まる電流フェーザ $\\dot{I}$ [A]、その大きさ $|\\dot{I}|$ [A]、および瞬時電流 $i(t)$ [A] はどれ？（ただし $\\theta_0 = \\arctan(4/3) \\approx 53.1^\\circ$）",
+      "choices": [
+        "$\\dot{I} = 1.2 - j1.6\\ \\text{A}\\ (|\\dot{I}| = 2\\ \\text{A}),\\quad i(t) = 2\\sqrt{2}\\sin(1000t - \\theta_0)$",
+        "$\\dot{I} = 1.2 + j1.6\\ \\text{A}\\ (|\\dot{I}| = 2\\ \\text{A}),\\quad i(t) = 2\\sqrt{2}\\sin(1000t + \\theta_0)$",
+        "$\\dot{I} = 1.2 - j1.6\\ \\text{A}\\ (|\\dot{I}| = 2\\ \\text{A}),\\quad i(t) = 2\\sin(1000t - \\theta_0)$",
+        "$\\dot{I} = 2.0 - j1.5\\ \\text{A}\\ (|\\dot{I}| = 2.5\\ \\text{A}),\\quad i(t) = 2.5\\sqrt{2}\\sin(1000t - \\theta_0)$"
+      ],
+      "answer": 0,
+      "noteLine": "$\\dot{I} = 1.2 - j1.6\\ \\text{A}\\ (|\\dot{I}| = 2\\ \\text{A}),\\quad i(t) = 2\\sqrt{2}\\sin(1000t - \\theta_0)\\ \\text{A}$",
+      "explanation": "$\\dot{I} = \\dot{E}\\dot{Y} = 100(0.012 - j0.016) = 1.2 - j1.6\\ \\text{A}$。大きさは $I = E/|\\dot{Z}| = 100/50 = 2\\ \\text{A}$（$\\sqrt{1.2^2 + (-1.6)^2} = 2\\ \\text{A}$ で一致）、遅れ力率は $\\cos\\theta_0 = R/|\\dot{Z}| = 30/50 = 0.6$ です。実効値 $2\\ \\text{A}$ なので振幅は $2\\sqrt{2}\\ \\text{A}$ になります。"
+    },
+    {
+      "id": "ec-rlc-01-q10",
+      "stepLabel": "Step 10 / 12：数値計算④ 各素子の電圧フェーザ",
+      "question": "Step 9 の $\\dot{I} = 1.2 - j1.6\\ \\text{A}$ と各素子のインピーダンス（$R=30\\ \\Omega,\\; jX_L = j90\\ \\Omega,\\; -jX_C = -j50\\ \\Omega$）から、電圧フェーザ $\\dot{V}_R, \\dot{V}_L, \\dot{V}_C$ [V] を求めると？",
+      "choices": [
+        "$\\dot{V}_R = 36 - j48,\\quad \\dot{V}_L = 144 + j108,\\quad \\dot{V}_C = -80 - j60$",
+        "$\\dot{V}_R = 36 - j48,\\quad \\dot{V}_L = -144 + j108,\\quad \\dot{V}_C = 80 - j60$",
+        "$\\dot{V}_R = 36 + j48,\\quad \\dot{V}_L = 144 - j108,\\quad \\dot{V}_C = -80 + j60$",
+        "$\\dot{V}_R = 60,\\quad \\dot{V}_L = 180,\\quad \\dot{V}_C = 100$"
+      ],
+      "answer": 0,
+      "noteLine": "$\\dot{V}_R = 36 - j48,\\quad \\dot{V}_L = 144 + j108,\\quad \\dot{V}_C = -80 - j60\\ \\text{[V]}$",
+      "explanation": "$j^2 = -1$ の符号処理が最重要！$\\dot{V}_L = j90(1.2 - j1.6) = j108 - j^2(144) = 144 + j108\\ \\text{V}$、$\\dot{V}_C = -j50(1.2 - j1.6) = -j60 + j^2(80) = -80 - j60\\ \\text{V}$。大きさはそれぞれ $|\\dot{V}_R|=60\\ \\text{V},\\; |\\dot{V}_L|=180\\ \\text{V},\\; |\\dot{V}_C|=100\\ \\text{V}$ です。"
+    },
+    {
+      "id": "ec-rlc-01-q11",
+      "stepLabel": "Step 11 / 12：KVLフェーザ和と振幅の検算",
+      "question": "Step 10 で求めた各電圧フェーザ（大きさ $|\\dot{V}_R|=60\\ \\text{V},\\; |\\dot{V}_L|=180\\ \\text{V},\\; |\\dot{V}_C|=100\\ \\text{V}$）についてのKVL検算として正しいものはどれ？",
+      "choices": [
+        "$\\dot{V}_R + \\dot{V}_L + \\dot{V}_C = 100 + j0 = \\dot{E}$ かつ $\\sqrt{|\\dot{V}_R|^2 + (|\\dot{V}_L| - |\\dot{V}_C|)^2} = 100\\ \\text{V}$ で一致（$\\dot{V}_L$ と $\\dot{V}_C$ が逆相で打ち消し合うため $|\\dot{V}_L| > E$ でも矛盾しない）",
+        "$|\\dot{V}_L| = 180\\ \\text{V} > E = 100\\ \\text{V}$ なのでエネルギー保存則に反しており、途中の符号が誤っている",
+        "交流でもKVLよりスカラー和 $|\\dot{V}_R| + |\\dot{V}_L| + |\\dot{V}_C|$ が電源電圧 $E = 100\\ \\text{V}$ に一致しなければならない",
+        "$\\dot{V}_L$ と $\\dot{V}_C$ は常に打ち消し合って $0$ になるため、$|\\dot{V}_R| = E$ になるはずである"
+      ],
+      "answer": 0,
+      "noteLine": "KVL検算OK：$\\dot{V}_R+\\dot{V}_L+\\dot{V}_C = 100+j0 = \\dot{E}$、$\\sqrt{60^2+(180-100)^2}=100\\ \\text{V}$",
+      "explanation": "実部 $36 + 144 - 80 = 100$、虚部 $-48 + 108 - 60 = 0$ で完璧に $\\dot{E}$ に一致！また $\\sqrt{60^2 + (180 - 100)^2} = \\sqrt{60^2 + 80^2} = 100\\ \\text{V}$ です。単なる大きさの和は $340\\ \\text{V}$ になりますが、$\\dot{V}_L$ と $\\dot{V}_C$ が逆位相なので電圧拡大しても全く矛盾しません！"
+    },
+    {
+      "id": "ec-rlc-01-q12",
+      "stepLabel": "Step 12 / 12：極限条件・共振点・次元の検算（ゴール！）",
+      "question": "一般式 $\\dot{Z} = R + j\\left(\\omega L - \\frac{1}{\\omega C}\\right)$ の極限条件（$\\omega \\to 0, \\omega \\to \\infty$）と共振点（$\\omega = \\omega_0$）、および次元検算として正しい記述はどれ？",
+      "choices": [
+        "$\\omega \\to 0$ で $X_C \\to \\infty$（$|\\dot{Z}| \\to \\infty,\\ \\theta \\to -90^\\circ$）、$\\omega \\to \\infty$ で $X_L \\to \\infty$（$|\\dot{Z}| \\to \\infty,\\ \\theta \\to +90^\\circ$）、$\\omega_0 = \\frac{1}{\\sqrt{LC}}$ で $\\dot{Z} = R$（$\\theta = 0^\\circ$）となり次元も一致する",
+        "$\\omega \\to 0$ でコイルが開放、$\\omega \\to \\infty$ でコンデンサが開放になり、両極限とも $|\\dot{Z}| \\to R$ に収束する",
+        "$\\omega \\to 0$ では誘導性（$\\theta \\to +90^\\circ$）、$\\omega \\to \\infty$ では容量性（$\\theta \\to -90^\\circ$）になる",
+        "$\\omega_0 = \\frac{1}{LC}$ のときに直列共振が起こり、合成インピーダンスは $|\\dot{Z}| = 0\\ \\Omega$ となる"
+      ],
+      "answer": 0,
+      "noteLine": "極限検算OK：$\\omega\\to 0$($-90^\\circ$), $\\omega\\to\\infty$($+90^\\circ$), $\\omega_0=1/\\sqrt{LC}$($\\dot{Z}=R,\\ \\theta=0^\\circ$)",
+      "explanation": "直流極限 $\\omega \\to 0$ ではコンデンサが開放（$X_C \\to \\infty$、容量性 $\\theta \\to -90^\\circ$）、高周波極限 $\\omega \\to \\infty$ ではコイルが開放（$X_L \\to \\infty$、誘導性 $\\theta \\to +90^\\circ$）になります。共振角周波数 $\\omega_0 = \\frac{1}{\\sqrt{LC}}$（今の数値なら約 $745\\ \\text{rad/s}$）ではリアクタンスが相殺され $\\dot{Z} = R$ となり、次元も $[1/\\sqrt{LC}] = (\\text{H}\\cdot\\text{F})^{-1/2} = \\text{s}^{-1} = \\text{rad/s}$ で厳密一致！EC-1 完全攻略です！"
+    }
+  ]
+}
