@@ -1,0 +1,164 @@
+{
+  "id": "basic-em-ampere-line-01",
+  "mode": "basic",
+  "category": "electromagnetism",
+  "title": "大問2：無限長直線電流の磁界と貫く磁束（アンペールの法則）",
+  "createdAt": "2026-12-08",
+  "examPrompt": "真空中を無限に長い直線導線に沿って電流 $I$ が流れている。導線から距離 $r$ の点の磁界 $H$・磁束密度 $B$、および導線と平行な距離 $r_1$〜$r_2$、長さ $l$ の長方形領域を貫く磁束 $\\Phi$ を求めよ。",
+  "audioTip": "スピーカーのボイスコイルや電源トランス、オーディオケーブルのハムノイズ誘導を理解する基礎になります！",
+  "lesson": {
+    "headline": "対称性を味方につける『アンペールの法則』と磁束積分の王道パターン",
+    "summary": "直線電流や同軸ケーブルのように回転対称性が高い問題では、ビオ・サバールの法則より『アンペールの法則』を使うと圧倒的に速く磁界が求まります。磁束密度 $B(r)$ が距離によって変わる場合は、細い短冊に切って積分すれば全磁束 $\\Phi$ が求まります。",
+    "keyPoints": [
+      {
+        "title": "アンペールの法則（積分形）",
+        "formula": "$\\oint_C \\mathbf{H}\\cdot d\\mathbf{l} = I_{\\text{enclosed}}$",
+        "body": "閉経路 $C$ に沿って磁界を1周足し合わせると、その輪の中を貫く全電流 $I$ に等しくなります。"
+      },
+      {
+        "title": "磁束の計算（不均一な磁界の積分）",
+        "formula": "$\\Phi = \\int B(r)\\,dS = \\int_{r_1}^{r_2} B(r)\\,l\\,dr$",
+        "body": "距離 $r$ で $B$ が変わるので、導線に平行な幅 $dr$ の短冊で面積 $dS = l\\,dr$ をつくって積分します。"
+      }
+    ],
+    "roadmap": [
+      "Step 1〜3：対称性とアンペールの法則で磁界 $H$ を求める",
+      "Step 4〜5：透磁率 $\\mu_0$ を使って磁束密度 $B$ に直す",
+      "Step 6〜9：短冊 $dS = l\\,dr$ で積分し全磁束 $\\Phi$ を求める",
+      "Step 10：ファラデーの法則とオーディオのハムノイズ対策につなげる"
+    ]
+  },
+  "questions": [
+    {
+      "id": "em-01-q1",
+      "stepLabel": "Step 1 / 10：磁界の対称性と向き",
+      "question": "無限長直線導線に流れる電流 $I$ がつくる磁界 $\\mathbf{H}$ の向きは、対称性からどうなる？",
+      "choices": [
+        "導線を中心とする同心円の接線方向（右ねじの法則）",
+        "導線から放射状に外へ広がる方向",
+        "導線と平行で電流と同じ向き",
+        "導線と平行で電流と逆向き"
+      ],
+      "answer": 0,
+      "explanation": "電流の向きに右手の親指を向けたとき、残りの4本指が巻く向き（同心円の接線方向）に磁界ができます。"
+    },
+    {
+      "id": "em-01-q2",
+      "stepLabel": "Step 2 / 10：閉経路に沿った線積分",
+      "question": "導線を中心とする半径 $r$ の円周 $C$ に沿って磁界を線積分 $\\oint_C \\mathbf{H}\\cdot d\\mathbf{l}$ するとどう表される？",
+      "choices": [
+        "$2\\pi r H$",
+        "$\\pi r^2 H$",
+        "$4\\pi r^2 H$",
+        "$\\frac{H}{2\\pi r}$"
+      ],
+      "answer": 0,
+      "explanation": "磁界の向きと円周の接線方向が常に一致し大きさ $H$ も一定なので、$H \\times 2\\pi r$ になります。"
+    },
+    {
+      "id": "em-01-q3",
+      "stepLabel": "Step 3 / 10：アンペールの法則で $H$ を求める",
+      "question": "アンペールの法則 $\\oint_C \\mathbf{H}\\cdot d\\mathbf{l} = I$ と Step 2 より、距離 $r$ の点の磁界の強さ $H$ はどれ？",
+      "choices": [
+        "$H = \\frac{I}{2\\pi r}$",
+        "$H = \\frac{I}{4\\pi r^2}$",
+        "$H = \\frac{2\\pi r}{I}$",
+        "$H = \\frac{I}{\\pi r^2}$"
+      ],
+      "answer": 0,
+      "explanation": "$2\\pi r H = I$ の両辺を $2\\pi r$ で割るだけです！"
+    },
+    {
+      "id": "em-01-q4",
+      "stepLabel": "Step 4 / 10：磁束密度 $B$ との関係",
+      "question": "真空の透磁率を $\\mu_0$ とするとき、磁束密度 $B$ と磁界 $H$ の関係式はどれ？",
+      "choices": [
+        "$B = \\mu_0 H$",
+        "$B = \\frac{H}{\\mu_0}$",
+        "$H = \\mu_0 B$",
+        "$B = \\varepsilon_0 H$"
+      ],
+      "answer": 0,
+      "explanation": "真空中では $B = \\mu_0 H$ です。"
+    },
+    {
+      "id": "em-01-q5",
+      "stepLabel": "Step 5 / 10：距離 $r$ での磁束密度 $B$",
+      "question": "Step 3 と Step 4 より、導線から距離 $r$ における磁束密度 $B$ はどれ？",
+      "choices": [
+        "$B = \\frac{\\mu_0 I}{2\\pi r}$",
+        "$B = \\frac{I}{2\\pi \\mu_0 r}$",
+        "$B = \\frac{\\mu_0 I}{4\\pi r^2}$",
+        "$B = 2\\pi \\mu_0 r I$"
+      ],
+      "answer": 0,
+      "explanation": "$B = \\mu_0 H = \\frac{\\mu_0 I}{2\\pi r}$ です。"
+    },
+    {
+      "id": "em-01-q6",
+      "stepLabel": "Step 6 / 10：積分のための微小面積 $dS$",
+      "question": "導線から距離 $r_1$〜$r_2$、長さ $l$ の長方形領域を貫く磁束を求めます。距離 $r$ で $B$ が一定とみなせる微小短冊の面積 $dS$ はどれ？",
+      "choices": [
+        "$dS = l\\,dr$",
+        "$dS = 2\\pi r\\,dr$",
+        "$dS = r\\,dr$",
+        "$dS = l\\,r$"
+      ],
+      "answer": 0,
+      "explanation": "導線と平行な長さ $l$、半径方向の微小幅 $dr$ の短冊に切ります。"
+    },
+    {
+      "id": "em-01-q7",
+      "stepLabel": "Step 7 / 10：微小磁束 $d\\Phi$ の立式",
+      "question": "短冊を垂直に貫く微小磁束 $d\\Phi = B\\,dS$ に Step 5・6 を代入するとどれ？",
+      "choices": [
+        "$d\\Phi = \\frac{\\mu_0 I l}{2\\pi r}\\,dr$",
+        "$d\\Phi = \\frac{\\mu_0 I}{2\\pi r^2}\\,dr$",
+        "$d\\Phi = \\frac{\\mu_0 I l}{2\\pi} r\\,dr$",
+        "$d\\Phi = \\mu_0 I l r\\,dr$"
+      ],
+      "answer": 0,
+      "explanation": "$d\\Phi = \\frac{\\mu_0 I l}{2\\pi r}\\,dr$ となります。"
+    },
+    {
+      "id": "em-01-q8",
+      "stepLabel": "Step 8 / 10：不定積分の基本",
+      "question": "$r = r_1$ から $r_2$ まで積分する際に出てくる $\\int \\frac{1}{r}\\,dr$ の原始関数はどれ？（$r > 0$）",
+      "choices": [
+        "$\\ln r$",
+        "$-\\frac{1}{r^2}$",
+        "$\\frac{1}{2}r^2$",
+        "$e^r$"
+      ],
+      "answer": 0,
+      "explanation": "$\\int \\frac{1}{r}\\,dr = \\ln r$ です。電磁気の円筒・直線問題では必ず登場します！"
+    },
+    {
+      "id": "em-01-q9",
+      "stepLabel": "Step 9 / 10：全磁束 $\\Phi$ の完成",
+      "question": "定積分 $\\Phi = \\frac{\\mu_0 I l}{2\\pi} [\\ln r]_{r_1}^{r_2}$ を整理するとどれ？",
+      "choices": [
+        "$\\Phi = \\frac{\\mu_0 I l}{2\\pi} \\ln\\left(\\frac{r_2}{r_1}\\right)$",
+        "$\\Phi = \\frac{\\mu_0 I l}{2\\pi} \\ln(r_2 - r_1)$",
+        "$\\Phi = \\frac{\\mu_0 I l}{2\\pi} \\left(\\frac{1}{r_1} - \\frac{1}{r_2}\\right)$",
+        "$\\Phi = \\frac{\\mu_0 I l}{2\\pi} \\ln(r_1 r_2)$"
+      ],
+      "answer": 0,
+      "explanation": "$\\ln r_2 - \\ln r_1 = \\ln(r_2/r_1)$ です！"
+    },
+    {
+      "id": "em-01-q10",
+      "stepLabel": "Step 10 / 10：オーディオ現場とのつながり（ゴール！）",
+      "question": "オーディオ機器で電源ケーブルと音声ケーブルを離したりツイストペア線にしたりする主な理由は？",
+      "choices": [
+        "電源の交流磁束によるハムノイズ（50/60Hzの誘導雑音）を減らすため",
+        "ケーブルの直流抵抗をゼロにするため",
+        "スピーカーのインピーダンスを上げるため",
+        "デジタル信号のサンプリング周波数を上げるため"
+      ],
+      "answer": 0,
+      "explanation": "ループ面積を狭め線を撚ることで誘導起電力を打ち消し合います！"
+    }
+  ],
+  "diagram": "./assets/diagrams/basic-em-ampere-line.svg"
+}

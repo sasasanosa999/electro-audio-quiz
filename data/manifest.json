@@ -1,0 +1,17 @@
+{
+  "generatedAt": "2026-12-09T09:19:33.329Z",
+  "setCount": 10,
+  "totalQuestions": 72,
+  "files": [
+    "./data/sets/advanced-amp-01.json",
+    "./data/sets/advanced-dac-01.json",
+    "./data/sets/advanced-edrum-01.json",
+    "./data/sets/advanced-game-01.json",
+    "./data/sets/advanced-speaker-01.json",
+    "./data/sets/basic-circuits-rc-hpf.json",
+    "./data/sets/basic-circuits-rc-transient.json",
+    "./data/sets/basic-circuits-transmission-line.json",
+    "./data/sets/basic-em-ampere-line.json",
+    "./data/sets/basic-em-maxwell-wave.json"
+  ]
+}

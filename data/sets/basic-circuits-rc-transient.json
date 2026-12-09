@@ -1,0 +1,169 @@
+{
+  "id": "basic-circuits-rc-transient-01",
+  "mode": "basic",
+  "category": "circuits",
+  "title": "大問1：RC直列回路の過渡現象（充電過程の完全導出）",
+  "createdAt": "2026-12-09",
+  "examPrompt": "初期電荷ゼロのコンデンサ $C$ と抵抗 $R$ を直列につなぎ、時刻 $t = 0$ で直流電源 $E$ のスイッチを閉じた。コンデンサ電圧 $v_C(t)$ と回路電流 $i(t)$、および時定数 $\\tau$ を微分方程式から導出せよ。",
+  "audioTip": "アンプの電源投入時の『ポップノイズ防止ミューティング回路』や、シンセサイザーのエンベロープ（立ち上がり時間）設計にそのまま使われる計算です！",
+  "lesson": {
+    "headline": "過渡現象とは？『スイッチを入れた直後〜定常状態』をつなぐ微分方程式",
+    "summary": "抵抗だけの回路はスイッチを入れた瞬間に電流が一定になりますが、コンデンサ $C$ やコイル $L$ が入るとエネルギーを蓄えるのに時間がかかります。この移り変わり（過渡現象）を解く王道ルートは『①KVLで微分方程式を立てる → ②一般解を求める → ③初期条件で定数を決める』の3段階です。",
+    "keyPoints": [
+      {
+        "title": "コンデンサの電流と電圧の関係",
+        "formula": "$i(t) = C\\frac{dv_C}{dt}$",
+        "body": "コンデンサの電圧 $v_C(t)$ は瞬時にはジャンプできません（連続性）。だから $t=0^+$ の初期電圧は $v_C(0) = 0$ になります。"
+      },
+      {
+        "title": "1階線形微分方程式の定番解",
+        "formula": "$v_C(t) = E\\left(1 - e^{-t/\\tau}\\right), \\quad \\tau = RC$",
+        "body": "時定数 $\\tau = RC$ は『充電の遅さ』を表す指標。$t = \\tau$ 秒後に最終値 $E$ の約 63.2% まで充電されます。"
+      },
+      {
+        "title": "初期状態と定常状態の直感チェック",
+        "formula": "$t=0^+\\text{: コンデンサは短絡相当} \\quad / \\quad t\\to\\infty\\text{: 開放相当}$",
+        "body": "式を解き終わったら、必ず $t=0$ と $t\\to\\infty$ を代入して直感と一致するか検算するのが試験で満点を取るコツです！"
+      }
+    ],
+    "roadmap": [
+      "Step 1〜3：KVLと $i=C\\frac{dv_C}{dt}$ から微分方程式を立てる",
+      "Step 4〜6：変数分離して両辺を積分し、一般解を求める",
+      "Step 7〜8：初期条件 $v_C(0)=0$ から積分定数を決め、$v_C(t)$ を完成させる",
+      "Step 9〜10：電流 $i(t)$ と時定数 $\\tau$ の物理的意味を確認する"
+    ]
+  },
+  "questions": [
+    {
+      "id": "rc-tr-q1",
+      "stepLabel": "Step 1 / 10：キルヒホッフの電圧則（KVL）",
+      "question": "スイッチを閉じた後（$t \\ge 0$）、電源電圧 $E$・抵抗の電圧降下 $Ri(t)$・コンデンサ電圧 $v_C(t)$ の間に成り立つKVLの式はどれ？",
+      "choices": [
+        "$R i(t) + v_C(t) = E$",
+        "$R i(t) - v_C(t) = E$",
+        "$\\frac{i(t)}{R} + v_C(t) = E$",
+        "$R i(t) \\cdot v_C(t) = E$"
+      ],
+      "answer": 0,
+      "explanation": "閉ループを一周した電圧降下の和が電源電圧 $E$ に等しいので、$Ri(t) + v_C(t) = E$ となります。"
+    },
+    {
+      "id": "rc-tr-q2",
+      "stepLabel": "Step 2 / 10：電流 $i(t)$ を $v_C(t)$ で書き換える",
+      "question": "コンデンサの電流 $i(t) = C\\frac{dv_C}{dt}$ を Step 1 の式に代入すると、$v_C(t)$ に関するどんな微分方程式になる？",
+      "choices": [
+        "$RC\\frac{dv_C}{dt} + v_C = E$",
+        "$\\frac{R}{C}\\frac{dv_C}{dt} + v_C = E$",
+        "$RC\\frac{d^2 v_C}{dt^2} + v_C = E$",
+        "$C\\frac{dv_C}{dt} + R v_C = E$"
+      ],
+      "answer": 0,
+      "explanation": "$R \\cdot C\\frac{dv_C}{dt} + v_C = E$。これで未知関数が $v_C(t)$ だけの1階常微分方程式になりました！"
+    },
+    {
+      "id": "rc-tr-q3",
+      "stepLabel": "Step 3 / 10：変数分離の形へ整理",
+      "question": "$RC\\frac{dv_C}{dt} = E - v_C$ を変数分離（左辺に $v_C$、右辺に $t$ を集める）するとどうなる？",
+      "choices": [
+        "$\\frac{1}{E - v_C}\\,dv_C = \\frac{1}{RC}\\,dt$",
+        "$(E - v_C)\\,dv_C = RC\\,dt$",
+        "$\\frac{1}{v_C}\\,dv_C = \\frac{E}{RC}\\,dt$",
+        "$\\frac{1}{E - v_C}\\,dv_C = RC\\,dt$"
+      ],
+      "answer": 0,
+      "explanation": "両辺を $(E - v_C)$ と $RC$ で割り、$dt$ を掛けるとキレイに変数分離できます。"
+    },
+    {
+      "id": "rc-tr-q4",
+      "stepLabel": "Step 4 / 10：左辺の積分（符号に注意！）",
+      "question": "左辺 $\\int \\frac{1}{E - v_C}\\,dv_C$ を不定積分するとどれになる？（$v_C < E$）",
+      "choices": [
+        "$-\\ln(E - v_C)$",
+        "$+\\ln(E - v_C)$",
+        "$\\frac{1}{(E - v_C)^2}$",
+        "$-\\ln(v_C)$"
+      ],
+      "answer": 0,
+      "explanation": "$(E - v_C)$ の $v_C$ 微分が $-1$ なので、マイナス符号が付いて $-\\ln(E - v_C)$ になります。試験で一番ミスしやすいポイントです！"
+    },
+    {
+      "id": "rc-tr-q5",
+      "stepLabel": "Step 5 / 10：両辺の積分をまとめる",
+      "question": "両辺を積分して $-\\ln(E - v_C) = \\frac{t}{RC} + K$（$K$ は積分定数）となりました。両辺に $-1$ を掛けて指数関数 $e^{(\\cdot)}$ をとると？",
+      "choices": [
+        "$E - v_C(t) = A e^{-t/RC}$ （ただし $A = e^{-K}$）",
+        "$E - v_C(t) = A e^{+t/RC}$",
+        "$v_C(t) = E + A e^{+t/RC}$",
+        "$E - v_C(t) = -\\frac{t}{RC} + A$"
+      ],
+      "answer": 0,
+      "explanation": "$\\ln(E - v_C) = -\\frac{t}{RC} - K$ なので、$E - v_C = e^{-K} e^{-t/RC} = A e^{-t/RC}$ となります。"
+    },
+    {
+      "id": "rc-tr-q6",
+      "stepLabel": "Step 6 / 10：$v_C(t)$ の一般解",
+      "question": "Step 5 の式を $v_C(t) = \\dots$ の形に整理すると？",
+      "choices": [
+        "$v_C(t) = E - A e^{-t/RC}$",
+        "$v_C(t) = A e^{-t/RC} - E$",
+        "$v_C(t) = E \\cdot A e^{-t/RC}$",
+        "$v_C(t) = \\frac{E}{A} e^{-t/RC}$"
+      ],
+      "answer": 0,
+      "explanation": "$E$（定常解）と $-A e^{-t/RC}$（過渡解）の和の形になっています！"
+    },
+    {
+      "id": "rc-tr-q7",
+      "stepLabel": "Step 7 / 10：初期条件から定数 $A$ を決定",
+      "question": "時刻 $t = 0$ で初期電荷ゼロなので $v_C(0) = 0$ です。$v_C(0) = E - A e^0 = 0$ より、定数 $A$ はいくら？",
+      "choices": [
+        "$A = E$",
+        "$A = 0$",
+        "$A = -E$",
+        "$A = \\frac{E}{RC}$"
+      ],
+      "answer": 0,
+      "explanation": "$e^0 = 1$ なので $E - A = 0 \\implies A = E$ とスッキリ求まります。"
+    },
+    {
+      "id": "rc-tr-q8",
+      "stepLabel": "Step 8 / 10：コンデンサ電圧 $v_C(t)$ の完成！",
+      "question": "$A = E$ を代入して $E$ でくくると、充電時のコンデンサ電圧 $v_C(t)$ はどれ？",
+      "choices": [
+        "$v_C(t) = E\\left(1 - e^{-t/RC}\\right)$",
+        "$v_C(t) = E e^{-t/RC}$",
+        "$v_C(t) = E\\left(1 + e^{-t/RC}\\right)$",
+        "$v_C(t) = \\frac{E}{RC}\\left(1 - e^{-t/RC}\\right)$"
+      ],
+      "answer": 0,
+      "explanation": "$t=0$ で $0$、$t\\to\\infty$ で $E$ に近づくので物理的直感ともバッチリ一致します！"
+    },
+    {
+      "id": "rc-tr-q9",
+      "stepLabel": "Step 9 / 10：回路を流れる電流 $i(t)$",
+      "question": "求めた $v_C(t) = E(1 - e^{-t/RC})$ を $i(t) = C\\frac{dv_C}{dt}$ に代入して微分すると、電流 $i(t)$ はどれ？",
+      "choices": [
+        "$i(t) = \\frac{E}{R} e^{-t/RC}$",
+        "$i(t) = \\frac{E}{R} (1 - e^{-t/RC})$",
+        "$i(t) = C E e^{-t/RC}$",
+        "$i(t) = -\\frac{E}{R} e^{-t/RC}$"
+      ],
+      "answer": 0,
+      "explanation": "$\\frac{d}{dt}(-e^{-t/RC}) = +\\frac{1}{RC} e^{-t/RC}$ なので $C$ が約分され、$i(t) = \\frac{E}{R} e^{-t/RC}$。最初は最大電流 $E/R$ が流れ、充電完了で 0 になります。"
+    },
+    {
+      "id": "rc-tr-q10",
+      "stepLabel": "Step 10 / 10：時定数 $\\tau = RC$ の意味（ゴール！）",
+      "question": "時定数 $\\tau = RC$ 秒が経過した時点（$t = \\tau$）で、コンデンサ電圧 $v_C(\\tau)$ は最終電圧 $E$ の約何%まで達する？（$e^{-1} \\approx 0.368$）",
+      "choices": [
+        "約 63.2%",
+        "約 36.8%",
+        "約 50.0%",
+        "約 99.0%"
+      ],
+      "answer": 0,
+      "explanation": "$1 - e^{-1} \\approx 1 - 0.368 = 0.632$（約 63.2%）です。また $t = 5\\tau$ で約 99.3% になり、実務上ほぼ充電完了とみなします！"
+    }
+  ],
+  "diagram": "./assets/diagrams/basic-circuits-rc-transient.svg"
+}

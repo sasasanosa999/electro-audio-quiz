@@ -1,0 +1,163 @@
+{
+  "id": "basic-em-maxwell-wave-01",
+  "mode": "basic",
+  "category": "electromagnetism",
+  "title": "大問1：マクスウェル方程式の使い方（真空中の電磁波と光速 $c$ の導出）",
+  "createdAt": "2026-12-09",
+  "examPrompt": "電荷も電流も存在しない真空中（$\\rho = 0, \\mathbf{J} = \\mathbf{0}$）におけるマクスウェル方程式の微分形から、電界 $\\mathbf{E}$ に関する波動方程式を導出し、電磁波の伝搬速度 $c$ を $\\varepsilon_0, \\mu_0$ で表せ。",
+  "audioTip": "Bluetoothイヤホンやゲーム機のワイヤレスコントローラ（2.4GHz帯）の電波・アンテナ設計、さらには基板のEMC（電磁ノイズ対策）のすべてがこの4本の方程式から生まれます！",
+  "lesson": {
+    "headline": "マクスウェル方程式4本を『道具として使いこなす』コツ",
+    "summary": "大学2年の電磁気学のクライマックスがマクスウェル方程式です。4本のうち『ファラデーの法則（磁界の変化→電界）』と『アンペール・マクスウェルの法則（電界の変化→磁界）』の2本を組み合わせると、電界と磁界が互いに生み出し合いながら空間を飛んでいく『電磁波』の波動方程式が一気に導けます。",
+    "keyPoints": [
+      {
+        "title": "真空中（$\\rho=0, \\mathbf{J}=\\mathbf{0}$）のマクスウェル方程式",
+        "formula": "$\\nabla\\cdot\\mathbf{E}=0, \\; \\nabla\\cdot\\mathbf{B}=0, \\; \\nabla\\times\\mathbf{E}=-\\frac{\\partial\\mathbf{B}}{\\partial t}, \\; \\nabla\\times\\mathbf{B}=\\mu_0\\varepsilon_0\\frac{\\partial\\mathbf{E}}{\\partial t}$",
+        "body": "4本目の右辺 $\\varepsilon_0\\frac{\\partial\\mathbf{E}}{\\partial t}$ がマクスウェルが追加した『変位電流』！これがないと電磁波は存在できません。"
+      },
+      {
+        "title": "試験で必ず使うベクトル解析の恒等式",
+        "formula": "$\\nabla\\times(\\nabla\\times\\mathbf{E}) = \\nabla(\\nabla\\cdot\\mathbf{E}) - \\nabla^2\\mathbf{E}$",
+        "body": "『ローテーションのローテーション』を展開するこの公式が、マクスウェル方程式から波動方程式へ変身させる魔法の呪文です！"
+      }
+    ],
+    "roadmap": [
+      "Step 1〜4：真空中での4本のマクスウェル方程式（微分形）を確認する",
+      "Step 5〜7：ファラデーの法則の両辺の $\\nabla\\times$ をとり、ベクトル恒等式とガウスの法則で整理する",
+      "Step 8〜10：アンペール・マクスウェルの法則を代入して波動方程式と光速 $c = \\frac{1}{\\sqrt{\\varepsilon_0\\mu_0}}$ を導く"
+    ]
+  },
+  "questions": [
+    {
+      "id": "mw-01-q1",
+      "stepLabel": "Step 1 / 10：ガウスの法則（電界）の真空形",
+      "question": "電荷密度 $\\rho = 0$ の真空中における、電界のガウスの法則（微分形）はどれ？",
+      "choices": [
+        "$\\nabla\\cdot\\mathbf{E} = 0$",
+        "$\\nabla\\times\\mathbf{E} = \\mathbf{0}$",
+        "$\\nabla\\cdot\\mathbf{E} = \\varepsilon_0$",
+        "$\\nabla^2\\mathbf{E} = 0$"
+      ],
+      "answer": 0,
+      "explanation": "本来は $\\nabla\\cdot\\mathbf{E} = \\frac{\\rho}{\\varepsilon_0}$ ですが、電荷がない真空中では $\\rho = 0$ なので $\\nabla\\cdot\\mathbf{E} = 0$ になります。"
+    },
+    {
+      "id": "mw-01-q2",
+      "stepLabel": "Step 2 / 10：ファラデーの電磁誘導の法則（微分形）",
+      "question": "磁束密度 $\\mathbf{B}$ の時間変化が電界 $\\mathbf{E}$ の渦をつくることを表すファラデーの法則（微分形）はどれ？",
+      "choices": [
+        "$\\nabla\\times\\mathbf{E} = -\\frac{\\partial\\mathbf{B}}{\\partial t}$",
+        "$\\nabla\\times\\mathbf{E} = +\\frac{\\partial\\mathbf{B}}{\\partial t}$",
+        "$\\nabla\\cdot\\mathbf{E} = -\\frac{\\partial\\mathbf{B}}{\\partial t}$",
+        "$\\nabla\\times\\mathbf{B} = -\\frac{\\partial\\mathbf{E}}{\\partial t}$"
+      ],
+      "answer": 0,
+      "explanation": "レンツの法則（変化を妨げる向き）に対応して、右辺にマイナス符号が付くのがポイントです！"
+    },
+    {
+      "id": "mw-01-q3",
+      "stepLabel": "Step 3 / 10：変位電流とは？",
+      "question": "アンペール・マクスウェルの法則 $\\nabla\\times\\mathbf{H} = \\mathbf{J} + \\frac{\\partial\\mathbf{D}}{\\partial t}$ において、コンデンサの極板間や真空中でも磁界を生み出す第2項 $\\frac{\\partial\\mathbf{D}}{\\partial t}$ を何と呼ぶ？",
+      "choices": [
+        "変位電流（密度）",
+        "渦電流",
+        "暗電流",
+        "ドリフト電流"
+      ],
+      "answer": 0,
+      "explanation": "電束密度 $\\mathbf{D} = \\varepsilon_0\\mathbf{E}$ の時間変化が電流と同じ働きをするというマクスウェルの大発見です。"
+    },
+    {
+      "id": "mw-01-q4",
+      "stepLabel": "Step 4 / 10：アンペール・マクスウェルの法則（真空形）",
+      "question": "伝導電流 $\\mathbf{J}=\\mathbf{0}$ の真空中で、$\\mathbf{B}=\\mu_0\\mathbf{H}$、$\\mathbf{D}=\\varepsilon_0\\mathbf{E}$ を用いて書き換えた式はどれ？",
+      "choices": [
+        "$\\nabla\\times\\mathbf{B} = \\mu_0\\varepsilon_0\\frac{\\partial\\mathbf{E}}{\\partial t}$",
+        "$\\nabla\\times\\mathbf{B} = \\frac{1}{\\mu_0\\varepsilon_0}\\frac{\\partial\\mathbf{E}}{\\partial t}$",
+        "$\\nabla\\times\\mathbf{B} = -\\mu_0\\varepsilon_0\\frac{\\partial\\mathbf{E}}{\\partial t}$",
+        "$\\nabla\\cdot\\mathbf{B} = \\mu_0\\varepsilon_0\\frac{\\partial\\mathbf{E}}{\\partial t}$"
+      ],
+      "answer": 0,
+      "explanation": "$\\nabla\\times(\\mathbf{B}/\\mu_0) = \\varepsilon_0\\frac{\\partial\\mathbf{E}}{\\partial t}$ の両辺に $\\mu_0$ を掛けて $\\nabla\\times\\mathbf{B} = \\mu_0\\varepsilon_0\\frac{\\partial\\mathbf{E}}{\\partial t}$ です。"
+    },
+    {
+      "id": "mw-01-q5",
+      "stepLabel": "Step 5 / 10：ファラデーの法則の回転（rot）をとる",
+      "question": "ここから $\\mathbf{B}$ を消去します。Step 2 の両辺の回転 $\\nabla\\times$ をとると右辺はどうなる？（空間微分と時間微分の順序は交換可能）",
+      "choices": [
+        "$\\nabla\\times(\\nabla\\times\\mathbf{E}) = -\\frac{\\partial}{\\partial t}(\\nabla\\times\\mathbf{B})$",
+        "$\\nabla\\times(\\nabla\\times\\mathbf{E}) = +\\frac{\\partial}{\\partial t}(\\nabla\\cdot\\mathbf{B})$",
+        "$\\nabla\\cdot(\\nabla\\times\\mathbf{E}) = -\\frac{\\partial^2\\mathbf{B}}{\\partial t^2}$",
+        "$\\nabla\\times(\\nabla\\times\\mathbf{E}) = -\\nabla\\times\\mathbf{B}$"
+      ],
+      "answer": 0,
+      "explanation": "右辺に $\\nabla\\times\\mathbf{B}$ が現れたので、ここに Step 4 のアンペール・マクスウェルの法則を代入する準備が整いました！"
+    },
+    {
+      "id": "mw-01-q6",
+      "stepLabel": "Step 6 / 10：ベクトル解析の恒等式を適用",
+      "question": "Step 5 の左辺 $\\nabla\\times(\\nabla\\times\\mathbf{E})$ をベクトル恒等式で展開するとどれ？",
+      "choices": [
+        "$\\nabla(\\nabla\\cdot\\mathbf{E}) - \\nabla^2\\mathbf{E}$",
+        "$\\nabla(\\nabla\\cdot\\mathbf{E}) + \\nabla^2\\mathbf{E}$",
+        "$\\nabla^2\\mathbf{E} - \\nabla(\\nabla\\cdot\\mathbf{E})$",
+        "$0$"
+      ],
+      "answer": 0,
+      "explanation": "『rot(rot E) = grad(div E) - ΔE』は電磁気の試験で最もよく使う公式です！"
+    },
+    {
+      "id": "mw-01-q7",
+      "stepLabel": "Step 7 / 10：ガウスの法則を使って左辺をシンプルに",
+      "question": "Step 6 の式に、Step 1 の $\\nabla\\cdot\\mathbf{E} = 0$ を代入すると、左辺は何だけが残る？",
+      "choices": [
+        "$-\\nabla^2\\mathbf{E}$",
+        "$+\\nabla^2\\mathbf{E}$",
+        "$\\nabla\\mathbf{E}$",
+        "$0$"
+      ],
+      "answer": 0,
+      "explanation": "第1項 $\\nabla(\\nabla\\cdot\\mathbf{E})$ が 0 になって消えるので、左辺は $-\\nabla^2\\mathbf{E}$ だけにスッキリします！"
+    },
+    {
+      "id": "mw-01-q8",
+      "stepLabel": "Step 8 / 10：右辺にアンペール・マクスウェルを代入",
+      "question": "Step 5 の右辺 $-\\frac{\\partial}{\\partial t}(\\nabla\\times\\mathbf{B})$ に、Step 4 の $\\nabla\\times\\mathbf{B} = \\mu_0\\varepsilon_0\\frac{\\partial\\mathbf{E}}{\\partial t}$ を代入すると？",
+      "choices": [
+        "$-\\mu_0\\varepsilon_0\\frac{\\partial^2\\mathbf{E}}{\\partial t^2}$",
+        "$+\\mu_0\\varepsilon_0\\frac{\\partial^2\\mathbf{E}}{\\partial t^2}$",
+        "$-\\mu_0\\varepsilon_0\\frac{\\partial\\mathbf{E}}{\\partial t}$",
+        "$-\\frac{1}{\\mu_0\\varepsilon_0}\\frac{\\partial^2\\mathbf{E}}{\\partial t^2}$"
+      ],
+      "answer": 0,
+      "explanation": "時間微分が2回掛かるので2階偏微分 $\\frac{\\partial^2\\mathbf{E}}{\\partial t^2}$ になります。"
+    },
+    {
+      "id": "mw-01-q9",
+      "stepLabel": "Step 9 / 10：電磁波の波動方程式が完成！",
+      "question": "Step 7（左辺）と Step 8（右辺）を等号で結び、両辺のマイナスを消すと完成する波動方程式はどれ？",
+      "choices": [
+        "$\\nabla^2\\mathbf{E} = \\mu_0\\varepsilon_0\\frac{\\partial^2\\mathbf{E}}{\\partial t^2}$",
+        "$\\nabla^2\\mathbf{E} = -\\mu_0\\varepsilon_0\\frac{\\partial^2\\mathbf{E}}{\\partial t^2}$",
+        "$\\nabla\\cdot\\mathbf{E} = \\mu_0\\varepsilon_0\\frac{\\partial^2\\mathbf{E}}{\\partial t^2}$",
+        "$\\nabla^2\\mathbf{E} = \\sqrt{\\mu_0\\varepsilon_0}\\frac{\\partial\\mathbf{E}}{\\partial t}$"
+      ],
+      "answer": 0,
+      "explanation": "分布定数回路の波動方程式 $\\frac{\\partial^2 v}{\\partial x^2} = LC\\frac{\\partial^2 v}{\\partial t^2}$ とまったく同じ形をしていることに気づきますか？"
+    },
+    {
+      "id": "mw-01-q10",
+      "stepLabel": "Step 10 / 10：電磁波の速度＝光速 $c$（ゴール！）",
+      "question": "波動方程式 $\\nabla^2\\mathbf{E} = \\frac{1}{c^2}\\frac{\\partial^2\\mathbf{E}}{\\partial t^2}$ と比較して求まる、真空中の電磁波の速度 $c$ はどれ？",
+      "choices": [
+        "$c = \\frac{1}{\\sqrt{\\varepsilon_0\\mu_0}}$",
+        "$c = \\sqrt{\\varepsilon_0\\mu_0}$",
+        "$c = \\sqrt{\\frac{\\mu_0}{\\varepsilon_0}}$",
+        "$c = \\frac{1}{\\varepsilon_0\\mu_0}$"
+      ],
+      "answer": 0,
+      "explanation": "電気定数 $\\varepsilon_0$ と磁気定数 $\\mu_0$ を代入すると約 $3.0\\times 10^8\\text{ m/s}$ になり、マクスウェルは『光は電磁波だ！』と証明しました。大問完全攻略です！"
+    }
+  ],
+  "diagram": "./assets/diagrams/basic-em-maxwell-wave.svg"
+}

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" width="100%" height="auto">
+  <rect width="640" height="240" rx="14" fill="#0f172a"/>
+  <!-- Title -->
+  <text x="24" y="30" fill="#38bdf8" font-family="sans-serif" font-size="14" font-weight="bold">RC直列回路（t = 0 でスイッチON）</text>
+  <!-- Circuit loop -->
+  <!-- Left wire & DC Source E -->
+  <line x1="70" y1="68" x2="70" y2="112" stroke="#cbd5e1" stroke-width="2.5"/>
+  <line x1="50" y1="112" x2="90" y2="112" stroke="#38bdf8" stroke-width="3.5"/>
+  <line x1="58" y1="124" x2="82" y2="124" stroke="#38bdf8" stroke-width="2.5"/>
+  <line x1="70" y1="124" x2="70" y2="188" stroke="#cbd5e1" stroke-width="2.5"/>
+  <text x="28" y="123" fill="#f8fafc" font-family="serif" font-size="18" font-style="italic">E</text>
+  <text x="52" y="106" fill="#38bdf8" font-family="sans-serif" font-size="12">+</text>
+  <!-- Top wire + Switch -->
+  <line x1="70" y1="68" x2="120" y2="68" stroke="#cbd5e1" stroke-width="2.5"/>
+  <circle cx="120" cy="68" r="4" fill="#fbbf24"/>
+  <line x1="120" y1="68" x2="162" y2="50" stroke="#fbbf24" stroke-width="2.5"/>
+  <circle cx="166" cy="68" r="4" fill="#fbbf24"/>
+  <text x="115" y="46" fill="#fbbf24" font-family="sans-serif" font-size="12" font-weight="bold">SW (t=0)</text>
+  <line x1="166" y1="68" x2="210" y2="68" stroke="#cbd5e1" stroke-width="2.5"/>
+  <!-- Current arrow i(t) -->
+  <line x1="176" y1="84" x2="206" y2="84" stroke="#22c55e" stroke-width="2"/>
+  <polygon points="206,84 198,79 198,89" fill="#22c55e"/>
+  <text x="178" y="102" fill="#22c55e" font-family="serif" font-size="14" font-style="italic">i(t)</text>
+  <!-- Resistor R -->
+  <rect x="210" y="54" width="76" height="28" rx="4" fill="#1e293b" stroke="#f8fafc" stroke-width="2.5"/>
+  <text x="242" y="73" fill="#f8fafc" font-family="serif" font-size="16" font-style="italic">R</text>
+  <line x1="286" y1="68" x2="345" y2="68" stroke="#cbd5e1" stroke-width="2.5"/>
+  <!-- Capacitor C -->
+  <line x1="345" y1="68" x2="345" y2="112" stroke="#cbd5e1" stroke-width="2.5"/>
+  <line x1="322" y1="112" x2="368" y2="112" stroke="#a855f7" stroke-width="3.5"/>
+  <line x1="322" y1="126" x2="368" y2="126" stroke="#a855f7" stroke-width="3.5"/>
+  <line x1="345" y1="126" x2="345" y2="188" stroke="#cbd5e1" stroke-width="2.5"/>
+  <text x="376" y="124" fill="#c084fc" font-family="serif" font-size="17" font-style="italic">C</text>
+  <text x="304" y="156" fill="#c084fc" font-family="serif" font-size="14" font-style="italic">v_C(t)</text>
+  <!-- Bottom return wire -->
+  <line x1="70" y1="188" x2="345" y2="188" stroke="#cbd5e1" stroke-width="2.5"/>
+
+  <!-- Charging Curve mini-graph on right -->
+  <rect x="420" y="38" width="198" height="170" rx="10" fill="#111b2e" stroke="#334155" stroke-width="1.5"/>
+  <text x="434" y="58" fill="#94a3b8" font-family="sans-serif" font-size="11" font-weight="bold">充電波形 v_C(t)</text>
+  <!-- Axes -->
+  <line x1="444" y1="184" x2="604" y2="184" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="444" y1="72" x2="444" y2="184" stroke="#64748b" stroke-width="1.5"/>
+  <!-- Asymptote E -->
+  <line x1="444" y1="88" x2="600" y2="88" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="4,4"/>
+  <text x="430" y="92" fill="#38bdf8" font-family="serif" font-size="12" font-style="italic">E</text>
+  <!-- Curve -->
+  <path d="M 444 184 Q 468 106, 600 90" fill="none" stroke="#c084fc" stroke-width="3"/>
+  <!-- Tau marker -->
+  <line x1="484" y1="123" x2="484" y2="184" stroke="#22c55e" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <circle cx="484" cy="123" r="4" fill="#22c55e"/>
+  <text x="476" y="198" fill="#22c55e" font-family="serif" font-size="12" font-style="italic">τ=RC</text>
+  <text x="492" y="122" fill="#22c55e" font-family="sans-serif" font-size="11">63.2%</text>
+  <text x="594" y="198" fill="#94a3b8" font-family="serif" font-size="12" font-style="italic">t</text>
+</svg>

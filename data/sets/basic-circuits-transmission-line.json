@@ -1,0 +1,168 @@
+{
+  "id": "basic-circuits-transmission-line-01",
+  "mode": "basic",
+  "category": "circuits",
+  "title": "大問2：無損失分布定数回路（電信方程式 → 波動方程式・特性インピーダンス）",
+  "createdAt": "2026-12-09",
+  "examPrompt": "単位長さあたりのインダクタンスが $L$ [H/m]、静電容量が $C$ [F/m] の無損失線路（$R=0, G=0$）について、微小長 $\\Delta x$ の等価回路から電信方程式・波動方程式・位相速度 $v$・特性インピーダンス $Z_0$ を導出せよ。",
+  "audioTip": "ゲーム機内部の高速メモリ配線（DDR/PCIe）やHDMI・同軸デジタルオーディオ（S/PDIF：75Ω）では、配線長が波長に対して無視できなくなり、まさにこの特性インピーダンス整合が必須になります！",
+  "lesson": {
+    "headline": "なぜ『分布定数回路』が必要なの？ケーブルの中を電気は『波』として伝わる！",
+    "summary": "低い周波数では導線のどの点でも電圧は同じとみなせます（集中定数回路）。しかし高周波や長いケーブルでは、信号の波長が配線長に近づき、位置 $x$ と時刻 $t$ の両方で電圧 $v(x,t)$・電流 $i(x,t)$ が変化します。導線を微小な長さ $\\Delta x$ に輪切りにして $L\\Delta x$ と $C\\Delta x$ のハシゴとみなすのが分布定数回路の基本です。",
+    "keyPoints": [
+      {
+        "title": "無損失線路の電信方程式",
+        "formula": "$\\frac{\\partial v}{\\partial x} = -L\\frac{\\partial i}{\\partial t}, \\quad \\frac{\\partial i}{\\partial x} = -C\\frac{\\partial v}{\\partial t}$",
+        "body": "微小長 $\\Delta x$ に KVL と KCL を適用して $\\Delta x \\to 0$ の極限をとると、電圧と電流がペアになった連立偏微分方程式が出ます。"
+      },
+      {
+        "title": "1次元波動方程式と位相速度",
+        "formula": "$\\frac{\\partial^2 v}{\\partial x^2} = LC\\frac{\\partial^2 v}{\\partial t^2} \\implies v_p = \\frac{1}{\\sqrt{LC}}$",
+        "body": "2式から $i$ を消去すると波動方程式になり、電気信号が線路を伝わる速さ $v_p = \\frac{1}{\\sqrt{LC}}$ がそのまま求まります。"
+      },
+      {
+        "title": "特性インピーダンス $Z_0$",
+        "formula": "$Z_0 = \\sqrt{\\frac{L}{C}}$",
+        "body": "進行波における電圧と電流の比。終端に $Z_0$ と同じ抵抗をつなぐと反射波がゼロ（インピーダンス整合）になります！"
+      }
+    ],
+    "roadmap": [
+      "Step 1〜4：微小長 $\\Delta x$ の KVL・KCL から電信方程式を導く",
+      "Step 5〜7：$i$ を消去して波動方程式をつくり、位相速度 $v_p$ を求める",
+      "Step 8〜10：進行波解から特性インピーダンス $Z_0$ と反射・整合の意味を確認する"
+    ]
+  },
+  "questions": [
+    {
+      "id": "tl-01-q1",
+      "stepLabel": "Step 1 / 10：微小長 $\\Delta x$ のインダクタンスと静電容量",
+      "question": "単位長さあたりのインダクタンスが $L$ [H/m]、静電容量が $C$ [F/m] の線路を長さ $\\Delta x$ だけ切り出したとき、その区間のインダクタンスと容量は？",
+      "choices": [
+        "インダクタンス $L\\Delta x$、静電容量 $C\\Delta x$",
+        "インダクタンス $L/\\Delta x$、静電容量 $C/\\Delta x$",
+        "インダクタンス $L$、静電容量 $C$（長さによらない）",
+        "インダクタンス $L(\\Delta x)^2$、静電容量 $C(\\Delta x)^2$"
+      ],
+      "answer": 0,
+      "explanation": "単位長さあたり（1mあたり）の値なので、長さ $\\Delta x$ の区間では単純に $\\Delta x$ を掛けて $L\\Delta x, C\\Delta x$ になります。"
+    },
+    {
+      "id": "tl-01-q2",
+      "stepLabel": "Step 2 / 10：微小長 $\\Delta x$ での電圧降下（KVL）",
+      "question": "位置 $x$ の電圧を $v(x,t)$、位置 $x+\\Delta x$ の電圧を $v(x+\\Delta x, t)$ とします。直列のインダクタンス $L\\Delta x$ による電圧降下から成り立つ式は？",
+      "choices": [
+        "$v(x+\\Delta x, t) - v(x, t) = -L\\Delta x \\frac{\\partial i}{\\partial t}$",
+        "$v(x+\\Delta x, t) - v(x, t) = +L\\Delta x \\frac{\\partial i}{\\partial t}$",
+        "$v(x+\\Delta x, t) - v(x, t) = -C\\Delta x \\frac{\\partial v}{\\partial t}$",
+        "$v(x+\\Delta x, t) - v(x, t) = -L\\Delta x \\cdot i$"
+      ],
+      "answer": 0,
+      "explanation": "インダクタの電圧降下は $L\\Delta x \\frac{\\partial i}{\\partial t}$ なので、下流 $x+\\Delta x$ の電圧はその分だけ下がります（マイナス符号）。"
+    },
+    {
+      "id": "tl-01-q3",
+      "stepLabel": "Step 3 / 10：電信方程式①の導出",
+      "question": "Step 2 の両辺を $\\Delta x$ で割り、$\\Delta x \\to 0$ の極限をとると、電信方程式の1本目はどうなる？",
+      "choices": [
+        "$\\frac{\\partial v}{\\partial x} = -L\\frac{\\partial i}{\\partial t}$",
+        "$\\frac{\\partial v}{\\partial t} = -L\\frac{\\partial i}{\\partial x}$",
+        "$\\frac{\\partial v}{\\partial x} = -\\frac{1}{L}\\frac{\\partial i}{\\partial t}$",
+        "$\\frac{\\partial i}{\\partial x} = -L\\frac{\\partial v}{\\partial t}$"
+      ],
+      "answer": 0,
+      "explanation": "$\\lim_{\\Delta x\\to 0}\\frac{v(x+\\Delta x, t)-v(x,t)}{\\Delta x} = \\frac{\\partial v}{\\partial x}$ の定義そのままです！"
+    },
+    {
+      "id": "tl-01-q4",
+      "stepLabel": "Step 4 / 10：電信方程式②（KCLから）",
+      "question": "同様に、線間の静電容量 $C\\Delta x$ に流れる漏れ電流 $C\\Delta x \\frac{\\partial v}{\\partial t}$ のぶんだけ下流の電流が減る（KCL）ことから、2本目の電信方程式はどれ？",
+      "choices": [
+        "$\\frac{\\partial i}{\\partial x} = -C\\frac{\\partial v}{\\partial t}$",
+        "$\\frac{\\partial i}{\\partial x} = +C\\frac{\\partial v}{\\partial t}$",
+        "$\\frac{\\partial v}{\\partial x} = -C\\frac{\\partial i}{\\partial t}$",
+        "$\\frac{\\partial i}{\\partial t} = -C\\frac{\\partial v}{\\partial x}$"
+      ],
+      "answer": 0,
+      "explanation": "コンデンサ $C\\Delta x$ へ分岐する分だけ電流 $i$ が減るので、$\\frac{\\partial i}{\\partial x} = -C\\frac{\\partial v}{\\partial t}$ になります。"
+    },
+    {
+      "id": "tl-01-q5",
+      "stepLabel": "Step 5 / 10：$i$ を消去するための偏微分",
+      "question": "1本目 $\\frac{\\partial v}{\\partial x} = -L\\frac{\\partial i}{\\partial t}$ の両辺を $x$ で偏微分するとどうなる？",
+      "choices": [
+        "$\\frac{\\partial^2 v}{\\partial x^2} = -L\\frac{\\partial^2 i}{\\partial x\\,\\partial t}$",
+        "$\\frac{\\partial^2 v}{\\partial t^2} = -L\\frac{\\partial^2 i}{\\partial x^2}$",
+        "$\\frac{\\partial^2 v}{\\partial x^2} = -L\\frac{\\partial i}{\\partial t}$",
+        "$\\frac{\\partial v}{\\partial x} = -L\\frac{\\partial^2 i}{\\partial t^2}$"
+      ],
+      "answer": 0,
+      "explanation": "右辺に $\\frac{\\partial^2 i}{\\partial x\\,\\partial t}$ が出てきました。これに2本目を $t$ で偏微分した式を代入すれば $i$ が消えます！"
+    },
+    {
+      "id": "tl-01-q6",
+      "stepLabel": "Step 6 / 10：波動方程式の完成！",
+      "question": "2本目 $\\frac{\\partial i}{\\partial x} = -C\\frac{\\partial v}{\\partial t}$ を $t$ で偏微分した $\\frac{\\partial^2 i}{\\partial t\\,\\partial x} = -C\\frac{\\partial^2 v}{\\partial t^2}$ を Step 5 に代入すると？",
+      "choices": [
+        "$\\frac{\\partial^2 v}{\\partial x^2} = LC\\frac{\\partial^2 v}{\\partial t^2}$",
+        "$\\frac{\\partial^2 v}{\\partial x^2} = -LC\\frac{\\partial^2 v}{\\partial t^2}$",
+        "$\\frac{\\partial^2 v}{\\partial x^2} = \\frac{L}{C}\\frac{\\partial^2 v}{\\partial t^2}$",
+        "$\\frac{\\partial^2 v}{\\partial x^2} = (L+C)\\frac{\\partial^2 v}{\\partial t^2}$"
+      ],
+      "answer": 0,
+      "explanation": "$(-L)\\times(-C) = +LC$ でマイナスが消え、美しい1次元波動方程式 $\\frac{\\partial^2 v}{\\partial x^2} = LC\\frac{\\partial^2 v}{\\partial t^2}$ が完成します！"
+    },
+    {
+      "id": "tl-01-q7",
+      "stepLabel": "Step 7 / 10：位相速度 $v_p$ を読み取る",
+      "question": "一般的な波動方程式 $\\frac{\\partial^2 v}{\\partial x^2} = \\frac{1}{v_p^2}\\frac{\\partial^2 v}{\\partial t^2}$ と Step 6 を比較すると、信号が伝わる位相速度 $v_p$ はどれ？",
+      "choices": [
+        "$v_p = \\frac{1}{\\sqrt{LC}}$",
+        "$v_p = \\sqrt{LC}$",
+        "$v_p = \\frac{1}{LC}$",
+        "$v_p = \\sqrt{\\frac{L}{C}}$"
+      ],
+      "answer": 0,
+      "explanation": "$\\frac{1}{v_p^2} = LC \\implies v_p = \\frac{1}{\\sqrt{LC}}$。同軸ケーブルなどでは光速の約 65〜70%（秒速約20万km）になります。"
+    },
+    {
+      "id": "tl-01-q8",
+      "stepLabel": "Step 8 / 10：前進波解と電流の関係",
+      "question": "正方向へ進む波 $v(x,t) = f(t - x/v_p)$ を電信方程式 $\\frac{\\partial v}{\\partial x} = -L\\frac{\\partial i}{\\partial t}$ に代入して整理すると、前進波の電圧と電流の比（特性インピーダンス $Z_0 = v/i$）はどう表される？",
+      "choices": [
+        "$Z_0 = \\sqrt{\\frac{L}{C}}$",
+        "$Z_0 = \\sqrt{\\frac{C}{L}}$",
+        "$Z_0 = \\sqrt{LC}$",
+        "$Z_0 = \\frac{L}{C}$"
+      ],
+      "answer": 0,
+      "explanation": "$\\frac{\\partial v}{\\partial x} = -\\frac{1}{v_p} f'$ なので $L\\frac{\\partial i}{\\partial t} = \\frac{1}{v_p} f'$。$v_p = \\frac{1}{\\sqrt{LC}}$ より $v/i = L v_p = \\sqrt{\\frac{L}{C}}$ です！"
+    },
+    {
+      "id": "tl-01-q9",
+      "stepLabel": "Step 9 / 10：無損失線路の特性インピーダンスの性質",
+      "question": "無損失線路の特性インピーダンス $Z_0 = \\sqrt{\\frac{L}{C}}$ は、周波数 $f$ によってどう変化する？",
+      "choices": [
+        "周波数によらず一定の純抵抗値になる",
+        "周波数に比例して大きくなる",
+        "周波数に反比例して小さくなる",
+        "純虚数（リアクタンス成分のみ）になる"
+      ],
+      "answer": 0,
+      "explanation": "$L$ と $C$ しか含まないのに、式の中に $j\\omega$ が消えて『周波数に依存しない純抵抗（例：50Ω や 75Ω）』になるのが超面白いポイントです！"
+    },
+    {
+      "id": "tl-01-q10",
+      "stepLabel": "Step 10 / 10：インピーダンス整合（ゴール！）",
+      "question": "特性インピーダンス $Z_0$ の線路の終端に負荷抵抗 $Z_L$ を接続したとき、反射係数 $\\Gamma = \\frac{Z_L - Z_0}{Z_L + Z_0}$ がゼロ（無反射＝最大電力伝送）になる条件は？",
+      "choices": [
+        "$Z_L = Z_0$",
+        "$Z_L = 0$（短絡）",
+        "$Z_L = \\infty$（開放）",
+        "$Z_L = 2 Z_0$"
+      ],
+      "answer": 0,
+      "explanation": "$Z_L = Z_0$ のとき分子が 0 になり反射が完全に消えます！S/PDIF同軸ケーブルや基板の高速差動配線で終端抵抗を入れる理由そのものです。"
+    }
+  ],
+  "diagram": "./assets/diagrams/basic-circuits-transmission-line.svg"
+}

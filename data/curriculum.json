@@ -1,0 +1,29 @@
+{
+  "schedule": "毎日 0:00 JST と 12:00 JST（1回1分野・1日2分野）",
+  "model": "Gemini 4 Carbon (High)",
+  "queue": [
+    { "id": "em-1", "code": "EM-1", "mode": "basic", "category": "electromagnetism", "topic": "ベクトル解析（勾配・発散・回転とガウスの発散定理）", "status": "pending" },
+    { "id": "ec-1", "code": "EC-1", "mode": "basic", "category": "circuits", "topic": "正弦波交流回路・フェーザ法（RLC直列インピーダンスと位相差）", "status": "pending" },
+    { "id": "em-2", "code": "EM-2", "mode": "basic", "category": "electromagnetism", "topic": "静電界（一様帯電絶縁球のガウスの法則と電位・電気影像法）", "status": "pending" },
+    { "id": "ec-2", "code": "EC-2", "mode": "basic", "category": "circuits", "topic": "交流電力（力率改善コンデンサと最大電力供給条件）", "status": "pending" },
+    { "id": "em-3", "code": "EM-3", "mode": "basic", "category": "electromagnetism", "topic": "誘電体中の静電界（2層誘電体コンデンサのD・E・Pと分極電荷）", "status": "pending" },
+    { "id": "ec-3", "code": "EC-3", "mode": "basic", "category": "circuits", "topic": "回路網の諸定理（テブナンの定理と交流ブリッジ平衡条件）", "status": "pending" },
+    { "id": "em-4", "code": "EM-4", "mode": "basic", "category": "electromagnetism", "topic": "定常電流（同心球殻の漏れ抵抗・CR=ε/σと電荷緩和時間）", "status": "pending" },
+    { "id": "ec-4", "code": "EC-4", "mode": "basic", "category": "circuits", "topic": "共振回路・周波数特性（RLC直列共振のω0・Q・帯域幅とボード線図）", "status": "pending" },
+    { "id": "em-5", "code": "EM-5", "mode": "basic", "category": "electromagnetism", "topic": "静磁界（円筒導体内外の磁界と円形電流のビオ・サバールの法則）", "status": "pending" },
+    { "id": "ec-5", "code": "EC-5", "mode": "basic", "category": "circuits", "topic": "相互誘導回路・変圧器（入力インピーダンス変換とドット規約）", "status": "pending" },
+    { "id": "em-6", "code": "EM-6", "mode": "basic", "category": "electromagnetism", "topic": "磁性体と磁気回路（エアギャップ付き環状鉄心と自己インダクタンス）", "status": "pending" },
+    { "id": "ec-6", "code": "EC-6", "mode": "basic", "category": "circuits", "topic": "三相交流回路（平衡Δ負荷のY-Δ変換と二電力計法）", "status": "pending" },
+    { "id": "em-7", "code": "EM-7", "mode": "basic", "category": "electromagnetism", "topic": "電磁誘導とインダクタンス（平行レール導体棒の運動起電力とジュール熱）", "status": "pending" },
+    { "id": "ec-7", "code": "EC-7", "mode": "basic", "category": "circuits", "topic": "過渡現象（2次RLC直列回路の過減衰・臨界減衰・不足減衰）", "status": "pending" },
+    { "id": "em-8", "code": "EM-8", "mode": "basic", "category": "electromagnetism", "topic": "マクスウェル方程式と電磁波（コンデンサ変位電流とポインティングベクトル）", "status": "pending" },
+    { "id": "ec-8", "code": "EC-8", "mode": "basic", "category": "circuits", "topic": "ラプラス変換による回路解析（初期値を含むs領域等価回路と部分分数分解）", "status": "pending" },
+    { "id": "ec-9", "code": "EC-9", "mode": "basic", "category": "circuits", "topic": "二端子対回路（T型回路のZ・Fパラメータと相反条件AD-BC=1）", "status": "pending" },
+    { "id": "ec-10", "code": "EC-10", "mode": "basic", "category": "circuits", "topic": "非正弦波交流・分布定数線路（歪み波の実効値と反射係数・VSWR・λ/4変換）", "status": "pending" },
+    { "id": "adv-dac-2", "code": "ADV-DAC", "mode": "advanced", "category": "dac", "topic": "DAC発展（I2S通信・マスタークロック・ディザリング・デジタルフィルタのロールオフ）", "status": "pending" },
+    { "id": "adv-spk-2", "code": "ADV-SPK", "mode": "advanced", "category": "speaker", "topic": "スピーカー・音響工学発展（平面磁界型・静電型・Thiele/Smallパラメータ・定在波）", "status": "pending" },
+    { "id": "adv-amp-2", "code": "ADV-AMP", "mode": "advanced", "category": "amp", "topic": "アンプ発展（差動増幅段・カレントミラー・スルーレート・電源リップル除去PSRR）", "status": "pending" },
+    { "id": "adv-edrum-2", "code": "ADV-EDRUM", "mode": "advanced", "category": "edrum", "topic": "電子ドラム・電子楽器発展（マルチゾーンシンバル・チョーク検出・サンプリング音源と物理モデリング）", "status": "pending" },
+    { "id": "adv-game-2", "code": "ADV-GAME", "mode": "advanced", "category": "game", "topic": "ゲームハード発展（アダプティブトリガー機構・USB/BLE低遅延プロトコル・音声DSPとレイテンシ）", "status": "pending" }
+  ]
+}

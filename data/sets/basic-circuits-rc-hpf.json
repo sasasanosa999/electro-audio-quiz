@@ -1,0 +1,190 @@
+{
+  "id": "basic-circuits-rc-hpf-01",
+  "mode": "basic",
+  "category": "circuits",
+  "title": "大問3：1次RCハイパスフィルタの完全攻略",
+  "createdAt": "2026-12-08",
+  "examPrompt": "入力電圧 $V_{\\text{in}}$ にコンデンサ $C$ と抵抗 $R$ を直列接続し、抵抗 $R$ の両端から出力 $V_{\\text{out}}$ を取り出す回路について、伝達関数・振幅特性・カットオフ周波数・ゲイン・位相角を求めよ。",
+  "audioTip": "アンプ入力段の直流カット用『カップリングコンデンサ』そのものの解析です！",
+  "lesson": {
+    "headline": "交流回路の王道『フェーザ法』でフィルタ特性を丸裸にする",
+    "summary": "正弦波交流では、コンデンサやコイルを複素インピーダンスに置き換えるだけで、直流回路と同じ『分圧の法則』が使えます。出力と入力の比である伝達関数 $H(j\\omega)$ を求めれば、振幅（音量）と位相（時間のズレ）の両方が一気に手に入ります。",
+    "keyPoints": [
+      {
+        "title": "素子の複素インピーダンス",
+        "formula": "$Z_R = R, \\quad Z_C = \\frac{1}{j\\omega C}, \\quad Z_L = j\\omega L$",
+        "body": "コンデンサは高周波ほどインピーダンスが小さくなり、信号を通しやすくなります。"
+      },
+      {
+        "title": "カットオフ周波数（$-3\\text{ dB}$ 点）の定義",
+        "formula": "$|H(j\\omega_c)| = \\frac{1}{\\sqrt{2}} \\iff f_c = \\frac{1}{2\\pi CR}$",
+        "body": "電力が半分（電圧が $1/\\sqrt{2}$ 倍）になる境界周波数をカットオフ周波数と呼びます。"
+      }
+    ],
+    "roadmap": [
+      "Step 1〜4：複素インピーダンスと分圧の法則から伝達関数 $H(j\\omega)$ を整理する",
+      "Step 5〜7：分子・分母の絶対値をとって振幅特性 $|H(j\\omega)|$ を求める",
+      "Step 8〜10：カットオフ周波数 $f_c$ と $-3\\text{ dB}$ ゲインを導出する",
+      "Step 11〜12：偏角から位相特性 $\\theta$ を求める"
+    ]
+  },
+  "questions": [
+    {
+      "id": "rc-hpf-01-q1",
+      "stepLabel": "Step 1 / 12：コンデンサのインピーダンス",
+      "question": "角周波数 $\\omega$ の正弦波交流に対して、静電容量 $C$ のコンデンサの複素インピーダンス $Z_C$ はどれ？",
+      "choices": [
+        "$Z_C = \\frac{1}{j\\omega C}$",
+        "$Z_C = j\\omega C$",
+        "$Z_C = \\frac{j}{\\omega C}$",
+        "$Z_C = \\frac{1}{\\omega C}$"
+      ],
+      "answer": 0,
+      "explanation": "コンデンサの複素インピーダンスは $Z_C = \\frac{1}{j\\omega C} = -\\frac{j}{\\omega C}$ です。周波数が高いほど $\\omega$ が大きくなり、インピーダンスが下がって信号を通しやすくなります。"
+    },
+    {
+      "id": "rc-hpf-01-q2",
+      "stepLabel": "Step 2 / 12：直列合成インピーダンス",
+      "question": "コンデンサ $C$ と抵抗 $R$ が直列につながっているとき、回路全体の合成インピーダンス $Z_{\\text{total}}$ はどれ？",
+      "choices": [
+        "$Z_{\\text{total}} = R + \\frac{1}{j\\omega C}$",
+        "$Z_{\\text{total}} = \\frac{R}{j\\omega C}$",
+        "$Z_{\\text{total}} = \\frac{1}{R} + j\\omega C$",
+        "$Z_{\\text{total}} = R - \\frac{1}{j\\omega C}$"
+      ],
+      "answer": 0,
+      "explanation": "直列接続の合成インピーダンスはそのまま足し算するだけなので、$Z_{\\text{total}} = R + Z_C = R + \\frac{1}{j\\omega C}$ です。"
+    },
+    {
+      "id": "rc-hpf-01-q3",
+      "stepLabel": "Step 3 / 12：分圧の法則で立式",
+      "question": "抵抗 $R$ の両端から出力 $V_{\\text{out}}$ を取り出すとき、分圧の法則を使った伝達関数 $H(j\\omega) = \\frac{V_{\\text{out}}}{V_{\\text{in}}}$ はどれ？",
+      "choices": [
+        "$H(j\\omega) = \\frac{R}{R + \\frac{1}{j\\omega C}}$",
+        "$H(j\\omega) = \\frac{\\frac{1}{j\\omega C}}{R + \\frac{1}{j\\omega C}}$",
+        "$H(j\\omega) = \\frac{R + \\frac{1}{j\\omega C}}{R}$",
+        "$H(j\\omega) = R \\cdot \\frac{1}{j\\omega C}$"
+      ],
+      "answer": 0,
+      "explanation": "出力は抵抗 $R$ の両端なので、分子に $R$、分母に全体のインピーダンス $R + \\frac{1}{j\\omega C}$ を置きます。"
+    },
+    {
+      "id": "rc-hpf-01-q4",
+      "stepLabel": "Step 4 / 12：繁分数をスッキリ整理",
+      "question": "$H(j\\omega) = \\frac{R}{R + \\frac{1}{j\\omega C}}$ の分母・分子に $j\\omega C$ を掛けて整理するとどれになる？",
+      "choices": [
+        "$H(j\\omega) = \\frac{j\\omega C R}{1 + j\\omega C R}$",
+        "$H(j\\omega) = \\frac{1}{1 + j\\omega C R}$",
+        "$H(j\\omega) = \\frac{j\\omega C R}{R + j\\omega C}$",
+        "$H(j\\omega) = \\frac{R}{1 + j\\omega C R}$"
+      ],
+      "answer": 0,
+      "explanation": "分子は $j\\omega C R$、分母は $j\\omega C R + 1$ となり、スッキリした標準形になります。"
+    },
+    {
+      "id": "rc-hpf-01-q5",
+      "stepLabel": "Step 5 / 12：分子の絶対値",
+      "question": "振幅特性 $|H(j\\omega)|$ を求めるため、まず分子 $|j\\omega C R|$ を計算するとどれ？（$\\omega, C, R > 0$）",
+      "choices": [
+        "$\\omega C R$",
+        "$(\\omega C R)^2$",
+        "$\\sqrt{\\omega C R}$",
+        "$j\\omega C R$"
+      ],
+      "answer": 0,
+      "explanation": "虚数単位の絶対値は $|j| = 1$ なので、純虚数 $j\\omega C R$ の大きさはそのまま実数係数 $\\omega C R$ になります。"
+    },
+    {
+      "id": "rc-hpf-01-q6",
+      "stepLabel": "Step 6 / 12：分母の絶対値",
+      "question": "次に分母 $|1 + j\\omega C R|$ を計算するとどれ？",
+      "choices": [
+        "$\\sqrt{1 + (\\omega C R)^2}$",
+        "$1 + \\omega C R$",
+        "$1 + (\\omega C R)^2$",
+        "$\\sqrt{1 - (\\omega C R)^2}$"
+      ],
+      "answer": 0,
+      "explanation": "複素数 $a + jb$ の絶対値は $\\sqrt{a^2 + b^2}$ なので $\\sqrt{1 + (\\omega C R)^2}$ です。"
+    },
+    {
+      "id": "rc-hpf-01-q7",
+      "stepLabel": "Step 7 / 12：振幅特性の完成",
+      "question": "振幅特性 $|H(j\\omega)| = \\frac{\\omega C R}{\\sqrt{1 + (\\omega C R)^2}}$ で、周波数 $\\omega$ を限りなく高く（$\\omega \\to \\infty$）すると値はいくつに近づく？",
+      "choices": [
+        "$1$",
+        "$0$",
+        "$\\infty$",
+        "$\\frac{1}{\\sqrt{2}}$"
+      ],
+      "answer": 0,
+      "explanation": "分母の $1$ が無視できて $\\frac{\\omega C R}{\\omega C R} \\to 1$。高い周波数をそのまま通すハイパス特性が確認できます！"
+    },
+    {
+      "id": "rc-hpf-01-q8",
+      "stepLabel": "Step 8 / 12：カットオフ角周波数の条件式",
+      "question": "$\\frac{\\omega_c C R}{\\sqrt{1 + (\\omega_c C R)^2}} = \\frac{1}{\\sqrt{2}}$ の両辺を2乗して解くと、$\\omega_c C R$ はいくら？",
+      "choices": [
+        "$\\omega_c C R = 1$",
+        "$\\omega_c C R = \\frac{1}{2}$",
+        "$\\omega_c C R = \\sqrt{2}$",
+        "$\\omega_c C R = 2$"
+      ],
+      "answer": 0,
+      "explanation": "$2(\\omega_c C R)^2 = 1 + (\\omega_c C R)^2 \\implies \\omega_c C R = 1$（つまり $\\omega_c = \\frac{1}{CR}$）です。"
+    },
+    {
+      "id": "rc-hpf-01-q9",
+      "stepLabel": "Step 9 / 12：カットオフ周波数 $f_c$",
+      "question": "$\\omega_c = \\frac{1}{CR}$ と $\\omega_c = 2\\pi f_c$ より、カットオフ周波数 $f_c$ はどれ？",
+      "choices": [
+        "$f_c = \\frac{1}{2\\pi C R}$",
+        "$f_c = \\frac{2\\pi}{C R}$",
+        "$f_c = 2\\pi C R$",
+        "$f_c = \\frac{1}{\\sqrt{2\\pi C R}}$"
+      ],
+      "answer": 0,
+      "explanation": "オーディオ回路設計で超頻出の公式です！"
+    },
+    {
+      "id": "rc-hpf-01-q10",
+      "stepLabel": "Step 10 / 12：カットオフ時のゲイン [dB]",
+      "question": "$f = f_c$ のときの振幅 $|H(j\\omega_c)| = \\frac{1}{\\sqrt{2}}$ をデシベル $G = 20\\log_{10}|H|$ に直すと約何 dB？（$\\log_{10} 2 \\approx 0.301$）",
+      "choices": [
+        "約 $-3\\text{ dB}$",
+        "約 $-6\\text{ dB}$",
+        "約 $-10\\text{ dB}$",
+        "約 $-20\\text{ dB}$"
+      ],
+      "answer": 0,
+      "explanation": "$-10\\log_{10} 2 \\approx -3.01\\text{ dB}$。電力がちょうど半分になる点です。"
+    },
+    {
+      "id": "rc-hpf-01-q11",
+      "stepLabel": "Step 11 / 12：分子の位相角",
+      "question": "位相角 $\\theta = \\arg(j\\omega C R) - \\arg(1 + j\\omega C R)$ のうち、分子の偏角 $\\arg(j\\omega C R)$ は何度？",
+      "choices": [
+        "$+90^\\circ$",
+        "$0^\\circ$",
+        "$-90^\\circ$",
+        "$+45^\\circ$"
+      ],
+      "answer": 0,
+      "explanation": "正の虚軸上にある複素数の偏角は $+90^\\circ$ です。"
+    },
+    {
+      "id": "rc-hpf-01-q12",
+      "stepLabel": "Step 12 / 12：カットオフ時の位相角（ゴール！）",
+      "question": "$f = f_c$ では分母が $1 + j$（偏角 $+45^\\circ$）になります。全体の位相角 $\\theta$ は何度？",
+      "choices": [
+        "$+45^\\circ$（出力が $45^\\circ$ 進む）",
+        "$-45^\\circ$（出力が $45^\\circ$ 遅れる）",
+        "$+90^\\circ$（出力が $90^\\circ$ 進む）",
+        "$0^\\circ$（同相）"
+      ],
+      "answer": 0,
+      "explanation": "$\\theta = 90^\\circ - 45^\\circ = +45^\\circ$ です！大問完全攻略おめでとうございます！"
+    }
+  ],
+  "diagram": "./assets/diagrams/basic-circuits-rc-hpf.svg"
+}
