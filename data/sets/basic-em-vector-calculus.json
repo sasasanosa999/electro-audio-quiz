@@ -1,0 +1,207 @@
+{
+  "id": "basic-em-vector-calculus-01",
+  "mode": "basic",
+  "category": "electromagnetism",
+  "title": "EM-1：ベクトル解析（勾配・発散・回転とガウスの発散定理）",
+  "createdAt": "2026-12-09",
+  "diagram": "./assets/diagrams/basic-em-vector-calculus.svg",
+  "examPrompt": "3次元直交座標系 $(x, y, z)$ [m]（右手系）において、静電ポテンシャル（スカラー場）が $\\phi(x, y, z) = k(x^2 y + y z^2)$ [V]（$k > 0$ は定数、単位 $[\\text{V/m}^3]$）で与えられている。電界を $\\mathbf{E} = -\\nabla \\phi$ [V/m] と定義するとき、(1) 勾配 $\\nabla \\phi$ と電界 $\\mathbf{E}$、(2) 発散 $\\nabla \\cdot \\mathbf{E}$、(3) 回転 $\\nabla \\times \\mathbf{E}$、(4) 立方体領域 $V = \\{0 \\le x \\le a,\\; 0 \\le y \\le a,\\; 0 \\le z \\le a\\}$（一辺 $a$ [m]）の閉曲面 $S$ を外向き単位法線ベクトル $\\mathbf{n}$ の向きに貫く電界の面積分 $\\Phi_E = \\iint_S \\mathbf{E} \\cdot \\mathbf{n}\\, dS$ [V$\\cdot$m] をガウスの発散定理を用いて求めよ。",
+  "audioTip": "プリント基板の電磁界シミュレーション（FEM/FDTD法）やスピーカー磁気回路、さらに3D空間音響（音圧勾配 $\\nabla p$ と粒子速度）の解析は、すべてこの勾配・発散・回転と発散定理の上で動いています！",
+  "lesson": {
+    "headline": "電磁気学の共通言語『grad・div・rot』と『ガウスの発散定理』を1問で完全制覇",
+    "summary": "大学2年の電磁気学では、電位や電界・磁界をすべてベクトル解析の演算子 $\\nabla = \\left(\\frac{\\partial}{\\partial x},\\, \\frac{\\partial}{\\partial y},\\, \\frac{\\partial}{\\partial z}\\right)$ で記述します。スカラー場から傾き（ベクトル）を作る『勾配』、ベクトル場の湧き出し（スカラー）を測る『発散』、渦の強さ（ベクトル）を測る『回転』の3演算と、面倒な6面の面積分を1回の体積積分に帰着させる『ガウスの発散定理』を、単位と検算ルール込みで押さえましょう。",
+    "keyPoints": [
+      {
+        "title": "勾配（grad）と電界 $\\mathbf{E}$",
+        "formula": "$\\mathbf{E} = -\\nabla \\phi = -\\left(\\frac{\\partial \\phi}{\\partial x},\\; \\frac{\\partial \\phi}{\\partial y},\\; \\frac{\\partial \\phi}{\\partial z}\\right)$",
+        "body": "スカラー場 $\\phi$ [V] からベクトル場 $\\mathbf{E}$ [V/m] を作ります。電界は電位が下がる向きなのでマイナス符号が付きます。"
+      },
+      {
+        "title": "発散（div）と回転（rot）の重要恒等式",
+        "formula": "$\\nabla \\cdot \\mathbf{E} = \\frac{\\partial E_x}{\\partial x} + \\frac{\\partial E_y}{\\partial y} + \\frac{\\partial E_z}{\\partial z}, \\quad \\nabla \\times (\\nabla \\phi) \\equiv \\mathbf{0}$",
+        "body": "発散はスカラー場 [V/m$^2$] を返し、湧き出し（正電荷）や吸込み（負電荷）を表します。勾配で書ける保存場は必ず回転が $\\mathbf{0}$ になり、計算の検算に使えます。"
+      },
+      {
+        "title": "ガウスの発散定理",
+        "formula": "$\\iint_S \\mathbf{E} \\cdot \\mathbf{n}\\, dS = \\iiint_V (\\nabla \\cdot \\mathbf{E})\\, dV$",
+        "body": "閉曲面 $S$ を外向き法線 $\\mathbf{n}$ 方向に貫く全フラックスは、内部領域 $V$ での発散の体積積分に等しくなります。立方体の6面を個別に積分せずに一発で解ける必殺技です！"
+      }
+    ],
+    "roadmap": [
+      "Step 1〜4：$\\phi(x,y,z)$ を各変数で偏微分して勾配 $\\nabla \\phi$ と電界 $\\mathbf{E} = -\\nabla \\phi$ を求める",
+      "Step 5〜6：$\\mathbf{E}$ の各成分を偏微分して足し合わせ、発散 $\\nabla \\cdot \\mathbf{E}$ を計算する",
+      "Step 7〜8：回転 $\\nabla \\times \\mathbf{E}$ を成分計算し、恒等式 $\\nabla \\times (\\nabla \\phi) \\equiv \\mathbf{0}$ で検算する",
+      "Step 9〜12：ガウスの発散定理で3重積分に直し、$\\Phi_E$ の算出と単位・極限・符号の検算を完了する"
+    ]
+  },
+  "questions": [
+    {
+      "id": "em-vc-01-q1",
+      "stepLabel": "Step 1 / 12：勾配 $\\nabla \\phi$ の定義",
+      "question": "3次元直交座標系 $(x, y, z)$ において、スカラー場 $\\phi(x, y, z)$ の勾配 $\\nabla \\phi$ の定義式はどれ？",
+      "choices": [
+        "$\\nabla \\phi = \\left(\\frac{\\partial \\phi}{\\partial x},\\; \\frac{\\partial \\phi}{\\partial y},\\; \\frac{\\partial \\phi}{\\partial z}\\right)$",
+        "$\\nabla \\phi = \\frac{\\partial \\phi}{\\partial x} + \\frac{\\partial \\phi}{\\partial y} + \\frac{\\partial \\phi}{\\partial z}$",
+        "$\\nabla \\phi = \\left(\\frac{\\partial^2 \\phi}{\\partial x^2},\\; \\frac{\\partial^2 \\phi}{\\partial y^2},\\; \\frac{\\partial^2 \\phi}{\\partial z^2}\\right)$",
+        "$\\nabla \\phi = \\left(\\frac{\\partial \\phi}{\\partial y} - \\frac{\\partial \\phi}{\\partial z},\\; \\frac{\\partial \\phi}{\\partial z} - \\frac{\\partial \\phi}{\\partial x},\\; \\frac{\\partial \\phi}{\\partial x} - \\frac{\\partial \\phi}{\\partial y}\\right)$"
+      ],
+      "answer": 0,
+      "noteLine": "$\\nabla \\phi = \\left(\\frac{\\partial \\phi}{\\partial x},\\; \\frac{\\partial \\phi}{\\partial y},\\; \\frac{\\partial \\phi}{\\partial z}\\right)$",
+      "explanation": "勾配（grad）はスカラー場からベクトル場を作る演算で、$\\phi$ が最も急に増える向きと傾きを表します。成分を足してスカラーにしてしまうのがよくあるミスなので注意！単位は $[\\text{V/m}]$ になります。"
+    },
+    {
+      "id": "em-vc-01-q2",
+      "stepLabel": "Step 2 / 12：$\\phi$ の $x, z$ 偏微分",
+      "question": "スカラー場 $\\phi(x, y, z) = k(x^2 y + y z^2)$ を $x$ および $z$ で偏微分した $\\frac{\\partial \\phi}{\\partial x}$ と $\\frac{\\partial \\phi}{\\partial z}$ の組はどれ？",
+      "choices": [
+        "$\\frac{\\partial \\phi}{\\partial x} = 2kxy,\\quad \\frac{\\partial \\phi}{\\partial z} = 2kyz$",
+        "$\\frac{\\partial \\phi}{\\partial x} = 2kxy + kz^2,\\quad \\frac{\\partial \\phi}{\\partial z} = 2kyz + kx^2$",
+        "$\\frac{\\partial \\phi}{\\partial x} = kx^2,\\quad \\frac{\\partial \\phi}{\\partial z} = kz^2$",
+        "$\\frac{\\partial \\phi}{\\partial x} = 2kx,\\quad \\frac{\\partial \\phi}{\\partial z} = 2kz$"
+      ],
+      "answer": 0,
+      "noteLine": "$\\frac{\\partial \\phi}{\\partial x} = 2kxy,\\quad \\frac{\\partial \\phi}{\\partial z} = 2kyz$",
+      "explanation": "$x$ で偏微分するときは $y, z$ を定数とみなすため、$x$ を含まない第2項 $kyz^2$ の微分は $0$ です。元の式が $x \\leftrightarrow z$ で対称なので、結果も $x$ と $z$ を入れ替えた形になるのが良い検算ポイントです。"
+    },
+    {
+      "id": "em-vc-01-q3",
+      "stepLabel": "Step 3 / 12：$\\phi$ の $y$ 偏微分",
+      "question": "続いて $\\phi(x, y, z) = k(x^2 y + y z^2)$ を $y$ で偏微分した $\\frac{\\partial \\phi}{\\partial y}$ はどれ？",
+      "choices": [
+        "$\\frac{\\partial \\phi}{\\partial y} = k(x^2 + z^2)$",
+        "$\\frac{\\partial \\phi}{\\partial y} = k(2xy + 2yz)$",
+        "$\\frac{\\partial \\phi}{\\partial y} = kx^2$",
+        "$\\frac{\\partial \\phi}{\\partial y} = k(x^2 + z^2)y$"
+      ],
+      "answer": 0,
+      "noteLine": "$\\frac{\\partial \\phi}{\\partial y} = k(x^2 + z^2)$",
+      "explanation": "$\\phi = k(x^2 + z^2)y$ と $y$ でくくると一目でわかります。$x, z$ は定数扱いなので、$y$ の係数 $k(x^2 + z^2)$ がそのまま残ります。単位チェック：$[k][x^2] = (\\text{V/m}^3)\\cdot\\text{m}^2 = \\text{V/m}$ で一致します。"
+    },
+    {
+      "id": "em-vc-01-q4",
+      "stepLabel": "Step 4 / 12：電界 $\\mathbf{E} = -\\nabla \\phi$ の成分表示",
+      "question": "Step 2・3 で求めた各偏微分から、電界 $\\mathbf{E} = -\\nabla \\phi$ [V/m] を成分 $(E_x, E_y, E_z)$ で表したものはどれ？",
+      "choices": [
+        "$\\mathbf{E} = -k\\left(2xy,\\; x^2 + z^2,\\; 2yz\\right)$",
+        "$\\mathbf{E} = +k\\left(2xy,\\; x^2 + z^2,\\; 2yz\\right)$",
+        "$\\mathbf{E} = -k\\left(x^2 + z^2,\\; 2xy,\\; 2yz\\right)$",
+        "$\\mathbf{E} = -k(2xy + x^2 + z^2 + 2yz)$"
+      ],
+      "answer": 0,
+      "noteLine": "$\\mathbf{E} = -\\nabla \\phi = -k\\left(2xy,\\; x^2 + z^2,\\; 2yz\\right)\\ \\text{[V/m]}$",
+      "explanation": "電界は電位の高い方から低い方へ向かうため、$\\mathbf{E} = -\\nabla \\phi$ のマイナス符号を落とさないことが最重要です！3成分とも単位は $[\\text{V/m}]$ で揃っています。"
+    },
+    {
+      "id": "em-vc-01-q5",
+      "stepLabel": "Step 5 / 12：発散 $\\nabla \\cdot \\mathbf{E}$ の定義",
+      "question": "ベクトル場 $\\mathbf{E} = (E_x, E_y, E_z)$ の発散（ダイバージェンス）$\\nabla \\cdot \\mathbf{E}$ の定義式はどれ？",
+      "choices": [
+        "$\\nabla \\cdot \\mathbf{E} = \\frac{\\partial E_x}{\\partial x} + \\frac{\\partial E_y}{\\partial y} + \\frac{\\partial E_z}{\\partial z}$",
+        "$\\nabla \\cdot \\mathbf{E} = \\left(\\frac{\\partial E_x}{\\partial x},\\; \\frac{\\partial E_y}{\\partial y},\\; \\frac{\\partial E_z}{\\partial z}\\right)$",
+        "$\\nabla \\cdot \\mathbf{E} = \\frac{\\partial E_x}{\\partial y} + \\frac{\\partial E_y}{\\partial z} + \\frac{\\partial E_z}{\\partial x}$",
+        "$\\nabla \\cdot \\mathbf{E} = \\frac{\\partial^2 E_x}{\\partial x^2} + \\frac{\\partial^2 E_y}{\\partial y^2} + \\frac{\\partial^2 E_z}{\\partial z^2}$"
+      ],
+      "answer": 0,
+      "noteLine": "$\\nabla \\cdot \\mathbf{E} = \\frac{\\partial E_x}{\\partial x} + \\frac{\\partial E_y}{\\partial y} + \\frac{\\partial E_z}{\\partial z}$",
+      "explanation": "発散は演算子 $\\nabla$ と $\\mathbf{E}$ の内積であり、結果はスカラー場になります。各成分を対応する同じ座標変数で偏微分して足し合わせるため、単位は $[\\text{V/m}^2]$ です。"
+    },
+    {
+      "id": "em-vc-01-q6",
+      "stepLabel": "Step 6 / 12：発散 $\\nabla \\cdot \\mathbf{E}$ の計算",
+      "question": "Step 4 の $\\mathbf{E} = \\left(-2kxy,\\; -k(x^2 + z^2),\\; -2kyz\\right)$ を Step 5 に代入して求まる $\\nabla \\cdot \\mathbf{E}$ [V/m$^2$] はどれ？",
+      "choices": [
+        "$\\nabla \\cdot \\mathbf{E} = -4ky$",
+        "$\\nabla \\cdot \\mathbf{E} = -2ky$",
+        "$\\nabla \\cdot \\mathbf{E} = -4ky - 2kx - 2kz$",
+        "$\\nabla \\cdot \\mathbf{E} = +4ky$"
+      ],
+      "answer": 0,
+      "noteLine": "$\\nabla \\cdot \\mathbf{E} = (-2ky) + 0 + (-2ky) = -4ky\\ \\text{[V/m}^2\\text{]}$",
+      "explanation": "$\\frac{\\partial E_x}{\\partial x} = -2ky$、$\\frac{\\partial E_y}{\\partial y} = 0$（$E_y$ に $y$ が含まれない！）、$\\frac{\\partial E_z}{\\partial z} = -2ky$ の和で $-4ky$ になります。ラプラシアン $-\\nabla^2 \\phi = -(2ky + 0 + 2ky) = -4ky$ とも一致し、次元も $[k][y] = \\text{V/m}^2$ で正確です。"
+    },
+    {
+      "id": "em-vc-01-q7",
+      "stepLabel": "Step 7 / 12：回転 $\\nabla \\times \\mathbf{E}$ の $x$ 成分",
+      "question": "回転 $\\nabla \\times \\mathbf{E}$ の $x$ 成分 $(\\nabla \\times \\mathbf{E})_x = \\frac{\\partial E_z}{\\partial y} - \\frac{\\partial E_y}{\\partial z}$ に $E_y = -k(x^2+z^2)$、$E_z = -2kyz$ を代入すると？",
+      "choices": [
+        "$(-2kz) - (-2kz) = 0$",
+        "$(-2kz) + (-2kz) = -4kz$",
+        "$(-2ky) - (-2kx) = 2k(x - y)$",
+        "$(-2kz) - (-2kx) = 2k(x - z)$"
+      ],
+      "answer": 0,
+      "noteLine": "$(\\nabla \\times \\mathbf{E})_x = \\frac{\\partial E_z}{\\partial y} - \\frac{\\partial E_y}{\\partial z} = (-2kz) - (-2kz) = 0$",
+      "explanation": "回転の $x$ 成分は $x \\to y \\to z$ の巡回順で $\\frac{\\partial E_z}{\\partial y} - \\frac{\\partial E_y}{\\partial z}$ です。負号どうしの引き算で $-4kz$ にしてしまうのが定番ミスなので、カッコを付けて丁寧に処理しましょう。"
+    },
+    {
+      "id": "em-vc-01-q8",
+      "stepLabel": "Step 8 / 12：回転 $\\nabla \\times \\mathbf{E}$ の全成分と恒等式検算",
+      "question": "同様に $y, z$ 成分も計算して得られる $\\nabla \\times \\mathbf{E}$ と、その検算根拠となるベクトル恒等式の組として正しいものはどれ？",
+      "choices": [
+        "$\\nabla \\times \\mathbf{E} = \\mathbf{0}$（任意の滑らかなスカラー場 $\\phi$ で $\\nabla \\times (\\nabla \\phi) \\equiv \\mathbf{0}$）",
+        "$\\nabla \\times \\mathbf{E} = \\mathbf{0}$（すべてのベクトル場で $\\nabla \\cdot \\mathbf{E} = 0$ だから）",
+        "$\\nabla \\times \\mathbf{E} = (-2kz,\\; 0,\\; -2kx)$（保存場ではないから）",
+        "$\\nabla \\times \\mathbf{E} = (0,\\; -4ky,\\; 0)$（発散と同じ大きさになるから）"
+      ],
+      "answer": 0,
+      "noteLine": "$\\nabla \\times \\mathbf{E} = \\mathbf{0}\\quad (\\because\\ \\nabla \\times (-\\nabla \\phi) \\equiv \\mathbf{0})$",
+      "explanation": "$(\\nabla\\times\\mathbf{E})_y = 0 - 0 = 0$、$(\\nabla\\times\\mathbf{E})_z = (-2kx) - (-2kx) = 0$ より全成分が $0$ です。静電界のようにポテンシャルの勾配で書ける保存場は必ず渦なし（$\\nabla \\times \\mathbf{E} = \\mathbf{0}$）になるため、試験で非常に強力な検算ルールになります！"
+    },
+    {
+      "id": "em-vc-01-q9",
+      "stepLabel": "Step 9 / 12：ガウスの発散定理の適用",
+      "question": "立方体 $V$ の閉曲面 $S$（外向き単位法線ベクトル $\\mathbf{n}$）を貫く電界の面積分 $\\Phi_E = \\iint_S \\mathbf{E} \\cdot \\mathbf{n}\\, dS$ を、ガウスの発散定理で変換した式はどれ？",
+      "choices": [
+        "$\\Phi_E = \\iiint_V (\\nabla \\cdot \\mathbf{E})\\, dV$",
+        "$\\Phi_E = \\iiint_V (\\nabla \\times \\mathbf{E})\\, dV$",
+        "$\\Phi_E = \\oint_C \\mathbf{E} \\cdot d\\mathbf{l}$",
+        "$\\Phi_E = \\iiint_V \\phi\\, dV$"
+      ],
+      "answer": 0,
+      "noteLine": "$\\Phi_E = \\iint_S \\mathbf{E} \\cdot \\mathbf{n}\\, dS = \\iiint_V (\\nabla \\cdot \\mathbf{E})\\, dV$",
+      "explanation": "立方体の6面それぞれで面積分する代わりに、内部の発散の体積積分で一発で求められるのがガウスの発散定理です。閉曲線と曲面を結ぶストークスの定理と混同しないように区別しましょう。"
+    },
+    {
+      "id": "em-vc-01-q10",
+      "stepLabel": "Step 10 / 12：立方体 $V = [0, a]^3$ での3重積分の立式",
+      "question": "Step 6 の $\\nabla \\cdot \\mathbf{E} = -4ky$ と体積要素 $dV = dx\\,dy\\,dz$ を Step 9 に代入し、立方体 $0 \\le x, y, z \\le a$ で立式するとどれ？",
+      "choices": [
+        "$\\Phi_E = \\int_0^a dx \\int_0^a dz \\int_0^a (-4ky)\\, dy$",
+        "$\\Phi_E = \\int_0^a (-4ky)\\, dy$",
+        "$\\Phi_E = \\int_{-a}^a dx \\int_{-a}^a dz \\int_{-a}^a (-4ky)\\, dy$",
+        "$\\Phi_E = \\int_0^a dx \\int_0^a dz \\int_0^a (-4ky^2)\\, dy$"
+      ],
+      "answer": 0,
+      "noteLine": "$\\Phi_E = \\int_0^a dx \\int_0^a dz \\int_0^a (-4ky)\\, dy$",
+      "explanation": "被積分関数 $-4ky$ は $x$ と $z$ に依存しないため、3変数の1重積分の積にきれいに分離できます。積分区間が $[-a, a]$ ではなく $[0, a]$ である点も問題文で必ず確認しましょう。"
+    },
+    {
+      "id": "em-vc-01-q11",
+      "stepLabel": "Step 11 / 12：3重積分の計算と最終解",
+      "question": "Step 10 の3重積分を計算して得られる面積分 $\\Phi_E$ [V$\\cdot$m] はどれ？",
+      "choices": [
+        "$\\Phi_E = -2k a^4$",
+        "$\\Phi_E = -4k a^4$",
+        "$\\Phi_E = -2k a^3$",
+        "$\\Phi_E = -\\frac{4}{3} k a^4$"
+      ],
+      "answer": 0,
+      "noteLine": "$\\Phi_E = a \\cdot a \\cdot \\left[-2ky^2\\right]_0^a = -2k a^4\\ \\text{[V}\\cdot\\text{m]}$",
+      "explanation": "$\\int_0^a dx = a$、$\\int_0^a dz = a$、$\\int_0^a (-4ky)\\,dy = -4k \\cdot \\frac{a^2}{2} = -2ka^2$ を掛け合わせて $-2ka^4$ です！$y$ の積分で係数 $\\frac{1}{2}$ を掛け忘れて $-4ka^4$ にしてしまうのがよくあるミスです。"
+    },
+    {
+      "id": "em-vc-01-q12",
+      "stepLabel": "Step 12 / 12：単位・極限・物理的意味の検算（ゴール！）",
+      "question": "求めた $\\Phi_E = -2ka^4$ について、単位・極限条件・ガウスの法則 $\\Phi_E = Q_{\\text{in}}/\\varepsilon_0$ による検算として正しい記述はどれ？",
+      "choices": [
+        "単位は $[k][a^4] = \\text{V}\\cdot\\text{m}$ で一致し、$a \\to 0$ で $\\Phi_E \\to 0$、また $\\Phi_E < 0$ は立方体内部に正味の負電荷 $Q_{\\text{in}} = -2\\varepsilon_0 k a^4 < 0$ があることを意味する",
+        "単位は $\\text{V/m}$ であり、$a \\to 0$ で一定値 $-2k$ に収束し、内部に正電荷があることを意味する",
+        "単位は $\\text{V}\\cdot\\text{m}$ だが、$\\nabla \\times \\mathbf{E} = \\mathbf{0}$ なので本来 $\\Phi_E$ も必ず $0$ になるはずである",
+        "単位は $\\text{V}\\cdot\\text{m}^2$ であり、$\\Phi_E < 0$ は電界が常に立方体から外向きに湧き出していることを意味する"
+      ],
+      "answer": 0,
+      "noteLine": "検算OK：$[\\Phi_E] = \\text{V}\\cdot\\text{m}$、$a\\to 0$ で $0$、内部電荷 $Q_{\\text{in}} = -2\\varepsilon_0 k a^4 < 0$",
+      "explanation": "面積分 $[\\text{V/m}]\\cdot[\\text{m}^2] = \\text{V}\\cdot\\text{m}$ と $[k][a^4] = (\\text{V/m}^3)\\cdot\\text{m}^4 = \\text{V}\\cdot\\text{m}$ が厳密に一致！さらに6面を直接面積分しても $x=a$ と $z=a$ が各 $-ka^4$、$y=0$ と $y=a$ が $\\pm\\frac{2}{3}ka^4$ で相殺され合計 $-2ka^4$ となります。EM-1 完全攻略です！"
+    }
+  ]
+}

@@ -2,7 +2,7 @@
   "schedule": "毎日 0:00 JST と 12:00 JST（1回1分野・1日2分野）",
   "model": "Gemini 4 Carbon (High)",
   "queue": [
-    { "id": "em-1", "code": "EM-1", "mode": "basic", "category": "electromagnetism", "topic": "ベクトル解析（勾配・発散・回転とガウスの発散定理）", "status": "pending" },
+    { "id": "em-1", "code": "EM-1", "mode": "basic", "category": "electromagnetism", "topic": "ベクトル解析（勾配・発散・回転とガウスの発散定理）", "status": "done", "setFile": "./data/sets/basic-em-vector-calculus.json", "completedAt": "2026-12-09" },
     { "id": "ec-1", "code": "EC-1", "mode": "basic", "category": "circuits", "topic": "正弦波交流回路・フェーザ法（RLC直列インピーダンスと位相差）", "status": "pending" },
     { "id": "em-2", "code": "EM-2", "mode": "basic", "category": "electromagnetism", "topic": "静電界（一様帯電絶縁球のガウスの法則と電位・電気影像法）", "status": "pending" },
     { "id": "ec-2", "code": "EC-2", "mode": "basic", "category": "circuits", "topic": "交流電力（力率改善コンデンサと最大電力供給条件）", "status": "pending" },
