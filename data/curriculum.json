@@ -32,7 +32,9 @@
       "category": "electromagnetism",
       "topic": "ベクトル解析：ベクトル恒等式の証明と検証",
       "detail": "∇×(∇φ)=0, ∇·(∇×A)=0, ∇·(φA)=φ(∇·A)+(∇φ)·A, ∇×(∇×A)=∇(∇·A)-∇^2A の成分計算による証明",
-      "status": "pending"
+      "status": "done",
+      "setFile": "./data/sets/basic-em-vector-identities.json",
+      "completedAt": "2026-12-10"
     },
     {
       "id": "ec-1-2",

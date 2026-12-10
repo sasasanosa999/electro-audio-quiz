@@ -1,0 +1,236 @@
+{
+  "id": "basic-em-vector-identities-01",
+  "mode": "basic",
+  "category": "electromagnetism",
+  "title": "EM-1-2：ベクトル解析（ベクトル恒等式の証明と具体場での検証）",
+  "createdAt": "2026-12-10",
+  "diagram": "./assets/diagrams/basic-em-vector-identities.svg",
+  "examPrompt": "3次元右手系直交座標系 $(x, y, z)$ [m] において、全空間で2階連続微分可能（$C^2$ 級）な任意のスカラー場 $\\phi(x, y, z)$ [V] およびベクトル場 $\\mathbf{A}(x, y, z) = (A_x, A_y, A_z)$ [Wb/m] を考える（偏微分の順序交換 $\\frac{\\partial^2}{\\partial x_i \\partial x_j} = \\frac{\\partial^2}{\\partial x_j \\partial x_i}$ が成立する）。(1) 次の4つのベクトル恒等式を直交座標での成分計算によって証明せよ：(a) $\\nabla \\times (\\nabla \\phi) = \\mathbf{0}$、(b) $\\nabla \\cdot (\\nabla \\times \\mathbf{A}) = 0$、(c) $\\nabla \\cdot (\\phi \\mathbf{A}) = \\phi(\\nabla \\cdot \\mathbf{A}) + (\\nabla \\phi) \\cdot \\mathbf{A}$、(d) $\\nabla \\times (\\nabla \\times \\mathbf{A}) = \\nabla(\\nabla \\cdot \\mathbf{A}) - \\nabla^2 \\mathbf{A}$。(2) 具体場 $\\phi(x, y, z) = kxz$ [V]（$k$ は定数、単位 $[\\text{V/m}^2]$）および $\\mathbf{A}(x, y, z) = c(xy,\\; y^2,\\; xy)$ [Wb/m]（$c$ は定数、単位 $[\\text{Wb/m}^3]$）を与え、恒等式 (a)〜(d) の両辺を個別に計算して一致を確かめよ。(3) すべての結果の単位・次元、$k, c \\to 0$ および一様場極限での挙動、さらにクーロンゲージ $\\nabla \\cdot \\mathbf{A} = 0$ と静磁界 $\\nabla \\times \\mathbf{B} = \\mu_0 \\mathbf{J}$ への応用を検証せよ。",
+  "audioTip": "スピーカーの磁気回路・ボイスコイルのFEM磁界解析では、$\\nabla\\cdot\\mathbf{B}=0$（恒等式②）から $\\mathbf{B}=\\nabla\\times\\mathbf{A}$ を導入し、クーロンゲージ $\\nabla\\cdot\\mathbf{A}=0$ と2重回転恒等式④を使ってベクトルポアソン方程式 $\\nabla^2\\mathbf{A}=-\\mu\\mathbf{J}$ に帰着させます。また3Dゲーム音響の音圧波動方程式やワイヤレスコントローラ（2.4GHz帯）の電磁波方程式の導出でも恒等式①〜④が毎回主役です！",
+  "lesson": {
+    "headline": "電磁気学の4大ベクトル恒等式を「成分計算＋具体場検算」で完全証明",
+    "summary": "大学2年の電磁気学でマクスウェル方程式から波動方程式やポテンシャル方程式を導くとき、必ず使うのが4つのベクトル恒等式です。暗記に頼らず『$C^2$ 級での偏微分の順序交換（シュワルツの定理）』『積の微分法』『$\\pm\\partial_x^2 A_x$ を補う工夫』の3手さえ押さえれば、どんな試験でも白紙から自力で証明でき、さらに具体場や単位・一様場極限でミスを即座に見抜けます。",
+    "keyPoints": [
+      {
+        "title": "恒等式①・②：2階連続微分（$C^2$ 級）による自動相殺",
+        "formula": "$\\nabla \\times (\\nabla \\phi) \\equiv \\mathbf{0},\\quad \\nabla \\cdot (\\nabla \\times \\mathbf{A}) \\equiv 0$",
+        "body": "『勾配の回転はゼロ（勾配場は渦なし）』『回転の発散はゼロ（回転場は湧き出しなし）』という双対な基本定理です。前者は $\\mathbf{E}=-\\nabla\\phi$ の保存性、後者は $\\mathbf{B}=\\nabla\\times\\mathbf{A} \\implies \\nabla\\cdot\\mathbf{B}=0$ を保証します。"
+      },
+      {
+        "title": "恒等式③：積の微分法（ライプニッツ則）による分解",
+        "formula": "$\\nabla \\cdot (\\phi \\mathbf{A}) = \\phi(\\nabla \\cdot \\mathbf{A}) + (\\nabla \\phi) \\cdot \\mathbf{A}$",
+        "body": "$\\nabla$ は1階微分演算子なので、積 $\\phi\\mathbf{A}$ には各成分ごとに積の微分法が適用できます。ガウスの発散定理と合わせて空間の3次元部分積分（グリーンの恒等式やポインティングの定理の導出）を作る土台になります。"
+      },
+      {
+        "title": "恒等式④：2重回転（rot rot）と座標系に関する超重要注意",
+        "formula": "$\\nabla \\times (\\nabla \\times \\mathbf{A}) = \\nabla(\\nabla \\cdot \\mathbf{A}) - \\nabla^2 \\mathbf{A}$",
+        "body": "直交座標 $(x,y,z)$ では基底ベクトルが一定なので $\\nabla^2\\mathbf{A}=(\\nabla^2 A_x, \\nabla^2 A_y, \\nabla^2 A_z)$ ですが、円筒・球座標では基底も微分されるため成分別ラプラシアンとは一致しません。曲線座標では必ずこの恒等式を $\\nabla^2\\mathbf{A}$ の定義として使います。"
+      }
+    ],
+    "roadmap": [
+      "Step 1〜3：偏微分の順序交換（$C^2$ 級）を確認し、恒等式① $\\nabla\\times(\\nabla\\phi)=\\mathbf{0}$ の成分証明と保存場の意味を押さえる",
+      "Step 4〜5：恒等式② $\\nabla\\cdot(\\nabla\\times\\mathbf{A})=0$ を6項の相殺で証明し、$\\nabla\\cdot\\mathbf{B}=0$ とのつながりを理解する",
+      "Step 6〜7：ライプニッツ則で恒等式③ $\\nabla\\cdot(\\phi\\mathbf{A}) = \\phi(\\nabla\\cdot\\mathbf{A}) + (\\nabla\\phi)\\cdot\\mathbf{A}$ を証明する",
+      "Step 8〜10：$\\pm\\frac{\\partial^2 A_x}{\\partial x^2}$ を補って恒等式④ $\\nabla\\times(\\nabla\\times\\mathbf{A}) = \\nabla(\\nabla\\cdot\\mathbf{A}) - \\nabla^2\\mathbf{A}$ を証明し、座標系の罠を確認する",
+      "Step 11〜14：具体場 $\\phi=kxz,\\; \\mathbf{A}=c(xy,y^2,xy)$ で両辺一致を検算し、単位・次元・一様場極限・クーロンゲージ応用まで完結する"
+    ]
+  },
+  "questions": [
+    {
+      "id": "em-vi-01-q1",
+      "stepLabel": "Step 1 / 14：証明の土台（$C^2$ 級と偏微分の順序交換）",
+      "question": "右手系直交座標 $(x, y, z)$ [m] でベクトル恒等式を成分計算で証明する際、スカラー場 $\\phi$ やベクトル場 $\\mathbf{A}$ の各成分が2階連続微分可能（$C^2$ 級）であることから保証される定理（シュワルツの定理）はどれ？",
+      "choices": [
+        "任意の2変数について $\\frac{\\partial^2 f}{\\partial x \\partial y} = \\frac{\\partial^2 f}{\\partial y \\partial x}$ など、混合2階偏微分の順序を交換できる",
+        "1階偏微分がすべて等しく $\\frac{\\partial f}{\\partial x} = \\frac{\\partial f}{\\partial y} = \\frac{\\partial f}{\\partial z}$ となる",
+        "2階偏微分の和であるラプラシアンが常に $\\nabla^2 f = 0$ となる",
+        "座標系を円筒座標や球座標に変えても基底ベクトルの空間微分がすべて $0$ になる"
+      ],
+      "answer": 0,
+      "noteLine": "前提（$C^2$ 級）：$\\frac{\\partial^2 f}{\\partial x_i \\partial x_j} = \\frac{\\partial^2 f}{\\partial x_j \\partial x_i}$（偏微分の順序交換可）",
+      "explanation": "【方針】偏微分が連続（$C^2$ 級）であれば $\\partial_x \\partial_y f = \\partial_y \\partial_x f$ のように微分の順序を入れ替えても結果は変わりません。【よくあるミス】特異点（例：無限長直線電流まわりの方位角 $\\varphi = \\arctan(y/x)$ の原点）では $C^2$ 級が破れ、恒等式が $\\delta$ 関数などを生む点に注意が必要です。"
+    },
+    {
+      "id": "em-vi-01-q2",
+      "stepLabel": "Step 2 / 14：恒等式① $\\nabla \\times (\\nabla \\phi)$ の $x$ 成分展開",
+      "question": "恒等式① $\\nabla \\times (\\nabla \\phi) = \\mathbf{0}$ を証明しよう。勾配 $\\nabla\\phi = \\left(\\frac{\\partial\\phi}{\\partial x},\\; \\frac{\\partial\\phi}{\\partial y},\\; \\frac{\\partial\\phi}{\\partial z}\\right)$ [V/m] に対して、回転の $x$ 成分 $[\\nabla \\times (\\nabla \\phi)]_x$ [V/m$^2$] を成分で展開すると？",
+      "choices": [
+        "$\\frac{\\partial}{\\partial y}\\left(\\frac{\\partial\\phi}{\\partial z}\\right) - \\frac{\\partial}{\\partial z}\\left(\\frac{\\partial\\phi}{\\partial y}\\right) = \\frac{\\partial^2\\phi}{\\partial y\\partial z} - \\frac{\\partial^2\\phi}{\\partial z\\partial y} = 0$",
+        "$\\frac{\\partial}{\\partial y}\\left(\\frac{\\partial\\phi}{\\partial z}\\right) + \\frac{\\partial}{\\partial z}\\left(\\frac{\\partial\\phi}{\\partial y}\\right) = 2\\frac{\\partial^2\\phi}{\\partial y\\partial z}$",
+        "$\\frac{\\partial}{\\partial x}\\left(\\frac{\\partial\\phi}{\\partial x}\\right) - \\frac{\\partial}{\\partial y}\\left(\\frac{\\partial\\phi}{\\partial y}\\right) = \\frac{\\partial^2\\phi}{\\partial x^2} - \\frac{\\partial^2\\phi}{\\partial y^2}$",
+        "$\\frac{\\partial}{\\partial z}\\left(\\frac{\\partial\\phi}{\\partial y}\\right) - \\frac{\\partial}{\\partial x}\\left(\\frac{\\partial\\phi}{\\partial z}\\right) = 0$"
+      ],
+      "answer": 0,
+      "noteLine": "恒等式①：$[\\nabla \\times (\\nabla \\phi)]_x = \\frac{\\partial^2\\phi}{\\partial y\\partial z} - \\frac{\\partial^2\\phi}{\\partial z\\partial y} = 0$",
+      "explanation": "【途中式】右手系直交座標での回転の定義 $(\\nabla\\times\\mathbf{F})_x = \\frac{\\partial F_z}{\\partial y} - \\frac{\\partial F_y}{\\partial z}$ に $F_y = \\frac{\\partial\\phi}{\\partial y},\\; F_z = \\frac{\\partial\\phi}{\\partial z}$ を代入します。Step 1 の偏微分順序交換より $\\frac{\\partial^2\\phi}{\\partial y\\partial z} = \\frac{\\partial^2\\phi}{\\partial z\\partial y}$ なので差は厳密に $0$ です。【次元】$[\\phi]/\\text{m}^2 = \\text{V/m}^2$ で一致。"
+    },
+    {
+      "id": "em-vi-01-q3",
+      "stepLabel": "Step 3 / 14：恒等式①の証明完了と電磁気学的意味",
+      "question": "座標の巡回置換（$x \\to y \\to z \\to x$）により $y$ 成分 $\\frac{\\partial^2\\phi}{\\partial z\\partial x}-\\frac{\\partial^2\\phi}{\\partial x\\partial z}=0$、$z$ 成分 $\\frac{\\partial^2\\phi}{\\partial x\\partial y}-\\frac{\\partial^2\\phi}{\\partial y\\partial x}=0$ も示され、$\\nabla \\times (\\nabla \\phi) \\equiv \\mathbf{0}$ が証明された。この恒等式が電磁気学にもたらす直接の帰結として正しいものはどれ？",
+      "choices": [
+        "静電ポテンシャル $\\phi$ を用いて $\\mathbf{E} = -\\nabla \\phi$ と表せる静電界は必ず渦なし（$\\nabla \\times \\mathbf{E} = \\mathbf{0}$：保存場）であり、単連結領域では逆に $\\nabla \\times \\mathbf{E} = \\mathbf{0}$ が電位 $\\phi$ の存在条件となる",
+        "静電界 $\\mathbf{E} = -\\nabla \\phi$ の発散 $\\nabla \\cdot \\mathbf{E}$ も必ず $0$ になる（電荷は存在できない）",
+        "時間変化する電磁誘導の電界 $\\mathbf{E}$（$\\nabla \\times \\mathbf{E} = -\\frac{\\partial\\mathbf{B}}{\\partial t} \\neq \\mathbf{0}$）もスカラー場のみを用いて $\\mathbf{E} = -\\nabla\\phi$ だけで表せる",
+        "勾配ベクトル場 $\\nabla\\phi$ の線積分 $\\oint_C (\\nabla\\phi)\\cdot d\\mathbf{l}$ は閉曲線の取り方によって非ゼロの値をとる"
+      ],
+      "answer": 0,
+      "noteLine": "$\\therefore\\ \\nabla \\times (\\nabla \\phi) \\equiv \\mathbf{0}$（勾配場は必ず無渦・保存場、$\\mathbf{E}=-\\nabla\\phi \\Rightarrow \\nabla\\times\\mathbf{E}=\\mathbf{0}$）",
+      "explanation": "【物理的意味】$\\mathbf{E}=-\\nabla\\phi$ なら $\\nabla\\times\\mathbf{E}=-\\nabla\\times(\\nabla\\phi)=\\mathbf{0}$ よりストークスの定理から $\\oint_C \\mathbf{E}\\cdot d\\mathbf{l}=0$（経路非依存＝保存場）が保証されます。逆に電磁誘導（$\\partial_t\\mathbf{B}\\neq\\mathbf{0}$）があるときは $\\nabla\\times\\mathbf{E}\\neq\\mathbf{0}$ なので $\\mathbf{E}=-\\nabla\\phi-\\frac{\\partial\\mathbf{A}}{\\partial t}$ のようにベクトルポテンシャル $\\mathbf{A}$ が必須になります！"
+    },
+    {
+      "id": "em-vi-01-q4",
+      "stepLabel": "Step 4 / 14：恒等式② $\\nabla \\cdot (\\nabla \\times \\mathbf{A})$ の成分展開",
+      "question": "続いて恒等式② $\\nabla \\cdot (\\nabla \\times \\mathbf{A}) = 0$ を証明しよう。ベクトル場 $\\mathbf{A} = (A_x, A_y, A_z)$ [Wb/m] について、回転 $\\nabla \\times \\mathbf{A}$ [T] の発散 $\\nabla \\cdot (\\nabla \\times \\mathbf{A})$ [T/m] を偏微分で展開した式はどれ？",
+      "choices": [
+        "$\\frac{\\partial}{\\partial x}\\left(\\frac{\\partial A_z}{\\partial y} - \\frac{\\partial A_y}{\\partial z}\\right) + \\frac{\\partial}{\\partial y}\\left(\\frac{\\partial A_x}{\\partial z} - \\frac{\\partial A_z}{\\partial x}\\right) + \\frac{\\partial}{\\partial z}\\left(\\frac{\\partial A_y}{\\partial x} - \\frac{\\partial A_x}{\\partial y}\\right)$",
+        "$\\frac{\\partial}{\\partial x}\\left(\\frac{\\partial A_y}{\\partial x} - \\frac{\\partial A_x}{\\partial y}\\right) + \\frac{\\partial}{\\partial y}\\left(\\frac{\\partial A_z}{\\partial y} - \\frac{\\partial A_y}{\\partial z}\\right) + \\frac{\\partial}{\\partial z}\\left(\\frac{\\partial A_x}{\\partial z} - \\frac{\\partial A_z}{\\partial x}\\right)$",
+        "$\\left(\\frac{\\partial A_z}{\\partial y} - \\frac{\\partial A_y}{\\partial z},\\; \\frac{\\partial A_x}{\\partial z} - \\frac{\\partial A_z}{\\partial x},\\; \\frac{\\partial A_y}{\\partial x} - \\frac{\\partial A_x}{\\partial y}\\right)$",
+        "$\\frac{\\partial^2 A_x}{\\partial x^2} + \\frac{\\partial^2 A_y}{\\partial y^2} + \\frac{\\partial^2 A_z}{\\partial z^2}$"
+      ],
+      "answer": 0,
+      "noteLine": "恒等式②：$\\nabla \\cdot (\\nabla \\times \\mathbf{A}) = \\partial_x(\\partial_y A_z - \\partial_z A_y) + \\partial_y(\\partial_z A_x - \\partial_x A_z) + \\partial_z(\\partial_x A_y - \\partial_y A_x)$",
+      "explanation": "【方針】まず内側の $\\nabla\\times\\mathbf{A}$ の3成分を巡回順（$x\\to y\\to z\\to x$）で書き下し、それぞれに外側の発散 $\\frac{\\partial}{\\partial x},\\; \\frac{\\partial}{\\partial y},\\; \\frac{\\partial}{\\partial z}$ を作用させて和をとります。結果はスカラー（単位 $[\\mathbf{A}]/\\text{m}^2 = \\text{Wb/m}^3 = \\text{T/m}$）になる点も確認しましょう。"
+    },
+    {
+      "id": "em-vi-01-q5",
+      "stepLabel": "Step 5 / 14：恒等式②の相殺と $\\nabla \\cdot \\mathbf{B} = 0$ の意味",
+      "question": "Step 4 の6つの2階偏微分項を $A_x, A_y, A_z$ ごとにまとめて整理した結果と、電磁気学での重要な意味の組合せとして正しいものはどれ？",
+      "choices": [
+        "$\\left(\\frac{\\partial^2 A_x}{\\partial y\\partial z} - \\frac{\\partial^2 A_x}{\\partial z\\partial y}\\right) + \\left(\\frac{\\partial^2 A_y}{\\partial z\\partial x} - \\frac{\\partial^2 A_y}{\\partial x\\partial z}\\right) + \\left(\\frac{\\partial^2 A_z}{\\partial x\\partial y} - \\frac{\\partial^2 A_z}{\\partial y\\partial x}\\right) = 0$。磁束密度を $\\mathbf{B} = \\nabla \\times \\mathbf{A}$ で表せば、マクスウェルの式 $\\nabla \\cdot \\mathbf{B} = 0$（単磁荷が存在しないこと）が自動的に満たされる",
+        "$2\\left(\\frac{\\partial^2 A_x}{\\partial y\\partial z} + \\frac{\\partial^2 A_y}{\\partial z\\partial x} + \\frac{\\partial^2 A_z}{\\partial x\\partial y}\\right)$ となり、一般に $0$ にはならない",
+        "$\\left(\\frac{\\partial^2 A_x}{\\partial x^2} - \\frac{\\partial^2 A_x}{\\partial y^2}\\right) = 0$ となり、静電界のガウスの法則 $\\nabla\\cdot\\mathbf{E}=\\rho/\\varepsilon_0$ を直接導く",
+        "6項の符号がすべて負になるため、ベクトルポテンシャル $\\mathbf{A}$ 自体が必ず $\\mathbf{0}$ になる"
+      ],
+      "answer": 0,
+      "noteLine": "$\\therefore\\ \\nabla \\cdot (\\nabla \\times \\mathbf{A}) \\equiv 0$（回転場は必ず無発散：$\\mathbf{B}=\\nabla\\times\\mathbf{A} \\Rightarrow \\nabla\\cdot\\mathbf{B}=0$）",
+      "explanation": "【途中式】例えば $A_x$ を含む項は $+\\partial_y(\\partial_z A_x)$ と $-\\partial_z(\\partial_y A_x)$ で、$C^2$ 級の順序交換により互いに打ち消し合います。$A_y, A_z$ も全く同様に相殺し、常に $0$ です。【応用】アンペール・マクスウェルの法則 $\\nabla\\times\\mathbf{H}=\\mathbf{J}+\\partial_t\\mathbf{D}$ の両辺の $\\nabla\\cdot$ をとると左辺が $0$ になるため、電荷保存則（連続の式）$\\nabla\\cdot\\mathbf{J}+\\partial_t\\rho=0$ が直ちに導かれます！"
+    },
+    {
+      "id": "em-vi-01-q6",
+      "stepLabel": "Step 6 / 14：恒等式③ $\\nabla \\cdot (\\phi \\mathbf{A})$ の積の微分法",
+      "question": "次に恒等式③ $\\nabla \\cdot (\\phi \\mathbf{A}) = \\phi(\\nabla \\cdot \\mathbf{A}) + (\\nabla \\phi) \\cdot \\mathbf{A}$ を証明しよう。スカラーとベクトルの積 $\\phi \\mathbf{A} = (\\phi A_x,\\; \\phi A_y,\\; \\phi A_z)$ [V$\\cdot$Wb/m] に対し、発散の第1項 $\\frac{\\partial (\\phi A_x)}{\\partial x}$ に積の微分法（ライプニッツ則）を適用すると？",
+      "choices": [
+        "$\\frac{\\partial (\\phi A_x)}{\\partial x} = \\phi \\frac{\\partial A_x}{\\partial x} + \\frac{\\partial \\phi}{\\partial x} A_x$",
+        "$\\frac{\\partial (\\phi A_x)}{\\partial x} = \\phi \\frac{\\partial A_x}{\\partial x}$",
+        "$\\frac{\\partial (\\phi A_x)}{\\partial x} = \\frac{\\partial \\phi}{\\partial x} \\frac{\\partial A_x}{\\partial x}$",
+        "$\\frac{\\partial (\\phi A_x)}{\\partial x} = \\phi \\frac{\\partial A_x}{\\partial x} - \\frac{\\partial \\phi}{\\partial x} A_x$"
+      ],
+      "answer": 0,
+      "noteLine": "恒等式③：$x$ 成分 $\\frac{\\partial(\\phi A_x)}{\\partial x} = \\phi\\frac{\\partial A_x}{\\partial x} + \\frac{\\partial\\phi}{\\partial x} A_x$（$y, z$ も同様）",
+      "explanation": "【方針】$\\phi(x,y,z)$ も $A_x(x,y,z)$ も座標の関数なので、偏微分 $\\frac{\\partial}{\\partial x}$ において積の微分法 $(fg)' = f'g + fg'$ がそのまま成立します。【よくあるミス】$\\phi$ を定数と思い込んで第2項 $\\frac{\\partial\\phi}{\\partial x}A_x$ を落とすミスに注意しましょう。"
+    },
+    {
+      "id": "em-vi-01-q7",
+      "stepLabel": "Step 7 / 14：恒等式③の証明完了と次元チェック",
+      "question": "Step 6 の関係を $x, y, z$ の3成分について和をとってまとめ、ベクトル演算子 $\\nabla$ で表した結果と、単位・次元の検算として正しいものはどれ？",
+      "choices": [
+        "$\\nabla \\cdot (\\phi \\mathbf{A}) = \\phi(\\nabla \\cdot \\mathbf{A}) + (\\nabla \\phi) \\cdot \\mathbf{A}$（全3項の単位はいずれも $[\\phi][\\mathbf{A}]/\\text{m} = \\text{V}\\cdot\\text{T}$ で一致）",
+        "$\\nabla \\cdot (\\phi \\mathbf{A}) = \\phi(\\nabla \\cdot \\mathbf{A}) + (\\nabla \\phi) \\times \\mathbf{A}$（右辺第2項はベクトル量となる）",
+        "$\\nabla \\cdot (\\phi \\mathbf{A}) = \\phi(\\nabla \\cdot \\mathbf{A}) + \\mathbf{A}(\\nabla \\cdot \\phi)$",
+        "$\\nabla \\cdot (\\phi \\mathbf{A}) = \\phi(\\nabla \\cdot \\mathbf{A}) + (\\nabla \\phi) \\cdot \\mathbf{A}$（ただし右辺第2項の単位は $\\text{V}\\cdot\\text{Wb/m}$ であり第1項と異なる）"
+      ],
+      "answer": 0,
+      "noteLine": "$\\therefore\\ \\nabla \\cdot (\\phi \\mathbf{A}) = \\phi(\\nabla \\cdot \\mathbf{A}) + (\\nabla \\phi) \\cdot \\mathbf{A}\\quad (\\text{単位}: \\text{V}\\cdot\\text{T})$",
+      "explanation": "【途中式】$\\sum_{i=x,y,z}\\left(\\phi\\frac{\\partial A_i}{\\partial x_i} + \\frac{\\partial\\phi}{\\partial x_i}A_i\\right) = \\phi\\sum_i\\frac{\\partial A_i}{\\partial x_i} + \\sum_i\\frac{\\partial\\phi}{\\partial x_i}A_i = \\phi(\\nabla\\cdot\\mathbf{A}) + (\\nabla\\phi)\\cdot\\mathbf{A}$。【検算】両辺ともスカラーであり、$[\\nabla\\cdot(\\phi\\mathbf{A})] = \\frac{\\text{V}\\cdot(\\text{Wb/m})}{\\text{m}} = \\text{V}\\cdot\\text{T}$、$[(\\nabla\\phi)\\cdot\\mathbf{A}] = (\\text{V/m})(\\text{Wb/m}) = \\text{V}\\cdot\\text{T}$ で完全一致！ちなみに $\\nabla\\cdot(\\mathbf{E}\\times\\mathbf{H})$ を同様に展開するとポインティングの定理の恒等式が得られます。"
+    },
+    {
+      "id": "em-vi-01-q8",
+      "stepLabel": "Step 8 / 14：恒等式④ $\\nabla \\times (\\nabla \\times \\mathbf{A})$ の左辺 $x$ 成分展開",
+      "question": "最も試験で問われる恒等式④ $\\nabla \\times (\\nabla \\times \\mathbf{A}) = \\nabla(\\nabla \\cdot \\mathbf{A}) - \\nabla^2 \\mathbf{A}$ を証明しよう。まず $\\mathbf{C} = \\nabla \\times \\mathbf{A}$ とおいて左辺の $x$ 成分 $[\\nabla \\times (\\nabla \\times \\mathbf{A})]_x = \\frac{\\partial C_z}{\\partial y} - \\frac{\\partial C_y}{\\partial z}$ を $A_x, A_y, A_z$ で展開すると？",
+      "choices": [
+        "$\\frac{\\partial}{\\partial y}\\left(\\frac{\\partial A_y}{\\partial x} - \\frac{\\partial A_x}{\\partial y}\\right) - \\frac{\\partial}{\\partial z}\\left(\\frac{\\partial A_x}{\\partial z} - \\frac{\\partial A_z}{\\partial x}\\right) = \\frac{\\partial^2 A_y}{\\partial y\\partial x} + \\frac{\\partial^2 A_z}{\\partial z\\partial x} - \\frac{\\partial^2 A_x}{\\partial y^2} - \\frac{\\partial^2 A_x}{\\partial z^2}$",
+        "$\\frac{\\partial}{\\partial y}\\left(\\frac{\\partial A_y}{\\partial x} - \\frac{\\partial A_x}{\\partial y}\\right) - \\frac{\\partial}{\\partial z}\\left(\\frac{\\partial A_x}{\\partial z} - \\frac{\\partial A_z}{\\partial x}\\right) = \\frac{\\partial^2 A_y}{\\partial y\\partial x} - \\frac{\\partial^2 A_z}{\\partial z\\partial x} - \\frac{\\partial^2 A_x}{\\partial y^2} + \\frac{\\partial^2 A_x}{\\partial z^2}$",
+        "$\\frac{\\partial^2 A_x}{\\partial x^2} + \\frac{\\partial^2 A_x}{\\partial y^2} + \\frac{\\partial^2 A_x}{\\partial z^2}$",
+        "$\\frac{\\partial^2 A_y}{\\partial x^2} + \\frac{\\partial^2 A_z}{\\partial x^2} - \\frac{\\partial^2 A_x}{\\partial y\\partial z}$"
+      ],
+      "answer": 0,
+      "noteLine": "恒等式④左辺：$[\\nabla\\times(\\nabla\\times\\mathbf{A})]_x = \\frac{\\partial^2 A_y}{\\partial y\\partial x} + \\frac{\\partial^2 A_z}{\\partial z\\partial x} - \\frac{\\partial^2 A_x}{\\partial y^2} - \\frac{\\partial^2 A_x}{\\partial z^2}$",
+      "explanation": "【途中式】$C_z = \\frac{\\partial A_y}{\\partial x} - \\frac{\\partial A_x}{\\partial y}$、$C_y = \\frac{\\partial A_x}{\\partial z} - \\frac{\\partial A_z}{\\partial x}$ より、$\\frac{\\partial C_z}{\\partial y} - \\frac{\\partial C_y}{\\partial z} = \\left(\\frac{\\partial^2 A_y}{\\partial y\\partial x} - \\frac{\\partial^2 A_x}{\\partial y^2}\\right) - \\left(\\frac{\\partial^2 A_x}{\\partial z^2} - \\frac{\\partial^2 A_z}{\\partial z\\partial x}\\right)$。負号の分配で $-(-\\partial_z\\partial_x A_z) = +\\partial_z\\partial_x A_z$ になるのがポイントです！ここで $\\frac{\\partial^2 A_x}{\\partial x^2}$ が両グループに1つずつ不足していることに気づきます。"
+    },
+    {
+      "id": "em-vi-01-q9",
+      "stepLabel": "Step 9 / 14：恒等式④ $\\pm\\frac{\\partial^2 A_x}{\\partial x^2}$ を補う変形",
+      "question": "Step 8 の式に $\\frac{\\partial^2 A_x}{\\partial x^2} - \\frac{\\partial^2 A_x}{\\partial x^2} = 0$ を補い、さらに偏微分の順序交換 $\\frac{\\partial^2 A_y}{\\partial y\\partial x} = \\frac{\\partial^2 A_y}{\\partial x\\partial y},\\; \\frac{\\partial^2 A_z}{\\partial z\\partial x} = \\frac{\\partial^2 A_z}{\\partial x\\partial z}$ を適用して整理すると？",
+      "choices": [
+        "$\\frac{\\partial}{\\partial x}\\left(\\frac{\\partial A_x}{\\partial x} + \\frac{\\partial A_y}{\\partial y} + \\frac{\\partial A_z}{\\partial z}\\right) - \\left(\\frac{\\partial^2}{\\partial x^2} + \\frac{\\partial^2}{\\partial y^2} + \\frac{\\partial^2}{\\partial z^2}\\right)A_x = [\\nabla(\\nabla \\cdot \\mathbf{A})]_x - \\nabla^2 A_x$",
+        "$\\frac{\\partial}{\\partial x}\\left(\\frac{\\partial A_x}{\\partial x} + \\frac{\\partial A_y}{\\partial y} + \\frac{\\partial A_z}{\\partial z}\\right) + \\left(\\frac{\\partial^2}{\\partial x^2} + \\frac{\\partial^2}{\\partial y^2} + \\frac{\\partial^2}{\\partial z^2}\\right)A_x = [\\nabla(\\nabla \\cdot \\mathbf{A})]_x + \\nabla^2 A_x$",
+        "$\\left(\\frac{\\partial^2}{\\partial x^2} + \\frac{\\partial^2}{\\partial y^2} + \\frac{\\partial^2}{\\partial z^2}\\right)A_x - \\frac{\\partial}{\\partial x}(\\nabla \\cdot \\mathbf{A}) = \\nabla^2 A_x - [\\nabla(\\nabla \\cdot \\mathbf{A})]_x$",
+        "$\\frac{\\partial}{\\partial x}(\\nabla \\cdot \\mathbf{A}) - \\left(\\frac{\\partial^2 A_x}{\\partial y^2} + \\frac{\\partial^2 A_x}{\\partial z^2}\\right)$（$\\frac{\\partial^2 A_x}{\\partial x^2}$ は含まれない）"
+      ],
+      "answer": 0,
+      "noteLine": "$\\pm\\frac{\\partial^2 A_x}{\\partial x^2}$ を補う $\\Rightarrow [\\nabla\\times(\\nabla\\times\\mathbf{A})]_x = [\\nabla(\\nabla\\cdot\\mathbf{A})]_x - \\nabla^2 A_x$",
+      "explanation": "【途中式】$(\\partial_x^2 A_x + \\partial_x\\partial_y A_y + \\partial_x\\partial_z A_z) - (\\partial_x^2 A_x + \\partial_y^2 A_x + \\partial_z^2 A_x)$ と2組に分けると、前半が $\\partial_x(\\nabla\\cdot\\mathbf{A}) = [\\nabla(\\nabla\\cdot\\mathbf{A})]_x$、後半が $-\\nabla^2 A_x$ に見事に一致します！【暗記のコツ】右辺は $\\nabla(\\nabla\\cdot\\mathbf{A}) - \\nabla^2\\mathbf{A}$（$\\nabla^2\\mathbf{A}$ にマイナスが付く！）——波動方程式導出で符号が合うことから覚えておくと絶対忘れません。"
+    },
+    {
+      "id": "em-vi-01-q10",
+      "stepLabel": "Step 10 / 14：恒等式④の証明完了と座標系に関する重大な注意点",
+      "question": "巡回対称性により $y, z$ 成分でも同じ式が成り立つため $\\nabla \\times (\\nabla \\times \\mathbf{A}) = \\nabla(\\nabla \\cdot \\mathbf{A}) - \\nabla^2 \\mathbf{A}$ が証明された。ここでベクトルラプラシアン $\\nabla^2 \\mathbf{A}$ の取り扱いに関する正しい記述はどれ？",
+      "choices": [
+        "直交座標 $(x, y, z)$ では基底ベクトル $(\\mathbf{e}_x, \\mathbf{e}_y, \\mathbf{e}_z)$ が空間的に一定なので $\\nabla^2\\mathbf{A} = (\\nabla^2 A_x,\\; \\nabla^2 A_y,\\; \\nabla^2 A_z)$ が成り立つが、円筒・球座標では基底が位置に依存するため各成分のスカラーラプラシアンとは一致せず、一般には $\\nabla^2\\mathbf{A} \\equiv \\nabla(\\nabla\\cdot\\mathbf{A}) - \\nabla\\times(\\nabla\\times\\mathbf{A})$ を定義とする",
+        "直交座標・円筒座標・球座標のどの座標系でも、常に $\\nabla^2\\mathbf{A} = (\\nabla^2 A_1,\\; \\nabla^2 A_2,\\; \\nabla^2 A_3)$ と成分ごとのスカラーラプラシアンで計算できる",
+        "直交座標であっても $\\nabla^2\\mathbf{A} \\neq (\\nabla^2 A_x, \\nabla^2 A_y, \\nabla^2 A_z)$ であり、成分ごとに計算してはならない",
+        "恒等式④は $\\nabla\\cdot\\mathbf{A}=0$ の場合に限って成り立つ式であり、$\\nabla\\cdot\\mathbf{A}\\neq 0$ では破綻する"
+      ],
+      "answer": 0,
+      "noteLine": "$\\therefore\\ \\nabla\\times(\\nabla\\times\\mathbf{A}) = \\nabla(\\nabla\\cdot\\mathbf{A}) - \\nabla^2\\mathbf{A}$ （直交座標では $\\nabla^2\\mathbf{A}=(\\nabla^2 A_x,\\nabla^2 A_y,\\nabla^2 A_z)$）",
+      "explanation": "【重要注意】極座標・円筒座標・球座標では単位ベクトル $\\mathbf{e}_r, \\mathbf{e}_\\theta, \\mathbf{e}_\\phi$ 自体が角度で微分されるため、安易に $(\\nabla^2 A_r, \\nabla^2 A_\\theta, \\nabla^2 A_\\phi)$ と書くと誤答になります（例：球座標の動径成分には $-\\frac{2A_r}{r^2}$ などの余分な項が現れます）。一般曲線座標では必ず $\\nabla(\\nabla\\cdot\\mathbf{A}) - \\nabla\\times(\\nabla\\times\\mathbf{A})$ から計算しましょう！"
+    },
+    {
+      "id": "em-vi-01-q11",
+      "stepLabel": "Step 11 / 14：具体場での検証① $\\nabla\\phi,\\; \\nabla\\cdot\\mathbf{A},\\; \\nabla\\times\\mathbf{A}$ の計算",
+      "question": "ここからは具体場 $\\phi(x, y, z) = kxz$ [V]（$[k]=\\text{V/m}^2$）と $\\mathbf{A}(x, y, z) = c(xy,\\; y^2,\\; xy)$ [Wb/m]（$[c]=\\text{Wb/m}^3$）で4つの恒等式を検証しよう。まず $\\nabla\\phi$ [V/m]、$\\nabla\\cdot\\mathbf{A}$ [T]、$\\nabla\\times\\mathbf{A}$ [T] の正しい組はどれ？",
+      "choices": [
+        "$\\nabla\\phi = k(z,\\; 0,\\; x)$、$\\nabla\\cdot\\mathbf{A} = 3cy$、$\\nabla\\times\\mathbf{A} = c(x,\\; -y,\\; -x)$",
+        "$\\nabla\\phi = k(z,\\; 0,\\; x)$、$\\nabla\\cdot\\mathbf{A} = 3cy$、$\\nabla\\times\\mathbf{A} = c(-x,\\; y,\\; x)$",
+        "$\\nabla\\phi = k(x,\\; 0,\\; z)$、$\\nabla\\cdot\\mathbf{A} = 2cy$、$\\nabla\\times\\mathbf{A} = c(x,\\; y,\\; -x)$",
+        "$\\nabla\\phi = k(z,\\; 1,\\; x)$、$\\nabla\\cdot\\mathbf{A} = c(y + 2y + x)$、$\\nabla\\times\\mathbf{A} = c(0,\\; -y,\\; -x)$"
+      ],
+      "answer": 0,
+      "noteLine": "具体場：$\\nabla\\phi = k(z,0,x),\\quad \\nabla\\cdot\\mathbf{A} = 3cy,\\quad \\nabla\\times\\mathbf{A} = c(x,-y,-x)$",
+      "explanation": "【途中式】$\\nabla\\phi = k(\\partial_x(xz),\\; \\partial_y(xz),\\; \\partial_z(xz)) = k(z, 0, x) \\implies \\nabla\\times(\\nabla\\phi) = k(0,\\; 1-1,\\; 0)=\\mathbf{0}$（恒等式①OK）。$\\nabla\\cdot\\mathbf{A} = c(\\partial_x(xy)+\\partial_y(y^2)+\\partial_z(xy)) = c(y+2y+0)=3cy$。$\\nabla\\times\\mathbf{A} = c(x-0,\\; 0-y,\\; 0-x) = c(x, -y, -x) \\implies \\nabla\\cdot(\\nabla\\times\\mathbf{A}) = c(1-1+0)=0$（恒等式②OK）。"
+    },
+    {
+      "id": "em-vi-01-q12",
+      "stepLabel": "Step 12 / 14：具体場での検証② 恒等式③ $\\nabla\\cdot(\\phi\\mathbf{A})$ の両辺一致",
+      "question": "具体場 $\\phi = kxz$ と $\\mathbf{A} = c(xy,\\; y^2,\\; xy)$ について、恒等式③の左辺 $\\nabla\\cdot(\\phi\\mathbf{A})$ と右辺 $\\phi(\\nabla\\cdot\\mathbf{A}) + (\\nabla\\phi)\\cdot\\mathbf{A}$ を個別に計算すると、両辺が一致する式はどれ？",
+      "choices": [
+        "左辺 $= \\nabla\\cdot\\{kc(x^2 y z,\\; x y^2 z,\\; x^2 y z)\\} = kc(4xyz + x^2 y)$、右辺 $= (kxz)(3cy) + k(z,0,x)\\cdot c(xy,y^2,xy) = 3kc\\,xyz + kc(xyz + x^2 y) = kc(4xyz + x^2 y)$",
+        "左辺 $= kc(2xyz + x^2 y)$、右辺 $= kc(3xyz + x^2 y)$ となり右辺の方が大きい",
+        "左辺 $= kc(4xyz + 2x^2 y)$、右辺 $= 3kc\\,xyz + kc(xyz + 2x^2 y) = kc(4xyz + 2x^2 y)$",
+        "左辺 $= kc(4xyz + x^2 y)$、右辺 $= 3kc\\,xyz + kc(x y^2 + x^2 y)$"
+      ],
+      "answer": 0,
+      "noteLine": "検算③：$\\nabla\\cdot(\\phi\\mathbf{A}) = \\phi(\\nabla\\cdot\\mathbf{A}) + (\\nabla\\phi)\\cdot\\mathbf{A} = kc(4xyz + x^2 y)\\ [\\text{V}\\cdot\\text{T}]$",
+      "explanation": "【途中式】左辺：$\\phi\\mathbf{A} = kc(x^2 y z,\\; x y^2 z,\\; x^2 y z)$ より $\\partial_x(x^2yz) = 2xyz$、$\\partial_y(xy^2z) = 2xyz$、$\\partial_z(x^2yz) = x^2y$ の和で $kc(4xyz + x^2y)$。右辺：第1項 $(kxz)(3cy)=3kc\\,xyz$、第2項 $kz\\cdot cxy + 0 + kx\\cdot cxy = kc(xyz + x^2y)$。足すと $kc(4xyz + x^2y)$ でピタリと一致します！"
+    },
+    {
+      "id": "em-vi-01-q13",
+      "stepLabel": "Step 13 / 14：具体場での検証③ 恒等式④ $\\nabla\\times(\\nabla\\times\\mathbf{A})$ の両辺一致",
+      "question": "具体場 $\\mathbf{A} = c(xy,\\; y^2,\\; xy)$ について、恒等式④の左辺 $\\nabla\\times(\\nabla\\times\\mathbf{A})$（Step 11 の $\\nabla\\times\\mathbf{A}=c(x,-y,-x)$ をさらに回転）と右辺 $\\nabla(\\nabla\\cdot\\mathbf{A}) - \\nabla^2\\mathbf{A}$ をそれぞれ計算すると？",
+      "choices": [
+        "左辺 $= \\nabla\\times c(x,\\; -y,\\; -x) = c(0,\\; 1,\\; 0)$、右辺 $= \\nabla(3cy) - c(0,\\; 2,\\; 0) = c(0,\\; 3,\\; 0) - c(0,\\; 2,\\; 0) = c(0,\\; 1,\\; 0)$ で一致",
+        "左辺 $= c(0,\\; -1,\\; 0)$、右辺 $= c(0,\\; 3,\\; 0) - c(0,\\; 2,\\; 0) = c(0,\\; 1,\\; 0)$",
+        "左辺 $= c(0,\\; 1,\\; 0)$、右辺 $= c(0,\\; 3,\\; 0) - c(0,\\; 0,\\; 0) = c(0,\\; 3,\\; 0)$",
+        "左辺 $= c(1,\\; 1,\\; 0)$、右辺 $= c(0,\\; 3,\\; 0) - c(-1,\\; 2,\\; 0) = c(1,\\; 1,\\; 0)$"
+      ],
+      "answer": 0,
+      "noteLine": "検算④：$\\nabla\\times(\\nabla\\times\\mathbf{A}) = c(0,3,0) - c(0,2,0) = c(0,\\; 1,\\; 0)\\ [\\text{T/m}]$",
+      "explanation": "【途中式】左辺：$\\mathbf{B}=c(x,-y,-x)$ より $(\\nabla\\times\\mathbf{B})_x = \\partial_y(-cx)-\\partial_z(-cy)=0$、$(\\nabla\\times\\mathbf{B})_y = \\partial_z(cx)-\\partial_x(-cx)=0-(-c)=+c$、$(\\nabla\\times\\mathbf{B})_z = \\partial_x(-cy)-\\partial_y(cx)=0$ で $c(0,1,0)$。右辺：$\\nabla(\\nabla\\cdot\\mathbf{A}) = \\nabla(3cy) = c(0,3,0)$、$\\nabla^2\\mathbf{A} = c(\\nabla^2(xy),\\; \\nabla^2(y^2),\\; \\nabla^2(xy)) = c(0,2,0)$ より差は $c(0,1,0)$。完全一致です！"
+    },
+    {
+      "id": "em-vi-01-q14",
+      "stepLabel": "Step 14 / 14：単位・次元・極限条件とクーロンゲージ応用（ゴール！）",
+      "question": "本問の全導出に対する単位・次元・極限条件の検算と、静磁界 $\\nabla \\times \\mathbf{B} = \\mu_0 \\mathbf{J}$ への応用として正しい記述はどれ？",
+      "choices": [
+        "$[\\nabla\\times(\\nabla\\phi)]=\\text{V/m}^2$、$[\\nabla\\cdot(\\nabla\\times\\mathbf{A})]=\\text{T/m}$、$[\\nabla\\cdot(\\phi\\mathbf{A})]=\\text{V}\\cdot\\text{T}$、$[\\nabla\\times(\\nabla\\times\\mathbf{A})]=[\\nabla(\\nabla\\cdot\\mathbf{A})]=[\\nabla^2\\mathbf{A}]=\\text{T/m}$ で次元が一致し、$k, c \\to 0$ や一様場極限ですべて $0$ になる。また $\\mathbf{B}=\\nabla\\times\\mathbf{A}$ にクーロンゲージ $\\nabla\\cdot\\mathbf{A}=0$ を課すと恒等式④よりベクトルポアソン方程式 $\\nabla^2\\mathbf{A} = -\\mu_0\\mathbf{J}$ が直ちに導かれる",
+        "$[\\nabla\\times(\\nabla\\times\\mathbf{A})]=\\text{T}$ だが $[\\nabla^2\\mathbf{A}]=\\text{T/m}^2$ であり、クーロンゲージ $\\nabla\\cdot\\mathbf{A}=0$ のもとでは $\\nabla^2\\mathbf{A} = +\\mu_0\\mathbf{J}$ が導かれる",
+        "一様場極限（$\\phi=\\text{const.},\\; \\mathbf{A}=\\text{const.}$）では $\\nabla\\cdot(\\phi\\mathbf{A})$ だけは非ゼロの定数値をとる",
+        "具体場 $\\mathbf{A}=c(xy,y^2,xy)$ の結果 $c(0,1,0)$ は原点 $(0,0,0)$ でのみ $0$ になる"
+      ],
+      "answer": 0,
+      "noteLine": "検算OK：全式次元一致・一様極限$\\to 0$、$\\nabla\\cdot\\mathbf{A}=0 \\Rightarrow \\nabla^2\\mathbf{A} = -\\mu_0\\mathbf{J}$",
+      "explanation": "【検算完了】演算子 $\\nabla$ は次元 $\\text{m}^{-1}$、$\\text{Wb/m}^2=\\text{T}$ より恒等式①〜④の両辺次元が厳密に一致します（具体場でも $[kc\\,xyz] = (\\text{V/m}^2)(\\text{Wb/m}^3)\\text{m}^3 = \\text{V}\\cdot\\text{T}$、$[c] = \\text{Wb/m}^3 = \\text{T/m}$）。また $k,c\\to 0$ や一様場極限では全微分項が消えて $0$ に帰着します（一方 $c(0,1,0)$ は空間一様な定数ベクトルで、$c\\to 0$ のとき $0$）。さらに $\\nabla\\times(\\nabla\\times\\mathbf{A}) = \\nabla(\\nabla\\cdot\\mathbf{A}) - \\nabla^2\\mathbf{A} = \\mu_0\\mathbf{J}$ に $\\nabla\\cdot\\mathbf{A}=0$ を代入すれば $\\nabla^2\\mathbf{A} = -\\mu_0\\mathbf{J}$ を得ます！EM-1-2 完全攻略です！"
+    }
+  ]
+}
