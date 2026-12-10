@@ -1,0 +1,207 @@
+{
+  "id": "basic-em-vector-directional-01",
+  "mode": "basic",
+  "category": "electromagnetism",
+  "title": "EM-1-1：ベクトル解析（基本演算・等位面法線ベクトル・方向微分）",
+  "createdAt": "2026-12-10",
+  "diagram": "./assets/diagrams/basic-em-vector-directional.svg",
+  "examPrompt": "3次元直交座標系 $(x, y, z)$ [m]（右手系）において、静電ポテンシャル（スカラー場）が $\\phi(x, y, z) = k(x^2 y + y z^2)$ [V]（$k = 3\\ \\text{V/m}^3$）、およびベクトル場が $\\mathbf{A}(x, y, z) = c(yz,\\; zx,\\; xy)$ [Wb/m]（$c > 0$ は定数、単位 $[\\text{Wb/m}^3]$）で与えられている。点 $P(1, 1, 1)$ [m]（$x=1\\ \\text{m},\\; y=1\\ \\text{m},\\; z=1\\ \\text{m}$）および方向ベクトル $\\mathbf{v} = (1, 2, -2)$（無次元）について、以下を求めよ。(1) 勾配 $\\nabla \\phi$ [V/m]、点 $P$ における値 $\\nabla\\phi(P)$ とその大きさ $|\\nabla\\phi(P)|$、および点 $P$ を通る等位面 $\\phi = \\phi(P)$ に垂直で $\\phi$ が増加する向きの単位法線ベクトル $\\mathbf{n}$。(2) 点 $P$ における単位方向ベクトル $\\mathbf{u} = \\mathbf{v}/|\\mathbf{v}|$ に沿う方向微分係数 $D_{\\mathbf{u}}\\phi(P)$ [V/m] と、方向微分係数の最大値およびその向き。(3) ベクトル場 $\\mathbf{A}$ の発散 $\\nabla \\cdot \\mathbf{A}$ [T] と回転 $\\nabla \\times \\mathbf{A}$ [T]、およびスカラーポテンシャル $\\psi$・単位・極限・対称性の検算。",
+  "audioTip": "3Dオーディオや音響空間設計では、音圧分布 $p(x,y,z)$ の勾配 $\\nabla p$ が粒子速度（音の伝わる向き）を、等音圧面の法線 $\\mathbf{n}$ が波面の進行方向を決め、聴取位置を動かす際の音圧変化率は方向微分係数 $D_{\\mathbf{u}}p$ で解析されます。また $\\nabla\\cdot\\mathbf{A}=0,\\ \\nabla\\times\\mathbf{A}=\\mathbf{0}$ を満たす調和ポテンシャル場（$\\nabla^2\\psi=0$）は、静電型スピーカーやコンデンサマイク内部の電界解析の基盤です！",
+  "lesson": {
+    "headline": "等位面の法線ベクトル・方向微分係数・ベクトル場 $\\mathbf{A}$ の演算を1ステップずつ完全攻略",
+    "summary": "勾配 $\\nabla \\phi$ は単なる偏微分の組ではなく、『等位面 $\\phi = \\text{const.}$ に垂直で、$\\phi$ が最も急に増える向き』を指す幾何学的なベクトルです。そこから等位面の単位法線ベクトル $\\mathbf{n}$ や任意方向への傾きである方向微分係数 $D_{\\mathbf{u}}\\phi$ が一発で導けます。さらにベクトル場 $\\mathbf{A}=(yz,zx,xy)$ の発散と回転を計算し、無発散かつ無渦となる保存場の仕組みまで単位と検算ルール込みで押さえましょう。",
+    "keyPoints": [
+      {
+        "title": "勾配 $\\nabla\\phi$ と等位面の単位法線ベクトル $\\mathbf{n}$",
+        "formula": "$\\mathbf{n} = \\frac{\\nabla\\phi}{|\\nabla\\phi|}\\quad (|\\mathbf{n}| = 1,\\ \\text{無次元})$",
+        "body": "等位面 $\\phi(x,y,z)=\\text{const.}$ 上の微小変位 $d\\mathbf{r}$ に沿っては $d\\phi = \\nabla\\phi \\cdot d\\mathbf{r} = 0$ となるため、$\\nabla\\phi$ は必ず等位面に直交し、かつ $\\phi$ が増加する向きを向きます。"
+      },
+      {
+        "title": "方向微分係数 $D_{\\mathbf{u}}\\phi$ と最大変化率",
+        "formula": "$D_{\\mathbf{u}}\\phi = \\nabla\\phi \\cdot \\mathbf{u} = |\\nabla\\phi|\\cos\\alpha,\\quad \\mathbf{u} = \\frac{\\mathbf{v}}{|\\mathbf{v}|}$",
+        "body": "必ず方向ベクトル $\\mathbf{v}$ を大きさ $1$ の単位ベクトル $\\mathbf{u}$ に正規化してから内積をとります。単位長さあたりの変化率なので単位は $\\nabla\\phi$ と同じ $[\\text{V/m}]$ になり、$\\mathbf{u}=\\mathbf{n}$（$\\alpha=0$）のとき最大値 $|\\nabla\\phi|$ をとります。"
+      },
+      {
+        "title": "ベクトル場 $\\mathbf{A}$ の発散・回転と調和ポテンシャル",
+        "formula": "$\\nabla\\cdot\\mathbf{A} = \\sum_{i} \\frac{\\partial A_i}{\\partial x_i},\\quad (\\nabla\\times\\mathbf{A})_x = \\frac{\\partial A_z}{\\partial y} - \\frac{\\partial A_y}{\\partial z}$",
+        "body": "発散が $0$ なら湧き出し・吸込みのない『無発散場（ソレノイダル場）』、回転が $\\mathbf{0}$ なら渦のない『無渦場（保存場）』です。$\\mathbf{A}=\\nabla\\psi$ かつラプラス方程式 $\\nabla^2\\psi=0$ なら両方が同時に成り立ちます。"
+      }
+    ],
+    "roadmap": [
+      "Step 1〜4：$\\phi$ の勾配 $\\nabla\\phi$ を求め、点 $P(1,1,1)$ での値・大きさ $|\\nabla\\phi(P)|$・等位面単位法線ベクトル $\\mathbf{n}$ を導く",
+      "Step 5〜7：方向ベクトル $\\mathbf{v}$ を正規化して $\\mathbf{u}$ を作り、方向微分係数 $D_{\\mathbf{u}}\\phi(P)$ と最大値・向きを求める",
+      "Step 8〜10：ベクトル場 $\\mathbf{A}=c(yz,zx,xy)$ の発散 $\\nabla\\cdot\\mathbf{A}$ と回転 $\\nabla\\times\\mathbf{A}$ を成分・対称性から計算する",
+      "Step 11〜12：ポテンシャル $\\psi=c\\,xyz$ とラプラス方程式 $\\nabla^2\\psi=0$ を確認し、単位・対称性・極限の検算を完了する"
+    ]
+  },
+  "questions": [
+    {
+      "id": "em-vd-01-q1",
+      "stepLabel": "Step 1 / 12：スカラー場 $\\phi$ の勾配 $\\nabla\\phi$ の一般式",
+      "question": "静電ポテンシャル $\\phi(x, y, z) = k(x^2 y + y z^2)$ [V]（$k$ は定数、単位 $[\\text{V/m}^3]$）の各偏微分を計算して求まる勾配 $\\nabla \\phi = \\left(\\frac{\\partial\\phi}{\\partial x},\\; \\frac{\\partial\\phi}{\\partial y},\\; \\frac{\\partial\\phi}{\\partial z}\\right)$ [V/m] はどれ？",
+      "choices": [
+        "$\\nabla \\phi = k\\left(2xy,\\; x^2 + z^2,\\; 2yz\\right)$",
+        "$\\nabla \\phi = k\\left(2xy + z^2,\\; x^2 + z^2,\\; 2yz + x^2\\right)$",
+        "$\\nabla \\phi = k\\left(x^2 + z^2,\\; 2xy,\\; 2yz\\right)$",
+        "$\\nabla \\phi = k(2xy + x^2 + z^2 + 2yz)$"
+      ],
+      "answer": 0,
+      "noteLine": "$\\nabla \\phi(x,y,z) = k\\left(2xy,\\; x^2 + z^2,\\; 2yz\\right)\\ \\text{[V/m]}$",
+      "explanation": "$x$ で偏微分するとき $y,z$ は定数扱いなので $\\frac{\\partial\\phi}{\\partial x} = 2kxy$、同様に $\\frac{\\partial\\phi}{\\partial y} = k(x^2+z^2)$、$\\frac{\\partial\\phi}{\\partial z} = 2kyz$ となります。$\\phi$ は $x \\leftrightarrow z$ 対称なので $x$ 成分と $z$ 成分も $x \\leftrightarrow z$ 対称になり、単位も $[k][\\text{m}^2] = \\text{V/m}$ で一致します。"
+    },
+    {
+      "id": "em-vd-01-q2",
+      "stepLabel": "Step 2 / 12：点 $P(1, 1, 1)$ [m] における $\\phi(P)$ と $\\nabla\\phi(P)$",
+      "question": "Step 1 の式に $k = 3\\ \\text{V/m}^3$ と点 $P(1, 1, 1)$ [m]（$x=1\\ \\text{m},\\; y=1\\ \\text{m},\\; z=1\\ \\text{m}$）を代入して得られる電位 $\\phi(P)$ [V] と勾配ベクトル $\\nabla\\phi(P)$ [V/m] の組はどれ？",
+      "choices": [
+        "$\\phi(P) = 6\\ \\text{V},\\quad \\nabla\\phi(P) = (6,\\; 6,\\; 6)\\ \\text{V/m}$",
+        "$\\phi(P) = 6\\ \\text{V},\\quad \\nabla\\phi(P) = (2,\\; 2,\\; 2)\\ \\text{V/m}$",
+        "$\\phi(P) = 3\\ \\text{V},\\quad \\nabla\\phi(P) = (3,\\; 6,\\; 3)\\ \\text{V/m}$",
+        "$\\phi(P) = 6\\ \\text{V},\\quad \\nabla\\phi(P) = (6,\\; 3,\\; 6)\\ \\text{V/m}$"
+      ],
+      "answer": 0,
+      "noteLine": "$P(1,1,1)\\text{[m]}:\\ \\phi(P)=6\\ \\text{V},\\quad \\nabla\\phi(P)=(6,\\; 6,\\; 6)\\ \\text{V/m}$",
+      "explanation": "$x=y=z=1\\ \\text{m}$ より $x^2 y + y z^2 = 1 + 1 = 2\\ \\text{m}^3$ なので $\\phi(P) = 3 \\times 2 = 6\\ \\text{V}$。また $(2xy,\\; x^2+z^2,\\; 2yz) = (2,\\; 2,\\; 2)\\ \\text{m}^2$ に $k=3\\ \\text{V/m}^3$ を掛けて $\\nabla\\phi(P) = (6, 6, 6)\\ \\text{V/m}$ です。係数 $k$ の掛け忘れに注意！"
+    },
+    {
+      "id": "em-vd-01-q3",
+      "stepLabel": "Step 3 / 12：点 $P$ における勾配の大きさ $|\\nabla\\phi(P)|$",
+      "question": "Step 2 で求めた勾配ベクトル $\\nabla\\phi(P) = (6, 6, 6)\\ \\text{V/m}$ の大きさ（ユークリッドノルム）$|\\nabla\\phi(P)|$ [V/m] はいくら？",
+      "choices": [
+        "$|\\nabla\\phi(P)| = 6\\sqrt{3}\\ \\text{V/m}$",
+        "$|\\nabla\\phi(P)| = 18\\ \\text{V/m}$",
+        "$|\\nabla\\phi(P)| = 6\\sqrt{2}\\ \\text{V/m}$",
+        "$|\\nabla\\phi(P)| = 108\\ \\text{V/m}$"
+      ],
+      "answer": 0,
+      "noteLine": "$|\\nabla\\phi(P)| = \\sqrt{6^2 + 6^2 + 6^2} = 6\\sqrt{3}\\ \\text{V/m}$",
+      "explanation": "ベクトルの大きさは各成分の2乗和の平方根です：$\\sqrt{6^2 + 6^2 + 6^2} = \\sqrt{3 \\times 36} = 6\\sqrt{3}\\ \\text{V/m}$（約 $10.4\\ \\text{V/m}$）。単なる足し算（$6+6+6=18$）やルート外し忘れ（$108$）に注意しましょう。"
+    },
+    {
+      "id": "em-vd-01-q4",
+      "stepLabel": "Step 4 / 12：等位面 $\\phi = 6\\ \\text{V}$ の単位法線ベクトル $\\mathbf{n}$",
+      "question": "点 $P(1,1,1)$ [m] を通る等位面 $\\phi(x, y, z) = 6\\ \\text{V}$ に垂直で、$\\phi$ が増加する向きの単位法線ベクトル $\\mathbf{n}$ はどれ？",
+      "choices": [
+        "$\\mathbf{n} = \\frac{\\nabla\\phi(P)}{|\\nabla\\phi(P)|} = \\frac{1}{\\sqrt{3}}(1,\\; 1,\\; 1)$",
+        "$\\mathbf{n} = -\\frac{1}{\\sqrt{3}}(1,\\; 1,\\; 1)$",
+        "$\\mathbf{n} = (1,\\; 1,\\; 1)$",
+        "$\\mathbf{n} = \\frac{1}{3}(1,\\; 1,\\; 1)$"
+      ],
+      "answer": 0,
+      "noteLine": "$\\mathbf{n} = \\frac{\\nabla\\phi(P)}{|\\nabla\\phi(P)|} = \\frac{1}{\\sqrt{3}}(1,\\; 1,\\; 1)\\quad (|\\mathbf{n}|=1,\\ \\text{無次元})$",
+      "explanation": "等位面上の任意の微小変位 $d\\mathbf{r}$ では $d\\phi = \\nabla\\phi \\cdot d\\mathbf{r} = 0$ となるため、$\\nabla\\phi$ は等位面に垂直かつ $\\phi$ が増える向きを指します。大きさ $|\\nabla\\phi(P)|=6\\sqrt{3}\\ \\text{V/m}$ で割ると $(6,6,6)/(6\\sqrt{3}) = \\frac{1}{\\sqrt{3}}(1,1,1)$ となり、単位の約分で無次元かつ定数 $k > 0$ に依存しない形になります。"
+    },
+    {
+      "id": "em-vd-01-q5",
+      "stepLabel": "Step 5 / 12：方向ベクトル $\\mathbf{v}$ の単位ベクトル化",
+      "question": "点 $P$ での方向微分係数 $D_{\\mathbf{u}}\\phi$ を求めるため、方向ベクトル $\\mathbf{v} = (1, 2, -2)$（無次元）を大きさ $1$ の単位方向ベクトル $\\mathbf{u} = \\mathbf{v}/|\\mathbf{v}|$ に正規化すると？",
+      "choices": [
+        "$\\mathbf{u} = \\frac{1}{3}(1,\\; 2,\\; -2)$",
+        "$\\mathbf{u} = (1,\\; 2,\\; -2)$",
+        "$\\mathbf{u} = \\frac{1}{\\sqrt{5}}(1,\\; 2,\\; -2)$",
+        "$\\mathbf{u} = \\frac{1}{9}(1,\\; 2,\\; -2)$"
+      ],
+      "answer": 0,
+      "noteLine": "$\\mathbf{u} = \\frac{\\mathbf{v}}{|\\mathbf{v}|} = \\frac{1}{3}(1,\\; 2,\\; -2)\\quad (|\\mathbf{v}| = 3)$",
+      "explanation": "方向微分は「単位長さあたりの変化率」なので、必ず $|\\mathbf{v}| = \\sqrt{1^2 + 2^2 + (-2)^2} = \\sqrt{1 + 4 + 4} = 3$ で割って単位ベクトル $\\mathbf{u}$ に直す必要があります。正規化せずに $\\nabla\\phi \\cdot \\mathbf{v}$ を計算してしまうのが試験で最も多いミスです！"
+    },
+    {
+      "id": "em-vd-01-q6",
+      "stepLabel": "Step 6 / 12：点 $P$ における方向微分係数 $D_{\\mathbf{u}}\\phi(P)$",
+      "question": "Step 2 の $\\nabla\\phi(P) = (6, 6, 6)\\ \\text{V/m}$ と Step 5 の $\\mathbf{u} = \\frac{1}{3}(1, 2, -2)$ から、$\\mathbf{v}$ 方向の方向微分係数 $D_{\\mathbf{u}}\\phi(P) = \\nabla\\phi(P) \\cdot \\mathbf{u}$ [V/m] を求めると？",
+      "choices": [
+        "$D_{\\mathbf{u}}\\phi(P) = 2\\ \\text{V/m}$",
+        "$D_{\\mathbf{u}}\\phi(P) = 6\\ \\text{V/m}$",
+        "$D_{\\mathbf{u}}\\phi(P) = 10\\ \\text{V/m}$",
+        "$D_{\\mathbf{u}}\\phi(P) = (2,\\; 4,\\; -4)\\ \\text{V/m}$"
+      ],
+      "answer": 0,
+      "noteLine": "$D_{\\mathbf{u}}\\phi(P) = \\nabla\\phi(P) \\cdot \\mathbf{u} = (6,6,6) \\cdot \\frac{1}{3}(1,2,-2) = 2\\ \\text{V/m}$",
+      "explanation": "内積計算：$(6\\cdot 1 + 6\\cdot 2 + 6\\cdot (-2))/3 = (6 + 12 - 12)/3 = 2\\ \\text{V/m}$。方向微分係数はスカラー量であり、単位は $\\nabla\\phi$ と同じ $[\\text{V/m}]$ になります。また $\\cos\\alpha = \\mathbf{n}\\cdot\\mathbf{u} = \\frac{1}{3\\sqrt{3}}$ より $|\\nabla\\phi(P)|\\cos\\alpha = 6\\sqrt{3}\\cdot\\frac{1}{3\\sqrt{3}} = 2\\ \\text{V/m}$ でも検算できます。"
+    },
+    {
+      "id": "em-vd-01-q7",
+      "stepLabel": "Step 7 / 12：方向微分係数の最大値とその向き",
+      "question": "点 $P(1, 1, 1)$ [m] において、あらゆる単位方向ベクトル $\\mathbf{u}'$ のうち方向微分係数 $D_{\\mathbf{u}'}\\phi(P)$ が最大になる向きと最大値の組はどれ？",
+      "choices": [
+        "向き $\\mathbf{u}' = \\mathbf{n} = \\frac{1}{\\sqrt{3}}(1,\\; 1,\\; 1)$、最大値 $6\\sqrt{3}\\ \\text{V/m}$",
+        "向き $\\mathbf{u}' = -\\mathbf{n} = -\\frac{1}{\\sqrt{3}}(1,\\; 1,\\; 1)$、最大値 $6\\sqrt{3}\\ \\text{V/m}$",
+        "向き $\\mathbf{u}' = \\frac{1}{\\sqrt{3}}(1,\\; 1,\\; 1)$、最大値 $18\\ \\text{V/m}$",
+        "等位面の接線方向で最大となり、最大値 $6\\sqrt{3}\\ \\text{V/m}$"
+      ],
+      "answer": 0,
+      "noteLine": "$\\max D_{\\mathbf{u}'}\\phi(P) = |\\nabla\\phi(P)| = 6\\sqrt{3}\\ \\text{V/m}\\quad (\\text{向き: } \\mathbf{u}'=\\mathbf{n})$",
+      "explanation": "$D_{\\mathbf{u}'}\\phi = \\nabla\\phi\\cdot\\mathbf{u}' = |\\nabla\\phi|\\cos\\alpha$（$\\alpha$ は $\\nabla\\phi$ と $\\mathbf{u}'$ のなす角）より、$\\cos\\alpha = +1$ すなわち $\\mathbf{u}' = \\mathbf{n}$ のとき最大値 $|\\nabla\\phi(P)| = 6\\sqrt{3}\\ \\text{V/m}$ をとります。Step 6 の $2\\ \\text{V/m}$ が $6\\sqrt{3} \\approx 10.4\\ \\text{V/m}$ より小さいこともシュワルツの不等式で妥当とわかります。"
+    },
+    {
+      "id": "em-vd-01-q8",
+      "stepLabel": "Step 8 / 12：ベクトル場 $\\mathbf{A}$ の発散 $\\nabla \\cdot \\mathbf{A}$ の計算",
+      "question": "次にベクトル場 $\\mathbf{A}(x, y, z) = c(yz,\\; zx,\\; xy)$ [Wb/m]（$c$ は定数、単位 $[\\text{Wb/m}^3]$）について、発散 $\\nabla \\cdot \\mathbf{A} = \\frac{\\partial A_x}{\\partial x} + \\frac{\\partial A_y}{\\partial y} + \\frac{\\partial A_z}{\\partial z}$ [T] を計算すると？",
+      "choices": [
+        "$\\nabla \\cdot \\mathbf{A} = 0 + 0 + 0 = 0\\ \\text{T}$（無発散場・ソレノイダル場）",
+        "$\\nabla \\cdot \\mathbf{A} = c(x + y + z)\\ \\text{T}$",
+        "$\\nabla \\cdot \\mathbf{A} = c(yz + zx + xy)\\ \\text{T}$",
+        "$\\nabla \\cdot \\mathbf{A} = 2c(x + y + z)\\ \\text{T}$"
+      ],
+      "answer": 0,
+      "noteLine": "$\\nabla \\cdot \\mathbf{A} = \\frac{\\partial(cyz)}{\\partial x} + \\frac{\\partial(czx)}{\\partial y} + \\frac{\\partial(cxy)}{\\partial z} = 0\\ \\text{T}$",
+      "explanation": "$A_x = cyz$ には $x$ が含まれず、$A_y = czx$ には $y$ が含まれず、$A_z = cxy$ には $z$ が含まれません！したがって3つの偏微分がすべて $0$ になり $\\nabla \\cdot \\mathbf{A} \\equiv 0\\ \\text{T}$ です。磁気ベクトルポテンシャルならクーロンゲージ条件 $\\nabla \\cdot \\mathbf{A} = 0$ を満たします。"
+    },
+    {
+      "id": "em-vd-01-q9",
+      "stepLabel": "Step 9 / 12：ベクトル場 $\\mathbf{A}$ の回転 $\\nabla \\times \\mathbf{A}$ の $x$ 成分",
+      "question": "右手系直交座標での回転 $\\nabla \\times \\mathbf{A}$ の $x$ 成分 $(\\nabla \\times \\mathbf{A})_x = \\frac{\\partial A_z}{\\partial y} - \\frac{\\partial A_y}{\\partial z}$ [T] に $A_y = czx,\\; A_z = cxy$ を代入すると？",
+      "choices": [
+        "$(\\nabla \\times \\mathbf{A})_x = cx - cx = 0\\ \\text{T}$",
+        "$(\\nabla \\times \\mathbf{A})_x = cx + cx = 2cx\\ \\text{T}$",
+        "$(\\nabla \\times \\mathbf{A})_x = cy - cz\\ \\text{T}$",
+        "$(\\nabla \\times \\mathbf{A})_x = cz - cy\\ \\text{T}$"
+      ],
+      "answer": 0,
+      "noteLine": "$(\\nabla \\times \\mathbf{A})_x = \\frac{\\partial(cxy)}{\\partial y} - \\frac{\\partial(czx)}{\\partial z} = cx - cx = 0\\ \\text{T}$",
+      "explanation": "$x \\to y \\to z$ の巡回順より $(\\nabla\\times\\mathbf{A})_x = \\partial_y A_z - \\partial_z A_y$ です。$\\frac{\\partial(cxy)}{\\partial y} = cx$、$\\frac{\\partial(czx)}{\\partial z} = cx$ なので引き算でちょうど相殺され $0$ になります。次元も $[c][x] = (\\text{Wb/m}^3)\\cdot\\text{m} = \\text{Wb/m}^2 = \\text{T}$ です。"
+    },
+    {
+      "id": "em-vd-01-q10",
+      "stepLabel": "Step 10 / 12：回転 $\\nabla \\times \\mathbf{A}$ の全成分と巡回対称性",
+      "question": "座標の巡回対称性（$x \\to y \\to z \\to x$）を用いて $y, z$ 成分も同様に計算した $\\nabla \\times \\mathbf{A}$ [T] はどれ？",
+      "choices": [
+        "$\\nabla \\times \\mathbf{A} = (0,\\; 0,\\; 0) = \\mathbf{0}\\ \\text{T}$（無渦場・保存場）",
+        "$\\nabla \\times \\mathbf{A} = 2c(x,\\; y,\\; z)\\ \\text{T}$",
+        "$\\nabla \\times \\mathbf{A} = c(x - y,\\; y - z,\\; z - x)\\ \\text{T}$",
+        "$\\nabla \\times \\mathbf{A} = c(y + z,\\; z + x,\\; x + y)\\ \\text{T}$"
+      ],
+      "answer": 0,
+      "noteLine": "$\\nabla \\times \\mathbf{A} = (cx-cx,\\; cy-cy,\\; cz-cz) = \\mathbf{0}\\ \\text{T}$",
+      "explanation": "$\\mathbf{A} = c(yz, zx, xy)$ は $x \\to y \\to z \\to x$ の巡回置換に対して対称なため、$y$ 成分は $cy - cy = 0$、$z$ 成分は $cz - cz = 0$ となり全成分が $0$ です。よって $\\mathbf{A}$ は渦のない保存場でもあります。"
+    },
+    {
+      "id": "em-vd-01-q11",
+      "stepLabel": "Step 11 / 12：発散・回転ともにゼロとなる理由（スカラーポテンシャル $\\psi$）",
+      "question": "$\\mathbf{A} = c(yz, zx, xy) \\neq \\mathbf{0}$ なのに $\\nabla \\cdot \\mathbf{A} = 0$ かつ $\\nabla \\times \\mathbf{A} = \\mathbf{0}$ となる理由として、$\\mathbf{A} = \\nabla \\psi$ を満たすスカラーポテンシャル $\\psi(x, y, z)$ [Wb] とラプラス方程式の関係はどれ？",
+      "choices": [
+        "$\\psi(x, y, z) = c\\,xyz\\ [\\text{Wb}]$（定数差を除く）であり、$\\nabla \\times (\\nabla \\psi) \\equiv \\mathbf{0}$ かつ $\\nabla^2 \\psi = \\nabla \\cdot \\mathbf{A} = 0$（調和関数）だから",
+        "$\\psi(x, y, z) = c(xy + yz + zx)\\ [\\text{Wb}]$ であり、$\\nabla^2 \\psi = 0$ だから",
+        "$\\psi(x, y, z) = \\frac{c}{2}(x^2 + y^2 + z^2)\\ [\\text{Wb}]$ であり、$\\nabla^2 \\psi = 3c$ だから",
+        "$\\nabla \\cdot \\mathbf{A} = 0$ と $\\nabla \\times \\mathbf{A} = \\mathbf{0}$ を同時に満たす非零のベクトル場は存在しないため計算の誤りである"
+      ],
+      "answer": 0,
+      "noteLine": "$\\mathbf{A} = \\nabla\\psi,\\ \\psi = c\\,xyz\\ \\text{[Wb]} \\implies \\nabla\\times\\mathbf{A}=\\mathbf{0},\\ \\nabla^2\\psi=0$",
+      "explanation": "$\\psi = c\\,xyz$ の勾配をとると $\\nabla(c\\,xyz) = c(yz, zx, xy) = \\mathbf{A}$ となり、恒等式 $\\nabla\\times(\\nabla\\psi)\\equiv\\mathbf{0}$ から即座に無渦性が保証されます。さらに $\\psi$ は各変数の1次式（調和関数 $\\nabla^2\\psi = 0$）なので発散も $0$ になります！"
+    },
+    {
+      "id": "em-vd-01-q12",
+      "stepLabel": "Step 12 / 12：単位・次元・対称性・極限条件の検算（ゴール！）",
+      "question": "本問の全解答に対する単位・次元・対称性・極限条件の検算として正しい記述はどれ？",
+      "choices": [
+        "$[\\nabla\\phi] = [D_{\\mathbf{u}}\\phi] = \\text{V/m}$、$[\\mathbf{n}] = 1$（無次元）、$[\\nabla\\cdot\\mathbf{A}] = [\\nabla\\times\\mathbf{A}] = \\text{T}$ で一致し、原点 $(x,y,z) \\to (0,0,0)$ で $\\nabla\\phi \\to \\mathbf{0}$・$\\mathbf{A} \\to \\mathbf{0}$、$\\phi$ の $x \\leftrightarrow z$ 対称性から点 $P$ で $\\partial_x\\phi = \\partial_z\\phi$ が成立する",
+        "$[\\nabla\\phi] = \\text{V/m}$ だが方向微分 $D_{\\mathbf{u}}\\phi$ の単位は $\\text{V}$ であり、原点 $(0,0,0)$ で $\\nabla\\phi$ は $0$ にならない",
+        "等位面単位法線ベクトル $\\mathbf{n}$ の単位は $\\text{V/m}$ であり、定数 $k$ を $2$ 倍にすると $\\mathbf{n}$ の大きさも $2$ 倍になる",
+        "$[\\nabla\\cdot\\mathbf{A}] = \\text{Wb/m}^3$ であり、$c \\to 0$ の極限でも $\\nabla\\times\\mathbf{A}$ だけは非零のまま残る"
+      ],
+      "answer": 0,
+      "noteLine": "検算OK：$[D_{\\mathbf{u}}\\phi]=\\text{V/m},\\ [\\mathbf{n}]=1,\\ [\\nabla\\cdot\\mathbf{A}]=[\\nabla\\times\\mathbf{A}]=\\text{T},\\ 原点\\to\\mathbf{0}$",
+      "explanation": "単位は勾配・方向微分が $\\text{V/m}$、単位法線 $\\mathbf{n}$ と単位方向 $\\mathbf{u}$ が無次元（$k$ 倍しても不変）、$\\mathbf{A}$ の発散・回転が $\\text{Wb/m}^2 = \\text{T}$ で厳密に一致します。原点 $(x,y,z)\\to\\mathbf{0}$ や $k,c\\to 0$ の極限で場が滑らかに $\\mathbf{0}$ に収束することも確認完了！EM-1-1 完全攻略です！"
+    }
+  ]
+}

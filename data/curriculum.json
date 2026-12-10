@@ -10,7 +10,9 @@
       "category": "electromagnetism",
       "topic": "ベクトル解析：スカラー場・ベクトル場の基本演算と方向微分",
       "detail": "スカラー場 φ(x,y,z)=x^2y+yz^2、ベクトル場 A=(yz,zx,xy) の ∇φ, ∇·A, ∇×A、点(1,1,1)での等位面単位法線ベクトルと方向微分係数",
-      "status": "pending"
+      "status": "done",
+      "setFile": "./data/sets/basic-em-vector-directional.json",
+      "completedAt": "2026-12-10"
     },
     {
       "id": "ec-1-1",

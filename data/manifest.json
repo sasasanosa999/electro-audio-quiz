@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-09T15:04:20.526Z",
-  "setCount": 12,
-  "totalQuestions": 96,
+  "generatedAt": "2026-12-10T03:04:09.269Z",
+  "setCount": 13,
+  "totalQuestions": 108,
   "files": [
     "./data/sets/advanced-amp-01.json",
     "./data/sets/advanced-dac-01.json",
@@ -14,6 +14,7 @@
     "./data/sets/basic-circuits-transmission-line.json",
     "./data/sets/basic-em-ampere-line.json",
     "./data/sets/basic-em-maxwell-wave.json",
-    "./data/sets/basic-em-vector-calculus.json"
+    "./data/sets/basic-em-vector-calculus.json",
+    "./data/sets/basic-em-vector-directional.json"
   ]
 }
