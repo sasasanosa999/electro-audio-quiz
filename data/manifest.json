@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-10T15:04:48.958Z",
-  "setCount": 16,
-  "totalQuestions": 150,
+  "generatedAt": "2026-12-10T18:05:59.745Z",
+  "setCount": 17,
+  "totalQuestions": 164,
   "files": [
     "./data/sets/advanced-amp-01.json",
     "./data/sets/advanced-dac-01.json",
@@ -16,6 +16,7 @@
     "./data/sets/basic-circuits-waveform-params.json",
     "./data/sets/basic-em-ampere-line.json",
     "./data/sets/basic-em-maxwell-wave.json",
+    "./data/sets/basic-em-position-delta.json",
     "./data/sets/basic-em-vector-calculus.json",
     "./data/sets/basic-em-vector-directional.json",
     "./data/sets/basic-em-vector-identities.json"

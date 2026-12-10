@@ -1,0 +1,240 @@
+{
+  "id": "basic-em-position-delta-01",
+  "mode": "basic",
+  "category": "electromagnetism",
+  "title": "EM-1-3：ベクトル解析（位置ベクトル r と距離 r の微分・デルタ関数）",
+  "createdAt": "2026-12-11",
+  "diagram": "./assets/diagrams/basic-em-position-delta.svg",
+  "examPrompt": "3次元右手系直交座標系 $(x, y, z)$ [m] において、原点 $O(0, 0, 0)$ からの位置ベクトルを $\\mathbf{r} = (x, y, z) = x\\mathbf{e}_x + y\\mathbf{e}_y + z\\mathbf{e}_z$ [m]、原点からの距離を $r = |\\mathbf{r}| = \\sqrt{x^2 + y^2 + z^2}$ [m]、動径方向の単位ベクトルを $\\mathbf{e}_r = \\mathbf{r}/r$（無次元）とし、$n \\in \\mathbb{R}$ を無次元定数、$\\delta(\\mathbf{r}) = \\delta(x)\\delta(y)\\delta(z)$ [m$^{-3}$] を3次元ディラックのデルタ関数とする（$r=0$ が特異点になるときは $r > 0$ と原点近傍を区別して扱う）。また原点に置かれた点電荷 $q$ [C] による静電ポテンシャルを $V(\\mathbf{r}) = \\frac{q}{4\\pi\\varepsilon_0 r}$ [V]、電界を $\\mathbf{E}(\\mathbf{r}) = -\\nabla V(\\mathbf{r})$ [V/m]（$\\varepsilon_0$ [F/m] は真空の誘電率）とする。(1) $\\frac{\\partial r}{\\partial x_i}$、$\\nabla r$、一般べき乗の勾配 $\\nabla(r^n) = n r^{n-2}\\mathbf{r}$、および $n = -1$ の $\\nabla(1/r)$ を導け。(2) 位置ベクトルの発散 $\\nabla \\cdot \\mathbf{r} = 3$ と回転 $\\nabla \\times \\mathbf{r} = \\mathbf{0}$ を求めよ。(3) 積の微分法から $\\nabla \\cdot (r^m\\mathbf{r}) = (m+3)r^m$（$r>0$）を求め、$r > 0$ で $\\nabla \\cdot (\\mathbf{r}/r^3) = 0$ かつ $\\nabla^2(1/r) = 0$ を示せ。(4) 原点中心・半径 $a > 0$ [m] の球 $V_a$（外向き単位法線 $\\mathbf{n} = \\mathbf{e}_r$ の球面 $S_a$）にガウスの発散定理と $\\delta(\\mathbf{r})$ の定義を適用し、全空間で成り立つ超関数としての恒等式 $\\nabla \\cdot (\\mathbf{r}/r^3) = 4\\pi\\delta(\\mathbf{r})$ および $\\nabla^2(1/r) = -4\\pi\\delta(\\mathbf{r})$ を導出せよ。(5) 単位・次元、$n=0,1,2,-1$ や $a\\to 0$・$r\\to\\infty$ の極限、点電荷のポアソン方程式 $\\nabla^2 V = -\\rho/\\varepsilon_0$ を検証せよ。",
+  "audioTip": "3Dゲーム音響（HRTF・空間音響）や音響放射シミュレーション（境界要素法 BEM・ヘルムホルツ方程式の自由空間グリーン関数 $G(\\mathbf{r}) = \\frac{e^{-jkr}}{4\\pi r}$）では、点音源の波源項を表すために $(\\nabla^2+k^2)G = -\\delta(\\mathbf{r})$（静的極限 $k\\to 0$ が $\\nabla^2(1/r)=-4\\pi\\delta(\\mathbf{r})$）を使います。またゲーム物理エンジンの逆2乗力場（$\\propto \\mathbf{r}/r^3$）やスピーカー磁気・静電界の点源モデルの特異点処理でもこの公式がそのまま基盤です！",
+  "lesson": {
+    "headline": "位置ベクトル $\\mathbf{r}$ と距離 $r$ の微分から「3次元デルタ関数 $\\delta(\\mathbf{r})$」まで一気通貫で導出",
+    "summary": "点電荷の電位 $V \\propto 1/r$ や電界 $\\mathbf{E} \\propto \\mathbf{r}/r^3$ に発散やラプラシアンを作用させると、$r > 0$ の空間ではぴったり $0$ になるのに、原点 $r = 0$ にだけ無限に鋭い湧き出しが凝縮しています。まずは基本となる距離 $r^n$ の勾配や $\\nabla\\cdot\\mathbf{r}=3,\\; \\nabla\\times\\mathbf{r}=\\mathbf{0}$ を連鎖律で導き、仕上げに球面フラックスとガウスの発散定理を組み合わせて $\\nabla\\cdot(\\mathbf{r}/r^3)=4\\pi\\delta(\\mathbf{r})$ と $\\nabla^2(1/r)=-4\\pi\\delta(\\mathbf{r})$ を導出しましょう。",
+    "keyPoints": [
+      {
+        "title": "距離 $r$ のべき乗の勾配公式",
+        "formula": "$\\nabla r = \\frac{\\mathbf{r}}{r} = \\mathbf{e}_r,\\quad \\nabla(r^n) = n r^{n-2}\\mathbf{r}\\quad (r>0)$",
+        "body": "$r^2 = x^2+y^2+z^2$ の偏微分から $\\frac{\\partial r}{\\partial x_i}=\\frac{x_i}{r}$ を出せば、あとは連鎖律一発です。特に $n=-1$ の $\\nabla(1/r)=-\\mathbf{r}/r^3$ は電位からクーロン電界を出す超頻出公式です。"
+      },
+      {
+        "title": "位置ベクトル $\\mathbf{r}$ の発散・回転と動径場の発散",
+        "formula": "$\\nabla\\cdot\\mathbf{r} = 3,\\quad \\nabla\\times\\mathbf{r} = \\mathbf{0},\\quad \\nabla\\cdot(r^m\\mathbf{r}) = (m+3)r^m\\ (r>0)$",
+        "body": "3次元直交座標の各成分微分で $\\nabla\\cdot\\mathbf{r}=3$ が決まります。逆2乗則に対応する $m=-3$ のときだけ $(m+3)=0$ となり、原点以外の空間（$r>0$）で湧き出しがゼロになります。"
+      },
+      {
+        "title": "3次元デルタ関数 $\\delta(\\mathbf{r})$ と特異点処理",
+        "formula": "$\\nabla\\cdot\\left(\\frac{\\mathbf{r}}{r^3}\\right) = 4\\pi\\delta(\\mathbf{r}),\\quad \\nabla^2\\left(\\frac{1}{r}\\right) = -4\\pi\\delta(\\mathbf{r})$",
+        "body": "原点 $r=0$ を半径 $a$ の球面 $S_a$ で囲むと、面積分は半径 $a$ によらず常に $4\\pi$ になります。ガウスの発散定理により、この集中した湧き出しが単位 $[\\delta(\\mathbf{r})]=\\text{m}^{-3}$ のデルタ関数として捉えられます。"
+      },
+      {
+        "title": "ポアソン方程式・グリーン関数への接続",
+        "formula": "$\\rho = q\\delta(\\mathbf{r}) \\Rightarrow \\nabla\\cdot\\mathbf{E} = \\frac{\\rho}{\\varepsilon_0},\\ \\nabla^2 V = -\\frac{\\rho}{\\varepsilon_0}$",
+        "body": "点電荷のクーロン電位 $V=\\frac{q}{4\\pi\\varepsilon_0 r}$ に $\\nabla^2(1/r)=-4\\pi\\delta(\\mathbf{r})$ を作用させると、係数 $4\\pi$ が相殺して静電界のポアソン方程式が厳密に再現されます。"
+      }
+    ],
+    "roadmap": [
+      "Step 1〜3：距離 $r$ の偏微分 $\\frac{\\partial r}{\\partial x_i}=\\frac{x_i}{r}$ から $\\nabla(r^n)=n r^{n-2}\\mathbf{r}$ を導き、$n=2$ と $n=-1$（点電荷電界）を確認する",
+      "Step 4〜7：位置ベクトルの $\\nabla\\cdot\\mathbf{r}=3,\\; \\nabla\\times\\mathbf{r}=\\mathbf{0}$ と積の法則による $\\nabla\\cdot(r^m\\mathbf{r})=(m+3)r^m$ から $r>0$ で $0$ を示す",
+      "Step 8〜11：半径 $a$ の球面 $S_a$ のフラックス $4\\pi$・3次元デルタ関数 $\\delta(\\mathbf{r})$・発散定理を結び、$\\nabla\\cdot(\\mathbf{r}/r^3)=4\\pi\\delta(\\mathbf{r})$ と $\\nabla^2(1/r)=-4\\pi\\delta(\\mathbf{r})$ を導出する",
+      "Step 12〜14：点電荷のポアソン方程式・平行移動（グリーン関数）・原点を外した閉曲面・単位次元・極限条件の総検算を完結する"
+    ]
+  },
+  "questions": [
+    {
+      "id": "em-pd-01-q1",
+      "stepLabel": "Step 1 / 14：距離 $r$ の偏微分 $\\frac{\\partial r}{\\partial x_i}$ と勾配 $\\nabla r$",
+      "question": "3次元直交座標 $(x, y, z)$ [m] で原点からの距離を $r = \\sqrt{x^2+y^2+z^2}$ [m] とするとき、$r > 0$ における偏微分 $\\frac{\\partial r}{\\partial x}$ と勾配ベクトル $\\nabla r$ の正しい組はどれ？",
+      "choices": [
+        "$\\frac{\\partial r}{\\partial x} = \\frac{x}{r},\\quad \\nabla r = \\frac{\\mathbf{r}}{r} = \\mathbf{e}_r$（無次元）",
+        "$\\frac{\\partial r}{\\partial x} = \\frac{1}{r},\\quad \\nabla r = \\frac{1}{r}(1,\\; 1,\\; 1)$",
+        "$\\frac{\\partial r}{\\partial x} = x,\\quad \\nabla r = \\mathbf{r}$",
+        "$\\frac{\\partial r}{\\partial x} = \\frac{x}{r^2},\\quad \\nabla r = \\frac{\\mathbf{r}}{r^2}$"
+      ],
+      "answer": 0,
+      "noteLine": "$\\frac{\\partial r}{\\partial x_i} = \\frac{x_i}{r} \\implies \\nabla r = \\frac{\\mathbf{r}}{r} = \\mathbf{e}_r\\quad (|\\mathbf{e}_r|=1,\\ \\text{無次元})$",
+      "explanation": "【方針・途中式】$r^2 = x^2 + y^2 + z^2$ の両辺を $x$ で偏微分すると $2r\\frac{\\partial r}{\\partial x} = 2x$（$y, z$ は定数扱い）より $\\frac{\\partial r}{\\partial x} = \\frac{x}{r}$ です。同様に $y, z$ 成分も $\\frac{y}{r},\\; \\frac{z}{r}$ なので $\\nabla r = \\left(\\frac{x}{r}, \\frac{y}{r}, \\frac{z}{r}\\right) = \\frac{\\mathbf{r}}{r} = \\mathbf{e}_r$ となります。【次元検算】$[\\nabla r] = \\text{m}/\\text{m} = 1$（無次元）。距離 $r$ が最も急に増えるのは動径外向き $\\mathbf{e}_r$ で変化率は $1$ です。"
+    },
+    {
+      "id": "em-pd-01-q2",
+      "stepLabel": "Step 2 / 14：一般べき乗の勾配 $\\nabla(r^n)$ の導出",
+      "question": "任意の実数定数 $n \\in \\mathbb{R}$（無次元）に対して、$r > 0$ で $r^n$ の勾配 $\\nabla(r^n)$ を Step 1 の $\\frac{\\partial r}{\\partial x_i} = \\frac{x_i}{r}$ と合成関数の微分法（連鎖律）から導出すると？",
+      "choices": [
+        "$\\frac{\\partial (r^n)}{\\partial x_i} = n r^{n-1} \\frac{\\partial r}{\\partial x_i} = n r^{n-2} x_i \\implies \\nabla(r^n) = n r^{n-2}\\mathbf{r} = n r^{n-1}\\mathbf{e}_r$",
+        "$\\frac{\\partial (r^n)}{\\partial x_i} = n r^{n-1} \\implies \\nabla(r^n) = n r^{n-1}\\mathbf{r}$",
+        "$\\frac{\\partial (r^n)}{\\partial x_i} = n r^{n-1} \\frac{x_i}{r} \\implies \\nabla(r^n) = n r^{n-3}\\mathbf{r}$",
+        "$\\frac{\\partial (r^n)}{\\partial x_i} = r^n \\ln r \\cdot \\frac{x_i}{r} \\implies \\nabla(r^n) = r^{n-1}(\\ln r)\\mathbf{r}$"
+      ],
+      "answer": 0,
+      "noteLine": "$\\nabla(r^n) = n r^{n-1}\\nabla r = n r^{n-2}\\mathbf{r} = n r^{n-1}\\mathbf{e}_r\\quad (r>0)$",
+      "explanation": "【途中式】連鎖律 $\\frac{\\partial (r^n)}{\\partial x} = \\frac{d(r^n)}{dr}\\frac{\\partial r}{\\partial x} = n r^{n-1}\\cdot\\frac{x}{r} = n r^{n-2} x$ が $y, z$ でも同様に成り立ちます。よって $\\nabla(r^n) = n r^{n-2}(x,y,z) = n r^{n-2}\\mathbf{r}$ です。【よくあるミス＆次元検算】$\\mathbf{r}$ 自体が長さの次元 $\\text{m}$ を持つため、$\\mathbf{r}$ で表すときの指数は $n-1$ ではなく $n-2$ になります（$[r^{n-2}\\mathbf{r}] = \\text{m}^{n-2}\\cdot\\text{m} = \\text{m}^{n-1} = [\\nabla(r^n)]$ で一致！）。"
+    },
+    {
+      "id": "em-pd-01-q3",
+      "stepLabel": "Step 3 / 14：特殊ケース $n = 2$ と $n = -1$（$\\nabla(1/r)$ と点電荷電界）",
+      "question": "Step 2 の公式 $\\nabla(r^n) = n r^{n-2}\\mathbf{r}$ に $n = 2$ および $n = -1$ を代入して得られる $\\nabla(r^2)$ と $\\nabla\\left(\\frac{1}{r}\\right)$（$r > 0$）、および点電荷 $q$ の電位 $V = \\frac{q}{4\\pi\\varepsilon_0 r}$ から求まる電界 $\\mathbf{E} = -\\nabla V$ の組はどれ？",
+      "choices": [
+        "$\\nabla(r^2) = 2\\mathbf{r},\\quad \\nabla\\left(\\frac{1}{r}\\right) = -\\frac{\\mathbf{r}}{r^3},\\quad \\mathbf{E} = \\frac{q}{4\\pi\\varepsilon_0}\\frac{\\mathbf{r}}{r^3}$",
+        "$\\nabla(r^2) = 2r\\mathbf{r},\\quad \\nabla\\left(\\frac{1}{r}\\right) = -\\frac{\\mathbf{r}}{r^2},\\quad \\mathbf{E} = \\frac{q}{4\\pi\\varepsilon_0}\\frac{\\mathbf{r}}{r^2}$",
+        "$\\nabla(r^2) = 2\\mathbf{r},\\quad \\nabla\\left(\\frac{1}{r}\\right) = +\\frac{\\mathbf{r}}{r^3},\\quad \\mathbf{E} = -\\frac{q}{4\\pi\\varepsilon_0}\\frac{\\mathbf{r}}{r^3}$",
+        "$\\nabla(r^2) = 2\\mathbf{r},\\quad \\nabla\\left(\\frac{1}{r}\\right) = -\\frac{1}{r^2},\\quad \\mathbf{E} = \\frac{q}{4\\pi\\varepsilon_0 r^2}$"
+      ],
+      "answer": 0,
+      "noteLine": "$n=2:\\ \\nabla(r^2)=2\\mathbf{r},\\quad n=-1:\\ \\nabla\\left(\\frac{1}{r}\\right) = -\\frac{\\mathbf{r}}{r^3} \\Rightarrow \\mathbf{E}=\\frac{q}{4\\pi\\varepsilon_0}\\frac{\\mathbf{r}}{r^3}$",
+      "explanation": "【途中式】$n=2$ で $2r^0\\mathbf{r} = 2\\mathbf{r}$（実際 $\\nabla(x^2+y^2+z^2) = (2x,2y,2z) = 2\\mathbf{r}$ で検算OK）。$n=-1$ で $(-1)r^{-3}\\mathbf{r} = -\\frac{\\mathbf{r}}{r^3} = -\\frac{\\mathbf{e}_r}{r^2}$ です。よって $\\mathbf{E} = -\\nabla V = -\\frac{q}{4\\pi\\varepsilon_0}\\left(-\\frac{\\mathbf{r}}{r^3}\\right) = \\frac{q}{4\\pi\\varepsilon_0}\\frac{\\mathbf{r}}{r^3}$（逆2乗則・正電荷から外向き）が導かれます！"
+    },
+    {
+      "id": "em-pd-01-q4",
+      "stepLabel": "Step 4 / 14：位置ベクトル $\\mathbf{r}$ の発散 $\\nabla \\cdot \\mathbf{r}$",
+      "question": "3次元空間の位置ベクトル $\\mathbf{r} = (x, y, z)$ [m] の発散 $\\nabla \\cdot \\mathbf{r} = \\frac{\\partial x}{\\partial x} + \\frac{\\partial y}{\\partial y} + \\frac{\\partial z}{\\partial z}$ の値（および次元）はどれ？",
+      "choices": [
+        "$\\nabla \\cdot \\mathbf{r} = 1 + 1 + 1 = 3$（無次元：空間次元 $d = 3$ に一致）",
+        "$\\nabla \\cdot \\mathbf{r} = (1,\\; 1,\\; 1)$（ベクトル量）",
+        "$\\nabla \\cdot \\mathbf{r} = 0$（無発散場）",
+        "$\\nabla \\cdot \\mathbf{r} = \\frac{3}{r}$"
+      ],
+      "answer": 0,
+      "noteLine": "$\\nabla \\cdot \\mathbf{r} = \\frac{\\partial x}{\\partial x} + \\frac{\\partial y}{\\partial y} + \\frac{\\partial z}{\\partial z} = 3$",
+      "explanation": "【途中式】$\\frac{\\partial x}{\\partial x} = \\frac{\\partial y}{\\partial y} = \\frac{\\partial z}{\\partial z} = 1$ の和より $\\nabla \\cdot \\mathbf{r} = 3$（3次元空間だからこそ $3$ になる無次元スカラー定数！）です。【検算】半径 $a$ の球面 $S_a$ で面積分すると $\\iint_{S_a} \\mathbf{r}\\cdot\\mathbf{n}\\,dS = a\\cdot 4\\pi a^2 = 4\\pi a^3 = 3\\times\\left(\\frac{4}{3}\\pi a^3\\right) = \\iiint_{V_a} 3\\,dV$ となり、発散定理でも $3$ が確認できます！"
+    },
+    {
+      "id": "em-pd-01-q5",
+      "stepLabel": "Step 5 / 14：位置ベクトル $\\mathbf{r}$ の回転 $\\nabla \\times \\mathbf{r}$",
+      "question": "位置ベクトル $\\mathbf{r} = (x, y, z)$ [m] の回転 $\\nabla \\times \\mathbf{r}$ を成分計算した結果と、Step 3 の恒等式を用いた別解検算として正しいものはどれ？",
+      "choices": [
+        "$\\nabla \\times \\mathbf{r} = (0,\\; 0,\\; 0) = \\mathbf{0}$（また $\\mathbf{r} = \\nabla\\left(\\frac{1}{2}r^2\\right)$ より $\\nabla\\times(\\nabla\\phi)\\equiv\\mathbf{0}$ からも無渦が保証される）",
+        "$\\nabla \\times \\mathbf{r} = (1,\\; 1,\\; 1)$",
+        "$\\nabla \\times \\mathbf{r} = (y-z,\\; z-x,\\; x-y)$",
+        "$\\nabla \\times \\mathbf{r} = 3\\mathbf{e}_r$"
+      ],
+      "answer": 0,
+      "noteLine": "$\\nabla \\times \\mathbf{r} = \\mathbf{0}\\quad (\\because\\ \\mathbf{r} = \\nabla(\\tfrac{1}{2}r^2),\\ \\nabla\\times(\\nabla\\phi)\\equiv\\mathbf{0})$",
+      "explanation": "【途中式】$(\\,\\nabla\\times\\mathbf{r}\\,)_x = \\frac{\\partial z}{\\partial y} - \\frac{\\partial y}{\\partial z} = 0 - 0 = 0$、同様に $y, z$ 成分も $0$ なので $\\nabla \\times \\mathbf{r} = \\mathbf{0}$（無次元）です。位置ベクトル $\\mathbf{r}$ は原点から放射状に伸びるだけで渦成分を持たず、スカラーポテンシャル $\\phi = \\frac{1}{2}r^2$ の勾配で書ける保存場でもあります。"
+    },
+    {
+      "id": "em-pd-01-q6",
+      "stepLabel": "Step 6 / 14：積の法則による $\\nabla \\cdot (r^m \\mathbf{r})$ の導出（$r > 0$）",
+      "question": "任意の実数 $m \\in \\mathbb{R}$ に対し、$r > 0$ で $\\nabla \\cdot (r^m \\mathbf{r})$ を計算しよう。恒等式 $\\nabla \\cdot (\\phi \\mathbf{A}) = \\phi(\\nabla \\cdot \\mathbf{A}) + (\\nabla \\phi) \\cdot \\mathbf{A}$ に $\\phi = r^m,\\; \\mathbf{A} = \\mathbf{r}$ および Step 2・Step 4 を代入して整理すると？",
+      "choices": [
+        "$\\nabla \\cdot (r^m \\mathbf{r}) = r^m(\\nabla \\cdot \\mathbf{r}) + (\\nabla r^m) \\cdot \\mathbf{r} = 3r^m + (m r^{m-2}\\mathbf{r})\\cdot\\mathbf{r} = (m + 3)r^m$",
+        "$\\nabla \\cdot (r^m \\mathbf{r}) = 3r^m + m r^{m-2}\\mathbf{r} = (m + 3)r^{m-1}$",
+        "$\\nabla \\cdot (r^m \\mathbf{r}) = (m + 1)r^m$",
+        "$\\nabla \\cdot (r^m \\mathbf{r}) = 3 m r^{m-1}$"
+      ],
+      "answer": 0,
+      "noteLine": "$\\nabla \\cdot (r^m \\mathbf{r}) = 3r^m + m r^{m-2}(\\mathbf{r}\\cdot\\mathbf{r}) = (m + 3)r^m\\quad (r>0)$",
+      "explanation": "【途中式】$\\nabla\\cdot\\mathbf{r} = 3$（Step 4）、$\\nabla(r^m) = m r^{m-2}\\mathbf{r}$（Step 2）を代入し、内積 $\\mathbf{r}\\cdot\\mathbf{r} = |\\mathbf{r}|^2 = r^2$ を使うと $m r^{m-2}\\cdot r^2 = m r^m$ となります。よって $3r^m + m r^m = (m+3)r^m$ です！任意のべき乗の動径場に使える万能公式で、両辺の単位 $\\text{m}^m$ も一致します。"
+    },
+    {
+      "id": "em-pd-01-q7",
+      "stepLabel": "Step 7 / 14：$r > 0$ における $\\nabla \\cdot (\\mathbf{r}/r^3)$ と $\\nabla^2(1/r)$",
+      "question": "Step 6 の $\\nabla \\cdot (r^m \\mathbf{r}) = (m+3)r^m$ に $m = -3$ を代入したとき、原点を除く領域 $r > 0$ における $\\nabla \\cdot \\left(\\frac{\\mathbf{r}}{r^3}\\right)$ と $\\nabla^2\\left(\\frac{1}{r}\\right) = \\nabla \\cdot \\left(\\nabla\\frac{1}{r}\\right)$ の値はどれ？",
+      "choices": [
+        "$r > 0$ において $\\nabla \\cdot \\left(\\frac{\\mathbf{r}}{r^3}\\right) = (-3 + 3)r^{-3} = 0$、したがって $\\nabla^2\\left(\\frac{1}{r}\\right) = \\nabla \\cdot \\left(-\\frac{\\mathbf{r}}{r^3}\\right) = 0$",
+        "$r > 0$ において $\\nabla \\cdot \\left(\\frac{\\mathbf{r}}{r^3}\\right) = -\\frac{3}{r^3}$、したがって $\\nabla^2\\left(\\frac{1}{r}\\right) = +\\frac{3}{r^3}$",
+        "$r > 0$ において $\\nabla \\cdot \\left(\\frac{\\mathbf{r}}{r^3}\\right) = \\frac{1}{r^3}$、したがって $\\nabla^2\\left(\\frac{1}{r}\\right) = -\\frac{1}{r^3}$",
+        "$r > 0$ であっても $\\nabla \\cdot \\left(\\frac{\\mathbf{r}}{r^3}\\right) = 4\\pi$ の正定数となる"
+      ],
+      "answer": 0,
+      "noteLine": "$r > 0:\\ \\nabla\\cdot\\left(\\frac{\\mathbf{r}}{r^3}\\right) = 0,\\quad \\nabla^2\\left(\\frac{1}{r}\\right) = 0$",
+      "explanation": "【途中式】3次元空間の逆2乗則（$\\mathbf{r}/r^3 = \\mathbf{e}_r/r^2$）に対応する $m = -3$ だけが、ちょうど $(m+3) = 0$ となって $r > 0$ で発散が厳密に消滅します！成分計算でも $\\frac{\\partial}{\\partial x}\\left(\\frac{x}{r^3}\\right) = \\frac{r^2 - 3x^2}{r^5}$ の3成分和 $= \\frac{3r^2 - 3(x^2+y^2+z^2)}{r^5} = 0$ と検算できます。ただし $r = 0$ では分母が $0$ となり微分不能（特異点）であることに注意！"
+    },
+    {
+      "id": "em-pd-01-q8",
+      "stepLabel": "Step 8 / 14：原点中心・半径 $a$ の球面 $S_a$ を貫くフラックス",
+      "question": "特異点 $r = 0$ の寄与を調べるため、原点中心・半径 $a > 0$ [m] の球 $V_a = \\{r \\le a\\}$ の表面 $S_a = \\{r = a\\}$（外向き単位法線ベクトル $\\mathbf{n} = \\mathbf{e}_r = \\mathbf{r}/r$）を考える。$S_a$ 上での面積分 $\\iint_{S_a} \\frac{\\mathbf{r}}{r^3} \\cdot \\mathbf{n}\\, dS$ の値はいくら？",
+      "choices": [
+        "$S_a$ 上で $\\frac{\\mathbf{r}}{r^3}\\cdot\\mathbf{n} = \\frac{1}{a^2}$ かつ表面積 $\\iint_{S_a} dS = 4\\pi a^2$ より、$\\iint_{S_a} \\frac{\\mathbf{r}}{r^3}\\cdot\\mathbf{n}\\,dS = \\frac{1}{a^2}\\cdot 4\\pi a^2 = 4\\pi$（半径 $a$ によらず一定）",
+        "$r > 0$ で $\\nabla\\cdot(\\mathbf{r}/r^3) = 0$ なので、球面 $S_a$ 上の面積分も $0$ になる",
+        "$\\iint_{S_a} \\frac{\\mathbf{r}}{r^3}\\cdot\\mathbf{n}\\,dS = \\frac{4\\pi}{a}$ となり、$a \\to 0$ で無限大に発散する",
+        "$\\iint_{S_a} \\frac{\\mathbf{r}}{r^3}\\cdot\\mathbf{n}\\,dS = 4\\pi a^2$ となり、$a \\to 0$ で $0$ に収束する"
+      ],
+      "answer": 0,
+      "noteLine": "$\\iint_{S_a} \\frac{\\mathbf{r}}{r^3}\\cdot\\mathbf{n}\\,dS = \\frac{1}{a^2}\\cdot(4\\pi a^2) = 4\\pi\\quad (a>0\\text{ に不依})$",
+      "explanation": "【途中式】球面 $S_a$ 上では $r = a$ 一定、かつ $\\mathbf{r}\\cdot\\mathbf{n} = (a\\mathbf{e}_r)\\cdot\\mathbf{e}_r = a$ なので被積分関数は定数 $\\frac{a}{a^3} = \\frac{1}{a^2}$ [m$^{-2}$] です。これを球の表面積 $4\\pi a^2$ [m$^2$] にわたって積分すると $a^2$ が見事に約分され、半径 $a$ の大小にかかわらず常に無次元数 $4\\pi$（全立体角）が残ります！"
+    },
+    {
+      "id": "em-pd-01-q9",
+      "stepLabel": "Step 9 / 14：3次元ディラックのデルタ関数 $\\delta(\\mathbf{r})$ の定義と次元",
+      "question": "3次元ディラックのデルタ関数 $\\delta(\\mathbf{r}) = \\delta(x)\\delta(y)\\delta(z)$ の超関数としての定義性質と、SI単位系における次元（単位）の正しい組はどれ？",
+      "choices": [
+        "$\\delta(\\mathbf{r}) = 0\\ (\\mathbf{r}\\neq\\mathbf{0})$ かつ原点を含む任意の体積領域 $V$ で $\\iiint_V \\delta(\\mathbf{r})\\,dV = 1$（任意の連続関数 $f$ に対し $\\iiint_V f(\\mathbf{r})\\delta(\\mathbf{r})\\,dV = f(\\mathbf{0})$）。単位は $[\\delta(\\mathbf{r})] = \\text{m}^{-3}$",
+        "$\\delta(\\mathbf{0}) = 1$ かつ $\\iiint_V \\delta(\\mathbf{r})\\,dV = 0$ であり、単位は無次元（$1$）",
+        "$\\delta(\\mathbf{r}) = 0\\ (\\mathbf{r}\\neq\\mathbf{0})$ かつ $\\iiint_V \\delta(\\mathbf{r})\\,dV = 4\\pi$ であり、単位は $\\text{m}^{-1}$",
+        "$\\delta(\\mathbf{r})$ は通常の連続関数であり、単位は体積と同じ $\\text{m}^3$"
+      ],
+      "answer": 0,
+      "noteLine": "$\\delta(\\mathbf{r})=0\\ (\\mathbf{r}\\neq\\mathbf{0}),\\ \\iiint_V \\delta(\\mathbf{r})\\,dV = 1\\ (\\mathbf{0}\\in V),\\ [\\delta(\\mathbf{r})]=\\text{m}^{-3}$",
+      "explanation": "【重要ポイント】積分 $\\iiint_V \\delta(\\mathbf{r})\\,dV = 1$ の右辺は無次元であり、体積要素 $dV = dx\\,dy\\,dz$ の単位が $\\text{m}^3$ なので、デルタ関数 $\\delta(\\mathbf{r})$ 自体が $\\text{m}^{-3}$（1次元デルタ $\\delta(x)$ の単位 $\\text{m}^{-1}$ の3乗）の単位を持ちます！だからこそ点電荷密度 $\\rho(\\mathbf{r}) = q\\delta(\\mathbf{r})$ の単位が $\\text{C/m}^3$ になります。"
+    },
+    {
+      "id": "em-pd-01-q10",
+      "stepLabel": "Step 10 / 14：ガウスの発散定理による $\\nabla \\cdot (\\mathbf{r}/r^3) = 4\\pi\\delta(\\mathbf{r})$ の導出",
+      "question": "Step 7（$r > 0$ で $\\nabla\\cdot(\\mathbf{r}/r^3) = 0$）、Step 8（任意半径 $a > 0$ の球で $\\iint_{S_a} \\frac{\\mathbf{r}}{r^3}\\cdot\\mathbf{n}\\,dS = 4\\pi$）、およびガウスの発散定理 $\\iiint_{V_a} \\nabla\\cdot\\left(\\frac{\\mathbf{r}}{r^3}\\right) dV = \\iint_{S_a} \\frac{\\mathbf{r}}{r^3}\\cdot\\mathbf{n}\\,dS$ を結びつけると、全空間（原点を含む超関数）で成り立つ恒等式はどれ？",
+      "choices": [
+        "$\\nabla \\cdot \\left(\\frac{\\mathbf{r}}{r^3}\\right) = 4\\pi\\delta(\\mathbf{r})$",
+        "$\\nabla \\cdot \\left(\\frac{\\mathbf{r}}{r^3}\\right) = -4\\pi\\delta(\\mathbf{r})$",
+        "$\\nabla \\cdot \\left(\\frac{\\mathbf{r}}{r^3}\\right) = \\frac{1}{4\\pi}\\delta(\\mathbf{r})$",
+        "$\\nabla \\cdot \\left(\\frac{\\mathbf{r}}{r^3}\\right) = 4\\pi a^2\\delta(\\mathbf{r})$"
+      ],
+      "answer": 0,
+      "noteLine": "$\\therefore\\ \\nabla \\cdot \\left(\\frac{\\mathbf{r}}{r^3}\\right) = 4\\pi\\delta(\\mathbf{r})\\quad (\\text{全空間・超関数})$",
+      "explanation": "【導出】$\\nabla\\cdot(\\mathbf{r}/r^3)$ は原点以外のすべての点（$r > 0$）で $0$ なのに、原点を含むどんなに小さい球 $V_a$（$a\\to 0^+$）で体積積分しても常に $+4\\pi$ を与えます。Step 9 のデルタ関数の定義より、これは厳密に $4\\pi\\delta(\\mathbf{r})$ に等しくなります！【次元検算】左辺 $[\\nabla][\\mathbf{r}/r^3] = \\text{m}^{-1}\\cdot\\text{m}^{-2} = \\text{m}^{-3}$、右辺 $[4\\pi\\delta(\\mathbf{r})] = \\text{m}^{-3}$ で完全一致！"
+    },
+    {
+      "id": "em-pd-01-q11",
+      "stepLabel": "Step 11 / 14：$\\nabla^2(1/r) = -4\\pi\\delta(\\mathbf{r})$ の導出と試験関数による意味",
+      "question": "Step 3 の $\\nabla\\left(\\frac{1}{r}\\right) = -\\frac{\\mathbf{r}}{r^3}$ と Step 10 の $\\nabla \\cdot \\left(\\frac{\\mathbf{r}}{r^3}\\right) = 4\\pi\\delta(\\mathbf{r})$ を組み合わせると、全空間で成り立つ $\\nabla^2\\left(\\frac{1}{r}\\right)$ の公式が得られる。符号と係数を含めて正しい式はどれ？",
+      "choices": [
+        "$\\nabla^2\\left(\\frac{1}{r}\\right) = \\nabla \\cdot \\left(\\nabla\\frac{1}{r}\\right) = \\nabla \\cdot \\left(-\\frac{\\mathbf{r}}{r^3}\\right) = -4\\pi\\delta(\\mathbf{r})$",
+        "$\\nabla^2\\left(\\frac{1}{r}\\right) = +4\\pi\\delta(\\mathbf{r})$",
+        "$\\nabla^2\\left(\\frac{1}{r}\\right) = -\\frac{1}{4\\pi}\\delta(\\mathbf{r})$",
+        "$\\nabla^2\\left(\\frac{1}{r}\\right) = 0$（原点 $r=0$ でも常に $0$）"
+      ],
+      "answer": 0,
+      "noteLine": "$\\therefore\\ \\nabla^2\\left(\\frac{1}{r}\\right) = \\nabla\\cdot\\left(-\\frac{\\mathbf{r}}{r^3}\\right) = -4\\pi\\delta(\\mathbf{r})$",
+      "explanation": "【途中式】$\\nabla(1/r) = -\\mathbf{r}/r^3$ のマイナス符号がそのまま引き継がれるため、$\\nabla^2(1/r) = -\\nabla\\cdot(\\mathbf{r}/r^3) = -4\\pi\\delta(\\mathbf{r})$ となります！厳密には遠方で十分速く減衰する任意の滑らかな試験関数 $f(\\mathbf{r})$ に対し、半径 $\\varepsilon\\to 0^+$ の球をくり抜いてグリーンの第2恒等式を用いることで $\\iiint_{\\mathbb{R}^3} \\frac{1}{r}\\nabla^2 f(\\mathbf{r})\\,dV = -4\\pi f(\\mathbf{0})$ として証明されます。"
+    },
+    {
+      "id": "em-pd-01-q12",
+      "stepLabel": "Step 12 / 14：点電荷のガウスの法則とポアソン方程式での符号検算",
+      "question": "原点に点電荷 $q$ [C] があるとき、電荷密度は $\\rho(\\mathbf{r}) = q\\delta(\\mathbf{r})$ [C/m$^3$]、静電ポテンシャルは $V(\\mathbf{r}) = \\frac{q}{4\\pi\\varepsilon_0 r}$ [V]、電界は $\\mathbf{E}(\\mathbf{r}) = \\frac{q}{4\\pi\\varepsilon_0}\\frac{\\mathbf{r}}{r^3}$ [V/m] である。Step 10・11 を適用して得られる $\\nabla\\cdot\\mathbf{E}$ と $\\nabla^2 V$ の組はどれ？",
+      "choices": [
+        "$\\nabla \\cdot \\mathbf{E} = \\frac{q}{\\varepsilon_0}\\delta(\\mathbf{r}) = \\frac{\\rho(\\mathbf{r})}{\\varepsilon_0},\\quad \\nabla^2 V = -\\frac{q}{\\varepsilon_0}\\delta(\\mathbf{r}) = -\\frac{\\rho(\\mathbf{r})}{\\varepsilon_0}$（ポアソン方程式）",
+        "$\\nabla \\cdot \\mathbf{E} = -\\frac{\\rho(\\mathbf{r})}{\\varepsilon_0},\\quad \\nabla^2 V = +\\frac{\\rho(\\mathbf{r})}{\\varepsilon_0}$",
+        "$\\nabla \\cdot \\mathbf{E} = 4\\pi\\frac{\\rho(\\mathbf{r})}{\\varepsilon_0},\\quad \\nabla^2 V = -4\\pi\\frac{\\rho(\\mathbf{r})}{\\varepsilon_0}$",
+        "$\\nabla \\cdot \\mathbf{E} = 0,\\quad \\nabla^2 V = 0$（点電荷でも全空間で $0$）"
+      ],
+      "answer": 0,
+      "noteLine": "点電荷検算：$\\nabla\\cdot\\mathbf{E}=\\frac{\\rho}{\\varepsilon_0},\\quad \\nabla^2 V = -\\frac{\\rho}{\\varepsilon_0}\\ (\\rho=q\\delta(\\mathbf{r}))$",
+      "explanation": "【検算】$\\nabla\\cdot\\mathbf{E} = \\frac{q}{4\\pi\\varepsilon_0}\\nabla\\cdot\\left(\\frac{\\mathbf{r}}{r^3}\\right) = \\frac{q}{4\\pi\\varepsilon_0}(4\\pi\\delta(\\mathbf{r})) = \\frac{q\\delta(\\mathbf{r})}{\\varepsilon_0} = \\frac{\\rho}{\\varepsilon_0}$（係数 $4\\pi$ が綺麗に約分！）。同様に $\\nabla^2 V = \\frac{q}{4\\pi\\varepsilon_0}(-4\\pi\\delta(\\mathbf{r})) = -\\frac{\\rho}{\\varepsilon_0}$ となり、負号も含めて静電界のガウスの法則・ポアソン方程式と完璧に整合します！"
+    },
+    {
+      "id": "em-pd-01-q13",
+      "stepLabel": "Step 13 / 14：平行移動 $\\mathbf{r}_0$（グリーン関数）と原点を外した閉曲面の検算",
+      "question": "点源が原点ではなく位置 $\\mathbf{r}_0$ [m] にあるときの $\\nabla^2\\left(\\frac{1}{|\\mathbf{r}-\\mathbf{r}_0|}\\right)$（ここで $\\nabla$ は観測点 $\\mathbf{r}$ に関する微分）、および原点 $\\mathbf{0}$ を「内部に含まない」閉曲面 $S'$（内部領域 $V'$）に対する面積分 $\\iint_{S'} \\frac{\\mathbf{r}}{r^3}\\cdot\\mathbf{n}\\,dS$ の正しい組はどれ？",
+      "choices": [
+        "$\\nabla^2\\left(\\frac{1}{|\\mathbf{r}-\\mathbf{r}_0|}\\right) = -4\\pi\\delta(\\mathbf{r}-\\mathbf{r}_0)$、また $\\mathbf{0} \\notin V'$ ならば $\\iint_{S'} \\frac{\\mathbf{r}}{r^3}\\cdot\\mathbf{n}\\,dS = \\iiint_{V'} 4\\pi\\delta(\\mathbf{r})\\,dV = 0$",
+        "$\\nabla^2\\left(\\frac{1}{|\\mathbf{r}-\\mathbf{r}_0|}\\right) = -4\\pi\\delta(\\mathbf{r})$、また $\\mathbf{0} \\notin V'$ でも面積分は常に $4\\pi$",
+        "$\\nabla^2\\left(\\frac{1}{|\\mathbf{r}-\\mathbf{r}_0|}\\right) = +4\\pi\\delta(\\mathbf{r}-\\mathbf{r}_0)$、また $\\mathbf{0} \\notin V'$ ならば面積分は $-4\\pi$",
+        "$\\nabla^2\\left(\\frac{1}{|\\mathbf{r}-\\mathbf{r}_0|}\\right) = -4\\pi|\\mathbf{r}-\\mathbf{r}_0|\\delta(\\mathbf{r}-\\mathbf{r}_0)$、また $\\mathbf{0} \\notin V'$ ならば面積分は $0$"
+      ],
+      "answer": 0,
+      "noteLine": "$\\nabla^2\\left(\\frac{1}{|\\mathbf{r}-\\mathbf{r}_0|}\\right) = -4\\pi\\delta(\\mathbf{r}-\\mathbf{r}_0),\\quad \\mathbf{0}\\notin V' \\Rightarrow \\iint_{S'}\\frac{\\mathbf{r}}{r^3}\\cdot\\mathbf{n}\\,dS=0$",
+      "explanation": "【物理的意味と検算】座標を $\\mathbf{r}' = \\mathbf{r}-\\mathbf{r}_0$ と平行移動しても $\\nabla_{\\mathbf{r}} = \\nabla_{\\mathbf{r}'}$ なのでそのまま $-4\\pi\\delta(\\mathbf{r}-\\mathbf{r}_0)$ が成り立ちます（これがポアソン方程式の基本解＝グリーン関数 $G(\\mathbf{r},\\mathbf{r}_0)=\\frac{1}{4\\pi|\\mathbf{r}-\\mathbf{r}_0|}$ であり、任意の連続電荷分布 $V(\\mathbf{r})=\\frac{1}{4\\pi\\varepsilon_0}\\iiint \\frac{\\rho(\\mathbf{r}_0)}{|\\mathbf{r}-\\mathbf{r}_0|}dV_0$ の根拠です！）。また閉曲面が原点を囲まなければ内部に特異点がなく、発散定理より流入フラックスと流出フラックスが相殺して厳密に $0$ になります。"
+    },
+    {
+      "id": "em-pd-01-q14",
+      "stepLabel": "Step 14 / 14：全公式の単位・次元・極限条件の総検算（ゴール！）",
+      "question": "本問で導出した全公式の単位・次元および特殊値・極限条件（$n$ の極限、$a \\to 0$、$r \\to \\infty$）に関する検算として正しい記述はどれ？",
+      "choices": [
+        "$[\\nabla(r^n)] = \\text{m}^{n-1}$、$[\\nabla\\cdot\\mathbf{r}] = [\\nabla\\times\\mathbf{r}] = 1$（無次元）、$[\\nabla\\cdot(\\mathbf{r}/r^3)] = [\\nabla^2(1/r)] = [\\delta(\\mathbf{r})] = \\text{m}^{-3}$ で全式の次元が一致し、$n\\to 0$ で $\\nabla(r^n)\\to\\mathbf{0}$、球面半径 $a\\to 0$ でもフラックス $4\\pi$ は不変、遠方極限 $r\\to\\infty$ では $\\delta(\\mathbf{r})=0$ より $V\\to 0$ かつラプラス方程式 $\\nabla^2 V = 0$ に帰着する",
+        "$[\\nabla\\cdot\\mathbf{r}] = \\text{m}$ かつ $[\\delta(\\mathbf{r})] = \\text{m}^{-1}$ であり、球面半径 $a \\to 0$ の極限ではフラックスも $4\\pi a^2 \\to 0$ に収束する",
+        "$[\\nabla(r^n)] = \\text{m}^n$ であり、$r \\to \\infty$ の極限でも $\\nabla^2(1/r)$ は定数 $-4\\pi$ のまま残る",
+        "3次元ではなく2次元平面の対数ポテンシャル $\\ln r$ でも $\\nabla\\cdot(\\mathbf{r}/r^3) = 4\\pi\\delta(\\mathbf{r})$ かつ $\\nabla\\cdot\\mathbf{r} = 3$ がそのまま成立する"
+      ],
+      "answer": 0,
+      "noteLine": "検算OK：全式次元一致（$[\\delta]=\\text{m}^{-3}$）、$a\\to 0$ で $4\\pi$ 不変、$r\\to\\infty$ で $\\nabla^2 V=0$ へ帰着",
+      "explanation": "【検算完了】長さの次元 $\\text{m}$ と演算子 $[\\nabla]=\\text{m}^{-1}$ から全5公式の次元（$\\text{m}^{n-1}$, 無次元, $\\text{m}^{-3}$）が厳密に一致しています。さらに $n=0,1,2,-1$ での具体微分との一致、$a\\to 0$ でも消えない $4\\pi$ の不変性（原点に湧き出しが集中）、$r\\to\\infty$ での減衰とラプラス方程式への帰着も確認完了！（※2次元では $\\nabla\\cdot\\mathbf{r}=2$、無限直線電荷は $\\nabla^2(\\ln r) = 2\\pi\\delta^{(2)}(\\mathbf{r})$ となります）。EM-1-3 完全攻略です！"
+    }
+  ]
+}
