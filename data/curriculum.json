@@ -21,7 +21,9 @@
       "category": "circuits",
       "topic": "正弦波交流：波形パラメータの定義と計算",
       "detail": "正弦波・半波整流波・全波整流波・方形波の実効値 V_rms、平均値 V_ave、波形率、波高率の積分導出",
-      "status": "pending"
+      "status": "done",
+      "setFile": "./data/sets/basic-circuits-waveform-params.json",
+      "completedAt": "2026-12-10"
     },
     {
       "id": "em-1-2",

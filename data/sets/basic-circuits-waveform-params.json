@@ -1,0 +1,235 @@
+{
+  "id": "basic-circuits-waveform-params-01",
+  "mode": "basic",
+  "category": "circuits",
+  "title": "EC-1-1：正弦波交流（実効値・平均値・波形率・波高率の積分導出）",
+  "createdAt": "2026-12-10",
+  "diagram": "./assets/diagrams/basic-circuits-waveform-params.svg",
+  "examPrompt": "時間 $t$ [s]、周期 $T > 0$ [s]、角周波数 $\\omega = \\frac{2\\pi}{T}$ [rad/s]、位相変数 $\\theta = \\omega t$ [rad]、波高値（最大値）$V_m > 0$ [V] とし、負荷抵抗 $R > 0$ [$\\Omega$] に次の4種類の周期電圧波形（いずれも周期 $T$）を印加する。(i) 正弦波：$v_1(t) = V_m\\sin(\\omega t)\\ (0 \\le t \\lt T)$、(ii) 全波整流波：$v_2(t) = V_m|\\sin(\\omega t)|\\ (0 \\le t \\lt T)$、(iii) 半波整流波：$v_3(t) = V_m\\sin(\\omega t)\\ (0 \\le t \\lt T/2),\\; 0\\ (T/2 \\le t \\lt T)$、(iv) 対称方形波：$v_4(t) = +V_m\\ (0 \\le t \\lt T/2),\\; -V_m\\ (T/2 \\le t \\lt T)$。ただし実効値は $V_{\\text{rms}} = \\sqrt{\\frac{1}{T}\\int_0^T \\{v(t)\\}^2\\,dt}$ [V]、平均値は交流波形で1周期単純積分がゼロになるのを避けるため電気回路の慣例に従い絶対値平均（全波整流平均）$V_{\\text{ave}} = \\frac{1}{T}\\int_0^T |v(t)|\\,dt$ [V]（片極性の $v_2, v_3$ では単純周期平均と一致）で統一し、波形率を $K_f = V_{\\text{rms}}/V_{\\text{ave}}$、波高率を $K_p = V_{\\text{peak}}/V_{\\text{rms}}$（$V_{\\text{peak}} = \\max|v(t)| = V_m$）と定義する。(1) $v_1 \\sim v_4$ の実効値 $V_{\\text{rms}}$ と平均値 $V_{\\text{ave}}$ を積分から導出せよ。(2) 各波形の波形率 $K_f$・波高率 $K_p$ を求め、一般不等式 $K_f \\ge 1,\\; K_p \\ge 1$ との整合性を確認せよ。(3) $V_m = 100\\sqrt{2}\\ \\text{V},\\; R = 50\\ \\Omega$ のときの各波形の平均消費電力 $P$ [W]、正弦波校正の平均値応答型交流電圧計で対称方形波 $v_4$ を測ったときの指示値 $V_{\\text{meter}}$ [V]、および単位・次元・デューティ比極限を検算せよ。",
+  "audioTip": "音楽信号や電子楽器の音は正弦波（$K_p = \\sqrt{2} \\approx 3.01\\ \\text{dB}$）より波高率が大きく、ドラムのアタックや非圧縮録音では $K_p = 4 \\sim 10$（$12 \\sim 20\\ \\text{dB}$）に達します。アンプの電源レール電圧（クリップしないヘッドルーム）は $V_{\\text{peak}}$、発熱やスピーカーの連続耐入力は $V_{\\text{rms}}$ で設計し、ゲーム機やDAWのリミッターは波高率 $K_p$ を抑えて実効音圧を稼ぐ処理そのものです！",
+  "lesson": {
+    "headline": "4大波形の『実効値・平均値・波形率・波高率』を積分から一気通貫でマスター",
+    "summary": "交流回路で電圧や電流の大きさを評価するには、発熱（エネルギー）に直結する『実効値 $V_{\\text{rms}}$』と、直流分・整流平均を表す『平均値 $V_{\\text{ave}}$』、さらに波形の尖り具合を示す無次元指標『波形率 $K_f$』『波高率 $K_p$』を使い分けます。変数を $\\theta = \\omega t$ に置き換えて倍角公式 $\\sin^2\\theta = \\frac{1-\\cos 2\\theta}{2}$ を使えば、正弦波・全波・半波・方形波のすべてを迷わず厳密積分できます。",
+    "keyPoints": [
+      {
+        "title": "実効値 $V_{\\text{rms}}$ と平均値 $V_{\\text{ave}}$ の定義",
+        "formula": "$V_{\\text{rms}} = \\sqrt{\\frac{1}{T}\\int_0^T v(t)^2\\,dt},\\quad V_{\\text{ave}} = \\frac{1}{T}\\int_0^T |v(t)|\\,dt$",
+        "body": "実効値は「抵抗 $R$ に同じ平均ジュール熱 $P = V_{\\text{rms}}^2/R$ を生じる等価直流電圧」です。一方、正負対称な交流は単純平均が $0$ になるため、電気回路では絶対値平均（全波整流後の平均）を $V_{\\text{ave}}$ と定義します。"
+      },
+      {
+        "title": "波形率 $K_f$・波高率 $K_p$ と理論下限",
+        "formula": "$K_f = \\frac{V_{\\text{rms}}}{V_{\\text{ave}}} \\ge 1,\\quad K_p = \\frac{V_{\\text{peak}}}{V_{\\text{rms}}} \\ge 1$",
+        "body": "コーシー・シュワルツの不等式より常に $V_{\\text{ave}} \\le V_{\\text{rms}} \\le V_{\\text{peak}}$ が成り立つため、$K_f$ と $K_p$ は必ず $1$ 以上になります。等号 $K_f = K_p = 1$ は振幅の絶対値が一定の対称方形波（および直流）でのみ達成されます。"
+      },
+      {
+        "title": "半波整流の落とし穴と交流電圧計の誤差",
+        "formula": "半波：$V_{\\text{rms}}=\\frac{V_m}{2},\\ V_{\\text{ave}}=\\frac{V_m}{\\pi}\\quad /\\quad \\text{正弦波校正計}:\\ V_{\\text{meter}}=\\frac{\\pi}{2\\sqrt{2}}V_{\\text{ave}}$",
+        "body": "半波整流では2乗積分（電力）が半分になるため、$V_{\\text{rms}}$ は半分ではなく $1/\\sqrt{2}$ 倍（$V_m/2$）になります。また安価な平均値応答型電圧計は正弦波の波形率 $K_{f,1} = \\frac{\\pi}{2\\sqrt{2}} \\approx 1.111$ を掛けて表示するため、方形波などでは誤差が出ます。"
+      }
+    ],
+    "roadmap": [
+      "Step 1〜4：実効値・平均値の定義を整理し、正弦波 $v_1$ の $V_{\\text{rms}}, V_{\\text{ave}}, K_f, K_p$ を積分導出する",
+      "Step 5〜8：全波整流波 $v_2$ と半波整流波 $v_3$ の積分区間の違いを見極め、4指標を導出する",
+      "Step 9〜11：対称方形波 $v_4$ の4指標と理論下限（$K_f, K_p \\ge 1$）を確認し、4波形の大小を比較する",
+      "Step 12〜14：平均値応答型電圧計の誤差、負荷電力 $P$ の数値計算、単位・次元・極限検算を完了する"
+    ]
+  },
+  "questions": [
+    {
+      "id": "ec-wf-01-q1",
+      "stepLabel": "Step 1 / 14：実効値 $V_{\\text{rms}}$ の定義と物理的意味",
+      "question": "負荷抵抗 $R > 0$ [$\\Omega$] に周期 $T$ [s] の交流電圧 $v(t)$ [V] を加えたときの1周期平均電力 $P = \\frac{1}{T}\\int_0^T \\frac{\\{v(t)\\}^2}{R}\\,dt$ [W] が、直流電圧 $V_{\\text{rms}}$ [V] を加えた電力 $\\frac{V_{\\text{rms}}^2}{R}$ に等しいという条件から導かれる実効値 $V_{\\text{rms}}$ の一般式（および $\\theta = \\omega t = \\frac{2\\pi}{T}t$ への変数変換）はどれ？",
+      "choices": [
+        "$V_{\\text{rms}} = \\sqrt{\\frac{1}{T}\\int_0^T \\{v(t)\\}^2\\,dt} = \\sqrt{\\frac{1}{2\\pi}\\int_0^{2\\pi} \\{v(\\theta)\\}^2\\,d\\theta}$",
+        "$V_{\\text{rms}} = \\frac{1}{T}\\int_0^T \\{v(t)\\}^2\\,dt = \\frac{1}{2\\pi}\\int_0^{2\\pi} \\{v(\\theta)\\}^2\\,d\\theta$",
+        "$V_{\\text{rms}} = \\sqrt{\\frac{1}{T}\\int_0^T |v(t)|\\,dt} = \\sqrt{\\frac{1}{2\\pi}\\int_0^{2\\pi} |v(\\theta)|\\,d\\theta}$",
+        "$V_{\\text{rms}} = \\left(\\frac{1}{T}\\int_0^T v(t)\\,dt\\right)^2 = \\left(\\frac{1}{2\\pi}\\int_0^{2\\pi} v(\\theta)\\,d\\theta\\right)^2$"
+      ],
+      "answer": 0,
+      "noteLine": "$V_{\\text{rms}} = \\sqrt{\\frac{1}{T}\\int_0^T \\{v(t)\\}^2\\,dt} = \\sqrt{\\frac{1}{2\\pi}\\int_0^{2\\pi} \\{v(\\theta)\\}^2\\,d\\theta}\\quad (\\theta=\\omega t)$",
+      "explanation": "【方針】電力の等価性 $\\frac{V_{\\text{rms}}^2}{R} = \\frac{1}{T}\\int_0^T \\frac{v(t)^2}{R}\\,dt$ から $R$ を約分し、正の平方根をとります。また $\\theta = \\frac{2\\pi}{T}t$ より $\\frac{dt}{T} = \\frac{d\\theta}{2\\pi}$ となり、周期 $T$ に依存しない形になります。【検算】次元は $\\sqrt{(\\text{s}/\\text{s})\\cdot\\text{V}^2} = \\text{V}$ で一致（平方根を忘れると $\\text{V}^2$ になってしまう点に注意）。"
+    },
+    {
+      "id": "ec-wf-01-q2",
+      "stepLabel": "Step 2 / 14：正弦波 $v_1(t)$ の実効値 $V_{\\text{rms},1}$ の積分導出",
+      "question": "正弦波 $v_1(\\theta) = V_m\\sin\\theta$ について、倍角（半角）公式 $\\sin^2\\theta = \\frac{1 - \\cos 2\\theta}{2}$ を用いて $V_{\\text{rms},1}^2 = \\frac{V_m^2}{2\\pi}\\int_0^{2\\pi}\\sin^2\\theta\\,d\\theta$ を計算して得られる $V_{\\text{rms},1}$ [V] はどれ？",
+      "choices": [
+        "$V_{\\text{rms},1} = \\frac{V_m}{\\sqrt{2}} \\approx 0.707\\,V_m$",
+        "$V_{\\text{rms},1} = \\frac{V_m}{2} = 0.500\\,V_m$",
+        "$V_{\\text{rms},1} = \\frac{2V_m}{\\pi} \\approx 0.637\\,V_m$",
+        "$V_{\\text{rms},1} = \\sqrt{2}\\,V_m \\approx 1.414\\,V_m$"
+      ],
+      "answer": 0,
+      "noteLine": "正弦波 $v_1$：$V_{\\text{rms},1} = \\sqrt{\\frac{V_m^2}{2\\pi}\\int_0^{2\\pi}\\frac{1-\\cos 2\\theta}{2}d\\theta} = \\frac{V_m}{\\sqrt{2}} \\approx 0.707\\,V_m$",
+      "explanation": "【途中式】$V_{\\text{rms},1}^2 = \\frac{V_m^2}{4\\pi}\\int_0^{2\\pi}(1 - \\cos 2\\theta)\\,d\\theta = \\frac{V_m^2}{4\\pi}\\left[\\theta - \\frac{\\sin 2\\theta}{2}\\right]_0^{2\\pi} = \\frac{V_m^2}{4\\pi}(2\\pi - 0) = \\frac{V_m^2}{2}$。平方根をとって $V_{\\text{rms},1} = \\frac{V_m}{\\sqrt{2}}$ です。【よくあるミス】最後の平方根を忘れて $\\frac{V_m}{2}$ としたり、実効値と最大値を逆に $\\sqrt{2}V_m$ とするミスに注意！"
+    },
+    {
+      "id": "ec-wf-01-q3",
+      "stepLabel": "Step 3 / 14：正弦波 $v_1(t)$ の平均値 $V_{\\text{ave},1}$ の積分導出",
+      "question": "正弦波 $v_1(\\theta) = V_m\\sin\\theta$ は $[0, 2\\pi]$ で正負が対称なため、絶対値平均 $V_{\\text{ave},1} = \\frac{1}{2\\pi}\\int_0^{2\\pi}|V_m\\sin\\theta|\\,d\\theta = \\frac{2V_m}{2\\pi}\\int_0^{\\pi}\\sin\\theta\\,d\\theta$ を計算します。結果はどれ？",
+      "choices": [
+        "$V_{\\text{ave},1} = \\frac{2V_m}{\\pi} \\approx 0.637\\,V_m$",
+        "$V_{\\text{ave},1} = \\frac{V_m}{\\pi} \\approx 0.318\\,V_m$",
+        "$V_{\\text{ave},1} = \\frac{V_m}{\\sqrt{2}} \\approx 0.707\\,V_m$",
+        "$V_{\\text{ave},1} = \\frac{\\pi V_m}{2} \\approx 1.571\\,V_m$"
+      ],
+      "answer": 0,
+      "noteLine": "正弦波 $v_1$：$V_{\\text{ave},1} = \\frac{V_m}{\\pi}\\int_0^{\\pi}\\sin\\theta\\,d\\theta = \\frac{2V_m}{\\pi} \\approx 0.637\\,V_m$",
+      "explanation": "【途中式】$\\sin\\theta$ の絶対値は周期 $\\pi$ ごとに同じ正の山が $2$ 回現れるので $V_{\\text{ave},1} = \\frac{V_m}{\\pi}[-\\cos\\theta]_0^{\\pi} = \\frac{V_m}{\\pi}\\{-(-1) - (-1)\\} = \\frac{2V_m}{\\pi}$ です。【検算】$0 \\lt \\frac{2}{\\pi} \\approx 0.637 \\lt \\frac{1}{\\sqrt{2}} \\approx 0.707 \\lt 1$ より $V_{\\text{ave},1} \\lt V_{\\text{rms},1} \\lt V_m$ を満たしています。$[-\\cos\\theta]_0^{\\pi}$ の符号ミスで $0$ や $\\frac{V_m}{\\pi}$ にしないよう注意！"
+    },
+    {
+      "id": "ec-wf-01-q4",
+      "stepLabel": "Step 4 / 14：正弦波 $v_1(t)$ の波形率 $K_{f,1}$ と波高率 $K_{p,1}$",
+      "question": "Step 2 の $V_{\\text{rms},1} = \\frac{V_m}{\\sqrt{2}}$ と Step 3 の $V_{\\text{ave},1} = \\frac{2V_m}{\\pi}$、波高値 $V_{\\text{peak}} = V_m$ から、正弦波の波形率 $K_{f,1} = \\frac{V_{\\text{rms},1}}{V_{\\text{ave},1}}$ と波高率 $K_{p,1} = \\frac{V_{\\text{peak}}}{V_{\\text{rms},1}}$ の組を求めると？",
+      "choices": [
+        "$K_{f,1} = \\frac{\\pi}{2\\sqrt{2}} \\approx 1.111,\\quad K_{p,1} = \\sqrt{2} \\approx 1.414$",
+        "$K_{f,1} = \\frac{2\\sqrt{2}}{\\pi} \\approx 0.900,\\quad K_{p,1} = \\frac{1}{\\sqrt{2}} \\approx 0.707$",
+        "$K_{f,1} = \\sqrt{2} \\approx 1.414,\\quad K_{p,1} = \\frac{\\pi}{2\\sqrt{2}} \\approx 1.111$",
+        "$K_{f,1} = \\frac{\\pi}{2} \\approx 1.571,\\quad K_{p,1} = 2$"
+      ],
+      "answer": 0,
+      "noteLine": "正弦波 $v_1$：$K_{f,1} = \\frac{\\pi}{2\\sqrt{2}} \\approx 1.111,\\quad K_{p,1} = \\sqrt{2} \\approx 1.414$",
+      "explanation": "【途中式】$K_{f,1} = \\frac{V_m/\\sqrt{2}}{2V_m/\\pi} = \\frac{\\pi}{2\\sqrt{2}} \\approx 1.111$、$K_{p,1} = \\frac{V_m}{V_m/\\sqrt{2}} = \\sqrt{2} \\approx 1.414$。【検算】どちらも $V_m$ が約分されて無次元となり、必ず $1$ 以上になります（逆数にして $1$ 未満になった場合は定義の分母・分子が逆です！）。"
+    },
+    {
+      "id": "ec-wf-01-q5",
+      "stepLabel": "Step 5 / 14：全波整流波 $v_2(t)$ の4指標",
+      "question": "全波整流波 $v_2(t) = V_m|\\sin(\\omega t)|$ について、$\\{v_2(t)\\}^2 = \\{v_1(t)\\}^2$ および $v_2(t) = |v_1(t)| \\ge 0$ の関係から求まる $V_{\\text{rms},2},\\; V_{\\text{ave},2},\\; K_{f,2},\\; K_{p,2}$ の組はどれ？",
+      "choices": [
+        "$V_{\\text{rms},2} = \\frac{V_m}{\\sqrt{2}},\\quad V_{\\text{ave},2} = \\frac{2V_m}{\\pi},\\quad K_{f,2} = \\frac{\\pi}{2\\sqrt{2}},\\quad K_{p,2} = \\sqrt{2}$（正弦波と全値一致）",
+        "$V_{\\text{rms},2} = V_m,\\quad V_{\\text{ave},2} = \\frac{2V_m}{\\pi},\\quad K_{f,2} = \\frac{\\pi}{2},\\quad K_{p,2} = 1$",
+        "$V_{\\text{rms},2} = \\frac{V_m}{2},\\quad V_{\\text{ave},2} = \\frac{V_m}{\\pi},\\quad K_{f,2} = \\frac{\\pi}{2},\\quad K_{p,2} = 2$",
+        "$V_{\\text{rms},2} = \\frac{V_m}{\\sqrt{2}},\\quad V_{\\text{ave},2} = \\frac{4V_m}{\\pi},\\quad K_{f,2} = \\frac{\\pi}{4\\sqrt{2}},\\quad K_{p,2} = \\sqrt{2}$"
+      ],
+      "answer": 0,
+      "noteLine": "全波整流 $v_2$：$V_{\\text{rms},2}=\\frac{V_m}{\\sqrt{2}},\\ V_{\\text{ave},2}=\\frac{2V_m}{\\pi},\\ K_{f,2}=\\frac{\\pi}{2\\sqrt{2}},\\ K_{p,2}=\\sqrt{2}$",
+      "explanation": "【方針】全波整流は負の半サイクルを正側へ折り返しただけなので、2乗すると $v_2^2 = V_m^2\\sin^2(\\omega t) = v_1^2$、絶対値も $|v_2| = v_2 = |v_1|$ です。したがって積分値がすべて正弦波と同一になり、4指標も完全に一致します（$v_2$ の最小周期は $T/2$ ですが、$\\frac{1}{T/2}\\int_0^{T/2}$ でも同じ結果になります！）。"
+    },
+    {
+      "id": "ec-wf-01-q6",
+      "stepLabel": "Step 6 / 14：半波整流波 $v_3(t)$ の実効値 $V_{\\text{rms},3}$ の積分導出",
+      "question": "半波整流波 $v_3(\\theta)$（$0 \\le \\theta \\lt \\pi$ で $V_m\\sin\\theta$、$\\pi \\le \\theta \\lt 2\\pi$ で $0$）は、1周期が $2\\pi$ のまま後半半分が $0$ である。実効値 $V_{\\text{rms},3} = \\sqrt{\\frac{1}{2\\pi}\\int_0^{\\pi}V_m^2\\sin^2\\theta\\,d\\theta}$ を計算すると？",
+      "choices": [
+        "$V_{\\text{rms},3} = \\frac{V_m}{2} = 0.500\\,V_m$",
+        "$V_{\\text{rms},3} = \\frac{V_m}{2\\sqrt{2}} \\approx 0.354\\,V_m$",
+        "$V_{\\text{rms},3} = \\frac{V_m}{\\sqrt{2}} \\approx 0.707\\,V_m$",
+        "$V_{\\text{rms},3} = \\frac{V_m}{\\pi} \\approx 0.318\\,V_m$"
+      ],
+      "answer": 0,
+      "noteLine": "半波整流 $v_3$：$V_{\\text{rms},3} = \\sqrt{\\frac{V_m^2}{2\\pi}\\int_0^{\\pi}\\sin^2\\theta\\,d\\theta} = \\frac{V_m}{2} = 0.500\\,V_m$",
+      "explanation": "【途中式】$V_{\\text{rms},3}^2 = \\frac{V_m^2}{2\\pi}\\int_0^{\\pi}\\frac{1-\\cos 2\\theta}{2}\\,d\\theta = \\frac{V_m^2}{4\\pi}\\left[\\theta - \\frac{\\sin 2\\theta}{2}\\right]_0^{\\pi} = \\frac{V_m^2}{4\\pi}\\cdot\\pi = \\frac{V_m^2}{4}$。平方根をとって $V_{\\text{rms},3} = \\frac{V_m}{2}$ です。【よくあるミス】「半波だから実効値も正弦波の半分 $\\frac{V_m}{2\\sqrt{2}}$」とするのは誤り！半分になるのは『2乗平均（平均電力）』なので、実効値は $\\frac{1}{\\sqrt{2}}$ 倍（$\\frac{V_m}{\\sqrt{2}}\\cdot\\frac{1}{\\sqrt{2}} = \\frac{V_m}{2}$）になります。"
+    },
+    {
+      "id": "ec-wf-01-q7",
+      "stepLabel": "Step 7 / 14：半波整流波 $v_3(t)$ の平均値 $V_{\\text{ave},3}$ の積分導出",
+      "question": "半波整流波 $v_3(\\theta)$ は全区間で $v_3(\\theta) \\ge 0$ である。1周期平均 $V_{\\text{ave},3} = \\frac{1}{2\\pi}\\int_0^{2\\pi} v_3(\\theta)\\,d\\theta = \\frac{V_m}{2\\pi}\\int_0^{\\pi}\\sin\\theta\\,d\\theta$ を計算すると？",
+      "choices": [
+        "$V_{\\text{ave},3} = \\frac{V_m}{\\pi} \\approx 0.318\\,V_m$",
+        "$V_{\\text{ave},3} = \\frac{2V_m}{\\pi} \\approx 0.637\\,V_m$",
+        "$V_{\\text{ave},3} = \\frac{V_m}{2\\pi} \\approx 0.159\\,V_m$",
+        "$V_{\\text{ave},3} = \\frac{V_m}{2} = 0.500\\,V_m$"
+      ],
+      "answer": 0,
+      "noteLine": "半波整流 $v_3$：$V_{\\text{ave},3} = \\frac{V_m}{2\\pi}\\int_0^{\\pi}\\sin\\theta\\,d\\theta = \\frac{V_m}{\\pi} \\approx 0.318\\,V_m$",
+      "explanation": "【途中式】$V_{\\text{ave},3} = \\frac{V_m}{2\\pi}[-\\cos\\theta]_0^{\\pi} = \\frac{V_m}{2\\pi}\\{-(-1)-(-1)\\} = \\frac{2V_m}{2\\pi} = \\frac{V_m}{\\pi}$。【検算】平均値は1乗の積分なので、後半半サイクルが $0$ になると面積がちょうど半分になり、全波整流の $V_{\\text{ave},2} = \\frac{2V_m}{\\pi}$ のちょうど $\\frac{1}{2}$ 倍に一致します。また $\\frac{1}{\\pi} \\approx 0.318 \\lt \\frac{1}{2} = 0.500$ で $V_{\\text{ave},3} \\lt V_{\\text{rms},3}$ も成立！"
+    },
+    {
+      "id": "ec-wf-01-q8",
+      "stepLabel": "Step 8 / 14：半波整流波 $v_3(t)$ の波形率 $K_{f,3}$ と波高率 $K_{p,3}$",
+      "question": "Step 6 の $V_{\\text{rms},3} = \\frac{V_m}{2}$ と Step 7 の $V_{\\text{ave},3} = \\frac{V_m}{\\pi}$、波高値 $V_{\\text{peak}} = V_m$ から、半波整流波の波形率 $K_{f,3}$ と波高率 $K_{p,3}$ を求めると？",
+      "choices": [
+        "$K_{f,3} = \\frac{\\pi}{2} \\approx 1.571,\\quad K_{p,3} = 2$",
+        "$K_{f,3} = \\frac{\\pi}{2\\sqrt{2}} \\approx 1.111,\\quad K_{p,3} = \\sqrt{2} \\approx 1.414$",
+        "$K_{f,3} = \\frac{2}{\\pi} \\approx 0.637,\\quad K_{p,3} = \\frac{1}{2} = 0.5$",
+        "$K_{f,3} = 2,\\quad K_{p,3} = \\frac{\\pi}{2} \\approx 1.571$"
+      ],
+      "answer": 0,
+      "noteLine": "半波整流 $v_3$：$K_{f,3} = \\frac{\\pi}{2} \\approx 1.571,\\quad K_{p,3} = 2$",
+      "explanation": "【途中式】$K_{f,3} = \\frac{V_m/2}{V_m/\\pi} = \\frac{\\pi}{2} \\approx 1.571$、$K_{p,3} = \\frac{V_m}{V_m/2} = 2$。【物理的意味】休止区間（$v_3=0$ の時間）があるほど同じ平均値や実効値を得るためのピーク値が高くなるため、正弦波よりも $K_f, K_p$ ともに大きくなります。"
+    },
+    {
+      "id": "ec-wf-01-q9",
+      "stepLabel": "Step 9 / 14：対称方形波 $v_4(t)$ の実効値 $V_{\\text{rms},4}$ と平均値 $V_{\\text{ave},4}$",
+      "question": "対称方形波 $v_4(t)$（$0 \\le t \\lt T/2$ で $+V_m$、$T/2 \\le t \\lt T$ で $-V_m$）について、1周期積分 $V_{\\text{rms},4} = \\sqrt{\\frac{1}{T}\\int_0^T \\{v_4(t)\\}^2\\,dt}$ と絶対値平均 $V_{\\text{ave},4} = \\frac{1}{T}\\int_0^T |v_4(t)|\\,dt$ を計算すると？",
+      "choices": [
+        "$V_{\\text{rms},4} = V_m,\\quad V_{\\text{ave},4} = V_m$",
+        "$V_{\\text{rms},4} = \\frac{V_m}{\\sqrt{2}},\\quad V_{\\text{ave},4} = V_m$",
+        "$V_{\\text{rms},4} = V_m,\\quad V_{\\text{ave},4} = \\frac{V_m}{2}$",
+        "$V_{\\text{rms},4} = \\frac{V_m}{2},\\quad V_{\\text{ave},4} = \\frac{V_m}{2}$"
+      ],
+      "answer": 0,
+      "noteLine": "対称方形波 $v_4$：$V_{\\text{rms},4} = V_m,\\quad V_{\\text{ave},4} = V_m$",
+      "explanation": "【途中式】不連続点を除く全区間で $\\{v_4(t)\\}^2 = (\\pm V_m)^2 = V_m^2$ かつ $|v_4(t)| = V_m$（定数）なので、$V_{\\text{rms},4} = \\sqrt{\\frac{1}{T}\\cdot V_m^2 T} = V_m$、$V_{\\text{ave},4} = \\frac{1}{T}\\cdot V_m T = V_m$ となります。【注意】半周期が $0$ の片極性方形波（パルス波）と混同しないよう、問題文の符号（$\\pm V_m$ か $0/+V_m$ か）を必ず確認しましょう。"
+    },
+    {
+      "id": "ec-wf-01-q10",
+      "stepLabel": "Step 10 / 14：対称方形波 $v_4(t)$ の $K_{f,4}, K_{p,4}$ と理論下限",
+      "question": "Step 9 の結果から求まる対称方形波の $K_{f,4}, K_{p,4}$ の値と、任意の周期波形に対してコーシー・シュワルツの不等式等から常に成立する大小関係の組合せとして正しいものはどれ？",
+      "choices": [
+        "$K_{f,4} = 1,\\quad K_{p,4} = 1$（一般波形で常に $V_{\\text{ave}} \\le V_{\\text{rms}} \\le V_{\\text{peak}}$ が成り立つため $K_f \\ge 1,\\; K_p \\ge 1$ の理論下限）",
+        "$K_{f,4} = 1,\\quad K_{p,4} = \\sqrt{2}$（一般波形で常に $K_f \\ge 1,\\; K_p \\ge \\sqrt{2}$）",
+        "$K_{f,4} = \\frac{1}{2},\\quad K_{p,4} = 1$（対称方形波では波形率が $1$ より小さくなる）",
+        "$K_{f,4} = 1,\\quad K_{p,4} = 1$（ただし正弦波以外の波形では $K_f \\lt 1$ になることもある）"
+      ],
+      "answer": 0,
+      "noteLine": "対称方形波 $v_4$：$K_{f,4} = 1,\\ K_{p,4} = 1$（一般則 $V_{\\text{ave}} \\le V_{\\text{rms}} \\le V_{\\text{peak}} \\implies K_f,K_p \\ge 1$ の下限）",
+      "explanation": "【証明】コーシー・シュワルツの不等式 $\\left(\\frac{1}{T}\\int_0^T |v(t)|\\cdot 1\\,dt\\right)^2 \\le \\left(\\frac{1}{T}\\int_0^T |v(t)|^2\\,dt\\right)\\left(\\frac{1}{T}\\int_0^T 1^2\\,dt\\right)$ より $V_{\\text{ave}} \\le V_{\\text{rms}}$。また常に $|v(t)| \\le V_{\\text{peak}}$ より $V_{\\text{rms}} \\le V_{\\text{peak}}$。よって必ず $K_f \\ge 1,\\; K_p \\ge 1$ となり、等号 $K_f = K_p = 1$ は $|v(t)| = V_m$（定数）の対称方形波・直流で達成されます。"
+    },
+    {
+      "id": "ec-wf-01-q11",
+      "stepLabel": "Step 11 / 14：4波形の波形率 $K_f$・波高率 $K_p$ の大小比較",
+      "question": "ここまでに導出した4波形の波形率 $K_f$ と波高率 $K_p$ を小さい順（平ら→尖り・休止大）に正しく並べたものはどれ？",
+      "choices": [
+        "$K_{f,4}(1) \\lt K_{f,1}=K_{f,2}\\left(\\frac{\\pi}{2\\sqrt{2}}\\right) \\lt K_{f,3}\\left(\\frac{\\pi}{2}\\right)$ かつ $K_{p,4}(1) \\lt K_{p,1}=K_{p,2}(\\sqrt{2}) \\lt K_{p,3}(2)$",
+        "$K_{f,1}=K_{f,2}\\left(\\frac{\\pi}{2\\sqrt{2}}\\right) \\lt K_{f,4}(1) \\lt K_{f,3}\\left(\\frac{\\pi}{2}\\right)$ かつ $K_{p,1}(\\sqrt{2}) \\lt K_{p,4}(1) \\lt K_{p,3}(2)$",
+        "$K_{f,4}(1) \\lt K_{f,3}\\left(\\frac{\\pi}{2}\\right) \\lt K_{f,1}=K_{f,2}\\left(\\frac{\\pi}{2\\sqrt{2}}\\right)$ かつ $K_{p,4}(1) \\lt K_{p,3}(2) \\lt K_{p,1}(\\sqrt{2})$",
+        "$K_{f,3} \\lt K_{f,2} \\lt K_{f,1} \\lt K_{f,4}$ かつ $K_{p,3} \\lt K_{p,2} \\lt K_{p,1} \\lt K_{p,4}$"
+      ],
+      "answer": 0,
+      "noteLine": "大小順：$1\\ (\\text{方形波}) \\lt \\text{正弦波}=\\text{全波}\\ (\\frac{\\pi}{2\\sqrt{2}},\\ \\sqrt{2}) \\lt \\frac{\\pi}{2},\\ 2\\ (\\text{半波})$",
+      "explanation": "【数値比較】$K_f$ は $1 \\lt \\frac{\\pi}{2\\sqrt{2}} \\approx 1.111 \\lt \\frac{\\pi}{2} \\approx 1.571$、$K_p$ は $1 \\lt \\sqrt{2} \\approx 1.414 \\lt 2$ です。全周期ずっとピーク値に張り付く対称方形波が最小、滑らかな正弦波・全波整流波が中間、休止区間が半分ある半波整流波が最大となります。"
+    },
+    {
+      "id": "ec-wf-01-q12",
+      "stepLabel": "Step 12 / 14：実践応用① 平均値応答型交流電圧計の指示値と誤差",
+      "question": "内部の全波整流回路で絶対値平均 $V_{\\text{ave}}$ を検出し、正弦波の波形率 $K_{f,1} = \\frac{\\pi}{2\\sqrt{2}}$ 倍をして実効値として表示する「平均値応答型交流電圧計」を考える。この電圧計で波高値 $V_m = 100\\sqrt{2}\\ \\text{V}$ の対称方形波 $v_4$ を測定したときの指示値 $V_{\\text{meter}}$ [V] と真の実効値 $V_{\\text{rms},4}$ に対する誤差は？",
+      "choices": [
+        "$V_{\\text{meter}} = 50\\pi\\ \\text{V} \\approx 157.1\\ \\text{V}$（真値 $100\\sqrt{2}\\ \\text{V} \\approx 141.4\\ \\text{V}$ より約 $+11.1\\%$ 過大表示）",
+        "$V_{\\text{meter}} = 100\\sqrt{2}\\ \\text{V} \\approx 141.4\\ \\text{V}$（誤差 $0\\%$ で真の実効値を正しく表示）",
+        "$V_{\\text{meter}} = 100\\ \\text{V}$（真値 $141.4\\ \\text{V}$ より約 $-29.3\\%$ 過小表示）",
+        "$V_{\\text{meter}} = \\frac{400}{\\pi}\\ \\text{V} \\approx 127.3\\ \\text{V}$（真値 $141.4\\ \\text{V}$ より約 $-10.0\\%$ 過小表示）"
+      ],
+      "answer": 0,
+      "noteLine": "電圧計指示（$v_4$）：$V_{\\text{meter}} = \\frac{\\pi}{2\\sqrt{2}} V_{\\text{ave},4} = 50\\pi\\ \\text{V} \\approx 157.1\\ \\text{V}$（$+11.1\\%$ 過大）",
+      "explanation": "【途中式】$v_4$ の絶対値平均は $V_{\\text{ave},4} = V_m = 100\\sqrt{2}\\ \\text{V}$。電圧計はこれを $K_{f,1} = \\frac{\\pi}{2\\sqrt{2}}$ 倍するため、$V_{\\text{meter}} = \\frac{\\pi}{2\\sqrt{2}}\\cdot 100\\sqrt{2} = 50\\pi \\approx 157.1\\ \\text{V}$ を指します。真の実効値 $V_{\\text{rms},4} = 100\\sqrt{2}\\ \\text{V}$ に対する比は $\\frac{K_{f,1}}{K_{f,4}} = \\frac{\\pi}{2\\sqrt{2}} \\approx 1.111$（$+11.1\\%$）です。ひずみ波やPWM波形を正しく測るには True-RMS 計が必須な理由です！"
+    },
+    {
+      "id": "ec-wf-01-q13",
+      "stepLabel": "Step 13 / 14：数値計算② 負荷抵抗 $R = 50\\ \\Omega$ での平均消費電力",
+      "question": "波高値 $V_m = 100\\sqrt{2}\\ \\text{V}$ の各波形 $v_1 \\sim v_4$ をそれぞれ負荷抵抗 $R = 50\\ \\Omega$ に印加したとき、平均消費電力 $P = \\frac{V_{\\text{rms}}^2}{R}$ [W] の組 $(P_1, P_2, P_3, P_4)$ はどれ？",
+      "choices": [
+        "$P_1 = 200\\ \\text{W},\\quad P_2 = 200\\ \\text{W},\\quad P_3 = 100\\ \\text{W},\\quad P_4 = 400\\ \\text{W}$",
+        "$P_1 = 200\\ \\text{W},\\quad P_2 = 200\\ \\text{W},\\quad P_3 = 50\\ \\text{W},\\quad P_4 = 400\\ \\text{W}$",
+        "$P_1 = 400\\ \\text{W},\\quad P_2 = 400\\ \\text{W},\\quad P_3 = 200\\ \\text{W},\\quad P_4 = 400\\ \\text{W}$",
+        "$P_1 = 200\\ \\text{W},\\quad P_2 = 400\\ \\text{W},\\quad P_3 = 100\\ \\text{W},\\quad P_4 = 200\\ \\text{W}$"
+      ],
+      "answer": 0,
+      "noteLine": "平均電力($R=50\\,\\Omega$)：$P_1=P_2=200\\ \\text{W},\\ P_3=100\\ \\text{W},\\ P_4=400\\ \\text{W}$",
+      "explanation": "【途中式】$V_{\\text{rms},1} = V_{\\text{rms},2} = \\frac{100\\sqrt{2}}{\\sqrt{2}} = 100\\ \\text{V} \\implies P_1 = P_2 = \\frac{100^2}{50} = 200\\ \\text{W}$。$V_{\\text{rms},3} = \\frac{100\\sqrt{2}}{2} = 50\\sqrt{2}\\ \\text{V} \\implies P_3 = \\frac{5000}{50} = 100\\ \\text{W}$。$V_{\\text{rms},4} = 100\\sqrt{2}\\ \\text{V} \\implies P_4 = \\frac{20000}{50} = 400\\ \\text{W}$。【物理チェック】$P_3 : P_1 : P_4 = \\frac{1}{2} : 1 : 2$（半波整流でちょうど電力半減、方形波で電力2倍）となり直感とも完全に一致！"
+    },
+    {
+      "id": "ec-wf-01-q14",
+      "stepLabel": "Step 14 / 14：単位・次元・周期不変性・デューティ比極限の検算（ゴール！）",
+      "question": "本問の全導出結果に対する単位・次元・パラメータ依存性・極限条件の検算として正しい記述はどれ？",
+      "choices": [
+        "$[V_{\\text{rms}}]=[V_{\\text{ave}}]=\\text{V}$、$[K_f]=[K_p]=1$（無次元）、$[P]=\\text{W}$ で一致し、4指標はいずれも周期 $T$ に依存しない。また片極性矩形パルス（オン時間比デューティ $D \\in (0, 1]$、波高値 $V_m$）で $K_f = K_p = \\frac{1}{\\sqrt{D}}$ となり、極限 $D \\to 1$ で $K_f, K_p \\to 1$（$v_4$ と一致）、$D \\to 0^+$ で $K_f, K_p \\to +\\infty$ となる",
+        "$[V_{\\text{rms}}]=\\text{V}$ だが平均値 $[V_{\\text{ave}}]=\\text{V}\\cdot\\text{s}$、$[K_f]=\\text{s}^{-1}$ であり、周期 $T$ が長いほど $K_f$ は小さくなる",
+        "波形率 $K_f$ と波高率 $K_p$ は波高値 $V_m$ に比例するため、電圧を $2$ 倍にすると $K_f$ と $K_p$ も $2$ 倍になる",
+        "片極性矩形パルスの極限 $D \\to 0^+$（細長いスパイク波）では、エネルギーが集中するため $K_f, K_p \\to 0$ に収束する"
+      ],
+      "answer": 0,
+      "noteLine": "検算OK：$[V_{\\text{rms}}]=[V_{\\text{ave}}]=\\text{V},\\ [K_f]=[K_p]=1,\\ T\\text{非依存},\\ D\\to 1\\text{で}K_f,K_p\\to 1$",
+      "explanation": "【検算完了】単位は $V_{\\text{rms}}, V_{\\text{ave}}$ が $\\text{V}$、比である $K_f, K_p$ が無次元（$V_m$ 倍・周期 $T$ 変更に対して不変）、電力 $P$ が $\\text{V}^2/\\Omega = \\text{W}$ です。またオン比 $D$ のパルス波は $V_{\\text{rms}}=V_m\\sqrt{D},\\; V_{\\text{ave}}=V_m D$ より $K_f = K_p = 1/\\sqrt{D}$ となり、$D \\to 1$ で $1$（対称方形波と同じ平坦極限）、$D \\to 0^+$ で発散（スパイク極限）と物理的に完全に整合します！EC-1-1 完全攻略です！"
+    }
+  ]
+}
