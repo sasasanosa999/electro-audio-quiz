@@ -1,29 +1,1357 @@
 {
-  "schedule": "毎日 0:00 JST と 12:00 JST（1回1分野・1日2分野）",
-  "model": "Gemini 4 Carbon (High)",
+  "schedule": "毎日 0:00 / 6:00 / 12:00 / 18:00 JST（1日4回・各1トピック）",
+  "model": "Pro",
+  "totalTopics": 150,
   "queue": [
-    { "id": "em-1", "code": "EM-1", "mode": "basic", "category": "electromagnetism", "topic": "ベクトル解析（勾配・発散・回転とガウスの発散定理）", "status": "done", "setFile": "./data/sets/basic-em-vector-calculus.json", "completedAt": "2026-12-09" },
-    { "id": "ec-1", "code": "EC-1", "mode": "basic", "category": "circuits", "topic": "正弦波交流回路・フェーザ法（RLC直列インピーダンスと位相差）", "status": "done", "setFile": "./data/sets/basic-circuits-rlc-phasor.json", "completedAt": "2026-12-10" },
-    { "id": "em-2", "code": "EM-2", "mode": "basic", "category": "electromagnetism", "topic": "静電界（一様帯電絶縁球のガウスの法則と電位・電気影像法）", "status": "pending" },
-    { "id": "ec-2", "code": "EC-2", "mode": "basic", "category": "circuits", "topic": "交流電力（力率改善コンデンサと最大電力供給条件）", "status": "pending" },
-    { "id": "em-3", "code": "EM-3", "mode": "basic", "category": "electromagnetism", "topic": "誘電体中の静電界（2層誘電体コンデンサのD・E・Pと分極電荷）", "status": "pending" },
-    { "id": "ec-3", "code": "EC-3", "mode": "basic", "category": "circuits", "topic": "回路網の諸定理（テブナンの定理と交流ブリッジ平衡条件）", "status": "pending" },
-    { "id": "em-4", "code": "EM-4", "mode": "basic", "category": "electromagnetism", "topic": "定常電流（同心球殻の漏れ抵抗・CR=ε/σと電荷緩和時間）", "status": "pending" },
-    { "id": "ec-4", "code": "EC-4", "mode": "basic", "category": "circuits", "topic": "共振回路・周波数特性（RLC直列共振のω0・Q・帯域幅とボード線図）", "status": "pending" },
-    { "id": "em-5", "code": "EM-5", "mode": "basic", "category": "electromagnetism", "topic": "静磁界（円筒導体内外の磁界と円形電流のビオ・サバールの法則）", "status": "pending" },
-    { "id": "ec-5", "code": "EC-5", "mode": "basic", "category": "circuits", "topic": "相互誘導回路・変圧器（入力インピーダンス変換とドット規約）", "status": "pending" },
-    { "id": "em-6", "code": "EM-6", "mode": "basic", "category": "electromagnetism", "topic": "磁性体と磁気回路（エアギャップ付き環状鉄心と自己インダクタンス）", "status": "pending" },
-    { "id": "ec-6", "code": "EC-6", "mode": "basic", "category": "circuits", "topic": "三相交流回路（平衡Δ負荷のY-Δ変換と二電力計法）", "status": "pending" },
-    { "id": "em-7", "code": "EM-7", "mode": "basic", "category": "electromagnetism", "topic": "電磁誘導とインダクタンス（平行レール導体棒の運動起電力とジュール熱）", "status": "pending" },
-    { "id": "ec-7", "code": "EC-7", "mode": "basic", "category": "circuits", "topic": "過渡現象（2次RLC直列回路の過減衰・臨界減衰・不足減衰）", "status": "pending" },
-    { "id": "em-8", "code": "EM-8", "mode": "basic", "category": "electromagnetism", "topic": "マクスウェル方程式と電磁波（コンデンサ変位電流とポインティングベクトル）", "status": "pending" },
-    { "id": "ec-8", "code": "EC-8", "mode": "basic", "category": "circuits", "topic": "ラプラス変換による回路解析（初期値を含むs領域等価回路と部分分数分解）", "status": "pending" },
-    { "id": "ec-9", "code": "EC-9", "mode": "basic", "category": "circuits", "topic": "二端子対回路（T型回路のZ・Fパラメータと相反条件AD-BC=1）", "status": "pending" },
-    { "id": "ec-10", "code": "EC-10", "mode": "basic", "category": "circuits", "topic": "非正弦波交流・分布定数線路（歪み波の実効値と反射係数・VSWR・λ/4変換）", "status": "pending" },
-    { "id": "adv-dac-2", "code": "ADV-DAC", "mode": "advanced", "category": "dac", "topic": "DAC発展（I2S通信・マスタークロック・ディザリング・デジタルフィルタのロールオフ）", "status": "pending" },
-    { "id": "adv-spk-2", "code": "ADV-SPK", "mode": "advanced", "category": "speaker", "topic": "スピーカー・音響工学発展（平面磁界型・静電型・Thiele/Smallパラメータ・定在波）", "status": "pending" },
-    { "id": "adv-amp-2", "code": "ADV-AMP", "mode": "advanced", "category": "amp", "topic": "アンプ発展（差動増幅段・カレントミラー・スルーレート・電源リップル除去PSRR）", "status": "pending" },
-    { "id": "adv-edrum-2", "code": "ADV-EDRUM", "mode": "advanced", "category": "edrum", "topic": "電子ドラム・電子楽器発展（マルチゾーンシンバル・チョーク検出・サンプリング音源と物理モデリング）", "status": "pending" },
-    { "id": "adv-game-2", "code": "ADV-GAME", "mode": "advanced", "category": "game", "topic": "ゲームハード発展（アダプティブトリガー機構・USB/BLE低遅延プロトコル・音声DSPとレイテンシ）", "status": "pending" }
+    {
+      "id": "em-1-1",
+      "code": "EM-1",
+      "mode": "basic",
+      "category": "electromagnetism",
+      "topic": "ベクトル解析：スカラー場・ベクトル場の基本演算と方向微分",
+      "detail": "スカラー場 φ(x,y,z)=x^2y+yz^2、ベクトル場 A=(yz,zx,xy) の ∇φ, ∇·A, ∇×A、点(1,1,1)での等位面単位法線ベクトルと方向微分係数",
+      "status": "pending"
+    },
+    {
+      "id": "ec-1-1",
+      "code": "EC-1",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "正弦波交流：波形パラメータの定義と計算",
+      "detail": "正弦波・半波整流波・全波整流波・方形波の実効値 V_rms、平均値 V_ave、波形率、波高率の積分導出",
+      "status": "pending"
+    },
+    {
+      "id": "em-1-2",
+      "code": "EM-1",
+      "mode": "basic",
+      "category": "electromagnetism",
+      "topic": "ベクトル解析：ベクトル恒等式の証明と検証",
+      "detail": "∇×(∇φ)=0, ∇·(∇×A)=0, ∇·(φA)=φ(∇·A)+(∇φ)·A, ∇×(∇×A)=∇(∇·A)-∇^2A の成分計算による証明",
+      "status": "pending"
+    },
+    {
+      "id": "ec-1-2",
+      "code": "EC-1",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "正弦波交流：オイラーの公式と正弦波の合成",
+      "detail": "v1=100√2sin(ωt+π/6) と v2=100√2cos(ωt+π/3) のフェーザ合成、実効値および基準正弦波に対する位相差",
+      "status": "pending"
+    },
+    {
+      "id": "em-1-3",
+      "code": "EM-1",
+      "mode": "basic",
+      "category": "electromagnetism",
+      "topic": "ベクトル解析：位置ベクトル r と距離 r の微分・デルタ関数",
+      "detail": "∇(r^n)=nr^(n-2)r, ∇·r=3, ∇×r=0, ∇·(r/r^3)=4πδ(r), ∇^2(1/r)=-4πδ(r) の導出",
+      "status": "pending"
+    },
+    {
+      "id": "ec-1-3",
+      "code": "EC-1",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "正弦波交流：基本素子の電圧・電流関係とインピーダンス導出",
+      "detail": "R, L, C に正弦波電流を流したときの微積分関係から複素インピーダンス Z・アドミタンス Y と 90°位相差を導出",
+      "status": "pending"
+    },
+    {
+      "id": "em-1-4",
+      "code": "EM-1",
+      "mode": "basic",
+      "category": "electromagnetism",
+      "topic": "ベクトル解析：線積分・保存場・スカラーポテンシャル",
+      "detail": "F1=(2xy+z^3,x^2,3xz^2) と F2=(-y,x,0) の保存場判定、F1のスカラーポテンシャル、F2の経路依存性の確認",
+      "status": "pending"
+    },
+    {
+      "id": "ec-1-4",
+      "code": "EC-1",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "正弦波交流：RL・RC・RLC直列回路とフェーザ図",
+      "detail": "R=30Ω, ωL=80Ω, 1/ωC=40Ω, 100V 直列回路の Z, I, V_R, V_L, V_C、位相差、電流基準フェーザ図",
+      "status": "pending"
+    },
+    {
+      "id": "em-1-5",
+      "code": "EM-1",
+      "mode": "basic",
+      "category": "electromagnetism",
+      "topic": "ベクトル解析：ガウスの発散定理の適用と両辺検証",
+      "detail": "F=(x^3,y^3,z^3)（または(xz,yz,z^2)）の球（または円筒）領域に対する面積分と体積積分の両辺検証",
+      "status": "pending"
+    },
+    {
+      "id": "ec-1-5",
+      "code": "EC-1",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "正弦波交流：RL・RC・RLC並列回路と分流則",
+      "detail": "RLC並列回路の合成アドミタンス Y=G+jB、各枝電流 I_R, I_L, I_C、全電流 I、電圧基準フェーザ図",
+      "status": "pending"
+    },
+    {
+      "id": "em-1-6",
+      "code": "EM-1",
+      "mode": "basic",
+      "category": "electromagnetism",
+      "topic": "ベクトル解析：ストークスの定理の適用と両辺検証",
+      "detail": "A=(-y,x,z^2) の半球面S（境界円周C）に対する線積分と回転の面積分の両辺検証",
+      "status": "pending"
+    },
+    {
+      "id": "ec-1-6",
+      "code": "EC-1",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "正弦波交流：直並列複合回路と定抵抗回路",
+      "detail": "R-L直列とR-C直列の並列回路で周波数ωによらず Z=R 一定となる条件 R=√(L/C) の導出",
+      "status": "pending"
+    },
+    {
+      "id": "em-1-7",
+      "code": "EM-1",
+      "mode": "basic",
+      "category": "electromagnetism",
+      "topic": "ベクトル解析：円筒座標・球座標での微分演算子",
+      "detail": "円筒座標(r,φ,z)と球座標(r,θ,φ)における軸対称場 A=(0,A_φ(r),0) と球対称場 V(r) の発散・回転・ラプラシアン",
+      "status": "pending"
+    },
+    {
+      "id": "ec-1-7",
+      "code": "EC-1",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "正弦波交流：移相回路の解析",
+      "detail": "ブリッジ型移相回路の出力電圧比 V_out/V_in を求め、Rを変えても振幅一定で位相のみ 0〜π 変化することを示す",
+      "status": "pending"
+    },
+    {
+      "id": "em-2-1",
+      "code": "EM-2",
+      "mode": "basic",
+      "category": "electromagnetism",
+      "topic": "静電界：クーロンの法則と連続分布電荷の直接積分",
+      "detail": "有限長直線電荷・帯電リング・帯電円板の軸上電界Eと電位Vの直接積分と極限確認",
+      "status": "pending"
+    },
+    {
+      "id": "ec-2-1",
+      "code": "EC-2",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "交流電力：瞬時電力と有効電力の導出",
+      "detail": "積和公式で p(t)=v(t)i(t) を直流成分(P=VIcosθ)と2ω振動成分に分解し、p(t)<0 の物理的意味を解説",
+      "status": "pending"
+    },
+    {
+      "id": "em-2-2",
+      "code": "EM-2",
+      "mode": "basic",
+      "category": "electromagnetism",
+      "topic": "静電界：電気双極子による電位・電界とトルク",
+      "detail": "遠方 r>>d の電位 V=(p cosθ)/(4πε0 r^2)、球座標電界(E_r,E_θ)、一様電界中のトルク N=p×E0 と位置エネルギー U=-p·E0",
+      "status": "pending"
+    },
+    {
+      "id": "ec-2-2",
+      "code": "EC-2",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "交流電力：複素電力と符号規約",
+      "detail": "Z=(6-j8)Ω, V=100∠30°V に対する I、複素電力 S=VI*=P+jQ、S, P, Q、進み/遅れ力率",
+      "status": "pending"
+    },
+    {
+      "id": "em-2-3",
+      "code": "EM-2",
+      "mode": "basic",
+      "category": "electromagnetism",
+      "topic": "静電界：ガウスの法則（球対称・非一様分布）",
+      "detail": "半径aの球内の一様密度 ρ0 と非一様密度 ρ(r)=αr に対する内外の E(r) と無限遠基準電位 V(r)",
+      "status": "pending"
+    },
+    {
+      "id": "ec-2-3",
+      "code": "EC-2",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "交流電力：複数負荷の合成電力（ブシュローの定理）",
+      "detail": "200V・50Hz 並列負荷A(3kW, 遅れ0.6)と負荷B(5kVA, 進み0.8)の合成P, Q, S、総合力率、電源電流",
+      "status": "pending"
+    },
+    {
+      "id": "em-2-4",
+      "code": "EM-2",
+      "mode": "basic",
+      "category": "electromagnetism",
+      "topic": "静電界：ガウスの法則（円筒対称・平面対称）",
+      "detail": "無限長円柱内部の一様密度 ρ0、厚さ2a無限平板内部の一様密度 ρ0 の内外の電界 E と電位 V",
+      "status": "pending"
+    },
+    {
+      "id": "ec-2-4",
+      "code": "EC-2",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "交流電力：力率改善と送電損失の低減",
+      "detail": "8kW遅れ0.6負荷を力率0.95・1.0へ改善する並列コンデンサCと線路抵抗r=0.5Ωの損失減少率",
+      "status": "pending"
+    },
+    {
+      "id": "em-2-5",
+      "code": "EM-2",
+      "mode": "basic",
+      "category": "electromagnetism",
+      "topic": "静電界：ポアソン方程式・ラプラス方程式の境界値問題",
+      "detail": "同軸円筒・同心球のラプラス方程式 ∇^2V=0、平行平板間一様空間電荷のポアソン方程式 d^2V/dx^2=-ρ0/ε0",
+      "status": "pending"
+    },
+    {
+      "id": "ec-2-5",
+      "code": "EC-2",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "交流電力：最大電力供給の定理（3条件の比較）",
+      "detail": "(a)共役整合 Z_L=Z_0*、(b)純抵抗のみ可変 R_L=|Z_0|、(c)X_L固定・R_L可変の3条件と最大電力値",
+      "status": "pending"
+    },
+    {
+      "id": "em-2-6",
+      "code": "EM-2",
+      "mode": "basic",
+      "category": "electromagnetism",
+      "topic": "静電界：導体球殻の誘導電荷・接地・静電遮蔽",
+      "detail": "電荷Q1の導体球を囲む同心導体球殻の絶縁・外球接地・内球接地時の表面電荷・電界・電位と静電遮蔽",
+      "status": "pending"
+    },
+    {
+      "id": "ec-2-6",
+      "code": "EC-2",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "交流電力：L型リアクタンス整合回路",
+      "detail": "R_s=50Ω と R_L=200Ω を角周波数ωで整合させる無損失L型LC整合回路のL, CとQ値・帯域幅",
+      "status": "pending"
+    },
+    {
+      "id": "em-2-7",
+      "code": "EM-2",
+      "mode": "basic",
+      "category": "electromagnetism",
+      "topic": "静電界：電気影像法（無限平面導体と直交2平面）",
+      "detail": "接地平面導体上の点電荷qの電位・誘導面電荷密度σ(ρ)・総誘導電荷-q・静電力、および直交2平面導体の影像電荷",
+      "status": "pending"
+    },
+    {
+      "id": "ec-2-7",
+      "code": "EC-2",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "交流電力：三電圧計法・三電流計法による電力測定",
+      "detail": "V, V_R, V_L, R の実効値測定から余弦定理とフェーザ図で負荷有効電力 P と力率 cosθ を導出",
+      "status": "pending"
+    },
+    {
+      "id": "em-2-8",
+      "code": "EM-2",
+      "mode": "basic",
+      "category": "electromagnetism",
+      "topic": "静電界：電気影像法（導体球：接地と絶縁）",
+      "detail": "接地導体球に対する影像電荷 q'=-(a/d)q, b=a^2/d と引力、絶縁帯電導体球での追加影像電荷と引力条件",
+      "status": "pending"
+    },
+    {
+      "id": "ec-3-1",
+      "code": "EC-3",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "回路網の諸定理：網目電流法・ループ解析",
+      "detail": "2〜3網目交流回路でインピーダンス行列方程式 ZI=V を立てクラメルの公式等で各枝電流を導出",
+      "status": "pending"
+    },
+    {
+      "id": "em-2-9",
+      "code": "EM-2",
+      "mode": "basic",
+      "category": "electromagnetism",
+      "topic": "静電界：各種基本構造の静電容量",
+      "detail": "平行平板・同軸円筒・同心球・孤立導体球・平行2導線（D>>a）の静電容量 C の導出",
+      "status": "pending"
+    },
+    {
+      "id": "ec-3-2",
+      "code": "EC-3",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "回路網の諸定理：節点電位法・ノード解析",
+      "detail": "交流電流源回路でアドミタンス行列方程式 YV=I を立て各節点電位と枝電流を導出",
+      "status": "pending"
+    },
+    {
+      "id": "em-2-10",
+      "code": "EM-2",
+      "mode": "basic",
+      "category": "electromagnetism",
+      "topic": "静電界：多導体系の電位係数・容量係数・誘導係数",
+      "detail": "2〜3導体系の電位係数 p_ij、逆行列による容量係数 c_ii・誘導係数 c_ij、直接容量（部分容量）等価回路への変換",
+      "status": "pending"
+    },
+    {
+      "id": "ec-3-3",
+      "code": "EC-3",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "回路網の諸定理：重ね合わせの理と異周波電源・電力の注意点",
+      "detail": "ωと2ω混在RLC回路の重ね合わせ、同一周波数と異周波数での消費電力 P と P1+P2 の関係比較",
+      "status": "pending"
+    },
+    {
+      "id": "em-2-11",
+      "code": "EM-2",
+      "mode": "basic",
+      "category": "electromagnetism",
+      "topic": "静電界：静電エネルギーとエネルギー密度の2通り計算",
+      "detail": "一様帯電絶縁球（導体球）の静電エネルギーを 1/2∫ρVdV と 1/2ε0∫E^2dV の2通りで計算し一致確認",
+      "status": "pending"
+    },
+    {
+      "id": "ec-3-4",
+      "code": "EC-3",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "回路網の諸定理：テブナン・ノートンの定理（独立電源）",
+      "detail": "T型/ブリッジ型交流回路から V_th, I_N, Z_th を求め、負荷 Z_L の電流と消費電力を算出",
+      "status": "pending"
+    },
+    {
+      "id": "em-2-12",
+      "code": "EM-2",
+      "mode": "basic",
+      "category": "electromagnetism",
+      "topic": "静電界：仮想変位の原理・静電力（定電荷と定電圧の比較）",
+      "detail": "平行平板コンデンサ極板間吸引力を Q一定(-∂U/∂x) と V一定(+∂U/∂x) から導出し静電応力 1/2ε0 E^2 を確認",
+      "status": "pending"
+    },
+    {
+      "id": "ec-3-5",
+      "code": "EC-3",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "回路網の諸定理：従属電源を含むテブナン等価回路",
+      "detail": "VCCS(g_m V_x) 等を含む交流回路の開放端電圧 V_th とテスト電源印加による Z_th の導出",
+      "status": "pending"
+    },
+    {
+      "id": "em-3-1",
+      "code": "EM-3",
+      "mode": "basic",
+      "category": "electromagnetism",
+      "topic": "誘電体：誘電分極・分極電荷・電束密度の関係",
+      "detail": "均一誘電体コンデンサ・誘電体球内点電荷の D, E, P、体積分極電荷 ρ_p=-∇·P、表面分極電荷 σ_p=P·n と総和ゼロ確認",
+      "status": "pending"
+    },
+    {
+      "id": "ec-3-6",
+      "code": "EC-3",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "回路網の諸定理：ミルマンの定理",
+      "detail": "3並列電圧源枝の端子間電圧 V_AB と各枝循環電流の導出",
+      "status": "pending"
+    },
+    {
+      "id": "em-3-2",
+      "code": "EM-3",
+      "mode": "basic",
+      "category": "electromagnetism",
+      "topic": "誘電体：多層誘電体コンデンサ（直列積層と絶縁破壊）",
+      "detail": "2層直列誘電体平行平板コンデンサの D, E, P、合成容量、分担電圧、界面分極電荷 σ_p、耐電圧計算",
+      "status": "pending"
+    },
+    {
+      "id": "ec-3-7",
+      "code": "EC-3",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "回路網の諸定理：相反定理と補償定理",
+      "detail": "受動線形回路網の相反定理の具体確認、インピーダンス変化 ΔZ に対する補償定理（等価電源 ΔZ·I）",
+      "status": "pending"
+    },
+    {
+      "id": "em-3-3",
+      "code": "EM-3",
+      "mode": "basic",
+      "category": "electromagnetism",
+      "topic": "誘電体：並列分割・同軸および同心球の多層誘電体",
+      "detail": "並列分割平行平板・同軸2層誘電体（径方向/周方向分割）コンデンサの合成静電容量と電界分布",
+      "status": "pending"
+    },
+    {
+      "id": "ec-3-8",
+      "code": "EC-3",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "回路網の諸定理：Y-Δ変換による非平衡ブリッジ解析",
+      "detail": "5複素インピーダンス非平衡交流ブリッジのΔ-Y変換による合成インピーダンス・電源電流・検流計電流",
+      "status": "pending"
+    },
+    {
+      "id": "em-3-4",
+      "code": "EM-3",
+      "mode": "basic",
+      "category": "electromagnetism",
+      "topic": "誘電体：境界条件と電気力線の屈折",
+      "detail": "E1t=E2t, D1n-D2n=σ_f の導出と、自由電荷ゼロでの屈折則 tanθ1/tanθ2 = εr1/εr2",
+      "status": "pending"
+    },
+    {
+      "id": "ec-3-9",
+      "code": "EC-3",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "回路網の諸定理：各種交流ブリッジの平衡条件",
+      "detail": "マクスウェル・ヘイ・シェーリング・ウィーンブリッジの平衡条件導出と周波数依存性の比較",
+      "status": "pending"
+    },
+    {
+      "id": "em-3-5",
+      "code": "EM-3",
+      "mode": "basic",
+      "category": "electromagnetism",
+      "topic": "誘電体：誘電体板の吸い込み力（仮想変位の原理）",
+      "detail": "平行平板極板間に長さx挿入された誘電体板の吸い込み力 F を電圧V一定・電荷Q一定のそれぞれで導出",
+      "status": "pending"
+    },
+    {
+      "id": "ec-4-1",
+      "code": "EC-4",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "共振・周波数特性：RLC直列共振と選択度・電圧拡大率",
+      "detail": "R=10Ω, L=10mH, C=1μF, E=10V の f0, Q, 半値周波数 f1,f2, 帯域幅 Δf, 共振時電圧拡大率 Q",
+      "status": "pending"
+    },
+    {
+      "id": "em-3-6",
+      "code": "EM-3",
+      "mode": "basic",
+      "category": "electromagnetism",
+      "topic": "誘電体：一様電界中の誘電体球と反電界",
+      "detail": "球座標ラプラス方程式から内部一様電界 E_in = 3/(εr+2) E0 と外部等価双極子電界を導出",
+      "status": "pending"
+    },
+    {
+      "id": "ec-4-2",
+      "code": "EC-4",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "共振・周波数特性：理想RLC並列共振と双対性",
+      "detail": "G, L, C 並列回路の反共振 ω0, Q_p=R√(C/L), Δω, 循環電流拡大率と直列共振との双対性",
+      "status": "pending"
+    },
+    {
+      "id": "em-3-7",
+      "code": "EM-3",
+      "mode": "basic",
+      "category": "electromagnetism",
+      "topic": "誘電体：誘電体境界に対する電気影像法",
+      "detail": "ε1/ε2無限平面境界の点電荷qに対する影像電荷 q'=(ε1-ε2)/(ε1+ε2)q, q''=2ε2/(ε1+ε2)q と引力・斥力条件",
+      "status": "pending"
+    },
+    {
+      "id": "ec-4-3",
+      "code": "EC-4",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "共振・周波数特性：実用並列共振回路（コイル抵抗 r を含むタンク回路）",
+      "detail": "ω_r=√(1/LC - r^2/L^2) と存在条件、等価並列抵抗 R_p=L/(Cr)、高Q近似でのインピーダンス最大周波数",
+      "status": "pending"
+    },
+    {
+      "id": "em-3-8",
+      "code": "EM-3",
+      "mode": "basic",
+      "category": "electromagnetism",
+      "topic": "誘電体：空洞電界とローレンツ局所電界",
+      "detail": "円盤状・針状・球状空洞内の電界を求め、D・Eの測定意味とローレンツ局所電界 E_loc = E + P/(3ε0) を導出",
+      "status": "pending"
+    },
+    {
+      "id": "ec-4-4",
+      "code": "EC-4",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "共振・周波数特性：直並列3素子リアクタンス回路の共振と反共振",
+      "detail": "L1-C1並列＋C2直列の X(ω)、零点・極の大小関係とリアクタンス定理 dX/dω > 0",
+      "status": "pending"
+    },
+    {
+      "id": "em-4-1",
+      "code": "EM-4",
+      "mode": "basic",
+      "category": "electromagnetism",
+      "topic": "定常電流：オームの法則微分形・不均一導体の抵抗・ジュール熱",
+      "detail": "円錐台状導体や位置依存導電率 σ(x) 円柱の J, E, R を求め ∫(J·E)dV = I^2R を確認",
+      "status": "pending"
+    },
+    {
+      "id": "ec-4-5",
+      "code": "EC-4",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "共振・周波数特性：1次フィルタの伝達関数とボード線図",
+      "detail": "1次RC LPF/HPF の折れ点 ω_c、±20dB/dec傾き、-3dB/∓45°、折れ線近似と厳密曲線の誤差",
+      "status": "pending"
+    },
+    {
+      "id": "em-4-2",
+      "code": "EM-4",
+      "mode": "basic",
+      "category": "electromagnetism",
+      "topic": "定常電流：電荷保存則・連続の式と電荷緩和時間",
+      "detail": "∇·J+∂ρ/∂t=0 から ρ(t)=ρ0 exp(-σt/ε) を導出し、良導体と絶縁体の緩和時間 τ=ε/σ を比較",
+      "status": "pending"
+    },
+    {
+      "id": "ec-4-6",
+      "code": "EC-4",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "共振・周波数特性：2次フィルタのボード線図とQ値によるピーキング",
+      "detail": "RLC 2次LPF/BPF/ノッチの正規化伝達関数、-40dB/dec傾き、共振ピーク条件 Q > 1/√2",
+      "status": "pending"
+    },
+    {
+      "id": "em-4-3",
+      "code": "EM-4",
+      "mode": "basic",
+      "category": "electromagnetism",
+      "topic": "定常電流：境界条件・電流線の屈折・界面蓄積電荷",
+      "detail": "E1t=E2t, J1n=J2n から tanθ1/tanθ2=σ1/σ2 および界面蓄積真電荷 σ_f=J1n(ε2/σ2 - ε1/σ1) を導出",
+      "status": "pending"
+    },
+    {
+      "id": "ec-4-7",
+      "code": "EC-4",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "共振・周波数特性：インピーダンス軌跡・アドミタンス軌跡の円線図",
+      "detail": "直線の反転による円軌跡（直径・中心座標）、R1＋(R2//L)回路の合成インピーダンス円軌跡",
+      "status": "pending"
+    },
+    {
+      "id": "em-4-4",
+      "code": "EM-4",
+      "mode": "basic",
+      "category": "electromagnetism",
+      "topic": "定常電流：定常電流場と静電場の類推（CR = ε/σ）",
+      "detail": "同心球殻・同軸円筒間の漏れ抵抗Rと静電容量Cの積 CR=ε/σ を示し、ラプラス方程式の同一性から一般証明",
+      "status": "pending"
+    },
+    {
+      "id": "ec-4-8",
+      "code": "EC-4",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "共振・周波数特性：ベクトル軌跡・ナイキスト線図の基礎",
+      "detail": "1次遅れ・2次遅れ要素のベクトル軌跡、実軸・虚軸交点および最大位相遅れ",
+      "status": "pending"
+    },
+    {
+      "id": "em-4-5",
+      "code": "EM-4",
+      "mode": "basic",
+      "category": "electromagnetism",
+      "topic": "定常電流：接地抵抗と大地中の電極間抵抗",
+      "detail": "半無限大地中の半球状電極の接地抵抗 Rg=1/(2πσa)、2電極間抵抗、地表面電位分布（歩幅電圧）",
+      "status": "pending"
+    },
+    {
+      "id": "ec-5-1",
+      "code": "EC-5",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "相互誘導・変圧器：ドット規約と直並列接続の合成インダクタンス",
+      "detail": "和動・差動の直列/並列合成インダクタンス L_eq、磁気エネルギー非負条件からの k=M/√(L1L2) ≤ 1 証明",
+      "status": "pending"
+    },
+    {
+      "id": "em-4-6",
+      "code": "EM-4",
+      "mode": "basic",
+      "category": "electromagnetism",
+      "topic": "定常電流：漏れのある2層誘電体コンデンサの過渡と定常",
+      "detail": "t=0+ と t→∞ での各層電界・分担電圧・界面蓄積電荷 σ_f および界面電荷の時定数導出",
+      "status": "pending"
+    },
+    {
+      "id": "ec-5-2",
+      "code": "EC-5",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "相互誘導・変圧器：網目方程式と反射インピーダンス",
+      "detail": "Z_in = Z_1 + ω^2M^2/(Z_2+Z_L) の導出、2次誘導性負荷で反射インピーダンスが容量性をもつ理由",
+      "status": "pending"
+    },
+    {
+      "id": "em-4-7",
+      "code": "EM-4",
+      "mode": "basic",
+      "category": "electromagnetism",
+      "topic": "定常電流：電子のドリフト運動とホール効果",
+      "detail": "ドリフト速度と導電率 σ=neμe、磁界中の板に生じるホール電圧 V_H とホール係数 R_H の導出",
+      "status": "pending"
+    },
+    {
+      "id": "ec-5-3",
+      "code": "EC-5",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "相互誘導・変圧器：T型等価回路への変換と負のインダクタンス",
+      "detail": "L1∓M, L2∓M, ±M のT型等価回路変換、負のインダクタンスが解析上問題ない理由と入出力計算",
+      "status": "pending"
+    },
+    {
+      "id": "em-5-1",
+      "code": "EM-5",
+      "mode": "basic",
+      "category": "electromagnetism",
+      "topic": "静磁界：ローレンツ力と荷電粒子の運動",
+      "detail": "らせん運動（サイクロトロン角周波数 ωc=qB/m、半径、ピッチ）、直交E×Bドリフト速度と速度選択器",
+      "status": "pending"
+    },
+    {
+      "id": "ec-5-4",
+      "code": "EC-5",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "相互誘導・変圧器：理想変圧器とインピーダンス整合",
+      "detail": "k=1, L1,L2→∞極限からの理想変圧器定義式、R_sとR_Lを最大電力整合させる巻数比 n",
+      "status": "pending"
+    },
+    {
+      "id": "em-5-2",
+      "code": "EM-5",
+      "mode": "basic",
+      "category": "electromagnetism",
+      "topic": "静磁界：ビオ・サバールの法則（有限長直線電流と多角形ループ）",
+      "detail": "長さ2L直線導線の垂直二等分線上磁界 H と L→∞極限、正三角形・正方形・正n角形ループ中心磁界",
+      "status": "pending"
+    },
+    {
+      "id": "ec-5-5",
+      "code": "EC-5",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "相互誘導・変圧器：実用変圧器の等価回路と無負荷・短絡試験",
+      "detail": "1次換算T/L型等価回路、無負荷・短絡試験からの定数決定、最大効率条件（鉄損＝銅損）",
+      "status": "pending"
+    },
+    {
+      "id": "em-5-3",
+      "code": "EM-5",
+      "mode": "basic",
+      "category": "electromagnetism",
+      "topic": "静磁界：円形電流・ヘルムホルツコイル・有限長ソレノイド",
+      "detail": "円形コイル軸上 B(z)、ヘルムホルツコイル中点 d^2B/dz^2=0、有限長ソレノイド H=(nI/2)(cosθ1-cosθ2)",
+      "status": "pending"
+    },
+    {
+      "id": "ec-5-6",
+      "code": "EC-5",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "相互誘導・変圧器：結合コイルと共通インピーダンス混在回路",
+      "detail": "1次・2次間に橋渡し抵抗R3/Cがある相互誘導回路のドット位置に注意した網目方程式と電圧比",
+      "status": "pending"
+    },
+    {
+      "id": "em-5-4",
+      "code": "EM-5",
+      "mode": "basic",
+      "category": "electromagnetism",
+      "topic": "静磁界：アンペールの法則（円柱導体・同軸ケーブル・偏心空洞導体）",
+      "detail": "円柱導体内外（一様/非一様J）、同軸ケーブル全領域、偏心円柱空洞内の一様磁界（重ね合わせ）",
+      "status": "pending"
+    },
+    {
+      "id": "ec-5-7",
+      "code": "EC-5",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "相互誘導・変圧器：複同調回路と臨界結合・双峰特性",
+      "detail": "臨界結合係数 k_c=1/√(Q1Q2) の導出、疎結合(k<k_c)と密結合(k>k_c：双峰特性)の違い",
+      "status": "pending"
+    },
+    {
+      "id": "em-5-5",
+      "code": "EM-5",
+      "mode": "basic",
+      "category": "electromagnetism",
+      "topic": "静磁界：アンペールの法則（ソレノイド・トロイダル・電流シート）",
+      "detail": "無限長ソレノイド、トロイダルコイル、無限平板電流シート K、厚さ2a平板導体の磁界分布",
+      "status": "pending"
+    },
+    {
+      "id": "ec-6-1",
+      "code": "EC-6",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "三相交流回路：Y結線の基本と位相差",
+      "detail": "対称三相Y結線電源の線間電圧 V_ab, V_bc, V_ca のフェーザ導出、√3倍関係と30°位相差",
+      "status": "pending"
+    },
+    {
+      "id": "em-5-6",
+      "code": "EM-5",
+      "mode": "basic",
+      "category": "electromagnetism",
+      "topic": "静磁界：電流間に働く力と磁気トルク",
+      "detail": "平行2導線間の単位長さあたり力 f=μ0I1I2/(2πd)、一様磁界中の矩形コイルの磁気トルク N=m×B と位置エネルギー",
+      "status": "pending"
+    },
+    {
+      "id": "ec-6-2",
+      "code": "EC-6",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "三相交流回路：Δ結線とY-Δ変換",
+      "detail": "線間200V・平衡Δ負荷 Z_Δ=(18+j24)Ω のY等価変換、線電流・相電流・全有効/無効電力",
+      "status": "pending"
+    },
+    {
+      "id": "em-5-7",
+      "code": "EM-5",
+      "mode": "basic",
+      "category": "electromagnetism",
+      "topic": "静磁界：ベクトルポテンシャル A とクーロンゲージ",
+      "detail": "一様磁界 A=(1/2)B×r の検証（∇×A=B, ∇·A=0）、直線電流・同軸ケーブルのベクトルポテンシャル導出",
+      "status": "pending"
+    },
+    {
+      "id": "ec-6-3",
+      "code": "EC-6",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "三相交流回路：線路インピーダンスを含むY-Δ混在回路",
+      "detail": "相電圧100V・送電線 Z_w=(1+j2)Ω・平衡Δ負荷の一相分等価回路、負荷端線間電圧と線路損失",
+      "status": "pending"
+    },
+    {
+      "id": "em-5-8",
+      "code": "EM-5",
+      "mode": "basic",
+      "category": "electromagnetism",
+      "topic": "静磁界：磁気双極子とスカラー磁気ポテンシャル",
+      "detail": "遠方ベクトルポテンシャル A=(μ0/4π)(m×r)/r^3 から (B_r, B_θ) 導出、スカラー磁気ポテンシャル H=-∇φ_m との一致",
+      "status": "pending"
+    },
+    {
+      "id": "ec-6-4",
+      "code": "EC-6",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "三相交流回路：三相の力率改善とY/Δコンデンサ比較",
+      "detail": "200V・50Hz・12kW遅れ0.6→0.95改善時のY結線 vs Δ結線コンデンサ容量比 3:1 の確認",
+      "status": "pending"
+    },
+    {
+      "id": "em-6-1",
+      "code": "EM-6",
+      "mode": "basic",
+      "category": "electromagnetism",
+      "topic": "磁性体：磁化 M と磁化電流・物質中の B, H",
+      "detail": "一様磁化円柱永久磁石の J_m=∇×M, K_m=M×n、ソレノイド等価性、棒磁石と円板磁石でのBとHの向き比較",
+      "status": "pending"
+    },
+    {
+      "id": "ec-6-5",
+      "code": "EC-6",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "三相交流回路：二電力計法と負の指示値",
+      "detail": "W1, W2 から P, Q, cosθ を表し、力率 0.5 未満で一方の電力計が負の値を示す理由を導出",
+      "status": "pending"
+    },
+    {
+      "id": "em-6-2",
+      "code": "EM-6",
+      "mode": "basic",
+      "category": "electromagnetism",
+      "topic": "磁性体：境界条件と磁力線の屈折",
+      "detail": "B1n=B2n, H1t-H2t=Kf⊥ の導出と屈折則 tanθ1/tanθ2=μr1/μr2、強磁性体表面で磁力線がほぼ垂直になる理由",
+      "status": "pending"
+    },
+    {
+      "id": "ec-6-6",
+      "code": "EC-6",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "三相交流回路：不平衡三相回路・中性点電位移動",
+      "detail": "不平衡Y負荷での中性線電流 I_n、中性線なしの中性点電位 V_n'n（ミルマンの定理）と各相電圧・電流",
+      "status": "pending"
+    },
+    {
+      "id": "em-6-3",
+      "code": "EM-6",
+      "mode": "basic",
+      "category": "electromagnetism",
+      "topic": "磁性体：磁性体の分類とヒステリシス損",
+      "detail": "反磁性・常磁性・強磁性の磁化率と温度依存性、dw=H·dB から1周期ヒステリシス損 ∮HdB の導出",
+      "status": "pending"
+    },
+    {
+      "id": "ec-6-7",
+      "code": "EC-6",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "三相交流回路：不平衡Δ負荷の解析",
+      "detail": "200V対称三相電源＋不平衡Δ負荷（10Ω, j20Ω, -j20Ω）の各相電流・各線電流のフェーザ計算",
+      "status": "pending"
+    },
+    {
+      "id": "em-6-4",
+      "code": "EM-6",
+      "mode": "basic",
+      "category": "electromagnetism",
+      "topic": "磁性体：エアギャップ付き環状磁気回路",
+      "detail": "磁気抵抗 R_mi, R_mg、磁束 Φ、H_i, H_g、起磁力配分、自己インダクタンス L、μr l_g >> l_i での安定化理由",
+      "status": "pending"
+    },
+    {
+      "id": "ec-6-8",
+      "code": "EC-6",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "三相交流回路：対称座標法の初歩",
+      "detail": "回転演算子 a=e^(j2π/3) による零相・正相・逆相分解、1線断線時の線電流の対称成分",
+      "status": "pending"
+    },
+    {
+      "id": "em-6-5",
+      "code": "EM-6",
+      "mode": "basic",
+      "category": "electromagnetism",
+      "topic": "磁性体：分岐・並列磁気回路の解析",
+      "detail": "E-I型（日の字型）鉄心の中央脚励磁・左右異空隙 l_g1, l_g2 の等価磁気回路と各脚磁束・自己インダクタンス",
+      "status": "pending"
+    },
+    {
+      "id": "ec-7-1",
+      "code": "EC-7",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "過渡現象：RL直列回路・直流印加とエネルギー収支",
+      "detail": "初期電流ゼロRL直列の i(t), v_R(t), v_L(t), τ=L/R、電源供給エネルギー＝R損失＋L蓄積エネルギー",
+      "status": "pending"
+    },
+    {
+      "id": "em-6-6",
+      "code": "EM-6",
+      "mode": "basic",
+      "category": "electromagnetism",
+      "topic": "磁性体：永久磁石を含む磁気回路と動作点",
+      "detail": "負荷線 B_m/H_m = -μ0 (l_m S_g)/(l_g S_m) の導出と空隙エネルギー最大条件 (BH)_max",
+      "status": "pending"
+    },
+    {
+      "id": "ec-7-2",
+      "code": "EC-7",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "過渡現象：RL直列回路・短絡／自由応答",
+      "detail": "定常電流I0のRL閉ループ化時の i(t)、逆起電力 v_L(t)、総ジュール熱＝(1/2)LI0^2 の確認",
+      "status": "pending"
+    },
+    {
+      "id": "em-6-7",
+      "code": "EM-6",
+      "mode": "basic",
+      "category": "electromagnetism",
+      "topic": "磁性体：一様磁界中の磁性体球と磁気遮蔽",
+      "detail": "磁性体球内部磁界 H_in=3/(μr+2)H0（反磁界係数1/3）、中空強磁性球殻・円筒殻の磁気遮蔽率",
+      "status": "pending"
+    },
+    {
+      "id": "ec-7-3",
+      "code": "EC-7",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "過渡現象：RC直列回路・初期電圧あり充電と損失エネルギー",
+      "detail": "初期電圧V0のRC直列充電 i(t), v_C(t)、V0=0時の抵抗損失がRによらず (1/2)CE^2 になる証明",
+      "status": "pending"
+    },
+    {
+      "id": "em-6-8",
+      "code": "EM-6",
+      "mode": "basic",
+      "category": "electromagnetism",
+      "topic": "磁性体：電磁石・磁極面間の吸引力",
+      "detail": "空隙磁気エネルギーへの仮想変位の原理から磁気応力・吸引力 F = B^2 S / (2μ0) を導出",
+      "status": "pending"
+    },
+    {
+      "id": "ec-7-4",
+      "code": "EC-7",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "過渡現象：RC直列回路・放電とスイッチ切替",
+      "detail": "充電コンデンサ放電の v_C(t), i(t)、スイッチ切替で抵抗が R1→R2 に変化した後の応答",
+      "status": "pending"
+    },
+    {
+      "id": "em-7-1",
+      "code": "EM-7",
+      "mode": "basic",
+      "category": "electromagnetism",
+      "topic": "電磁誘導：変圧器起電力と渦状誘導電界",
+      "detail": "時間変化する円柱磁束 B(t) 内外の誘導電界 E(r,t) と、非保存場のため電圧計の経路により測定値が変わる理由",
+      "status": "pending"
+    },
+    {
+      "id": "ec-7-5",
+      "code": "EC-7",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "過渡現象：RL直列回路・正弦波交流印加と無過渡条件",
+      "detail": "e(t)=E_m sin(ωt+θ) 印加時の定常解＋過渡解、過渡電流が発生しない投入位相角 θ の条件",
+      "status": "pending"
+    },
+    {
+      "id": "em-7-2",
+      "code": "EM-7",
+      "mode": "basic",
+      "category": "electromagnetism",
+      "topic": "電磁誘導：運動起電力（平行レール導体棒とファラデー円板）",
+      "detail": "平行レール上導体棒の運動方程式・v(t)・i(t)・終端速度・ジュール熱収支、ファラデー円板の起電力 V=(1/2)ωBa^2",
+      "status": "pending"
+    },
+    {
+      "id": "ec-7-6",
+      "code": "EC-7",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "過渡現象：RC直列回路・正弦波交流印加と突入電流",
+      "detail": "RC直列への交流印加時の i(t), v_C(t) と投入直後の突入電流 i(0+) の評価",
+      "status": "pending"
+    },
+    {
+      "id": "em-7-3",
+      "code": "EM-7",
+      "mode": "basic",
+      "category": "electromagnetism",
+      "topic": "電磁誘導：回転コイルと交流発電機",
+      "detail": "誘導起電力 e(t)=NBSωsinωt、RL負荷電流、外力トルク、平均機械仕事率＝抵抗消費電力の確認",
+      "status": "pending"
+    },
+    {
+      "id": "ec-7-7",
+      "code": "EC-7",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "過渡現象：RLC直列回路・直流印加と3つの減衰条件",
+      "detail": "2階微分方程式の特性方程式から過減衰・臨界減衰・不足減衰の3条件と i(t), v_C(t)",
+      "status": "pending"
+    },
+    {
+      "id": "em-7-4",
+      "code": "EM-7",
+      "mode": "basic",
+      "category": "electromagnetism",
+      "topic": "電磁誘導：自己インダクタンスの導出（内部インダクタンス含む）",
+      "detail": "ソレノイド・トロイダル・同軸ケーブル外部(μ0/2π ln(b/a))と内部(μ0/8π)・平行2導線のインダクタンス",
+      "status": "pending"
+    },
+    {
+      "id": "ec-7-8",
+      "code": "EC-7",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "過渡現象：RLC直列回路・初期電荷からの自由振動",
+      "detail": "初期電圧V0からの自由応答、不足減衰時の減衰振動角周波数 ω_d と対数減衰率",
+      "status": "pending"
+    },
+    {
+      "id": "em-7-5",
+      "code": "EM-7",
+      "mode": "basic",
+      "category": "electromagnetism",
+      "topic": "電磁誘導：相互インダクタンスとノイマンの公式",
+      "detail": "ソレノイド2次コイル、無限長直線導線と矩形コイル M=(μ0 b/2π)ln((d+a)/d)、同軸小円形コイルの相反性 M12=M21",
+      "status": "pending"
+    },
+    {
+      "id": "ec-7-9",
+      "code": "EC-7",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "過渡現象：RLC並列回路・直流電流源印加と双対性",
+      "detail": "端子電圧 v(t) の2階微分方程式、臨界抵抗 R=(1/2)√(L/C) と3減衰条件の v(t), i_L(t)",
+      "status": "pending"
+    },
+    {
+      "id": "em-7-6",
+      "code": "EM-7",
+      "mode": "basic",
+      "category": "electromagnetism",
+      "topic": "電磁誘導：磁界エネルギーとインダクタンスの2通り計算",
+      "detail": "結合コイル磁気エネルギー U_m=(1/2)L1I1^2+(1/2)L2I2^2±MI1I2、同軸/円柱の体積積分 1/2∫B·HdV との一致",
+      "status": "pending"
+    },
+    {
+      "id": "ec-7-10",
+      "code": "EC-7",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "過渡現象：RLC並列回路・初期値からの自由応答",
+      "detail": "v_C(0-)=V0, i_L(0-)=I0 の自由応答 v(t) と KCL からの初期傾き dv/dt|_{0+} 導出",
+      "status": "pending"
+    },
+    {
+      "id": "em-7-7",
+      "code": "EM-7",
+      "mode": "basic",
+      "category": "electromagnetism",
+      "topic": "電磁誘導：仮想変位の原理による電磁力（定電流と定磁束）",
+      "detail": "Φ一定(-∂U_m/∂x) と I一定(+∂U_m/∂x) の導出、同軸コイル間力 F=I1I2 ∂M/∂x、ソレノイド鉄心吸い込み力",
+      "status": "pending"
+    },
+    {
+      "id": "ec-7-11",
+      "code": "EC-7",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "過渡現象：複合1次回路（テブナン等価活用）",
+      "detail": "R1+E に R2//L（またはR2//C）を接続した複合1次回路のテブナン等価による応答と時定数",
+      "status": "pending"
+    },
+    {
+      "id": "em-7-8",
+      "code": "EM-7",
+      "mode": "basic",
+      "category": "electromagnetism",
+      "topic": "電磁誘導：渦電流損と表皮効果の基礎",
+      "detail": "薄板導体の平均渦電流損（板厚の2乗比例）、良導体拡散方程式 ∇^2H=μσ∂H/∂t と表皮深さ δ=√(2/ωμσ)",
+      "status": "pending"
+    },
+    {
+      "id": "ec-7-12",
+      "code": "EC-7",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "過渡現象：2コンデンサの電荷再配分と2閉路回路",
+      "detail": "V0充電C1と無充電C2を抵抗Rで接続したときの i(t)、最終電圧、Rでの総消費エネルギー",
+      "status": "pending"
+    },
+    {
+      "id": "em-8-1",
+      "code": "EM-8",
+      "mode": "basic",
+      "category": "electromagnetism",
+      "topic": "マクスウェル方程式：変位電流の導入と平行平板コンデンサ",
+      "detail": "∇×H=J と電荷保存則の矛盾から J_d=∂D/∂t を導出、円形コンデンサ極板間内外の磁界 H(r,t) と袋状曲面一致",
+      "status": "pending"
+    },
+    {
+      "id": "ec-8-1",
+      "code": "EC-8",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "ラプラス変換：基本変換・時間推移定理・単一矩形パルス波",
+      "detail": "u(t)と時間推移定理で矩形パルス E{u(t)-u(t-T)} を表し E(s) と RC直列出力 v_C(t) を導出",
+      "status": "pending"
+    },
+    {
+      "id": "em-8-2",
+      "code": "EM-8",
+      "mode": "basic",
+      "category": "electromagnetism",
+      "topic": "マクスウェル方程式：体系化と電磁ポテンシャル",
+      "detail": "微分形・積分形4式の相互変換、ローレンツゲージ条件下での φ と A の非斉次波動方程式導出",
+      "status": "pending"
+    },
+    {
+      "id": "ec-8-2",
+      "code": "EC-8",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "ラプラス変換：s領域等価回路（初期値ありRL/RC）",
+      "detail": "初期電流I0のRL、初期電圧V0のRCのs領域等価回路（直列電圧源/並列電流源モデル）とステップ応答",
+      "status": "pending"
+    },
+    {
+      "id": "em-8-3",
+      "code": "EM-8",
+      "mode": "basic",
+      "category": "electromagnetism",
+      "topic": "マクスウェル方程式：波動方程式と一様平面波の性質",
+      "detail": "位相速度 v=1/√(με)、横波性 k⊥E⊥H、波動インピーダンス η=√(μ/ε)≈377Ω、u_e=u_m の証明",
+      "status": "pending"
+    },
+    {
+      "id": "ec-8-3",
+      "code": "EC-8",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "ラプラス変換：部分分数分解（単根・重根・複素共役根）",
+      "detail": "ヘビサイド展開定理・平方完成で単根・重根・複素共役根の3種類の逆ラプラス変換を導出",
+      "status": "pending"
+    },
+    {
+      "id": "em-8-4",
+      "code": "EM-8",
+      "mode": "basic",
+      "category": "electromagnetism",
+      "topic": "マクスウェル方程式：偏波の表現と判定",
+      "detail": "平面波フェーザから直線偏波・右回り/左回り円偏波・楕円偏波の分類と瞬時式からの回転方向判定",
+      "status": "pending"
+    },
+    {
+      "id": "ec-8-4",
+      "code": "EC-8",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "ラプラス変換：RLC直列・並列回路のs領域解法",
+      "detail": "初期値 v_C(0-)=V0, i_L(0-)=I0 をもつRLC回路への直流/交流印加応答をs領域等価回路から導出",
+      "status": "pending"
+    },
+    {
+      "id": "em-8-5",
+      "code": "EM-8",
+      "mode": "basic",
+      "category": "electromagnetism",
+      "topic": "マクスウェル方程式：ポインティングの定理と直流回路・コンデンサへの適用",
+      "detail": "ポインティングの定理導出、円柱導体の流入S総和＝I^2R、充電中コンデンサ側面流入S総和＝d(1/2CV^2)/dt",
+      "status": "pending"
+    },
+    {
+      "id": "ec-8-5",
+      "code": "EC-8",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "ラプラス変換：初期値定理・最終値定理と適用限界",
+      "detail": "初期値・最終値定理の検算と、ω/(s^2+ω^2) など虚軸上・右半面極により適用できない反例",
+      "status": "pending"
+    },
+    {
+      "id": "em-8-6",
+      "code": "EM-8",
+      "mode": "basic",
+      "category": "electromagnetism",
+      "topic": "マクスウェル方程式：時間平均ポインティングベクトルと放射圧",
+      "detail": "<S>=(1/2)Re(E×H*)=E0^2/(2η)、等方性アンテナ距離rの電界・磁界振幅、完全吸収/完全反射面の放射圧",
+      "status": "pending"
+    },
+    {
+      "id": "ec-8-6",
+      "code": "EC-8",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "ラプラス変換：伝達関数・極零点配置・BIBO安定性",
+      "detail": "2次回路 H(s) の複素s平面極零点プロット、極の実部・虚部と減衰速度・振動・安定性の対応",
+      "status": "pending"
+    },
+    {
+      "id": "em-8-7",
+      "code": "EM-8",
+      "mode": "basic",
+      "category": "electromagnetism",
+      "topic": "マクスウェル方程式：損失媒質・良導体中の電磁波伝搬",
+      "detail": "複素伝搬定数 γ=α+jβ と複素波動インピーダンス η、tanδ<<1 と tanδ>>1（表皮深さ・位相差45°）の比較",
+      "status": "pending"
+    },
+    {
+      "id": "ec-8-7",
+      "code": "EC-8",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "ラプラス変換：インパルス応答と畳み込み積分",
+      "detail": "単位インパルス応答 h(t) と指数減衰入力に対する出力を畳み込み積分と H(s)X(s) の両方で一致確認",
+      "status": "pending"
+    },
+    {
+      "id": "em-8-8",
+      "code": "EM-8",
+      "mode": "basic",
+      "category": "electromagnetism",
+      "topic": "マクスウェル方程式：媒質境界の垂直入射（反射・透過・定在波）",
+      "detail": "Γ=(η2-η1)/(η2+η1), T=2η2/(η1+η2)、電力保存則、完全導体前の定在波、λ/4無反射コーティング条件",
+      "status": "pending"
+    },
+    {
+      "id": "ec-8-8",
+      "code": "EC-8",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "ラプラス変換：2閉路・相互誘導回路のラプラス変換",
+      "detail": "2段RCラダーまたは相互誘導2閉路回路のs領域網目行列方程式から2次電流 i_2(t) を導出",
+      "status": "pending"
+    },
+    {
+      "id": "em-8-9",
+      "code": "EM-8",
+      "mode": "basic",
+      "category": "electromagnetism",
+      "topic": "マクスウェル方程式：斜め入射（スネル・フレネル・ブリュースター角・全反射）",
+      "detail": "位相整合からスネルの法則、TE/TM波フレネル反射係数、ブリュースター角 tanθ_B=√(ε2/ε1)、全反射臨界角",
+      "status": "pending"
+    },
+    {
+      "id": "ec-9-1",
+      "code": "EC-9",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "二端子対回路：Z・Yパラメータの導出と相互変換",
+      "detail": "T型のZ行列・π型のY行列、Z↔Y逆行列変換、相反条件と対称条件",
+      "status": "pending"
+    },
+    {
+      "id": "ec-9-2",
+      "code": "EC-9",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "二端子対回路：F（ABCD）パラメータと基本回路要素",
+      "detail": "直列Z・並列Y・理想変圧器のF行列、行列積によるT/π型F行列と相反条件 AD-BC=1",
+      "status": "pending"
+    },
+    {
+      "id": "ec-9-3",
+      "code": "EC-9",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "二端子対回路：H・Gパラメータと変換",
+      "detail": "Z行列・小信号トランジスタ等価回路からのH/Gパラメータ導出と4要素の物理的意味",
+      "status": "pending"
+    },
+    {
+      "id": "ec-9-4",
+      "code": "EC-9",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "二端子対回路：各種接続と合成行列（ブルーンの条件）",
+      "detail": "縦続(F積)・直列(Z和)・並列(Y和)の合成行列と、単純行列和が成立しない回路例",
+      "status": "pending"
+    },
+    {
+      "id": "ec-9-5",
+      "code": "EC-9",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "二端子対回路：終端負荷接続時の伝送特性",
+      "detail": "Fパラメータ(A,B,C,D)と負荷Z_L・電源Z_s接続時の Z_in, Z_out, 電圧伝送比 V2/V1",
+      "status": "pending"
+    },
+    {
+      "id": "ec-9-6",
+      "code": "EC-9",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "二端子対回路：影像インピーダンスと影像伝搬定数・減衰器設計",
+      "detail": "Z_01=√(AB/CD), Z_02=√(BD/AC), coshθ=√(AD) の導出と対称T型アッテネータ設計",
+      "status": "pending"
+    },
+    {
+      "id": "ec-10-1",
+      "code": "EC-10",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "非正弦波・分布定数：フーリエ級数展開と波形対称性",
+      "detail": "方形波・三角波・半波整流波の偶奇・半波対称性を活かしたフーリエ級数展開",
+      "status": "pending"
+    },
+    {
+      "id": "ec-10-2",
+      "code": "EC-10",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "非正弦波・分布定数：歪み波交流回路の応答・実効値・電力・歪み率",
+      "detail": "直流＋基本波＋第3高調波電圧に対するRLC応答、実効値、全有効電力P、皮相電力S、総合力率、THD",
+      "status": "pending"
+    },
+    {
+      "id": "ec-10-3",
+      "code": "EC-10",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "非正弦波・分布定数：電信方程式・特性インピーダンス・無歪み条件",
+      "detail": "R,L,G,C分布定数線路の電信方程式、伝搬定数 γ=α+jβ、Z0、無歪み条件 LG=RC の導出",
+      "status": "pending"
+    },
+    {
+      "id": "ec-10-4",
+      "code": "EC-10",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "非正弦波・分布定数：無損失線路の反射係数・VSWR・入力インピーダンス",
+      "detail": "Z0=50Ω, Z_L=(100+j50)Ω の反射係数Γ、VSWR、反射/透過電力比、距離l(λ/8,λ/4)の Z_in",
+      "status": "pending"
+    },
+    {
+      "id": "ec-10-5",
+      "code": "EC-10",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "非正弦波・分布定数：開放・短絡線路と λ/4 変成器整合",
+      "detail": "短絡・開放線路の純リアクタンス入力インピーダンス、50Ωと200Ωを整合するλ/4変成器 Z_q",
+      "status": "pending"
+    },
+    {
+      "id": "ec-10-6",
+      "code": "EC-10",
+      "mode": "basic",
+      "category": "circuits",
+      "topic": "非正弦波・分布定数：進行波の多重反射・格子図（ラティスダイアグラム）",
+      "detail": "送端R_s=150Ω・Z0=50Ω・受端R_L=100Ωの反射係数と格子図による 0≤t≤4τ の受端電圧波形",
+      "status": "pending"
+    },
+    {
+      "id": "adv-dac-2",
+      "code": "ADV-DAC-2",
+      "mode": "advanced",
+      "category": "dac",
+      "topic": "DAC発展：I2S通信・マスタークロック・ディザリング・デジタルフィルタのロールオフ",
+      "detail": "I2S信号線(BCLK/LRCLK/DATA)、マスタークロック、ディザリングの役割、シャープ/スローロールオフのプリリンギング比較",
+      "status": "pending"
+    },
+    {
+      "id": "adv-spk-2",
+      "code": "ADV-SPK-2",
+      "mode": "advanced",
+      "category": "speaker",
+      "topic": "スピーカー・音響工学発展：平面磁界型・静電型・Thiele/Smallパラメータ・定在波",
+      "detail": "平面磁界型と静電型の駆動原理、最低共振周波数f0とQts、室内定在波と吸音材配置",
+      "status": "pending"
+    },
+    {
+      "id": "adv-amp-2",
+      "code": "ADV-AMP-2",
+      "mode": "advanced",
+      "category": "amp",
+      "topic": "アンプ発展：差動増幅段・カレントミラー・スルーレート・電源リップル除去PSRR",
+      "detail": "差動入力段と定電流源、スルーレートと高域大振幅歪み、PSRRとデカップリングコンデンサ配置",
+      "status": "pending"
+    },
+    {
+      "id": "adv-edrum-2",
+      "code": "ADV-EDRUM-2",
+      "mode": "advanced",
+      "category": "edrum",
+      "topic": "電子ドラム発展：マルチゾーンシンバル・チョーク検出・サンプリングと物理モデリング",
+      "detail": "ボウ/エッジ/ベルの3ゾーン検出、メンブレンスイッチによるチョーク機能、マルチレイヤーサンプルと物理モデリング音源",
+      "status": "pending"
+    },
+    {
+      "id": "adv-game-2",
+      "code": "ADV-GAME-2",
+      "mode": "advanced",
+      "category": "game",
+      "topic": "ゲームハード発展：アダプティブトリガー機構・低遅延無線・音声DSPレイテンシ",
+      "detail": "ギア＋モーターによるトリガー反力制御、2.4GHz専用無線 vs Bluetooth LE Audio、リアルタイム音響DSPのバッファ遅延",
+      "status": "pending"
+    }
   ]
 }
