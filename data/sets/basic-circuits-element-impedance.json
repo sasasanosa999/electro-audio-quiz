@@ -1,0 +1,240 @@
+{
+  "id": "basic-circuits-element-impedance-01",
+  "mode": "basic",
+  "category": "circuits",
+  "title": "EC-1-3：正弦波交流（基本素子の電圧・電流関係とインピーダンス導出）",
+  "createdAt": "2026-12-11",
+  "diagram": "./assets/diagrams/basic-circuits-element-impedance.svg",
+  "examPrompt": "受動符号規約に従う基本受動素子（線形抵抗 $R > 0$ [$\\Omega$]、理想インダクタ $L > 0$ [H]、理想コンデンサ $C > 0$ [F]）のそれぞれに、定常正弦波交流電流 $i(t) = \\sqrt{2}I\\sin(\\omega t)$ [A]（$I > 0$ は実効値 [A]、$\\omega = 2\\pi f > 0$ は角周波数 [rad/s]、時刻 $t$ [s]、虚数単位 $j$、$j^2 = -1$）を流す。正弦基準の実効値フェーザを $x(t) = \\text{Im}\\left[\\sqrt{2}\\,\\dot{X}e^{j\\omega t}\\right]$（よって基準電流フェーザは $\\dot{I} = I\\angle 0^\\circ = I$ [A]）と定義し、定常交流状態では素子の直流オフセット成分（積分定数）をゼロとする。(1) 時間領域の基本関係式 $v_R = Ri$、$v_L = L\\frac{di}{dt}$、$v_C = \\frac{1}{C}\\int i\\,dt$ から、各素子の瞬時電圧 $v_R(t), v_L(t), v_C(t)$ [V] と電流に対する位相差を求めよ。(2) 任意の電流位相 $\\theta_i$（$\\dot{I} = Ie^{j\\theta_i}$）に対する微積分演算子 $\\frac{d}{dt} \\leftrightarrow j\\omega,\\; \\int dt \\leftrightarrow \\frac{1}{j\\omega}$ を導き、各素子の複素インピーダンス $\\dot{Z} = \\dot{V}/\\dot{I} = R + jX$ [$\\Omega$]（リアクタンス $X_L, X_C$）を導出せよ。(3) 複素アドミタンス $\\dot{Y} = \\dot{I}/\\dot{V} = 1/\\dot{Z} = G + jB$ [S]（コンダクタンス $G$、サセプタンス $B$）を求め、電圧 $v(t) = \\sqrt{2}V\\sin(\\omega t)$ [V] を印加した双対導出および一般の符号反転関係を確認せよ。(4) 各素子の瞬時電力 $p(t) = v(t)i(t)$ [W] と 1 周期平均電力 $P$ [W] を求めよ。(5) $R = 40\\ \\Omega$、$L = 25\\ \\text{mH}$、$C = 5\\ \\mu\\text{F}$、$\\omega = 2000\\ \\text{rad/s}$、$I = 2\\ \\text{A}$ のときの $\\dot{Z}, \\dot{Y}, \\dot{V}, v(t), P$ を算出し、単位・次元および周波数極限（$\\omega \\to 0,\\; \\omega \\to \\infty$）を検算せよ。",
+  "audioTip": "スピーカーのパッシブクロスオーバーや電子楽器のトーン回路では、低周波で短絡・高周波で開放になるコイル（$\\dot{Z}_L = j\\omega L$）をウーファー側へ、直流を遮断し高周波を通すコンデンサ（$\\dot{Z}_C = \\frac{1}{j\\omega C}$）をツイーター側へ配置して帯域分割を行います。またスピーカーのボイスコイルは $R + j\\omega L$ のため高域でインピーダンスが上昇し、逆にゲーム機基板のデカップリングコンデンサは $\\dot{Y}_C = j\\omega C$ が高域で大きくなる性質を使って電源ノイズをバイパスします！",
+  "lesson": {
+    "headline": "$R, L, C$ の微積分から『$\\dot{Z}, \\dot{Y}$ と $\\pm 90^\\circ$ 位相差』まで一気通貫で導出",
+    "summary": "フェーザ法で使う $\\dot{Z}_R=R,\\; \\dot{Z}_L=j\\omega L,\\; \\dot{Z}_C=\\frac{1}{j\\omega C}$ は暗記公式ではなく、時間領域の微積分関係（$v_L = L\\frac{di}{dt}$ と $v_C = \\frac{1}{C}\\int i\\,dt$）に正弦波 $i(t)$ を代入して導かれる必然の結果です。微分は $\\cos$ への変換で $+90^\\circ$ 進み（$\\times j$）、積分は $-\\cos$ への変換で $-90^\\circ$ 遅れ（$\\div j = \\times(-j)$）を生み、さらにインピーダンスとアドミタンスで虚部の符号が反転する仕組みを 1 ステップずつ押さえましょう。",
+    "keyPoints": [
+      {
+        "title": "時間領域の微積分と $\\pm 90^\\circ$ 位相差",
+        "formula": "$\\sin'(\\omega t) = \\omega\\sin\\left(\\omega t+\\frac{\\pi}{2}\\right),\\quad \\int \\sin(\\omega t)\\,dt = \\frac{1}{\\omega}\\sin\\left(\\omega t-\\frac{\\pi}{2}\\right)$",
+        "body": "正弦波を微分すると振幅に $\\omega$ が掛かって位相が $+90^\\circ$ 進み、積分すると $\\frac{1}{\\omega}$ が掛かって位相が $-90^\\circ$ 遅れます。したがって $L$ では電圧が電流より $+90^\\circ$ 進み、$C$ では電圧が電流より $-90^\\circ$ 遅れます。"
+      },
+      {
+        "title": "複素インピーダンス $\\dot{Z}$ とアドミタンス $\\dot{Y}$",
+        "formula": "$\\dot{Z}_L = j\\omega L,\\ \\dot{Z}_C = \\frac{1}{j\\omega C} = -\\frac{j}{\\omega C} \\iff \\dot{Y}_L = -\\frac{j}{\\omega L},\\ \\dot{Y}_C = j\\omega C$",
+        "body": "$\\frac{1}{j} = -j$ により、誘導性サセプタンス $B_L = -\\frac{1}{\\omega L}$ は負、容量性サセプタンス $B_C = +\\omega C$ は正になります。リアクタンス $X$ とサセプタンス $B$ は必ず符号が逆転する点が最重要ポイントです。"
+      },
+      {
+        "title": "$90^\\circ$ 位相差と瞬時電力の物理的意味",
+        "formula": "$p_L(t) = +\\omega L I^2\\sin(2\\omega t),\\quad p_C(t) = -\\frac{I^2}{\\omega C}\\sin(2\\omega t)\\quad (P_L = P_C = 0)$",
+        "body": "電圧と電流が $90^\\circ$ 直交すると瞬時電力は角周波数 $2\\omega$ で正負を往復し、1 周期の平均電力 $P$ は完全にゼロになります。電力を熱として消費するのは同相成分をもつ抵抗 $R$（$P_R = I^2 R$）だけです。"
+      },
+      {
+        "title": "周波数極限（$\\omega \\to 0$ と $\\omega \\to \\infty$）の直感",
+        "formula": "$\\omega \\to 0:\\ L\\text{ 短絡},\\ C\\text{ 開放} \\quad / \\quad \\omega \\to \\infty:\\ L\\text{ 開放},\\ C\\text{ 短絡}$",
+        "body": "直流極限ではコイルはただの導線（$|\\dot{Z}_L|\\to 0$）、コンデンサは絶縁（$|\\dot{Z}_C|\\to \\infty$）になります。高周波極限ではその役割が逆転し、回路やフィルタの周波数特性を直感的に検算できます。"
+      }
+    ],
+    "roadmap": [
+      "Step 1〜4：$R, L, C$ に $i(t)=\\sqrt{2}I\\sin(\\omega t)$ を流した時間領域の微積分から各瞬時電圧とフェーザを導く",
+      "Step 5〜7：一般位相の演算子 $\\frac{d}{dt} \\leftrightarrow j\\omega,\\; \\int dt \\leftrightarrow \\frac{1}{j\\omega}$ から複素インピーダンス $\\dot{Z}$ とアドミタンス $\\dot{Y}$ を導出する",
+      "Step 8〜10：電圧印加の双対検算・一般の $Z\\leftrightarrow Y$ 符号反転・瞬時電力 $p(t)$ と平均電力 $P_L=P_C=0$ を確認する",
+      "Step 11〜14：具体値（$R=40\\ \\Omega, L=25\\ \\text{mH}, C=5\\ \\mu\\text{F}, \\omega=2000\\ \\text{rad/s}, I=2\\ \\text{A}$）を算出し、単位・次元・極限検算を完了する"
+    ]
+  },
+  "questions": [
+    {
+      "id": "ec-ei-01-q1",
+      "stepLabel": "Step 1 / 14：抵抗 $R$ の電圧・電流関係と位相差",
+      "question": "受動符号規約に従う抵抗 $R > 0$ [$\\Omega$] に定常正弦波電流 $i(t) = \\sqrt{2}I\\sin(\\omega t)$ [A]（実効値 $I > 0$ [A]、角周波数 $\\omega > 0$ [rad/s]）を流すとき、オームの法則 $v_R(t) = R\\,i(t)$ から得られる瞬時電圧 $v_R(t)$ [V]、実効値 $V_R$ [V]、および電流に対する位相差の組はどれ？",
+      "choices": [
+        "$v_R(t) = \\sqrt{2}RI\\sin(\\omega t)\\ \\text{V},\\quad V_R = RI\\ \\text{V},\\quad \\text{位相差 } 0\\ \\text{rad（電流と同相）}$",
+        "$v_R(t) = RI\\sin(\\omega t)\\ \\text{V},\\quad V_R = \\frac{RI}{\\sqrt{2}}\\ \\text{V},\\quad \\text{位相差 } 0\\ \\text{rad（電流と同相）}$",
+        "$v_R(t) = \\sqrt{2}RI\\sin\\left(\\omega t + \\frac{\\pi}{2}\\right)\\ \\text{V},\\quad V_R = RI\\ \\text{V},\\quad \\text{位相差 } +\\frac{\\pi}{2}\\ \\text{rad}$",
+        "$v_R(t) = \\sqrt{2}\\frac{I}{R}\\sin(\\omega t)\\ \\text{V},\\quad V_R = \\frac{I}{R}\\ \\text{V},\\quad \\text{位相差 } 0\\ \\text{rad}$"
+      ],
+      "answer": 0,
+      "noteLine": "$R:\\ v_R(t) = R\\,i(t) = \\sqrt{2}RI\\sin(\\omega t)\\ \\text{V}\\quad (V_R = RI,\\ \\text{位相差 } 0^\\circ\\text{・同相})$",
+      "explanation": "【方針・途中式】オームの法則は時間領域の比例関係なので $v_R(t) = R\\cdot\\sqrt{2}I\\sin(\\omega t) = \\sqrt{2}(RI)\\sin(\\omega t)$ [V] となります。最大値が $\\sqrt{2}RI$ なので実効値は $V_R = RI$ [V]、位相角も $\\omega t$ のままで電流と完全に同相（位相差 $0\\ \\text{rad}$）です。【次元検算】$[RI] = \\Omega\\cdot\\text{A} = \\text{V}$ で一致。【よくあるミス】実効値表現の $\\sqrt{2}$ を落として $V_R$ と最大値を混同するミスに注意しましょう。"
+    },
+    {
+      "id": "ec-ei-01-q2",
+      "stepLabel": "Step 2 / 14：インダクタ $L$ の時間領域微分と $+90^\\circ$ 位相進み",
+      "question": "自己インダクタンス $L > 0$ [H] の理想インダクタに電流 $i(t) = \\sqrt{2}I\\sin(\\omega t)$ [A] を流すとき、$v_L(t) = L\\frac{di}{dt}$ を直接微分し、$\\cos\\alpha = \\sin\\left(\\alpha + \\frac{\\pi}{2}\\right)$ を用いて基準と同じ $\\sin$ 形で表した瞬時電圧 $v_L(t)$ [V] と位相差はどれ？",
+      "choices": [
+        "$v_L(t) = \\sqrt{2}\\omega L I\\cos(\\omega t) = \\sqrt{2}\\omega L I\\sin\\left(\\omega t + \\frac{\\pi}{2}\\right)\\ \\text{V}$（電圧は電流より $+90^\\circ$ 進み）",
+        "$v_L(t) = \\sqrt{2}L I\\cos(\\omega t) = \\sqrt{2}L I\\sin\\left(\\omega t + \\frac{\\pi}{2}\\right)\\ \\text{V}$（電圧は電流より $+90^\\circ$ 進み）",
+        "$v_L(t) = -\\sqrt{2}\\omega L I\\cos(\\omega t) = \\sqrt{2}\\omega L I\\sin\\left(\\omega t - \\frac{\\pi}{2}\\right)\\ \\text{V}$（電圧は電流より $-90^\\circ$ 遅れ）",
+        "$v_L(t) = \\sqrt{2}\\frac{L I}{\\omega}\\cos(\\omega t) = \\sqrt{2}\\frac{L I}{\\omega}\\sin\\left(\\omega t + \\frac{\\pi}{2}\\right)\\ \\text{V}$（電圧は電流より $+90^\\circ$ 進み）"
+      ],
+      "answer": 0,
+      "noteLine": "$L:\\ v_L(t) = L\\frac{di}{dt} = \\sqrt{2}\\omega L I\\cos(\\omega t) = \\sqrt{2}\\omega L I\\sin\\left(\\omega t + \\frac{\\pi}{2}\\right)\\ (+90^\\circ\\text{進み})$",
+      "explanation": "【途中式】合成関数の微分法より $\\frac{d}{dt}\\sin(\\omega t) = \\omega\\cos(\\omega t)$ なので、$v_L(t) = L\\frac{d}{dt}\\{\\sqrt{2}I\\sin(\\omega t)\\} = \\sqrt{2}\\omega L I\\cos(\\omega t) = \\sqrt{2}\\omega L I\\sin\\left(\\omega t + \\frac{\\pi}{2}\\right)$ [V] となります。【検算】$t=0$ で $i(0)=0$ かつ傾き $di/dt$ が正の最大となるため $v_L(0) = +\\sqrt{2}\\omega L I > 0$ でなければならず、$\\sin(0+\\pi/2)=+1$ と一致！次元も $[\\omega L I] = \\text{s}^{-1}\\cdot(\\text{V}\\cdot\\text{s}/\\text{A})\\cdot\\text{A} = \\text{V}$ で整合します。【よくあるミス】連鎖律の $\\omega$ の掛け忘れに注意。"
+    },
+    {
+      "id": "ec-ei-01-q3",
+      "stepLabel": "Step 3 / 14：コンデンサ $C$ の時間領域積分と $-90^\\circ$ 位相遅れ",
+      "question": "静電容量 $C > 0$ [F] の理想コンデンサに電流 $i(t) = \\sqrt{2}I\\sin(\\omega t)$ [A] を流すとき、定常交流状態（直流バイアス電圧・積分定数 $= 0$）として $v_C(t) = \\frac{1}{C}\\int i(t)\\,dt$ を積分し、$-\\cos\\alpha = \\sin\\left(\\alpha - \\frac{\\pi}{2}\\right)$ で $\\sin$ 形に直した式はどれ？",
+      "choices": [
+        "$v_C(t) = -\\frac{\\sqrt{2}I}{\\omega C}\\cos(\\omega t) = \\sqrt{2}\\frac{I}{\\omega C}\\sin\\left(\\omega t - \\frac{\\pi}{2}\\right)\\ \\text{V}$（電圧は電流より $-90^\\circ$ 遅れ）",
+        "$v_C(t) = +\\frac{\\sqrt{2}I}{\\omega C}\\cos(\\omega t) = \\sqrt{2}\\frac{I}{\\omega C}\\sin\\left(\\omega t + \\frac{\\pi}{2}\\right)\\ \\text{V}$（電圧は電流より $+90^\\circ$ 進み）",
+        "$v_C(t) = -\\sqrt{2}\\omega C I\\cos(\\omega t) = \\sqrt{2}\\omega C I\\sin\\left(\\omega t - \\frac{\\pi}{2}\\right)\\ \\text{V}$（電圧は電流より $-90^\\circ$ 遅れ）",
+        "$v_C(t) = -\\frac{\\sqrt{2}I}{C}\\cos(\\omega t) = \\sqrt{2}\\frac{I}{C}\\sin\\left(\\omega t - \\frac{\\pi}{2}\\right)\\ \\text{V}$（電圧は電流より $-90^\\circ$ 遅れ）"
+      ],
+      "answer": 0,
+      "noteLine": "$C:\\ v_C(t) = \\frac{1}{C}\\int i\\,dt = -\\frac{\\sqrt{2}I}{\\omega C}\\cos(\\omega t) = \\sqrt{2}\\frac{I}{\\omega C}\\sin\\left(\\omega t - \\frac{\\pi}{2}\\right)\\ (-90^\\circ\\text{遅れ})$",
+      "explanation": "【途中式】$\\int\\sin(\\omega t)\\,dt = -\\frac{1}{\\omega}\\cos(\\omega t)$（直流平均ゼロの定常状態なので積分定数は $0$）より、$v_C(t) = -\\frac{\\sqrt{2}I}{\\omega C}\\cos(\\omega t) = \\sqrt{2}\\frac{I}{\\omega C}\\sin\\left(\\omega t - \\frac{\\pi}{2}\\right)$ [V] です。【検算】両辺を微分すると $C\\frac{dv_C}{dt} = -\\frac{\\sqrt{2}I}{\\omega}(-\\omega\\sin\\omega t) = \\sqrt{2}I\\sin(\\omega t) = i(t)$ に元通り一致！また $0 \\lt \\omega t \\lt \\pi$ の間は正の電流が流れ続けて充電するため、電圧が正の最大値になるのは充電完了時 $\\omega t = \\pi$（電流ピーク $\\pi/2$ より $90^\\circ$ 後）であり物理的にも納得できます。"
+    },
+    {
+      "id": "ec-ei-01-q4",
+      "stepLabel": "Step 4 / 14：時間領域の結果を正弦基準フェーザ $\\dot{V}_R, \\dot{V}_L, \\dot{V}_C$ へ変換",
+      "question": "基準電流フェーザ $\\dot{I} = I\\angle 0^\\circ = I$ [A]（$i(t) = \\sqrt{2}I\\sin(\\omega t)$）に対し、Step 1〜3 で得た瞬時電圧 $v_R(t), v_L(t), v_C(t)$ を正弦基準の実効値フェーザ $\\dot{V}_R, \\dot{V}_L, \\dot{V}_C$ [V] に表した正しい組はどれ？（ただし $e^{j\\pi/2} = j,\\; e^{-j\\pi/2} = -j$）",
+      "choices": [
+        "$\\dot{V}_R = R\\dot{I},\\quad \\dot{V}_L = \\omega L I e^{j\\pi/2} = j\\omega L\\dot{I},\\quad \\dot{V}_C = \\frac{I}{\\omega C}e^{-j\\pi/2} = -j\\frac{1}{\\omega C}\\dot{I}$",
+        "$\\dot{V}_R = R\\dot{I},\\quad \\dot{V}_L = -j\\omega L\\dot{I},\\quad \\dot{V}_C = +j\\frac{1}{\\omega C}\\dot{I}$",
+        "$\\dot{V}_R = \\sqrt{2}R\\dot{I},\\quad \\dot{V}_L = j\\sqrt{2}\\omega L\\dot{I},\\quad \\dot{V}_C = -j\\frac{\\sqrt{2}}{\\omega C}\\dot{I}$",
+        "$\\dot{V}_R = R\\dot{I},\\quad \\dot{V}_L = j\\frac{1}{\\omega L}\\dot{I},\\quad \\dot{V}_C = -j\\omega C\\dot{I}$"
+      ],
+      "answer": 0,
+      "noteLine": "電圧フェーザ：$\\dot{V}_R = R\\dot{I},\\quad \\dot{V}_L = j\\omega L\\dot{I}\\ (+90^\\circ),\\quad \\dot{V}_C = -j\\frac{1}{\\omega C}\\dot{I}\\ (-90^\\circ)$",
+      "explanation": "【途中式】$v(t) = \\sqrt{2}V\\sin(\\omega t + \\theta)$ の実効値フェーザは $\\dot{V} = Ve^{j\\theta}$ です。Step 1〜3 より $\\dot{V}_R = RI e^{j0} = R\\dot{I}$、$\\dot{V}_L = \\omega L I e^{+j\\pi/2} = j\\omega L\\dot{I}$、$\\dot{V}_C = \\frac{I}{\\omega C}e^{-j\\pi/2} = -j\\frac{1}{\\omega C}\\dot{I}$ となります。【よくあるミス】フェーザの大きさは最大値ではなく実効値なので $\\sqrt{2}$ を含めない点と、$e^{+j\\pi/2}=+j,\\; e^{-j\\pi/2}=-j$ の符号を逆にしない点に注意！"
+    },
+    {
+      "id": "ec-ei-01-q5",
+      "stepLabel": "Step 5 / 14：一般位相電流でのフェーザ微積分演算子 $\\frac{d}{dt} \\leftrightarrow j\\omega,\\; \\int dt \\leftrightarrow \\frac{1}{j\\omega}$",
+      "question": "任意の位相 $\\theta_i$ をもつ電流 $i(t) = \\text{Im}\\left[\\sqrt{2}\\,\\dot{I}e^{j\\omega t}\\right]$（$\\dot{I} = Ie^{j\\theta_i}$ [A]）に対して、微分 $\\frac{di}{dt}$ と定常交流不定積分 $\\int i(t)\\,dt$（積分定数 $= 0$）を行うと、それぞれ何に対応する複素数倍の演算に帰着するか？",
+      "choices": [
+        "$\\frac{di}{dt} = \\text{Im}\\left[\\sqrt{2}(j\\omega\\dot{I})e^{j\\omega t}\\right]\\ (\\frac{d}{dt} \\leftrightarrow j\\omega),\\quad \\int i(t)\\,dt = \\text{Im}\\left[\\sqrt{2}\\left(\\frac{\\dot{I}}{j\\omega}\\right)e^{j\\omega t}\\right]\\ (\\int dt \\leftrightarrow \\frac{1}{j\\omega} = -\\frac{j}{\\omega})$",
+        "$\\frac{di}{dt} = \\text{Im}\\left[\\sqrt{2}(-j\\omega\\dot{I})e^{j\\omega t}\\right]\\ (\\frac{d}{dt} \\leftrightarrow -j\\omega),\\quad \\int i(t)\\,dt = \\text{Im}\\left[\\sqrt{2}(j\\omega\\dot{I})e^{j\\omega t}\\right]$",
+        "$\\frac{di}{dt} = \\text{Im}\\left[\\sqrt{2}(\\omega\\dot{I})e^{j\\omega t}\\right]\\ (\\frac{d}{dt} \\leftrightarrow \\omega),\\quad \\int i(t)\\,dt = \\text{Im}\\left[\\sqrt{2}\\left(\\frac{\\dot{I}}{\\omega}\\right)e^{j\\omega t}\\right]$",
+        "$\\frac{d}{dt} \\leftrightarrow j\\omega$ は $\\theta_i = 0$ のときのみ成立し、一般の初期位相 $\\theta_i \\neq 0$ では使えない"
+      ],
+      "answer": 0,
+      "noteLine": "フェーザ演算子：$\\frac{d}{dt} \\leftrightarrow j\\omega,\\quad \\int dt \\leftrightarrow \\frac{1}{j\\omega} = -\\frac{j}{\\omega}$（任意の $\\theta_i$ で成立）",
+      "explanation": "【方針・途中式】線形演算である時間微分・定常積分と虚部 $\\text{Im}[\\cdot]$ は順序交換できます。$\\frac{d}{dt}e^{j\\omega t} = j\\omega e^{j\\omega t}$、$\\int e^{j\\omega t}\\,dt = \\frac{1}{j\\omega}e^{j\\omega t}$ より、任意の複素定数 $\\dot{I} = Ie^{j\\theta_i}$ に対して $\\frac{d}{dt} \\leftrightarrow j\\omega$、$\\int dt \\leftrightarrow \\frac{1}{j\\omega} = \\frac{-j}{j(-j)\\omega} = -\\frac{j}{\\omega}$ が成立します。【検算】$[j\\omega] = \\text{s}^{-1} = [d/dt]$、$[1/(j\\omega)] = \\text{s} = [\\int dt]$ で次元も完璧に一致！"
+    },
+    {
+      "id": "ec-ei-01-q6",
+      "stepLabel": "Step 6 / 14：複素インピーダンス $\\dot{Z} = \\dot{V}/\\dot{I}$ とリアクタンス $X_L, X_C$",
+      "question": "各素子の複素インピーダンスを $\\dot{Z} = \\frac{\\dot{V}}{\\dot{I}} = R + jX$ [$\\Omega$]（$R$: 抵抗分、$X$: リアクタンス分）と定義する。Step 4・Step 5 より導かれる $\\dot{Z}_R, \\dot{Z}_L, \\dot{Z}_C$ [$\\Omega$] と極形式（大きさ・偏角）の正しい組はどれ？（ただし $X_L = \\omega L > 0,\\; X_C = \\frac{1}{\\omega C} > 0$ とする）",
+      "choices": [
+        "$\\dot{Z}_R = R = R\\angle 0^\\circ,\\quad \\dot{Z}_L = j\\omega L = jX_L = X_L\\angle(+90^\\circ),\\quad \\dot{Z}_C = \\frac{1}{j\\omega C} = -jX_C = X_C\\angle(-90^\\circ)$",
+        "$\\dot{Z}_R = R = R\\angle 0^\\circ,\\quad \\dot{Z}_L = j\\omega L = X_L\\angle(+90^\\circ),\\quad \\dot{Z}_C = +j\\frac{1}{\\omega C} = X_C\\angle(+90^\\circ)$",
+        "$\\dot{Z}_R = R = R\\angle 0^\\circ,\\quad \\dot{Z}_L = \\frac{1}{j\\omega L} = \\frac{1}{X_L}\\angle(-90^\\circ),\\quad \\dot{Z}_C = j\\omega C = \\frac{1}{X_C}\\angle(+90^\\circ)$",
+        "$\\dot{Z}_R = R\\dot{I},\\quad \\dot{Z}_L = j\\omega L\\dot{I},\\quad \\dot{Z}_C = -j\\frac{\\dot{I}}{\\omega C}$"
+      ],
+      "answer": 0,
+      "noteLine": "$\\dot{Z}_R = R\\angle 0^\\circ,\\quad \\dot{Z}_L = j\\omega L = jX_L\\ (+90^\\circ),\\quad \\dot{Z}_C = \\frac{1}{j\\omega C} = -jX_C\\ (-90^\\circ)$",
+      "explanation": "【途中式】$\\dot{Z} = \\dot{V}/\\dot{I}$ をとると振幅 $I$ も位相 $e^{j\\theta_i}$ も約分され、素子定数と $\\omega$ だけで決まる $\\dot{Z}_R = R$、$\\dot{Z}_L = j\\omega L$、$\\dot{Z}_C = \\frac{1}{j\\omega C} = -\\frac{j}{\\omega C}$ が得られます。【重要注意】容量性リアクタンスの大きさを $X_C = \\frac{1}{\\omega C} > 0$ と正で定義する教科書では、コンデンサの複素インピーダンス虚部は $X = -X_C \\lt 0$（偏角 $-90^\\circ$）とマイナス符号が付く点に要注意です！"
+    },
+    {
+      "id": "ec-ei-01-q7",
+      "stepLabel": "Step 7 / 14：複素アドミタンス $\\dot{Y} = \\dot{I}/\\dot{V} = 1/\\dot{Z}$ とサセプタンス $B$",
+      "question": "流れやすさを表す複素アドミタンスを $\\dot{Y} = \\frac{\\dot{I}}{\\dot{V}} = \\frac{1}{\\dot{Z}} = G + jB$ [S]（$G$: コンダクタンス、$B$: サセプタンス）と定義する。Step 6 の $\\dot{Z}_R, \\dot{Z}_L, \\dot{Z}_C$ から求まる各素子のアドミタンス $\\dot{Y}_R, \\dot{Y}_L, \\dot{Y}_C$ [S] の組はどれ？",
+      "choices": [
+        "$\\dot{Y}_R = \\frac{1}{R}\\angle 0^\\circ,\\quad \\dot{Y}_L = \\frac{1}{j\\omega L} = -j\\frac{1}{\\omega L} = \\frac{1}{\\omega L}\\angle(-90^\\circ)\\ (B_L \\lt 0),\\quad \\dot{Y}_C = j\\omega C = \\omega C\\angle(+90^\\circ)\\ (B_C > 0)$",
+        "$\\dot{Y}_R = \\frac{1}{R}\\angle 0^\\circ,\\quad \\dot{Y}_L = +j\\frac{1}{\\omega L}\\ (B_L > 0),\\quad \\dot{Y}_C = -j\\omega C\\ (B_C \\lt 0)$",
+        "$\\dot{Y}_R = R,\\quad \\dot{Y}_L = j\\omega L,\\quad \\dot{Y}_C = -j\\frac{1}{\\omega C}$",
+        "$\\dot{Y}_R = \\frac{1}{R},\\quad \\dot{Y}_L = -j\\omega L,\\quad \\dot{Y}_C = +j\\frac{1}{\\omega C}$"
+      ],
+      "answer": 0,
+      "noteLine": "$\\dot{Y}_R = \\frac{1}{R}\\angle 0^\\circ,\\quad \\dot{Y}_L = -j\\frac{1}{\\omega L}\\ (B_L \\lt 0),\\quad \\dot{Y}_C = +j\\omega C\\ (B_C > 0)$",
+      "explanation": "【途中式】$\\dot{Y}_R = 1/R$、$\\dot{Y}_L = \\frac{1}{j\\omega L} = -\\frac{j}{\\omega L}$（誘導性サセプタンス $B_L = -\\frac{1}{\\omega L} \\lt 0$）、$\\dot{Y}_C = \\frac{1}{1/(j\\omega C)} = j\\omega C$（容量性サセプタンス $B_C = +\\omega C > 0$）です。【よくあるミス】$\\dot{Z}_L = +j\\omega L$ に引きずられて $B_L$ もプラス（$+\\frac{1}{\\omega L}$）と書いてしまう誤答が非常に多いので、$\\frac{1}{j} = -j$ を必ず確認してください！"
+    },
+    {
+      "id": "ec-ei-01-q8",
+      "stepLabel": "Step 8 / 14：双対検算（電圧 $v(t) = \\sqrt{2}V\\sin(\\omega t)$ を印加したときの電流）",
+      "question": "逆に各素子に正弦波電圧 $v(t) = \\sqrt{2}V\\sin(\\omega t)$ [V]（$\\dot{V} = V\\angle 0^\\circ$）を直接印加しよう。時間領域の $i_L(t) = \\frac{1}{L}\\int v(t)\\,dt$（定常 $I_{\\text{dc}}=0$）と $i_C(t) = C\\frac{dv}{dt}$ を計算し、Step 7 の $\\dot{I} = \\dot{Y}\\dot{V}$ と照合した正しい結果はどれ？",
+      "choices": [
+        "$i_L(t) = \\sqrt{2}\\frac{V}{\\omega L}\\sin\\left(\\omega t - \\frac{\\pi}{2}\\right)\\ \\text{A}\\ (\\dot{I}_L = -j\\frac{V}{\\omega L} = \\dot{Y}_L\\dot{V}:\\ \\text{電流が } 90^\\circ\\text{ 遅れ})$、$i_C(t) = \\sqrt{2}\\omega C V\\sin\\left(\\omega t + \\frac{\\pi}{2}\\right)\\ \\text{A}\\ (\\dot{I}_C = j\\omega C V = \\dot{Y}_C\\dot{V}:\\ \\text{電流が } 90^\\circ\\text{ 進み})$",
+        "$i_L(t) = \\sqrt{2}\\frac{V}{\\omega L}\\sin\\left(\\omega t + \\frac{\\pi}{2}\\right)\\ \\text{A}$（電流が $90^\\circ$ 進み）、$i_C(t) = \\sqrt{2}\\omega C V\\sin\\left(\\omega t - \\frac{\\pi}{2}\\right)\\ \\text{A}$（電流が $90^\\circ$ 遅れ）",
+        "$i_L(t) = \\sqrt{2}\\omega L V\\sin\\left(\\omega t - \\frac{\\pi}{2}\\right)\\ \\text{A}$、$i_C(t) = \\sqrt{2}\\frac{V}{\\omega C}\\sin\\left(\\omega t + \\frac{\\pi}{2}\\right)\\ \\text{A}$",
+        "電圧を基準にすると $L$ と $C$ の位相差は $0^\\circ$ になり、電流基準のときと物理現象が変わる"
+      ],
+      "answer": 0,
+      "noteLine": "双対検算：電圧基準でも $i_L$ は $v$ より $90^\\circ$ 遅れ（$\\dot{Y}_L=-j/\\omega L$）、$i_C$ は $v$ より $90^\\circ$ 進み（$\\dot{Y}_C=+j\\omega C$）",
+      "explanation": "【途中式・双対検算】$i_L(t) = \\frac{1}{L}\\int\\sqrt{2}V\\sin(\\omega t)\\,dt = -\\frac{\\sqrt{2}V}{\\omega L}\\cos(\\omega t) = \\sqrt{2}\\frac{V}{\\omega L}\\sin\\left(\\omega t - \\frac{\\pi}{2}\\right)$ より $\\dot{I}_L = -j\\frac{V}{\\omega L} = \\dot{Y}_L\\dot{V}$。また $i_C(t) = C\\frac{d}{dt}\\{\\sqrt{2}V\\sin(\\omega t)\\} = \\sqrt{2}\\omega C V\\cos(\\omega t) = \\sqrt{2}\\omega C V\\sin\\left(\\omega t + \\frac{\\pi}{2}\\right)$ より $\\dot{I}_C = j\\omega C V = \\dot{Y}_C\\dot{V}$。つまり「$L$ は電圧が先（電流が遅れる）」「$C$ は電流が先（電圧が遅れる）」という相対関係は基準の選び方によらず不変です！"
+    },
+    {
+      "id": "ec-ei-01-q9",
+      "stepLabel": "Step 9 / 14：一般の $\\dot{Z} = R+jX$ と $\\dot{Y} = G+jB$ の符号反転関係",
+      "question": "一般の受動 1 端子対回路のインピーダンス $\\dot{Z} = R + jX$ [$\\Omega$]（$R \\ge 0,\\; R^2+X^2 > 0$）に対し、アドミタンス $\\dot{Y} = \\frac{1}{R+jX} = G + jB$ [S] を有理化して表したとき、$G, B$ と純リアクタンス極限（$R=0$）の関係として正しいものはどれ？",
+      "choices": [
+        "$G = \\frac{R}{R^2+X^2} \\ge 0,\\quad B = -\\frac{X}{R^2+X^2}$（$B$ は $X$ と常に逆符号であり、$R=0$ のとき $G=0,\\; B = -\\frac{1}{X}$ に帰着する）",
+        "$G = \\frac{1}{R},\\quad B = \\frac{1}{X}$（常に逆数をとるだけなので $B$ は $X$ と同符号になる）",
+        "$G = \\frac{R}{R^2+X^2},\\quad B = +\\frac{X}{R^2+X^2}$（$B$ は $X$ と同符号で、$R=0$ なら $B = +\\frac{1}{X}$）",
+        "$G = \\frac{R}{R^2-X^2},\\quad B = -\\frac{X}{R^2-X^2}$"
+      ],
+      "answer": 0,
+      "noteLine": "一般関係：$G = \\frac{R}{R^2+X^2},\\ B = -\\frac{X}{R^2+X^2}$（$R=0 \\Rightarrow B=-\\frac{1}{X}$ で $X$ と逆符号）",
+      "explanation": "【途中式】$\\dot{Y} = \\frac{R-jX}{(R+jX)(R-jX)} = \\frac{R}{R^2+X^2} - j\\frac{X}{R^2+X^2}$ より $G = \\frac{R}{R^2+X^2}$、$B = -\\frac{X}{R^2+X^2}$ です。$B$ にマイナスが付くため、誘導性（$X > 0$）なら $B \\lt 0$、容量性（$X \\lt 0$）なら $B > 0$ と必ず符号が反転します。特に $R=0$ とおけば $B = -1/X$ となり Step 7 の $B_L = -1/(\\omega L),\\; B_C = +\\omega C$ と完全一致！【よくあるミス】$R \\neq 0, X \\neq 0$ で $G=1/R,\\; B=-1/X$ としてしまう誤りに注意。"
+    },
+    {
+      "id": "ec-ei-01-q10",
+      "stepLabel": "Step 10 / 14：瞬時電力 $p(t)$ と $90^\\circ$ 位相差がもたらす平均電力ゼロ",
+      "question": "基準電流 $i(t) = \\sqrt{2}I\\sin(\\omega t)$ [A] を流したときの各素子の瞬時電力 $p(t) = v(t)i(t)$ [W] と 1 周期平均有効電力 $P = \\frac{1}{T}\\int_0^T p(t)\\,dt$ [W]（$\\sin^2\\alpha = \\frac{1-\\cos 2\\alpha}{2},\\; 2\\sin\\alpha\\cos\\alpha = \\sin 2\\alpha$）の正しい組はどれ？",
+      "choices": [
+        "$p_R(t) = I^2 R(1 - \\cos 2\\omega t)\\ (P_R = I^2 R),\\quad p_L(t) = +\\omega L I^2\\sin(2\\omega t)\\ (P_L = 0),\\quad p_C(t) = -\\frac{I^2}{\\omega C}\\sin(2\\omega t)\\ (P_C = 0)$",
+        "$p_R(t) = I^2 R(1 - \\cos 2\\omega t)\\ (P_R = I^2 R),\\quad p_L(t) = \\omega L I^2\\sin^2(\\omega t)\\ (P_L = \\frac{1}{2}\\omega L I^2),\\quad P_C = \\frac{I^2}{2\\omega C}$",
+        "$p_R(t) = I^2 R\\cos(2\\omega t)\\ (P_R = 0),\\quad p_L(t) = +\\omega L I^2\\ (P_L = \\omega L I^2),\\quad p_C(t) = -\\frac{I^2}{\\omega C}\\ (P_C = -\\frac{I^2}{\\omega C})$",
+        "$p_L(t) = p_C(t) = 0$（理想コイルと理想コンデンサはどの瞬間も電力の出入りがゼロである）"
+      ],
+      "answer": 0,
+      "noteLine": "瞬時電力：$p_R = I^2R(1-\\cos 2\\omega t)\\ (P_R=I^2R),\\ p_L = +\\omega L I^2\\sin 2\\omega t,\\ p_C = -\\frac{I^2}{\\omega C}\\sin 2\\omega t\\ (P_L=P_C=0)$",
+      "explanation": "【途中式】$p_R = 2RI^2\\sin^2(\\omega t) = I^2R(1-\\cos 2\\omega t) \\ge 0$ は平均が $P_R = I^2R$ [W]（全量がジュール熱）。一方 $L$ は $p_L = (\\sqrt{2}\\omega L I\\cos\\omega t)(\\sqrt{2}I\\sin\\omega t) = +\\omega L I^2\\sin(2\\omega t) = \\frac{d}{dt}(\\frac{1}{2}Li^2)$、$C$ は $p_C = (-\\sqrt{2}\\frac{I}{\\omega C}\\cos\\omega t)(\\sqrt{2}I\\sin\\omega t) = -\\frac{I^2}{\\omega C}\\sin(2\\omega t) = \\frac{d}{dt}(\\frac{1}{2}Cv_C^2)$ となり、角周波数 $2\\omega$ で電源とエネルギーをやり取りするだけで 1 周期平均 $P_L = P_C = 0$ [W] になります！"
+    },
+    {
+      "id": "ec-ei-01-q11",
+      "stepLabel": "Step 11 / 14：数値計算① リアクタンス $X_L, X_C$ と複素インピーダンス $\\dot{Z}$",
+      "question": "問題(5)の定数 $R = 40\\ \\Omega$、$L = 25\\ \\text{mH}$、$C = 5\\ \\mu\\text{F}$、角周波数 $\\omega = 2000\\ \\text{rad/s}$ のとき、各素子の複素インピーダンス $\\dot{Z}_R, \\dot{Z}_L, \\dot{Z}_C$ [$\\Omega$]（およびリアクタンス $X_L, X_C$ [$\\Omega$]）を求めた組はどれ？",
+      "choices": [
+        "$\\dot{Z}_R = 40\\ \\Omega,\\quad \\dot{Z}_L = j50\\ \\Omega\\ (X_L = 50\\ \\Omega),\\quad \\dot{Z}_C = -j100\\ \\Omega\\ (X_C = 100\\ \\Omega)$",
+        "$\\dot{Z}_R = 40\\ \\Omega,\\quad \\dot{Z}_L = j50000\\ \\Omega,\\quad \\dot{Z}_C = -j0.01\\ \\Omega$",
+        "$\\dot{Z}_R = 40\\ \\Omega,\\quad \\dot{Z}_L = j50\\ \\Omega,\\quad \\dot{Z}_C = +j100\\ \\Omega$",
+        "$\\dot{Z}_R = 40\\ \\Omega,\\quad \\dot{Z}_L = j100\\ \\Omega,\\quad \\dot{Z}_C = -j50\\ \\Omega$"
+      ],
+      "answer": 0,
+      "noteLine": "数値 $\\dot{Z}$：$\\dot{Z}_R = 40\\ \\Omega,\\quad \\dot{Z}_L = j50\\ \\Omega\\ (X_L=50\\ \\Omega),\\quad \\dot{Z}_C = -j100\\ \\Omega\\ (X_C=100\\ \\Omega)$",
+      "explanation": "【途中式】まず SI 基本単位へ換算します：$L = 25\\ \\text{mH} = 0.025\\ \\text{H}$ より $X_L = \\omega L = 2000 \\times 0.025 = 50\\ \\Omega \\implies \\dot{Z}_L = j50\\ \\Omega$。また $C = 5\\ \\mu\\text{F} = 5 \\times 10^{-6}\\ \\text{F}$ より $\\omega C = 2000 \\times 5 \\times 10^{-6} = 0.01\\ \\text{S}$ なので $X_C = \\frac{1}{\\omega C} = 100\\ \\Omega \\implies \\dot{Z}_C = -j100\\ \\Omega$ です。【よくあるミス】$\\text{mH}$ ($10^{-3}$) や $\\mu\\text{F}$ ($10^{-6}$) の指数換算ミスと、$\\dot{Z}_C$ の $-j$ 符号抜けに注意！"
+    },
+    {
+      "id": "ec-ei-01-q12",
+      "stepLabel": "Step 12 / 14：数値計算② 複素アドミタンス $\\dot{Y}_R, \\dot{Y}_L, \\dot{Y}_C$ と逆数検算",
+      "question": "Step 11 で求めた $\\dot{Z}_R = 40\\ \\Omega,\\; \\dot{Z}_L = j50\\ \\Omega,\\; \\dot{Z}_C = -j100\\ \\Omega$ から、各素子の複素アドミタンス $\\dot{Y}_R, \\dot{Y}_L, \\dot{Y}_C$ [S] を求めると？",
+      "choices": [
+        "$\\dot{Y}_R = 0.025\\ \\text{S}\\ (25\\ \\text{mS}),\\quad \\dot{Y}_L = -j0.02\\ \\text{S}\\ (-j20\\ \\text{mS}),\\quad \\dot{Y}_C = +j0.01\\ \\text{S}\\ (+j10\\ \\text{mS})$",
+        "$\\dot{Y}_R = 0.025\\ \\text{S},\\quad \\dot{Y}_L = +j0.02\\ \\text{S},\\quad \\dot{Y}_C = -j0.01\\ \\text{S}$",
+        "$\\dot{Y}_R = 0.025\\ \\text{S},\\quad \\dot{Y}_L = -j0.05\\ \\text{S},\\quad \\dot{Y}_C = +j0.10\\ \\text{S}$",
+        "$\\dot{Y}_R = 0.04\\ \\text{S},\\quad \\dot{Y}_L = -j0.02\\ \\text{S},\\quad \\dot{Y}_C = +j0.01\\ \\text{S}$"
+      ],
+      "answer": 0,
+      "noteLine": "数値 $\\dot{Y}$：$\\dot{Y}_R = 0.025\\ \\text{S},\\quad \\dot{Y}_L = -j0.02\\ \\text{S},\\quad \\dot{Y}_C = +j0.01\\ \\text{S}\\quad (\\dot{Z}\\dot{Y}=1)$",
+      "explanation": "【途中式】$\\dot{Y}_R = \\frac{1}{40} = 0.025\\ \\text{S}$、$\\dot{Y}_L = \\frac{1}{j50} = -j\\frac{1}{50} = -j0.02\\ \\text{S}$、$\\dot{Y}_C = \\frac{1}{-j100} = +j\\frac{1}{100} = +j0.01\\ \\text{S}$（直接 $\\omega C = 2000\\times 5\\times 10^{-6} = 0.01\\ \\text{S}$ からも一致）。【検算】$\\dot{Z}_L\\dot{Y}_L = (j50)(-j0.02) = -j^2(1) = 1$、$\\dot{Z}_C\\dot{Y}_C = (-j100)(+j0.01) = -j^2(1) = 1$ とすべて厳密一致します！"
+    },
+    {
+      "id": "ec-ei-01-q13",
+      "stepLabel": "Step 13 / 14：数値計算③ 電流 $I=2\\ \\text{A}$ での電圧フェーザ・瞬時値・電力",
+      "question": "各素子それぞれに実効値 $I = 2\\ \\text{A}$ の正弦波電流 $i(t) = 2\\sqrt{2}\\sin(2000t)$ [A]（$\\dot{I} = 2\\angle 0^\\circ$ [A]）を流すとき、電圧フェーザ $\\dot{V}$ [V]、瞬時電圧 $v(t)$ [V]、および平均電力 $P$ [W] の正しい組はどれ？",
+      "choices": [
+        "$\\dot{V}_R = 80\\angle 0^\\circ\\ \\text{V}\\ (v_R = 80\\sqrt{2}\\sin 2000t,\\ P_R=160\\ \\text{W}),\\quad \\dot{V}_L = j100 = 100\\angle(+90^\\circ)\\ \\text{V}\\ (v_L = 100\\sqrt{2}\\cos 2000t,\\ P_L=0\\ \\text{W}),\\quad \\dot{V}_C = -j200 = 200\\angle(-90^\\circ)\\ \\text{V}\\ (v_C = -200\\sqrt{2}\\cos 2000t,\\ P_C=0\\ \\text{W})$",
+        "$\\dot{V}_R = 80\\angle 0^\\circ\\ \\text{V}\\ (P_R=160\\ \\text{W}),\\quad \\dot{V}_L = j100\\ \\text{V}\\ (P_L=200\\ \\text{W}),\\quad \\dot{V}_C = -j200\\ \\text{V}\\ (P_C=400\\ \\text{W})$",
+        "$\\dot{V}_R = 80\\angle 0^\\circ\\ \\text{V},\\quad \\dot{V}_L = 100\\angle(-90^\\circ)\\ \\text{V}\\ (v_L=-100\\sqrt{2}\\cos 2000t),\\quad \\dot{V}_C = 200\\angle(+90^\\circ)\\ \\text{V}\\ (v_C=+200\\sqrt{2}\\cos 2000t)$",
+        "$\\dot{V}_R = 80\\angle 0^\\circ\\ \\text{V},\\quad \\dot{V}_L = j50\\ \\text{V},\\quad \\dot{V}_C = -j100\\ \\text{V}$（それぞれ電流 $I$ を掛け忘れた値）"
+      ],
+      "answer": 0,
+      "noteLine": "数値 $\\dot{V}, P$：$\\dot{V}_R=80\\angle 0^\\circ\\ \\text{V}(160\\ \\text{W}),\\ \\dot{V}_L=100\\angle 90^\\circ\\ \\text{V}(0\\ \\text{W}),\\ \\dot{V}_C=200\\angle(-90^\\circ)\\ \\text{V}(0\\ \\text{W})$",
+      "explanation": "【途中式】$\\dot{V} = \\dot{Z}\\dot{I}$ より $\\dot{V}_R = 40\\times 2 = 80\\angle 0^\\circ\\ \\text{V}$、$\\dot{V}_L = j50\\times 2 = j100 = 100\\angle(+90^\\circ)\\ \\text{V}$、$\\dot{V}_C = -j100\\times 2 = -j200 = 200\\angle(-90^\\circ)\\ \\text{V}$。瞬時値は実効値に $\\sqrt{2}$ を掛けて $v_L(t)=100\\sqrt{2}\\sin(2000t+\\frac{\\pi}{2}) = 100\\sqrt{2}\\cos(2000t)$、$v_C(t)=200\\sqrt{2}\\sin(2000t-\\frac{\\pi}{2}) = -200\\sqrt{2}\\cos(2000t)$ [V] です。平均電力は $P_R = I^2R = 4\\times 40 = 160\\ \\text{W}$、$P_L = P_C = 0\\ \\text{W}$（なお無効電力の大きさはそれぞれ $Q_L = +200\\ \\text{var},\\; |Q_C| = 400\\ \\text{var}$）。"
+    },
+    {
+      "id": "ec-ei-01-q14",
+      "stepLabel": "Step 14 / 14：単位・次元および周波数極限（$\\omega \\to 0,\\; \\omega \\to \\infty$）の総検算（ゴール！）",
+      "question": "本問全体の単位・次元と、角周波数極限 $\\omega \\to 0$（直流極限）および $\\omega \\to \\infty$（高周波極限）における各基本素子のインピーダンス $|\\dot{Z}|$・アドミタンス $|\\dot{Y}|$ の極限挙動として正しいものはどれ？",
+      "choices": [
+        "$[\\omega L] = [1/(\\omega C)] = \\Omega,\\; [\\dot{Y}] = \\text{S},\\; [p(t)] = \\text{W}$ で整合し、$R$ は $\\omega$ によらず一定、$L$ は $\\omega\\to 0$ で短絡（$|\\dot{Z}_L|\\to 0$）・$\\omega\\to\\infty$ で開放（$|\\dot{Z}_L|\\to\\infty$）、$C$ は $\\omega\\to 0$ で開放（$|\\dot{Z}_C|\\to\\infty$）・$\\omega\\to\\infty$ で短絡（$|\\dot{Z}_C|\\to 0$）となる",
+        "$L$ は $\\omega\\to 0$ で開放（$|\\dot{Z}_L|\\to\\infty$）・$\\omega\\to\\infty$ で短絡（$|\\dot{Z}_L|\\to 0$）、$C$ は $\\omega\\to 0$ で短絡（$|\\dot{Z}_C|\\to 0$）・$\\omega\\to\\infty$ で開放（$|\\dot{Z}_C|\\to\\infty$）となる",
+        "$[\\dot{Z}_L] = \\text{H/s}$ であり、$|\\dot{Z}_L|$ と $|\\dot{Z}_C|$ はどちらも $\\omega \\to \\infty$ で $0$ に収束する",
+        "$P_L$ と $P_C$ の単位は $\\text{J}$（ジュール）であり、$\\omega$ が変わっても $V_L$ と $V_C$ の値は一定である"
+      ],
+      "answer": 0,
+      "noteLine": "検算OK：全次元 $\\Omega/\\text{S}/\\text{W}$ 一致、$\\omega\\to 0$ で $L$ 短絡・$C$ 開放、$\\omega\\to\\infty$ で $L$ 開放・$C$ 短絡",
+      "explanation": "【単位・次元検算】$[\\omega L] = \\text{s}^{-1}\\cdot(\\text{V}\\cdot\\text{s}/\\text{A}) = \\text{V/A} = \\Omega$、$[1/(\\omega C)] = 1/(\\text{s}^{-1}\\cdot\\text{A}\\cdot\\text{s}/\\text{V}) = \\Omega$、$[\\dot{Y}] = \\Omega^{-1} = \\text{S}$、$[p(t)] = \\text{V}\\cdot\\text{A} = \\text{W}$ となりすべて整合しています。【極限検算】直流（$\\omega \\to 0$）では時間変化がないため $v_L = L\\frac{di}{dt} = 0$（コイルは短絡）、$i_C = C\\frac{dv_C}{dt} = 0$（コンデンサは開放）になります。逆に超高周波（$\\omega \\to \\infty$）では急激な変化を妨げるコイルが開放、瞬時に充電電流を通すコンデンサが短絡として振る舞います！EC-1-3 完全攻略です！"
+    }
+  ]
+}

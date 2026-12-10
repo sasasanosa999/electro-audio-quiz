@@ -65,7 +65,9 @@
       "category": "circuits",
       "topic": "正弦波交流：基本素子の電圧・電流関係とインピーダンス導出",
       "detail": "R, L, C に正弦波電流を流したときの微積分関係から複素インピーダンス Z・アドミタンス Y と 90°位相差を導出",
-      "status": "pending"
+      "status": "done",
+      "setFile": "./data/sets/basic-circuits-element-impedance.json",
+      "completedAt": "2026-12-11"
     },
     {
       "id": "em-1-4",

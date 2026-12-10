@@ -1,13 +1,14 @@
 {
-  "generatedAt": "2026-12-10T18:05:59.745Z",
-  "setCount": 17,
-  "totalQuestions": 164,
+  "generatedAt": "2026-12-10T21:04:52.481Z",
+  "setCount": 18,
+  "totalQuestions": 178,
   "files": [
     "./data/sets/advanced-amp-01.json",
     "./data/sets/advanced-dac-01.json",
     "./data/sets/advanced-edrum-01.json",
     "./data/sets/advanced-game-01.json",
     "./data/sets/advanced-speaker-01.json",
+    "./data/sets/basic-circuits-element-impedance.json",
     "./data/sets/basic-circuits-euler-phasor.json",
     "./data/sets/basic-circuits-rc-hpf.json",
     "./data/sets/basic-circuits-rc-transient.json",
