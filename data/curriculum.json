@@ -43,7 +43,9 @@
       "category": "circuits",
       "topic": "正弦波交流：オイラーの公式と正弦波の合成",
       "detail": "v1=100√2sin(ωt+π/6) と v2=100√2cos(ωt+π/3) のフェーザ合成、実効値および基準正弦波に対する位相差",
-      "status": "pending"
+      "status": "done",
+      "setFile": "./data/sets/basic-circuits-euler-phasor.json",
+      "completedAt": "2026-12-11"
     },
     {
       "id": "em-1-3",

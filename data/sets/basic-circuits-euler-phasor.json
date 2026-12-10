@@ -1,0 +1,240 @@
+{
+  "id": "basic-circuits-euler-phasor-01",
+  "mode": "basic",
+  "category": "circuits",
+  "title": "EC-1-2：正弦波交流（オイラーの公式と正弦波の合成）",
+  "createdAt": "2026-12-11",
+  "diagram": "./assets/diagrams/basic-circuits-euler-phasor.svg",
+  "examPrompt": "同一の角周波数 $\\omega > 0$ [rad/s] をもつ2つの正弦波交流電圧 $v_1(t) = 100\\sqrt{2}\\sin\\left(\\omega t + \\frac{\\pi}{6}\\right)$ [V] および $v_2(t) = 100\\sqrt{2}\\cos\\left(\\omega t + \\frac{\\pi}{3}\\right)$ [V] を考える（時刻 $t$ [s]、虚数単位 $j$、$j^2 = -1$）。基準正弦波を $v_{\\text{ref}}(t) = \\sqrt{2}V_{\\text{ref}}\\sin(\\omega t)$ [V]（$V_{\\text{ref}} > 0$）と定め、任意の正弦波 $v(t) = \\sqrt{2}V\\sin(\\omega t + \\theta) = \\text{Im}\\left[\\sqrt{2}\\,\\dot{V}e^{j\\omega t}\\right]$（$V \\ge 0$ は実効値 [V]、$\\theta$ は基準正弦波に対する位相角 [rad]）に対して正弦基準の実効値フェーザを $\\dot{V} = Ve^{j\\theta} = V\\angle\\theta$ [V] と定義する。(1) オイラーの公式 $e^{j\\alpha} = \\cos\\alpha + j\\sin\\alpha$ から $\\cos\\alpha, \\sin\\alpha$ を複素指数関数で表し、時間微分 $\\frac{d}{dt} \\leftrightarrow j\\omega$ および $\\cos$ 波を正弦基準へ揃える位相変換を示せ。(2) $v_1(t), v_2(t)$ のフェーザ $\\dot{V}_1, \\dot{V}_2$ [V] を極形式・直交形式で求めよ。(3) 合成波 $v_s(t) = v_1(t) + v_2(t)$ の合成フェーザ $\\dot{V}_s$、実効値 $V_s$ [V]、基準正弦波に対する位相差 $\\theta_s$ [rad]、および瞬時式 $v_s(t)$ [V] を求めよ。(4) 差電圧 $v_d(t) = v_1(t) - v_2(t)$ のフェーザ $\\dot{V}_d$ と実効値 $V_d$ [V] を求め、さらに加法定理・$t=0$ 検算・平行四辺形則・$\\cos$ 基準との比較・異周波限界・極限条件（$\\Delta\\phi \\to 0, \\pi$）・単位次元を検証せよ。",
+  "audioTip": "バランス伝送（XLRケーブル）では Hot（正相）と Cold（逆相・位相差 $\\pi$）の差 $v_1 - v_2$ をとることで外来ノイズを相殺しつつ信号振幅を2倍にします。一方、ステレオ2chスピーカーやマルチウェイドライバ間で位相差 $\\Delta\\phi$ が $120^\\circ$ を超えると加算合成振幅 $2V_0|\\cos(\\Delta\\phi/2)|$ が元の単体より減衰し、特定周波数が凹む「コムフィルタ効果」が発生します！",
+  "lesson": {
+    "headline": "オイラーの公式から複素フェーザ合成・位相差・検算まで一気通貫で攻略",
+    "summary": "角周波数 $\\omega$ が等しい正弦波どうしの足し算・引き算を三角関数の和積・加法定理だけで解くと符号ミスが起きがちです。オイラーの公式 $e^{j\\theta} = \\cos\\theta + j\\sin\\theta$ で正弦波を複素平面上の回転ベクトル（フェーザ）へ写せば、位相の揃った $\\sin$ 波の合成は複素数の単純な足し算 $\\dot{V}_1 + \\dot{V}_2$ に帰着し、大きさ（実効値）と基準正弦波に対する位相差を一目で読み取れます。",
+    "keyPoints": [
+      {
+        "title": "オイラーの公式と正弦基準の実効値フェーザ",
+        "formula": "$e^{j\\alpha} = \\cos\\alpha + j\\sin\\alpha,\\quad v(t) = \\text{Im}\\left[\\sqrt{2}\\,\\dot{V}e^{j\\omega t}\\right]\\ (\\dot{V} = Ve^{j\\theta})$",
+        "body": "日本の電気電子回路では実効値 $V$ と $\\sin(\\omega t)$ 基準を使うのが標準です。大きさ $|\\dot{V}|$ は振幅 $\\sqrt{2}V$ ではなく実効値 $V$ である点と、時間領域へ戻す際に $\\sqrt{2}$ を掛け直す点に注意します。"
+      },
+      {
+        "title": "$\\cos$ 波を $\\sin$ 基準へ揃える位相シフト（$\\times j$）",
+        "formula": "$\\cos\\alpha = \\sin\\left(\\alpha + \\frac{\\pi}{2}\\right) = \\text{Im}\\left[j e^{j\\alpha}\\right]\\quad (j = e^{j\\pi/2})$",
+        "body": "$\\cos$ と $\\sin$ が混在したままでは偏角をそのまま比べられません。$j$ を掛けると複素平面で反時計回りに $+\\frac{\\pi}{2}$（$+90^\\circ$）回転するため、$\\cos(\\omega t + \\phi)$ は必ず $\\sin\\left(\\omega t + \\phi + \\frac{\\pi}{2}\\right)$ へ変換します。"
+      },
+      {
+        "title": "同一角周波数 $\\omega$ でのフェーザ合成と幾何学",
+        "formula": "$\\dot{V}_s = \\dot{V}_1 + \\dot{V}_2,\\quad V_s = \\sqrt{V_1^2 + V_2^2 + 2V_1 V_2\\cos\\Delta\\phi}$",
+        "body": "同じ $e^{j\\omega t}$ で括れるため、直交形式 $a + jb$ に直して実部どうし・虚部どうしを加算します。特に $V_1 = V_2 = V_0$ で位相差が $\\Delta\\phi = 120^\\circ$（$2\\pi/3$）のとき、合成実効値は元の $V_0$ と等しくなります！"
+      },
+      {
+        "title": "基準流儀の切替と異周波数の限界",
+        "formula": "$\\cos$基準: $\\theta^{(c)} = \\theta^{(s)} - \\frac{\\pi}{2}$ ／ 異周波($\\omega_1 \\neq \\omega_2$): $V_{\\text{rms}} = \\sqrt{V_1^2 + V_2^2}$",
+        "body": "$\\cos$ 基準に変えても全フェーザが一律 $-90^\\circ$ 回るだけで、実効値や相対位相差は不変です。ただし周波数が異なる波形どうしは $e^{j\\omega_1 t} \\neq e^{j\\omega_2 t}$ のためフェーザ加算はできません。"
+      }
+    ],
+    "roadmap": [
+      "Step 1〜2：オイラーの公式から $\\cos\\alpha, \\sin\\alpha$ の指数表示と、正弦基準フェーザ・時間微分 $j\\omega$ の仕組みを押さえる",
+      "Step 3〜5：$v_1(t)$ のフェーザ $\\dot{V}_1$ を求め、$\\cos$ 表示の $v_2(t)$ を $+\\frac{\\pi}{2}$ シフトして $\\dot{V}_2$ を直交形式へ展開する",
+      "Step 6〜9：合成フェーザ $\\dot{V}_s = \\dot{V}_1 + \\dot{V}_2$ から実効値 $V_s$・位相差 $\\theta_s$・瞬時式 $v_s(t)$ を導き、加法定理・$t=0$・余弦定理で検算する",
+      "Step 10〜14：差電圧 $\\dot{V}_d = \\dot{V}_1 - \\dot{V}_2$ と平行四辺形則・$\\cos$ 基準の不変性・異周波限界・位相差極限・単位次元を総検算する"
+    ]
+  },
+  "questions": [
+    {
+      "id": "ec-ep-01-q1",
+      "stepLabel": "Step 1 / 14：オイラーの公式による $\\cos\\alpha, \\sin\\alpha$ の指数関数表示",
+      "question": "オイラーの公式 $e^{j\\alpha} = \\cos\\alpha + j\\sin\\alpha$（$\\alpha \\in \\mathbb{R}$）および複素共役 $e^{-j\\alpha} = \\cos\\alpha - j\\sin\\alpha$ を連立させて解いたとき、$\\cos\\alpha$ と $\\sin\\alpha$ を複素指数関数で表した正しい式はどれ？",
+      "choices": [
+        "$\\cos\\alpha = \\frac{e^{j\\alpha} + e^{-j\\alpha}}{2},\\quad \\sin\\alpha = \\frac{e^{j\\alpha} - e^{-j\\alpha}}{2j}$",
+        "$\\cos\\alpha = \\frac{e^{j\\alpha} + e^{-j\\alpha}}{2j},\\quad \\sin\\alpha = \\frac{e^{j\\alpha} - e^{-j\\alpha}}{2}$",
+        "$\\cos\\alpha = \\frac{e^{j\\alpha} - e^{-j\\alpha}}{2},\\quad \\sin\\alpha = \\frac{e^{j\\alpha} + e^{-j\\alpha}}{2j}$",
+        "$\\cos\\alpha = \\frac{e^{j\\alpha} + e^{-j\\alpha}}{2},\\quad \\sin\\alpha = \\frac{j(e^{j\\alpha} - e^{-j\\alpha})}{2}$"
+      ],
+      "answer": 0,
+      "noteLine": "オイラーの公式：$\\cos\\alpha = \\frac{e^{j\\alpha}+e^{-j\\alpha}}{2},\\quad \\sin\\alpha = \\frac{e^{j\\alpha}-e^{-j\\alpha}}{2j}$",
+      "explanation": "【途中式】$e^{j\\alpha} + e^{-j\\alpha} = 2\\cos\\alpha$ より $\\cos\\alpha = \\frac{e^{j\\alpha}+e^{-j\\alpha}}{2}$。また $e^{j\\alpha} - e^{-j\\alpha} = 2j\\sin\\alpha$ より両辺を $2j$ で割って $\\sin\\alpha = \\frac{e^{j\\alpha}-e^{-j\\alpha}}{2j} = -\\frac{j}{2}(e^{j\\alpha}-e^{-j\\alpha})$ となります。【よくあるミス】$\\frac{1}{j} = -j$ なので、$j$ を分子へ持ってくる場合は符号がマイナスになる点に注意（$\\alpha = \\pi/2$ で $\\frac{j - (-j)}{2j} = 1$ と即検算できます）。"
+    },
+    {
+      "id": "ec-ep-01-q2",
+      "stepLabel": "Step 2 / 14：正弦基準の実効値フェーザ定義と時間微分の $j\\omega$ 変換",
+      "question": "角周波数 $\\omega$ [rad/s]、実効値 $V \\ge 0$ [V]、位相角 $\\theta$ [rad] の正弦波 $v(t) = \\sqrt{2}V\\sin(\\omega t + \\theta)$ [V] をオイラーの公式により $v(t) = \\text{Im}\\left[\\sqrt{2}\\,\\dot{V}e^{j\\omega t}\\right]$ と表すとき、正弦基準の実効値フェーザ $\\dot{V}$ [V] と時間微分 $\\frac{dv}{dt}$ [V/s] に対応するフェーザの組はどれ？",
+      "choices": [
+        "$\\dot{V} = Ve^{j\\theta} = V(\\cos\\theta + j\\sin\\theta)$、$\\frac{dv}{dt}$ のフェーザは $j\\omega\\dot{V}$",
+        "$\\dot{V} = \\sqrt{2}Ve^{j\\theta} = \\sqrt{2}V(\\cos\\theta + j\\sin\\theta)$、$\\frac{dv}{dt}$ のフェーザは $j\\omega\\dot{V}$",
+        "$\\dot{V} = Ve^{-j\\theta} = V(\\cos\\theta - j\\sin\\theta)$、$\\frac{dv}{dt}$ のフェーザは $\\frac{\\dot{V}}{j\\omega}$",
+        "$\\dot{V} = Ve^{j\\theta}$、$\\frac{dv}{dt}$ のフェーザは $-\\omega^2\\dot{V}$"
+      ],
+      "answer": 0,
+      "noteLine": "$v(t)=\\text{Im}[\\sqrt{2}\\dot{V}e^{j\\omega t}],\\ \\dot{V}=Ve^{j\\theta}=V\\angle\\theta\\quad (\\frac{d}{dt}\\leftrightarrow j\\omega)$",
+      "explanation": "【方針】$e^{j(\\omega t+\\theta)} = e^{j\\theta}e^{j\\omega t}$ より、時間因子 $e^{j\\omega t}$ を除いた複素定数部分（かつ最大値 $\\sqrt{2}V$ から $\\sqrt{2}$ を括り出した実効値大きさ）が $\\dot{V} = Ve^{j\\theta}$ です。微分演算子は線形なので $\\frac{d}{dt}\\text{Im}[\\sqrt{2}\\dot{V}e^{j\\omega t}] = \\text{Im}[\\sqrt{2}(j\\omega\\dot{V})e^{j\\omega t}]$ となり $\\frac{d}{dt} \\leftrightarrow j\\omega$ が従います。【次元】$[j\\omega\\dot{V}] = \\text{s}^{-1}\\cdot\\text{V} = \\text{V/s} = [dv/dt]$ で一致。"
+    },
+    {
+      "id": "ec-ep-01-q3",
+      "stepLabel": "Step 3 / 14：$v_1(t)$ のフェーザ $\\dot{V}_1$（極形式と直交形式）",
+      "question": "第1の電圧 $v_1(t) = 100\\sqrt{2}\\sin\\left(\\omega t + \\frac{\\pi}{6}\\right)$ [V] について、実効値 $V_1$ [V]、正弦基準フェーザ $\\dot{V}_1$ の極形式、およびオイラーの公式で展開した直交形式 $a_1 + jb_1$ [V] の正しい組はどれ？",
+      "choices": [
+        "$V_1 = 100\\ \\text{V},\\quad \\dot{V}_1 = 100e^{j\\pi/6} = 50\\sqrt{3} + j50\\ \\text{V}$",
+        "$V_1 = 100\\sqrt{2}\\ \\text{V},\\quad \\dot{V}_1 = 100\\sqrt{2}e^{j\\pi/6} = 50\\sqrt{6} + j50\\sqrt{2}\\ \\text{V}$",
+        "$V_1 = 100\\ \\text{V},\\quad \\dot{V}_1 = 100e^{j\\pi/6} = 50 + j50\\sqrt{3}\\ \\text{V}$",
+        "$V_1 = 100\\ \\text{V},\\quad \\dot{V}_1 = 100e^{-j\\pi/6} = 50\\sqrt{3} - j50\\ \\text{V}$"
+      ],
+      "answer": 0,
+      "noteLine": "$\\dot{V}_1 = 100e^{j\\pi/6} = 50\\sqrt{3} + j50\\ \\text{V}\\quad (V_1=100\\ \\text{V},\\ \\theta_1=+\\frac{\\pi}{6})$",
+      "explanation": "【途中式】最大値 $V_{m1} = 100\\sqrt{2}\\ \\text{V}$ より実効値は $V_1 = V_{m1}/\\sqrt{2} = 100\\ \\text{V}$。位相は $+\\frac{\\pi}{6}$ ($+30^\\circ$) なので $\\dot{V}_1 = 100e^{j\\pi/6} = 100\\left(\\cos\\frac{\\pi}{6} + j\\sin\\frac{\\pi}{6}\\right) = 100\\left(\\frac{\\sqrt{3}}{2} + j\\frac{1}{2}\\right) = 50\\sqrt{3} + j50\\ \\text{V}$ です。【検算】$|\\dot{V}_1| = \\sqrt{(50\\sqrt{3})^2 + 50^2} = \\sqrt{7500 + 2500} = 100\\ \\text{V}$。"
+    },
+    {
+      "id": "ec-ep-01-q4",
+      "stepLabel": "Step 4 / 14：余弦波 $v_2(t)$ の正弦基準への位相変換",
+      "question": "第2の電圧 $v_2(t) = 100\\sqrt{2}\\cos\\left(\\omega t + \\frac{\\pi}{3}\\right)$ [V] は余弦（$\\cos$）関数で与えられている。$j = e^{j\\pi/2}$ より $\\cos\\alpha = \\sin\\left(\\alpha + \\frac{\\pi}{2}\\right) = \\text{Im}\\left[j e^{j\\alpha}\\right]$ が成り立つことを用いて、$v_2(t)$ を基準と同じ $\\sin$ 表示に変換した式はどれ？",
+      "choices": [
+        "$v_2(t) = 100\\sqrt{2}\\sin\\left(\\omega t + \\frac{\\pi}{3} + \\frac{\\pi}{2}\\right) = 100\\sqrt{2}\\sin\\left(\\omega t + \\frac{5\\pi}{6}\\right)\\ \\text{V}$",
+        "$v_2(t) = 100\\sqrt{2}\\sin\\left(\\omega t + \\frac{\\pi}{3} - \\frac{\\pi}{2}\\right) = 100\\sqrt{2}\\sin\\left(\\omega t - \\frac{\\pi}{6}\\right)\\ \\text{V}$",
+        "$v_2(t) = 100\\sqrt{2}\\sin\\left(\\omega t + \\frac{\\pi}{3}\\right)\\ \\text{V}$",
+        "$v_2(t) = 100\\sqrt{2}\\sin\\left(\\omega t + \\frac{2\\pi}{3}\\right)\\ \\text{V}$"
+      ],
+      "answer": 0,
+      "noteLine": "$v_2(t) = 100\\sqrt{2}\\cos\\left(\\omega t+\\frac{\\pi}{3}\\right) = 100\\sqrt{2}\\sin\\left(\\omega t+\\frac{5\\pi}{6}\\right)\\ \\text{V}$",
+      "explanation": "【方針】$\\cos\\alpha = \\text{Re}[e^{j\\alpha}] = \\text{Im}[j e^{j\\alpha}] = \\text{Im}[e^{j(\\alpha + \\pi/2)}] = \\sin(\\alpha + \\pi/2)$ より、$\\cos$ を $\\sin$ に直すときは位相に $+\\frac{\\pi}{2}$ を加えます。【検算】$\\omega t = 0$ を代入すると $\\cos(\\pi/3) = +\\frac{1}{2}$、一方 $\\sin(5\\pi/6) = +\\frac{1}{2}$ で一致！よくあるミスである $-\\frac{\\pi}{2}$ では $\\sin(-\\pi/6) = -\\frac{1}{2}$ となり符号が反転してしまいます。"
+    },
+    {
+      "id": "ec-ep-01-q5",
+      "stepLabel": "Step 5 / 14：$v_2(t)$ のフェーザ $\\dot{V}_2$（極形式と直交形式）",
+      "question": "Step 4 で正弦基準に統一した $v_2(t) = 100\\sqrt{2}\\sin\\left(\\omega t + \\frac{5\\pi}{6}\\right)$ [V] の実効値フェーザ $\\dot{V}_2$ [V] の極形式および直交形式（または $j\\cdot 100e^{j\\pi/3}$ の展開）として正しいものはどれ？",
+      "choices": [
+        "$\\dot{V}_2 = 100e^{j5\\pi/6} = -50\\sqrt{3} + j50\\ \\text{V}$",
+        "$\\dot{V}_2 = 100e^{j5\\pi/6} = 50\\sqrt{3} - j50\\ \\text{V}$",
+        "$\\dot{V}_2 = 100e^{j5\\pi/6} = -50 + j50\\sqrt{3}\\ \\text{V}$",
+        "$\\dot{V}_2 = 100e^{j\\pi/3} = 50 + j50\\sqrt{3}\\ \\text{V}$"
+      ],
+      "answer": 0,
+      "noteLine": "$\\dot{V}_2 = 100e^{j5\\pi/6} = -50\\sqrt{3} + j50\\ \\text{V}\\quad (\\theta_2=+\\frac{5\\pi}{6})$",
+      "explanation": "【途中式】$\\theta_2 = \\frac{5\\pi}{6}$ ($150^\\circ$・第2象限) より $\\cos\\frac{5\\pi}{6} = -\\frac{\\sqrt{3}}{2},\\; \\sin\\frac{5\\pi}{6} = +\\frac{1}{2}$ なので、$\\dot{V}_2 = 100\\left(-\\frac{\\sqrt{3}}{2} + j\\frac{1}{2}\\right) = -50\\sqrt{3} + j50\\ \\text{V}$ です。【別解検算】$j\\cdot 100e^{j\\pi/3} = j(50 + j50\\sqrt{3}) = j50 + j^2(50\\sqrt{3}) = -50\\sqrt{3} + j50\\ \\text{V}$ と厳密一致！"
+    },
+    {
+      "id": "ec-ep-01-q6",
+      "stepLabel": "Step 6 / 14：合成電圧のフェーザ和 $\\dot{V}_s = \\dot{V}_1 + \\dot{V}_2$",
+      "question": "$v_1(t)$ と $v_2(t)$ は同一の角周波数 $\\omega$ をもつため、$v_s(t) = v_1(t) + v_2(t) = \\text{Im}\\left[\\sqrt{2}(\\dot{V}_1 + \\dot{V}_2)e^{j\\omega t}\\right]$ が成り立つ。Step 3 の $\\dot{V}_1$ と Step 5 の $\\dot{V}_2$ を加えて得られる合成フェーザ $\\dot{V}_s = \\dot{V}_1 + \\dot{V}_2$ [V] はどれ？",
+      "choices": [
+        "$\\dot{V}_s = (50\\sqrt{3} + j50) + (-50\\sqrt{3} + j50) = 0 + j100 = j100\\ \\text{V}$",
+        "$\\dot{V}_s = (50\\sqrt{3} + j50) + (-50\\sqrt{3} + j50) = 100\\sqrt{3} + j100\\ \\text{V}$",
+        "$\\dot{V}_s = 200e^{j(\\pi/6 + 5\\pi/6)/2} = j200\\ \\text{V}$",
+        "$\\dot{V}_s = (50\\sqrt{3} + j50) + (50 + j50\\sqrt{3}) = 50(\\sqrt{3}+1) + j50(1+\\sqrt{3})\\ \\text{V}$"
+      ],
+      "answer": 0,
+      "noteLine": "$\\dot{V}_s = \\dot{V}_1 + \\dot{V}_2 = (50\\sqrt{3}+j50) + (-50\\sqrt{3}+j50) = j100\\ \\text{V}$",
+      "explanation": "【途中式】複素数の和は実部どうし・虚部どうしをそれぞれ足します：$\\text{Re}(\\dot{V}_s) = 50\\sqrt{3} + (-50\\sqrt{3}) = 0$、$\\text{Im}(\\dot{V}_s) = 50 + 50 = 100$。よって $\\dot{V}_s = j100\\ \\text{V}$ と純虚数になります。【よくあるミス】極形式のまま大きさを足して $100+100=200$ としてしまったり、$v_2$ を $\\cos$ のまま $\\dot{V}_2 = 50+j50\\sqrt{3}$ として足してしまうミスに注意！"
+    },
+    {
+      "id": "ec-ep-01-q7",
+      "stepLabel": "Step 7 / 14：合成波の実効値 $V_s$・位相差 $\\theta_s$・瞬時式 $v_s(t)$",
+      "question": "Step 6 で求めた $\\dot{V}_s = 0 + j100$ [V] を極形式 $\\dot{V}_s = V_s e^{j\\theta_s}$ に直し、合成電圧の実効値 $V_s$ [V]、基準正弦波 $v_{\\text{ref}}(t) = \\sqrt{2}V_{\\text{ref}}\\sin(\\omega t)$ に対する位相差 $\\theta_s$ [rad]、および瞬時式 $v_s(t)$ [V] を求めると？",
+      "choices": [
+        "$V_s = 100\\ \\text{V},\\quad \\theta_s = +\\frac{\\pi}{2}\\ \\text{rad}\\ (\\text{進み}),\\quad v_s(t) = 100\\sqrt{2}\\sin\\left(\\omega t + \\frac{\\pi}{2}\\right) = 100\\sqrt{2}\\cos(\\omega t)\\ \\text{V}$",
+        "$V_s = 100\\sqrt{2}\\ \\text{V},\\quad \\theta_s = +\\frac{\\pi}{2}\\ \\text{rad}\\ (\\text{進み}),\\quad v_s(t) = 200\\sin\\left(\\omega t + \\frac{\\pi}{2}\\right)\\ \\text{V}$",
+        "$V_s = 100\\ \\text{V},\\quad \\theta_s = -\\frac{\\pi}{2}\\ \\text{rad}\\ (\\text{遅れ}),\\quad v_s(t) = 100\\sqrt{2}\\sin\\left(\\omega t - \\frac{\\pi}{2}\\right)\\ \\text{V}$",
+        "$V_s = 100\\ \\text{V},\\quad \\theta_s = +\\frac{\\pi}{2}\\ \\text{rad}\\ (\\text{進み}),\\quad v_s(t) = 100\\sin\\left(\\omega t + \\frac{\\pi}{2}\\right)\\ \\text{V}$"
+      ],
+      "answer": 0,
+      "noteLine": "$V_s = 100\\ \\text{V},\\ \\theta_s = +\\frac{\\pi}{2}\\ \\text{rad}\\ (\\text{進み}),\\ v_s(t) = 100\\sqrt{2}\\sin\\left(\\omega t+\\frac{\\pi}{2}\\right) = 100\\sqrt{2}\\cos(\\omega t)$",
+      "explanation": "【途中式】$j = e^{j\\pi/2}$ より $\\dot{V}_s = j100 = 100e^{j\\pi/2}$。したがって実効値は $V_s = 100\\ \\text{V}$、基準正弦波 $\\sin(\\omega t)$ に対する偏角は $\\theta_s = +\\frac{\\pi}{2}\\ \\text{rad}$（$+90^\\circ$ 進み）です。実効値フェーザから瞬時式へ戻す際は $\\sqrt{2}$ を掛けて $v_s(t) = 100\\sqrt{2}\\sin\\left(\\omega t + \\frac{\\pi}{2}\\right) = 100\\sqrt{2}\\cos(\\omega t)\\ \\text{V}$ を得ます。"
+    },
+    {
+      "id": "ec-ep-01-q8",
+      "stepLabel": "Step 8 / 14：三角関数の加法定理と時刻 $t=0$ による検算",
+      "question": "Step 7 の結果 $v_s(t) = 100\\sqrt{2}\\cos(\\omega t)$ [V] をフェーザを使わずに検算しよう。元の式で $\\sin\\left(\\omega t + \\frac{\\pi}{6}\\right) + \\cos\\left(\\omega t + \\frac{\\pi}{3}\\right)$ を加法定理で展開した結果と、時刻 $t=0$ の瞬時値 $v_s(0)$ [V] の正しい組はどれ？",
+      "choices": [
+        "$\\left(\\frac{\\sqrt{3}}{2}\\sin\\omega t + \\frac{1}{2}\\cos\\omega t\\right) + \\left(\\frac{1}{2}\\cos\\omega t - \\frac{\\sqrt{3}}{2}\\sin\\omega t\\right) = \\cos\\omega t$、$v_s(0) = 50\\sqrt{2} + 50\\sqrt{2} = 100\\sqrt{2}\\ \\text{V}$",
+        "$\\left(\\frac{\\sqrt{3}}{2}\\sin\\omega t + \\frac{1}{2}\\cos\\omega t\\right) + \\left(\\frac{1}{2}\\cos\\omega t + \\frac{\\sqrt{3}}{2}\\sin\\omega t\\right) = \\sqrt{3}\\sin\\omega t + \\cos\\omega t$、$v_s(0) = 100\\sqrt{2}\\ \\text{V}$",
+        "$\\left(\\frac{1}{2}\\sin\\omega t + \\frac{\\sqrt{3}}{2}\\cos\\omega t\\right) + \\left(\\frac{1}{2}\\cos\\omega t - \\frac{\\sqrt{3}}{2}\\sin\\omega t\\right) = \\frac{1-\\sqrt{3}}{2}\\sin\\omega t + \\frac{1+\\sqrt{3}}{2}\\cos\\omega t$",
+        "$\\sin\\omega t$ の項と $\\cos\\omega t$ の項がすべて相殺して $v_s(t) = 0$、$v_s(0) = 0\\ \\text{V}$"
+      ],
+      "answer": 0,
+      "noteLine": "時間領域検算：$v_1+v_2 = 100\\sqrt{2}\\cos(\\omega t)$、$t=0$ で $50\\sqrt{2}+50\\sqrt{2}=100\\sqrt{2}\\ \\text{V}$ 一致",
+      "explanation": "【検算】$\\sin(\\omega t+\\frac{\\pi}{6}) = \\frac{\\sqrt{3}}{2}\\sin\\omega t + \\frac{1}{2}\\cos\\omega t$、$\\cos(\\omega t+\\frac{\\pi}{3}) = \\frac{1}{2}\\cos\\omega t - \\frac{\\sqrt{3}}{2}\\sin\\omega t$。足すと $\\sin\\omega t$ の項がゼロになり、$\\cos\\omega t$ が残るので $v_s(t) = 100\\sqrt{2}\\cos(\\omega t)$ と完全一致！さらに $t=0$ で $v_1(0) = 100\\sqrt{2}\\sin(\\frac{\\pi}{6}) = 50\\sqrt{2}\\ \\text{V}$、$v_2(0) = 100\\sqrt{2}\\cos(\\frac{\\pi}{3}) = 50\\sqrt{2}\\ \\text{V}$ より和は $100\\sqrt{2}\\ \\text{V}$ となり瞬時式と一致します。"
+    },
+    {
+      "id": "ec-ep-01-q9",
+      "stepLabel": "Step 9 / 14：2波間の位相差 $\\Delta\\phi$ と余弦定理による実効値 $V_s=100\\ \\text{V}$ の理由",
+      "question": "$100\\ \\text{V}$ と $100\\ \\text{V}$ を足したのに合成実効値 $V_s$ が増えず $100\\ \\text{V}$ のままになった理由を、$\\dot{V}_1 = 100\\angle 30^\\circ$ と $\\dot{V}_2 = 100\\angle 150^\\circ$ の位相差 $\\Delta\\phi = \\theta_2 - \\theta_1$ と余弦定理 $V_s = \\sqrt{V_1^2 + V_2^2 + 2V_1 V_2\\cos\\Delta\\phi}$ から説明した正しい記述はどれ？",
+      "choices": [
+        "$\\Delta\\phi = \\frac{5\\pi}{6} - \\frac{\\pi}{6} = \\frac{2\\pi}{3}\\ (120^\\circ)$ であり、$\\cos\\left(\\frac{2\\pi}{3}\\right) = -\\frac{1}{2}$ のため $V_s = \\sqrt{100^2 + 100^2 + 2\\cdot 100^2\\left(-\\frac{1}{2}\\right)} = 100\\ \\text{V}$（複素平面で正三角形を形成）",
+        "$\\Delta\\phi = \\frac{\\pi}{3} - \\frac{\\pi}{6} = \\frac{\\pi}{6}\\ (30^\\circ)$ であり、$\\cos\\left(\\frac{\\pi}{6}\\right) = \\frac{\\sqrt{3}}{2}$ のため $V_s = 100\\ \\text{V}$ となる",
+        "ベクトル和の余弦定理は $V_s = \\sqrt{V_1^2 + V_2^2 - 2V_1 V_2\\cos\\Delta\\phi}$ であり、$\\Delta\\phi = \\frac{\\pi}{3}$ で $V_s = 100\\ \\text{V}$ となる",
+        "位相差 $\\Delta\\phi = \\frac{2\\pi}{3}$ のため $v_1(t)$ と $v_2(t)$ は互いに直交しており、$V_s = \\sqrt{V_1^2 + V_2^2} = 100\\ \\text{V}$ となる"
+      ],
+      "answer": 0,
+      "noteLine": "位相差 $\\Delta\\phi=\\frac{2\\pi}{3}\\ (120^\\circ)$：余弦定理 $V_s=\\sqrt{V_1^2+V_2^2+2V_1 V_2\\cos 120^\\circ}=100\\ \\text{V}$",
+      "explanation": "【幾何学的意味】$\\dot{V}_1$ と $\\dot{V}_2$ のなす角は $150^\\circ - 30^\\circ = 120^\\circ$（$v_2$ が $v_1$ より $120^\\circ$ 進み）です。2ベクトルの和に対する余弦定理は $+2V_1 V_2\\cos\\Delta\\phi$（差の場合は $-2V_1 V_2\\cos\\Delta\\phi$）なので、$\\cos 120^\\circ = -\\frac{1}{2}$ を代入すると $V_1^2 + V_2^2 - V_1 V_2 = 100^2$ となり、ちょうど辺長 $100\\ \\text{V}$ の正三角形を作ります（平衡三相交流の相電圧合成と同じ幾何構造です！）。"
+    },
+    {
+      "id": "ec-ep-01-q10",
+      "stepLabel": "Step 10 / 14：差電圧 $v_d(t) = v_1(t) - v_2(t)$ のフェーザと瞬時式",
+      "question": "次に2つの電圧の差 $v_d(t) = v_1(t) - v_2(t)$（2点間の電位差など）を求めよう。Step 3 と Step 5 から差フェーザ $\\dot{V}_d = \\dot{V}_1 - \\dot{V}_2$ [V]、実効値 $V_d$ [V]、基準正弦波に対する位相差 $\\theta_d$ [rad]、および瞬時式 $v_d(t)$ [V] を求めると？",
+      "choices": [
+        "$\\dot{V}_d = 100\\sqrt{3} + j0\\ \\text{V},\\quad V_d = 100\\sqrt{3}\\ \\text{V},\\quad \\theta_d = 0\\ \\text{rad}\\ (\\text{同相}),\\quad v_d(t) = 100\\sqrt{6}\\sin(\\omega t)\\ \\text{V}$",
+        "$\\dot{V}_d = 100\\sqrt{3} + j100\\ \\text{V},\\quad V_d = 200\\ \\text{V},\\quad \\theta_d = \\frac{\\pi}{6}\\ \\text{rad},\\quad v_d(t) = 200\\sqrt{2}\\sin\\left(\\omega t + \\frac{\\pi}{6}\\right)\\ \\text{V}$",
+        "$\\dot{V}_d = 0 + j100\\ \\text{V},\\quad V_d = 100\\ \\text{V},\\quad \\theta_d = \\frac{\\pi}{2}\\ \\text{rad},\\quad v_d(t) = 100\\sqrt{2}\\cos(\\omega t)\\ \\text{V}$",
+        "$\\dot{V}_d = 100\\sqrt{3} + j0\\ \\text{V},\\quad V_d = 100\\sqrt{3}\\ \\text{V},\\quad \\theta_d = 0\\ \\text{rad},\\quad v_d(t) = 100\\sqrt{3}\\sin(\\omega t)\\ \\text{V}$"
+      ],
+      "answer": 0,
+      "noteLine": "差フェーザ：$\\dot{V}_d = \\dot{V}_1-\\dot{V}_2 = 100\\sqrt{3}\\angle 0^\\circ\\ \\text{V},\\ v_d(t) = 100\\sqrt{6}\\sin(\\omega t)\\ \\text{V}$",
+      "explanation": "【途中式】$\\dot{V}_d = (50\\sqrt{3} + j50) - (-50\\sqrt{3} + j50) = 100\\sqrt{3} + j0 = 100\\sqrt{3}e^{j0}\\ \\text{V}$。虚部が相殺して純実数になるため基準 $\\sin(\\omega t)$ と同相（$\\theta_d = 0$）、最大値は $\\sqrt{2}\\cdot 100\\sqrt{3} = 100\\sqrt{6}\\ \\text{V}$ です。【検算】$t=0$ で $v_1(0) - v_2(0) = 50\\sqrt{2} - 50\\sqrt{2} = 0$ であり、$100\\sqrt{6}\\sin(0) = 0$ と一致！また $\\omega t = \\frac{\\pi}{2}$ では $v_1 - v_2 = 50\\sqrt{6} - (-50\\sqrt{6}) = 100\\sqrt{6}\\ \\text{V}$ で一致します。"
+    },
+    {
+      "id": "ec-ep-01-q11",
+      "stepLabel": "Step 11 / 14：和と差の直交性・平行四辺形則の検算",
+      "question": "本問のように $|\\dot{V}_1| = |\\dot{V}_2| = V_0 = 100\\ \\text{V}$ が等しい2フェーザについて、和フェーザ $\\dot{V}_s = \\dot{V}_1 + \\dot{V}_2$ と差フェーザ $\\dot{V}_d = \\dot{V}_1 - \\dot{V}_2$ の間に成り立つ複素平面上の幾何学的関係として正しいものはどれ？",
+      "choices": [
+        "$\\dot{V}_s \\perp \\dot{V}_d$（ひし形の対角線として直交：位相差 $90^\\circ$）であり、平行四辺形則 $|\\dot{V}_s|^2 + |\\dot{V}_d|^2 = 2(|\\dot{V}_1|^2 + |\\dot{V}_2|^2) = 40000\\ \\text{V}^2$ が成立する",
+        "$\\dot{V}_s$ と $\\dot{V}_d$ は常に同相（位相差 $0^\\circ$）であり、$|\\dot{V}_s|^2 + |\\dot{V}_d|^2 = |\\dot{V}_1|^2 + |\\dot{V}_2|^2 = 20000\\ \\text{V}^2$ が成立する",
+        "$\\dot{V}_s \\perp \\dot{V}_d$ だが、$|\\dot{V}_s|^2 - |\\dot{V}_d|^2 = 2(|\\dot{V}_1|^2 + |\\dot{V}_2|^2)$ が成立する",
+        "$\\dot{V}_s$ と $\\dot{V}_d$ が直交するのは $\\Delta\\phi = \\frac{\\pi}{2}$ のときのみであり、$\\Delta\\phi = \\frac{2\\pi}{3}$ の本問では直交しない"
+      ],
+      "answer": 0,
+      "noteLine": "直交＆平行四辺形則：$\\dot{V}_s \\perp \\dot{V}_d,\\quad V_s^2 + V_d^2 = 100^2 + (100\\sqrt{3})^2 = 2(V_1^2+V_2^2) = 40000\\ \\text{V}^2$",
+      "explanation": "【検算】$|\\dot{V}_1| = |\\dot{V}_2|$ のとき $\\dot{V}_1$ と $\\dot{V}_2$ が作る平行四辺形は「ひし形」になるため、2本の対角線 $\\dot{V}_s = \\dot{V}_1+\\dot{V}_2$（$+90^\\circ$）と $\\dot{V}_d = \\dot{V}_1-\\dot{V}_2$（$0^\\circ$）は位相差 $\\Delta\\phi$ によらず常に直交します！さらに $V_s^2 + V_d^2 = 100^2 + (100\\sqrt{3})^2 = 10000 + 30000 = 40000 = 2(100^2 + 100^2)$ と平行四辺形則も厳密に成り立ちます。"
+    },
+    {
+      "id": "ec-ep-01-q12",
+      "stepLabel": "Step 12 / 14：余弦（$\\cos$）基準フェーザ流儀へ切り替えたときの不変性",
+      "question": "電磁気学や通信工学では正弦波を $v(t) = \\text{Re}\\left[\\sqrt{2}\\,\\dot{V}^{(c)}e^{j\\omega t}\\right]$ と**余弦（$\\cos$）基準**で定義する流儀も多い。本問を $\\cos$ 基準フェーザ $\\dot{V}^{(c)}$ に切り替えた場合の結果として正しいものはどれ？",
+      "choices": [
+        "全フェーザの偏角が一律 $-\\frac{\\pi}{2}$ 回転して $\\dot{V}_1^{(c)}=100\\angle(-60^\\circ),\\; \\dot{V}_2^{(c)}=100\\angle 60^\\circ,\\; \\dot{V}_s^{(c)}=100\\angle 0^\\circ$ となるが、実効値 $V_s=100\\ \\text{V}$・2波間の位相差 $\\Delta\\phi=120^\\circ$・瞬時式 $v_s(t)=100\\sqrt{2}\\cos(\\omega t)$ はすべて不変",
+        "$\\cos$ 基準では $\\dot{V}_1^{(c)} = 100\\angle 30^\\circ,\\; \\dot{V}_2^{(c)} = 100\\angle 60^\\circ$ となるため、合成実効値 $V_s$ も $\\sqrt{3}$ 倍の $100\\sqrt{3}\\ \\text{V}$ に変わる",
+        "全フェーザの偏角が一律 $+\\frac{\\pi}{2}$ 回転して $\\dot{V}_s^{(c)} = 100\\angle 180^\\circ = -100\\ \\text{V}$ となり、瞬時式も負号が付く",
+        "$\\sin$ 基準と $\\cos$ 基準で同じ現象を扱うことはできないため、$v_1$ のような $\\sin$ 波は $\\cos$ 基準ではフェーザ表示できない"
+      ],
+      "answer": 0,
+      "noteLine": "$\\cos$基準比較：全偏角 $-\\frac{\\pi}{2}$ 回転（$\\dot{V}_s^{(c)}=100\\angle 0^\\circ$）、実効値・相対位相・瞬時式は完全不変",
+      "explanation": "【方針・検算】$\\sin\\alpha = \\cos\\left(\\alpha - \\frac{\\pi}{2}\\right)$ より $v_1(t) = 100\\sqrt{2}\\cos\\left(\\omega t - \\frac{\\pi}{3}\\right) \\implies \\dot{V}_1^{(c)} = 100e^{-j\\pi/3} = 50 - j50\\sqrt{3}\\ \\text{V}$、$v_2(t) \\implies \\dot{V}_2^{(c)} = 100e^{+j\\pi/3} = 50 + j50\\sqrt{3}\\ \\text{V}$。足すと $\\dot{V}_s^{(c)} = 100 + j0 = 100\\angle 0^\\circ$ となり、$\\text{Re}[100\\sqrt{2}e^{j\\omega t}] = 100\\sqrt{2}\\cos(\\omega t)$ で物理的波形は1ミリも変わりません！"
+    },
+    {
+      "id": "ec-ep-01-q13",
+      "stepLabel": "Step 13 / 14：異周波正弦波へのフェーザ単純加算の適用限界",
+      "question": "もし第2の電圧が $v_2'(t) = 100\\sqrt{2}\\cos\\left(2\\omega t + \\frac{\\pi}{3}\\right)$ [V] のように $v_1(t)$（角周波数 $\\omega$）の**2倍の角周波数 $2\\omega$** をもつ場合、$\\dot{V}_1 + \\dot{V}_2'$ の単純複素和で合成実効値を求められるか？正しい判定と真の合成実効値 $V_{\\text{rms}}$ [V] はどれ？",
+      "choices": [
+        "角周波数が異なるためフェーザの単純加算は不可（$e^{j\\omega t}$ と $e^{j2\\omega t}$ が共通因子として括れない）。異なる周波数成分は1周期積分で直交するため、合成実効値は $V_{\\text{rms}} = \\sqrt{V_1^2 + V_2^2} = \\sqrt{100^2 + 100^2} = 100\\sqrt{2}\\ \\text{V}$ となる",
+        "角周波数が異なっても $\\dot{V}_1 + \\dot{V}_2' = j100\\ \\text{V}$ として加算でき、合成実効値は $100\\ \\text{V}$ になる",
+        "角周波数が $2\\omega$ の場合は $v_2'$ の位相を2倍してフェーザ加算すればよく、実効値は $V_1 + V_2 = 200\\ \\text{V}$ になる",
+        "角周波数が異なる2つの正弦波を足すと互いに完全に打ち消し合い、実効値は $0\\ \\text{V}$ になる"
+      ],
+      "answer": 0,
+      "noteLine": "異周波限界：$\\omega_1 \\neq \\omega_2$ ではフェーザ加算不可、実効値は直交和 $V_{\\text{rms}}=\\sqrt{V_1^2+V_2^2}=100\\sqrt{2}\\ \\text{V}$",
+      "explanation": "【超重要注意】$v_1 + v_2' = \\text{Im}[\\sqrt{2}(\\dot{V}_1 e^{j\\omega t} + \\dot{V}_2' e^{j2\\omega t})]$ では時間因子が揃わないため静止した1つのフェーザにまとまりません（波形自体が非正弦の歪み波になります）。一方、基本波と第2高調波の積の1周期積分は $\\int_0^T \\sin(\\omega t+\\phi_1)\\cos(2\\omega t+\\phi_2)\\,dt = 0$（直交性）となるため、合成実効値は位相差によらずパーセバルの等式 $V_{\\text{rms}} = \\sqrt{V_1^2 + V_2^2}$ で求まります！"
+    },
+    {
+      "id": "ec-ep-01-q14",
+      "stepLabel": "Step 14 / 14：位相差極限・単位・次元の総検算（ゴール！）",
+      "question": "同一角周波数 $\\omega$・等実効値 $V_1 = V_2 = V_0 = 100\\ \\text{V}$・位相差 $\\Delta\\phi \\in [0, \\pi]$ の一般式 $V_s(\\Delta\\phi) = 2V_0\\left|\\cos\\frac{\\Delta\\phi}{2}\\right|$ および本問全体の単位・次元・極限検算として正しいものはどれ？",
+      "choices": [
+        "$[v(t)] = [\\dot{V}_s] = [V_s] = [V_d] = \\text{V}$、$[\\theta_s] = [\\Delta\\phi] = \\text{rad}$（無次元）で一致し、極限 $\\Delta\\phi \\to 0$（同相）で $V_s \\to 2V_0 = 200\\ \\text{V}$、$\\Delta\\phi = \\frac{\\pi}{2}$ で $\\sqrt{2}V_0$、$\\Delta\\phi = \\frac{2\\pi}{3}$ で $V_0 = 100\\ \\text{V}$（本問）、$\\Delta\\phi \\to \\pi$（完全逆相）で $V_s \\to 0\\ \\text{V}$（$V_d \\to 200\\ \\text{V}$）となる",
+        "$[\\dot{V}_s] = \\text{V}\\cdot\\text{rad}$ であり、極限 $\\Delta\\phi \\to 0$ では $V_s \\to V_0$、$\\Delta\\phi \\to \\pi$ では $V_s \\to 2V_0$ となる",
+        "一般式は $V_s(\\Delta\\phi) = 2V_0|\\sin(\\Delta\\phi/2)|$ であり、$\\Delta\\phi \\to 0$ で $0\\ \\text{V}$、$\\Delta\\phi \\to \\pi$ で $200\\ \\text{V}$ に収束する",
+        "位相差 $\\Delta\\phi$ を大きくすると常に $V_s$ は単調増加し、$\\Delta\\phi = \\pi$ で最大値 $2V_0$ をとる"
+      ],
+      "answer": 0,
+      "noteLine": "検算OK：全次元 $\\text{V}$ 一致、$V_s(\\Delta\\phi)=2V_0|\\cos\\frac{\\Delta\\phi}{2}|$（$0\\to 200,\\ \\frac{2\\pi}{3}\\to 100,\\ \\pi\\to 0\\ \\text{V}$）",
+      "explanation": "【検算完了】単位は瞬時値・フェーザ・実効値すべて $\\text{V}$、角度はすべて無次元（$\\text{rad}$）で整合しています。半角公式 $1 + \\cos\\Delta\\phi = 2\\cos^2(\\Delta\\phi/2)$ より $V_s(\\Delta\\phi) = V_0\\sqrt{2(1+\\cos\\Delta\\phi)} = 2V_0|\\cos(\\Delta\\phi/2)|$、同様に差は $V_d(\\Delta\\phi) = 2V_0|\\sin(\\Delta\\phi/2)|$ です。同相（$0$）で振幅2倍、直交（$\\pi/2$）で $\\sqrt{2}$ 倍、$120^\\circ$（$2\\pi/3$）で $V_s=100\\ \\text{V},\\; V_d=100\\sqrt{3}\\ \\text{V}$、完全逆相（$\\pi$）で和 $0$・差 $200\\ \\text{V}$ となり物理的直感とも完璧に一致！EC-1-2 完全攻略です！"
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" width="100%" height="auto">
+  <defs>
+    <marker id="arr-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#c084fc"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#22c55e"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="640" height="240" rx="14" fill="#0f172a"/>
+  <text x="18" y="23" fill="#38bdf8" font-family="sans-serif" font-size="13" font-weight="bold">オイラーの公式と正弦波のフェーザ合成（sin基準：v₁ + v₂ と位相差）</text>
+
+  <!-- ==================== Panel 1: Euler's Formula & cos->sin ==================== -->
+  <rect x="16" y="33" width="190" height="150" rx="10" fill="#111b2e" stroke="#334155"/>
+  <text x="111" y="49" text-anchor="middle" fill="#38bdf8" font-family="sans-serif" font-size="10.2" font-weight="bold">① オイラーの公式と cos→sin</text>
+
+  <!-- Unit circle & axes -->
+  <circle cx="92" cy="102" r="34" fill="none" stroke="#334155" stroke-width="1" stroke-dasharray="3,2"/>
+  <line x1="46" y1="102" x2="154" y2="102" stroke="#64748b" stroke-width="1" marker-end="url(#arr-slate)"/>
+  <line x1="92" y1="142" x2="92" y2="57" stroke="#64748b" stroke-width="1" marker-end="url(#arr-slate)"/>
+  <text x="158" y="105" fill="#94a3b8" font-family="sans-serif" font-size="8.5">Re</text>
+  <text x="96" y="61" fill="#94a3b8" font-family="serif" font-size="9.5" font-style="italic">+j</text>
+
+  <!-- Projections for e^(ja) -->
+  <line x1="121.4" y1="85.0" x2="121.4" y2="102" stroke="#475569" stroke-width="1" stroke-dasharray="2,2"/>
+  <line x1="121.4" y1="85.0" x2="92" y2="85.0" stroke="#475569" stroke-width="1" stroke-dasharray="2,2"/>
+  <text x="121.4" y="117" text-anchor="middle" fill="#94a3b8" font-family="serif" font-size="8">cosα</text>
+
+  <!-- e^(ja) vector -->
+  <line x1="92" y1="102" x2="121.4" y2="85.0" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arr-cyan)"/>
+  <text x="128" y="85" fill="#38bdf8" font-family="serif" font-size="10" font-weight="bold">e<tspan dy="-3" font-size="7.5">jα</tspan></text>
+
+  <!-- j*e^(ja) vector (+90 deg) -->
+  <line x1="92" y1="102" x2="75.0" y2="72.6" stroke="#c084fc" stroke-width="2.2" marker-end="url(#arr-purple)"/>
+  <text x="70" y="70" text-anchor="end" fill="#c084fc" font-family="serif" font-size="9.5" font-weight="bold">je<tspan dy="-3" font-size="7">jα</tspan></text>
+
+  <!-- +90 deg rotation arc -->
+  <path d="M 108.5 92.5 A 19 19 0 0 0 82.5 85.5" fill="none" stroke="#fbbf24" stroke-width="1.3" marker-end="url(#arr-amber)"/>
+  <text x="108" y="79" fill="#fbbf24" font-family="sans-serif" font-size="7.5" font-weight="bold">+90°</text>
+  <text x="166" y="73" fill="#cbd5e1" font-family="sans-serif" font-size="8">×j で</text>
+  <text x="166" y="83" fill="#cbd5e1" font-family="sans-serif" font-size="8">+π/2進み</text>
+
+  <!-- Panel 1 formula box -->
+  <rect x="23" y="146" width="176" height="31" rx="6" fill="#0f172a" stroke="#1e293b"/>
+  <text x="111" y="159" text-anchor="middle" fill="#fbbf24" font-family="serif" font-size="8.8" font-weight="bold">cosα = sin(α+π/2) = Im[j e^(jα)]</text>
+  <text x="111" y="172" text-anchor="middle" fill="#e2e8f0" font-family="serif" font-size="8.5">v(t) = Im[√2 V e^(jωt)]  (V = V∠θ)</text>
+
+  <!-- ==================== Panel 2: Phasor Addition & Subtraction ==================== -->
+  <rect x="214" y="33" width="212" height="150" rx="10" fill="#111b2e" stroke="#334155"/>
+  <text x="320" y="49" text-anchor="middle" fill="#22c55e" font-family="sans-serif" font-size="10.2" font-weight="bold">② 複素平面のフェーザ合成 [V]</text>
+
+  <!-- Axes -->
+  <line x1="226" y1="128" x2="416" y2="128" stroke="#64748b" stroke-width="1.1" marker-end="url(#arr-slate)"/>
+  <line x1="306" y1="141" x2="306" y2="57" stroke="#64748b" stroke-width="1.1" marker-end="url(#arr-slate)"/>
+  <text x="418" y="122" text-anchor="end" fill="#94a3b8" font-family="sans-serif" font-size="8.5">Re</text>
+  <text x="311" y="62" fill="#94a3b8" font-family="serif" font-size="9.5" font-style="italic">+j</text>
+
+  <!-- Right-angle marker at origin between Vs and Vd -->
+  <polyline points="306,121 313,121 313,128" fill="none" stroke="#94a3b8" stroke-width="0.9"/>
+
+  <!-- Parallelogram dashed guides -->
+  <line x1="349.3" y1="103.0" x2="306" y2="78" stroke="#475569" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <line x1="262.7" y1="103.0" x2="306" y2="78" stroke="#475569" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <line x1="349.3" y1="103.0" x2="392.6" y2="128" stroke="#22c55e" stroke-width="1" stroke-dasharray="2,2" opacity="0.55"/>
+
+  <!-- Angle arcs: pi/6 and 2pi/3 -->
+  <path d="M 327.0 128.0 A 21 21 0 0 0 324.2 117.5" fill="none" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="331" y="123" fill="#38bdf8" font-family="serif" font-size="8">π/6</text>
+  <path d="M 319.0 120.5 A 15 15 0 0 0 293.0 120.5" fill="none" stroke="#fbbf24" stroke-width="1.1"/>
+  <text x="292" y="108" text-anchor="middle" fill="#fbbf24" font-family="serif" font-size="7.6">120°</text>
+
+  <!-- Phasor V1, V2, Vs, Vd -->
+  <line x1="306" y1="128" x2="349.3" y2="103.0" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arr-cyan)"/>
+  <text x="353.3" y="101.0" fill="#38bdf8" font-family="serif" font-size="10" font-weight="bold" font-style="italic">V₁</text>
+  <text x="366.3" y="101.0" fill="#94a3b8" font-family="sans-serif" font-size="7.8">(100∠30°)</text>
+
+  <line x1="306" y1="128" x2="262.7" y2="103.0" stroke="#c084fc" stroke-width="2.2" marker-end="url(#arr-purple)"/>
+  <text x="258.7" y="101.0" text-anchor="end" fill="#c084fc" font-family="serif" font-size="10" font-weight="bold" font-style="italic">V₂</text>
+  <text x="223" y="92" fill="#94a3b8" font-family="sans-serif" font-size="7.6">(100∠150°)</text>
+
+  <line x1="306" y1="128" x2="306" y2="78" stroke="#fbbf24" stroke-width="2.6" marker-end="url(#arr-amber)"/>
+  <text x="313" y="74" fill="#fbbf24" font-family="serif" font-size="10" font-weight="bold" font-style="italic">Vs = j100</text>
+  <text x="357" y="74" fill="#fbbf24" font-family="sans-serif" font-size="7.8">(∠90°)</text>
+
+  <line x1="306" y1="128" x2="392.6" y2="128" stroke="#22c55e" stroke-width="2.2" marker-end="url(#arr-green)"/>
+  <text x="356" y="139.5" text-anchor="middle" fill="#22c55e" font-family="serif" font-size="8.6" font-weight="bold">Vd = V₁−V₂ = 100√3</text>
+
+  <!-- Panel 2 formula box -->
+  <rect x="221" y="146" width="198" height="31" rx="6" fill="#0f172a" stroke="#1e293b"/>
+  <text x="320" y="159" text-anchor="middle" fill="#cbd5e1" font-family="serif" font-size="8.5">V₁ = 50√3+j50,  V₂ = −50√3+j50 [V]</text>
+  <text x="320" y="172" text-anchor="middle" fill="#fbbf24" font-family="serif" font-size="8.7" font-weight="bold">Vs = V₁+V₂ = j100  (Vs=100V, Vd=100√3V)</text>
+
+  <!-- ==================== Panel 3: Time-Domain Waveforms ==================== -->
+  <rect x="434" y="33" width="190" height="150" rx="10" fill="#111b2e" stroke="#334155"/>
+  <text x="529" y="49" text-anchor="middle" fill="#fbbf24" font-family="sans-serif" font-size="10.2" font-weight="bold">③ 時間波形の合成 (θ = ωt)</text>
+
+  <!-- Axes & Guides -->
+  <line x1="456" y1="64" x2="456" y2="142" stroke="#64748b" stroke-width="1"/>
+  <line x1="456" y1="104" x2="612" y2="104" stroke="#64748b" stroke-width="1"/>
+  <line x1="456" y1="70" x2="608" y2="70" stroke="#334155" stroke-width="0.8" stroke-dasharray="2,2"/>
+  <line x1="456" y1="138" x2="608" y2="138" stroke="#334155" stroke-width="0.8" stroke-dasharray="2,2"/>
+  <text x="453" y="73" text-anchor="end" fill="#94a3b8" font-family="serif" font-size="7.5">+Vₘ</text>
+  <text x="453" y="107" text-anchor="end" fill="#94a3b8" font-family="serif" font-size="7.5">0</text>
+  <text x="453" y="141" text-anchor="end" fill="#94a3b8" font-family="serif" font-size="7.5">−Vₘ</text>
+  <text x="494" y="113" text-anchor="middle" fill="#94a3b8" font-family="serif" font-size="7.2">π/2</text>
+  <text x="532" y="113" text-anchor="middle" fill="#94a3b8" font-family="serif" font-size="7.2">π</text>
+  <text x="608" y="113" text-anchor="end" fill="#94a3b8" font-family="serif" font-size="7.2">2π</text>
+
+  <!-- Reference sin(wt) faint dotted -->
+  <path d="M 456.0 104.0 L 458.4 100.7 L 460.8 97.4 L 463.1 94.1 L 465.5 91.0 L 467.9 88.0 L 470.2 85.1 L 472.6 82.4 L 475.0 80.0 L 477.4 77.7 L 479.8 75.7 L 482.1 74.0 L 484.5 72.6 L 486.9 71.5 L 489.2 70.7 L 491.6 70.2 L 494.0 70.0 L 496.4 70.2 L 498.8 70.7 L 501.1 71.5 L 503.5 72.6 L 505.9 74.0 L 508.2 75.7 L 510.6 77.7 L 513.0 80.0 L 515.4 82.4 L 517.8 85.1 L 520.1 88.0 L 522.5 91.0 L 524.9 94.1 L 527.2 97.4 L 529.6 100.7 L 532.0 104.0 L 534.4 107.3 L 536.8 110.6 L 539.1 113.9 L 541.5 117.0 L 543.9 120.0 L 546.2 122.9 L 548.6 125.6 L 551.0 128.0 L 553.4 130.3 L 555.8 132.3 L 558.1 134.0 L 560.5 135.4 L 562.9 136.5 L 565.2 137.3 L 567.6 137.8 L 570.0 138.0 L 572.4 137.8 L 574.8 137.3 L 577.1 136.5 L 579.5 135.4 L 581.9 134.0 L 584.2 132.3 L 586.6 130.3 L 589.0 128.0 L 591.4 125.6 L 593.8 122.9 L 596.1 120.0 L 598.5 117.0 L 600.9 113.9 L 603.2 110.6 L 605.6 107.3 L 608.0 104.0" fill="none" stroke="#475569" stroke-width="1" stroke-dasharray="2,2"/>
+  <!-- v1 and v2 curves -->
+  <path d="M 456.0 87.0 L 458.4 84.2 L 460.8 81.6 L 463.1 79.2 L 465.5 77.0 L 467.9 75.1 L 470.2 73.5 L 472.6 72.2 L 475.0 71.2 L 477.4 70.5 L 479.8 70.1 L 482.1 70.0 L 484.5 70.3 L 486.9 70.9 L 489.2 71.8 L 491.6 73.0 L 494.0 74.6 L 496.4 76.4 L 498.8 78.4 L 501.1 80.8 L 503.5 83.3 L 505.9 86.0 L 508.2 89.0 L 510.6 92.0 L 513.0 95.2 L 515.4 98.5 L 517.8 101.8 L 520.1 105.1 L 522.5 108.4 L 524.9 111.7 L 527.2 114.9 L 529.6 118.0 L 532.0 121.0 L 534.4 123.8 L 536.8 126.4 L 539.1 128.8 L 541.5 131.0 L 543.9 132.9 L 546.2 134.5 L 548.6 135.8 L 551.0 136.8 L 553.4 137.5 L 555.8 137.9 L 558.1 138.0 L 560.5 137.7 L 562.9 137.1 L 565.2 136.2 L 567.6 135.0 L 570.0 133.4 L 572.4 131.6 L 574.8 129.6 L 577.1 127.2 L 579.5 124.7 L 581.9 122.0 L 584.2 119.0 L 586.6 116.0 L 589.0 112.8 L 591.4 109.5 L 593.8 106.2 L 596.1 102.9 L 598.5 99.6 L 600.9 96.3 L 603.2 93.1 L 605.6 90.0 L 608.0 87.0" fill="none" stroke="#38bdf8" stroke-width="1.6"/>
+  <path d="M 456.0 87.0 L 458.4 90.0 L 460.8 93.1 L 463.1 96.3 L 465.5 99.6 L 467.9 102.9 L 470.2 106.2 L 472.6 109.5 L 475.0 112.8 L 477.4 116.0 L 479.8 119.0 L 482.1 122.0 L 484.5 124.7 L 486.9 127.2 L 489.2 129.6 L 491.6 131.6 L 494.0 133.4 L 496.4 135.0 L 498.8 136.2 L 501.1 137.1 L 503.5 137.7 L 505.9 138.0 L 508.2 137.9 L 510.6 137.5 L 513.0 136.8 L 515.4 135.8 L 517.8 134.5 L 520.1 132.9 L 522.5 131.0 L 524.9 128.8 L 527.2 126.4 L 529.6 123.8 L 532.0 121.0 L 534.4 118.0 L 536.8 114.9 L 539.1 111.7 L 541.5 108.4 L 543.9 105.1 L 546.2 101.8 L 548.6 98.5 L 551.0 95.2 L 553.4 92.0 L 555.8 89.0 L 558.1 86.0 L 560.5 83.3 L 562.9 80.8 L 565.2 78.4 L 567.6 76.4 L 570.0 74.6 L 572.4 73.0 L 574.8 71.8 L 577.1 70.9 L 579.5 70.3 L 581.9 70.0 L 584.2 70.1 L 586.6 70.5 L 589.0 71.2 L 591.4 72.2 L 593.8 73.5 L 596.1 75.1 L 598.5 77.0 L 600.9 79.2 L 603.2 81.6 L 605.6 84.2 L 608.0 87.0" fill="none" stroke="#c084fc" stroke-width="1.6"/>
+  <!-- vs = v1 + v2 curve -->
+  <path d="M 456.0 70.0 L 458.4 70.2 L 460.8 70.7 L 463.1 71.5 L 465.5 72.6 L 467.9 74.0 L 470.2 75.7 L 472.6 77.7 L 475.0 80.0 L 477.4 82.4 L 479.8 85.1 L 482.1 88.0 L 484.5 91.0 L 486.9 94.1 L 489.2 97.4 L 491.6 100.7 L 494.0 104.0 L 496.4 107.3 L 498.8 110.6 L 501.1 113.9 L 503.5 117.0 L 505.9 120.0 L 508.2 122.9 L 510.6 125.6 L 513.0 128.0 L 515.4 130.3 L 517.8 132.3 L 520.1 134.0 L 522.5 135.4 L 524.9 136.5 L 527.2 137.3 L 529.6 137.8 L 532.0 138.0 L 534.4 137.8 L 536.8 137.3 L 539.1 136.5 L 541.5 135.4 L 543.9 134.0 L 546.2 132.3 L 548.6 130.3 L 551.0 128.0 L 553.4 125.6 L 555.8 122.9 L 558.1 120.0 L 560.5 117.0 L 562.9 113.9 L 565.2 110.6 L 567.6 107.3 L 570.0 104.0 L 572.4 100.7 L 574.8 97.4 L 577.1 94.1 L 579.5 91.0 L 581.9 88.0 L 584.2 85.1 L 586.6 82.4 L 589.0 80.0 L 591.4 77.7 L 593.8 75.7 L 596.1 74.0 L 598.5 72.6 L 600.9 71.5 L 603.2 70.7 L 605.6 70.2 L 608.0 70.0" fill="none" stroke="#fbbf24" stroke-width="2.3"/>
+
+  <!-- Markers at t=0 -->
+  <circle cx="456" cy="87.0" r="2.8" fill="#38bdf8" stroke="#c084fc" stroke-width="1.2"/>
+  <circle cx="456" cy="70" r="2.6" fill="#fbbf24"/>
+  <text x="462" y="66" fill="#fbbf24" font-family="serif" font-size="7.5" font-weight="bold">t=0: 100√2V</text>
+
+  <!-- Panel 3 legend & formula box -->
+  <rect x="441" y="146" width="176" height="31" rx="6" fill="#0f172a" stroke="#1e293b"/>
+  <text x="529" y="158" text-anchor="middle" fill="#e2e8f0" font-family="sans-serif" font-size="8.2">
+    <tspan fill="#38bdf8" font-weight="bold">― v₁</tspan> + <tspan fill="#c084fc" font-weight="bold">― v₂</tspan> = <tspan fill="#fbbf24" font-weight="bold">― vs</tspan>  <tspan fill="#64748b">(⋯ 基準sin)</tspan>
+  </text>
+  <text x="529" y="171" text-anchor="middle" fill="#fbbf24" font-family="serif" font-size="8.5" font-weight="bold">vs(t)=100√2sin(ωt+π/2)=100√2cos(ωt)</text>
+
+  <!-- ==================== Bottom Verification Strip ==================== -->
+  <rect x="16" y="191" width="608" height="40" rx="8" fill="#111b2e" stroke="#334155"/>
+  <text x="320" y="207" text-anchor="middle" fill="#fbbf24" font-family="serif" font-size="9.8" font-weight="bold">同一角周波数 ω ⇒ Vs = V₁ + V₂　｜　位相差 Δφ = 2π/3 (120°) ⇒ Vs = 2V₀|cos(Δφ/2)| = 100 V　｜　基準 sin(ωt) より +π/2 進み</text>
+  <text x="320" y="223" text-anchor="middle" fill="#22c55e" font-family="sans-serif" font-size="9.5" font-weight="bold">検算：t=0 で 50√2+50√2 = 100√2 V 一致 ／ cos基準でも実効値・相対位相は不変 ／ 直交則 Vs² + Vd² = 2(V₁² + V₂²) = 40000 V²</text>
+</svg>
