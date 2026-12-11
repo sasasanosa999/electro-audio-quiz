@@ -142,7 +142,9 @@
       "category": "electromagnetism",
       "topic": "ベクトル解析：円筒座標・球座標での微分演算子",
       "detail": "円筒座標(r,φ,z)と球座標(r,θ,φ)における軸対称場 A=(0,A_φ(r),0) と球対称場 V(r) の発散・回転・ラプラシアン",
-      "status": "pending"
+      "status": "done",
+      "setFile": "./data/sets/basic-em-cylindrical-spherical.json",
+      "completedAt": "2026-12-12"
     },
     {
       "id": "ec-1-7",
