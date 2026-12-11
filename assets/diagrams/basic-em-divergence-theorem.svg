@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" width="100%" height="auto">
+  <defs>
+    <marker id="arr-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#22c55e"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#c084fc"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="640" height="240" rx="14" fill="#0f172a"/>
+  <text x="18" y="22" fill="#38bdf8" font-family="sans-serif" font-size="12.4" font-weight="bold">ガウスの発散定理：球領域 F₁=(x³,y³,z³) と円筒領域 F₂=(xz,yz,z²) の両辺検証</text>
+
+  <!-- ==================== Panel 1: Sphere Domain V1 ==================== -->
+  <rect x="16" y="32" width="300" height="151" rx="10" fill="#111b2e" stroke="#334155"/>
+  <text x="166" y="48" text-anchor="middle" fill="#38bdf8" font-family="sans-serif" font-size="10.0" font-weight="bold">① 球領域 V₁ (r ≤ R)：F₁ = α(x³, y³, z³)</text>
+
+  <!-- Sphere body centered at (70, 99), radius 30 -->
+  <circle cx="70" cy="99" r="30" fill="rgba(56,189,248,0.09)" stroke="#38bdf8" stroke-width="1.6"/>
+  <ellipse cx="70" cy="99" rx="30" ry="8.5" fill="none" stroke="#38bdf8" stroke-width="1.0" stroke-dasharray="3,2" opacity="0.75"/>
+  <ellipse cx="70" cy="99" rx="9.5" ry="30" fill="none" stroke="#475569" stroke-width="0.9" stroke-dasharray="2,2"/>
+
+  <!-- Radius vector R from O(70,99) to (91,78) and outward normal n1 -->
+  <line x1="70" y1="99" x2="89.5" y2="79.5" stroke="#cbd5e1" stroke-width="1.5" marker-end="url(#arr-slate)"/>
+  <text x="76" y="84" fill="#cbd5e1" font-family="serif" font-size="8.6" font-style="italic" font-weight="bold">R</text>
+  <line x1="91" y1="78" x2="108" y2="61" stroke="#fbbf24" stroke-width="2.0" marker-end="url(#arr-amber)"/>
+  <text x="110" y="66" fill="#fbbf24" font-family="serif" font-size="8.4" font-weight="bold">n₁ = r/R</text>
+
+  <!-- Additional subtle outward flux indicators -->
+  <line x1="40" y1="99" x2="26" y2="99" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arr-cyan)" opacity="0.8"/>
+  <line x1="70" y1="129" x2="70" y2="140" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arr-cyan)" opacity="0.8"/>
+
+  <!-- Origin O and surface label -->
+  <circle cx="70" cy="99" r="2.6" fill="#fbbf24"/>
+  <text x="60" y="110" fill="#fbbf24" font-family="serif" font-size="8.2" font-weight="bold">O</text>
+  <text x="122" y="132" text-anchor="middle" fill="#38bdf8" font-family="serif" font-size="8.1" font-weight="bold">S₁(r=R)</text>
+
+  <!-- Summary box inside Panel 1 -->
+  <rect x="148" y="56" width="160" height="83" rx="6" fill="rgba(15,23,42,0.82)" stroke="#1e293b"/>
+  <text x="228" y="69" text-anchor="middle" fill="#22c55e" font-family="serif" font-size="8.4" font-weight="bold">∇·F₁ = 3α(x²+y²+z²) = 3αr²</text>
+  <text x="228" y="83" text-anchor="middle" fill="#e2e8f0" font-family="serif" font-size="8.0">F₁·n₁ = (α/R)(x⁴+y⁴+z⁴)</text>
+  <text x="228" y="97" text-anchor="middle" fill="#cbd5e1" font-family="serif" font-size="8.1">体積(右辺): 4π∫<tspan dy="2" font-size="5.8">0</tspan><tspan dy="-4.8" dx="-3.2" font-size="5.8">R</tspan><tspan dy="2.8" dx="1"> 3αr⁴ dr</tspan></text>
+  <text x="228" y="111" text-anchor="middle" fill="#fbbf24" font-family="serif" font-size="8.7" font-weight="bold">= (12π/5)αR⁵  [C]</text>
+  <text x="228" y="126" text-anchor="middle" fill="#38bdf8" font-family="sans-serif" font-size="7.9" font-weight="bold">面積(左辺): 3∬z⁴dS で完全一致</text>
+
+  <!-- Panel 1 bottom formula pill -->
+  <rect x="23" y="145" width="286" height="32" rx="6" fill="#0f172a" stroke="#1e293b"/>
+  <text x="166" y="158" text-anchor="middle" fill="#fbbf24" font-family="serif" font-size="8.3" font-weight="bold">∬<tspan dy="1.8" font-size="6.3">S₁</tspan><tspan dy="-1.8"> F₁·n₁ dS = ∭</tspan><tspan dy="1.8" font-size="6.3">V₁</tspan><tspan dy="-1.8"> (∇·F₁) dV = (12π/5)αR⁵</tspan></text>
+  <text x="166" y="172" text-anchor="middle" fill="#cbd5e1" font-family="serif" font-size="7.9">球座標：∫<tspan dy="1.8" font-size="5.6">0</tspan><tspan dy="-4.2" dx="-3.0" font-size="5.6">2π</tspan><tspan dy="2.4" dx="0.5">(cos⁴φ+sin⁴φ)dφ = 3π/2,  ∫</tspan><tspan dy="1.8" font-size="5.6">0</tspan><tspan dy="-4.2" dx="-3.0" font-size="5.6">π</tspan><tspan dy="2.4" dx="0.5">sin⁵θdθ = 16/15</tspan></text>
+
+  <!-- ==================== Panel 2: Cylinder Domain V2 ==================== -->
+  <rect x="324" y="32" width="300" height="151" rx="10" fill="#111b2e" stroke="#334155"/>
+  <text x="474" y="48" text-anchor="middle" fill="#c084fc" font-family="sans-serif" font-size="9.7" font-weight="bold">② 円筒領域 V₂ (r⊥≤a, 0≤z≤h)：F₂ = β(xz, yz, z²)</text>
+
+  <!-- Cylinder centered at x=376, top y=78, bottom y=122, rx=25, ry=6.5 -->
+  <path d="M 351 78 L 351 122 A 25 6.5 0 0 0 401 122 L 401 78" fill="rgba(192,132,252,0.09)" stroke="#c084fc" stroke-width="1.5"/>
+  <path d="M 351 122 A 25 6.5 0 0 1 401 122" fill="none" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="3,2"/>
+  <ellipse cx="376" cy="78" rx="25" ry="6.5" fill="rgba(34,197,94,0.18)" stroke="#22c55e" stroke-width="1.5"/>
+
+  <!-- Center z-axis and radius a -->
+  <line x1="376" y1="122" x2="376" y2="78" stroke="#64748b" stroke-width="0.9" stroke-dasharray="2,2"/>
+  <line x1="376" y1="78" x2="400" y2="78" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="388" y="75" text-anchor="middle" fill="#cbd5e1" font-family="serif" font-size="8.0" font-style="italic">a</text>
+
+  <!-- Height and z labels -->
+  <text x="348" y="81" text-anchor="end" fill="#cbd5e1" font-family="serif" font-size="7.8">z=h</text>
+  <text x="348" y="125" text-anchor="end" fill="#94a3b8" font-family="serif" font-size="7.8">z=0</text>
+
+  <!-- 3 Outward normal vectors -->
+  <!-- Top normal -->
+  <line x1="376" y1="78" x2="376" y2="59" stroke="#22c55e" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <text x="382" y="66" fill="#22c55e" font-family="serif" font-size="8.0" font-weight="bold">n<tspan dy="1.5" font-size="6.0">top</tspan><tspan dy="-1.5">=+e</tspan><tspan dy="1.5" font-size="6.0">z</tspan></text>
+
+  <!-- Side normal -->
+  <line x1="401" y1="100" x2="421" y2="100" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arr-cyan)"/>
+  <text x="424" y="97" fill="#38bdf8" font-family="serif" font-size="8.0" font-weight="bold">n<tspan dy="1.5" font-size="6.0">side</tspan></text>
+  <text x="424" y="109" fill="#38bdf8" font-family="serif" font-size="7.8">=e<tspan dy="1.5" font-size="5.8">r⊥</tspan></text>
+
+  <!-- Bottom normal -->
+  <line x1="376" y1="122" x2="376" y2="138" stroke="#94a3b8" stroke-width="1.7" marker-end="url(#arr-slate)"/>
+  <text x="382" y="138" fill="#94a3b8" font-family="serif" font-size="7.8" font-weight="bold">n<tspan dy="1.5" font-size="6.0">bot</tspan><tspan dy="-1.5">=−e</tspan><tspan dy="1.5" font-size="6.0">z</tspan></text>
+
+  <!-- Summary box inside Panel 2 -->
+  <rect x="458" y="56" width="158" height="83" rx="6" fill="rgba(15,23,42,0.82)" stroke="#1e293b"/>
+  <text x="537" y="69" text-anchor="middle" fill="#c084fc" font-family="serif" font-size="8.3" font-weight="bold">∇·F₂ = βz + βz + 2βz = 4βz</text>
+  <text x="537" y="83" text-anchor="middle" fill="#cbd5e1" font-family="serif" font-size="8.0">体積(右辺): 2π·(a²/2)·2βh²</text>
+  <text x="537" y="97" text-anchor="middle" fill="#fbbf24" font-family="serif" font-size="8.6" font-weight="bold">= 2πβa²h²  [C]</text>
+  <text x="537" y="112" text-anchor="middle" fill="#22c55e" font-family="serif" font-size="8.0" font-weight="bold">S<tspan dy="1.5" font-size="6.0">top</tspan><tspan dy="-1.5">: πβa²h² ｜ S</tspan><tspan dy="1.5" font-size="6.0">bot</tspan><tspan dy="-1.5">: 0</tspan></text>
+  <text x="537" y="126" text-anchor="middle" fill="#38bdf8" font-family="serif" font-size="8.0" font-weight="bold">S<tspan dy="1.5" font-size="6.0">side</tspan><tspan dy="-1.5">: πβa²h² ⇒ 計 2πβa²h²</tspan></text>
+
+  <!-- Panel 2 bottom formula pill -->
+  <rect x="331" y="145" width="286" height="32" rx="6" fill="#0f172a" stroke="#1e293b"/>
+  <text x="474" y="158" text-anchor="middle" fill="#fbbf24" font-family="serif" font-size="8.2" font-weight="bold">∬<tspan dy="1.8" font-size="6.3">S₂</tspan><tspan dy="-1.8"> F₂·n₂ dS = 0 + πβa²h² + πβa²h² = 2πβa²h²</tspan></text>
+  <text x="474" y="172" text-anchor="middle" fill="#cbd5e1" font-family="sans-serif" font-size="7.7">開曲面(側面のみ)の罠：蓋の Φ<tspan dy="1.5" font-size="5.8">top</tspan><tspan dy="-1.5">, Φ</tspan><tspan dy="1.5" font-size="5.8">bot</tspan><tspan dy="-1.5"> を閉曲面から必ず差引く！</tspan></text>
+
+  <!-- ==================== Bottom Verification Strip ==================== -->
+  <rect x="16" y="191" width="608" height="40" rx="8" fill="#111b2e" stroke="#334155"/>
+  <text x="320" y="207" text-anchor="middle" fill="#fbbf24" font-family="sans-serif" font-size="9.0" font-weight="bold">ガウスの発散定理：∬<tspan dy="1.5" font-size="6.8">S</tspan><tspan dy="-1.5"> F·n dS = ∭</tspan><tspan dy="1.5" font-size="6.8">V</tspan><tspan dy="-1.5"> (∇·F) dV （閉曲面 S=∂V, 外向き単位法線 n, V 内で C¹級）</tspan></text>
+  <text x="320" y="223" text-anchor="middle" fill="#22c55e" font-family="sans-serif" font-size="8.7" font-weight="bold">検算：[F]=C/m², [∇·F]=C/m³, [Φ]=C ／ 極限 R,a,h,α,β→0 で Φ→0 ／ 特異点は穴抜き or δ(r)</text>
+</svg>

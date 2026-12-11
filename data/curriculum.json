@@ -98,7 +98,9 @@
       "category": "electromagnetism",
       "topic": "ベクトル解析：ガウスの発散定理の適用と両辺検証",
       "detail": "F=(x^3,y^3,z^3)（または(xz,yz,z^2)）の球（または円筒）領域に対する面積分と体積積分の両辺検証",
-      "status": "pending"
+      "status": "done",
+      "setFile": "./data/sets/basic-em-divergence-theorem.json",
+      "completedAt": "2026-12-11"
     },
     {
       "id": "ec-1-5",

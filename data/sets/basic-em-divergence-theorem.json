@@ -1,0 +1,240 @@
+{
+  "id": "basic-em-divergence-theorem-01",
+  "mode": "basic",
+  "category": "electromagnetism",
+  "title": "EM-1-5：ベクトル解析（ガウスの発散定理の適用と両辺検証）",
+  "createdAt": "2026-12-11",
+  "diagram": "./assets/diagrams/basic-em-divergence-theorem.svg",
+  "examPrompt": "3次元右手系直交座標系 $(x, y, z)$ [m] において、球座標 $(r, \\theta, \\varphi)$（$r = \\sqrt{x^2+y^2+z^2} \\ge 0$ [m]、天頂角 $0 \\le \\theta \\le \\pi$ [rad]、方位角 $0 \\le \\varphi \\lt 2\\pi$ [rad]、$x = r\\sin\\theta\\cos\\varphi,\\; y = r\\sin\\theta\\sin\\varphi,\\; z = r\\cos\\theta$）および円筒座標 $(r_\\perp, \\varphi, z)$（動径 $r_\\perp = \\sqrt{x^2+y^2} \\ge 0$ [m]、$0 \\le \\varphi \\lt 2\\pi$ [rad]、$z$ [m]、$x = r_\\perp\\cos\\varphi,\\; y = r_\\perp\\sin\\varphi$）を定義する。連続微分可能（$C^\\infty$ 級）な電束密度型ベクトル場 $\\mathbf{F}_1(x, y, z) = \\alpha(x^3,\\; y^3,\\; z^3)$ [C/m$^2$]（$\\alpha > 0$ [C/m$^5$]、数値表記 $\\alpha = 1\\ \\text{C/m}^5$ では $(x^3, y^3, z^3)$）および $\\mathbf{F}_2(x, y, z) = \\beta(xz,\\; yz,\\; z^2)$ [C/m$^2$]（$\\beta > 0$ [C/m$^4$]、数値表記 $\\beta = 1\\ \\text{C/m}^4$ では $(xz, yz, z^2)$）に対し、閉曲面の法線ベクトルは常に領域の外向き単位法線 $\\mathbf{n}$ を正の基準とする。以下を求めよ。(1) 球領域 $V_1 = \\{(x,y,z)\\mid x^2+y^2+z^2 \\le R^2\\}$（半径 $R > 0$ [m]、境界球面 $S_1 = \\partial V_1$）について、発散 $\\nabla\\cdot\\mathbf{F}_1$ [C/m$^3$]、体積積分 $\\iiint_{V_1}(\\nabla\\cdot\\mathbf{F}_1)\\,dV$ [C]、および直接面積分 $\\iint_{S_1}\\mathbf{F}_1\\cdot\\mathbf{n}_1\\,dS$ [C] を球座標計算と対称性の両方で求め、ガウスの発散定理の両辺一致を検証せよ。(2) 円筒領域 $V_2 = \\{(x,y,z)\\mid x^2+y^2 \\le a^2,\\; 0 \\le z \\le h\\}$（半径 $a > 0$ [m]、高さ $h > 0$ [m]、境界閉曲面 $S_2 = S_{\\text{bot}} \\cup S_{\\text{top}} \\cup S_{\\text{side}}$）について、発散 $\\nabla\\cdot\\mathbf{F}_2$ [C/m$^3$]、体積積分 $\\iiint_{V_2}(\\nabla\\cdot\\mathbf{F}_2)\\,dV$ [C]、および底面・上面・側面の3面の面積分の和を個別に求めて両辺一致を検証せよ。(3) 開曲面（円筒側面のみ・半球面のみ）への「蓋による閉曲面化」、特異点を含む場合の処理と静電界ガウスの法則、および単位・次元・数値・極限条件（$R,a,h,\\alpha,\\beta \\to 0$）を検算せよ。",
+  "audioTip": "スピーカーや電子楽器の音響パワー測定（ISO 3745）では、音源を囲む仮想の球面や円筒面 $S$ 上で外向き音響インテンシティ $\\iint_S \\mathbf{I}\\cdot\\mathbf{n}\\,dS$ を測り、ガウスの発散定理によって内部の総放射パワー $\\iiint_V (\\nabla\\cdot\\mathbf{I})\\,dV$ を特定します。またゲーム機やスピーカー磁気回路の有限体積法（FVM）電磁界解析でも、各メッシュセルで表面フラックス収支と内部湧き出し（$\\nabla\\cdot\\mathbf{B}=0,\\; \\nabla\\cdot\\mathbf{D}=\\rho_v$）を厳密に釣合わせるのにこの定理がそのまま使われます！",
+  "lesson": {
+    "headline": "「閉曲面の外向き面積分 ＝ 内部の発散の体積積分」を球・円筒の両辺計算で完全攻略",
+    "summary": "ガウスの発散定理 $\\iint_S \\mathbf{F}\\cdot\\mathbf{n}\\,dS = \\iiint_V (\\nabla\\cdot\\mathbf{F})\\,dV$ は、静電界のガウスの法則や電荷保存則・連続の式を支える電磁気学の最重要定理です。大学2年次の試験では「定理の適用だけでなく、左辺（面積分）と右辺（体積積分）を別々に計算して一致を示せ」という両辺検証が頻出します。球領域 $\\mathbf{F}_1=\\alpha(x^3,y^3,z^3)$ と円筒領域 $\\mathbf{F}_2=\\beta(xz,yz,z^2)$ の2大定番問題を通じて、ヤコビアン（$r^2\\sin\\theta$ と $r_\\perp$）、3面の法線設定、開曲面の蓋テクニックまで一気通貫でマスターしましょう。",
+    "keyPoints": [
+      {
+        "title": "ガウスの発散定理と3つの必須前提",
+        "formula": "$\\iint_{S=\\partial V} \\mathbf{F}\\cdot\\mathbf{n}\\,dS = \\iiint_V (\\nabla\\cdot\\mathbf{F})\\,dV$",
+        "body": "① $S$ が体積 $V$ を完全に閉じる閉曲面（穴や欠けがない）であること、② $\\mathbf{n}$ が領域 $V$ の外向き単位法線ベクトルであること、③ $\\mathbf{F}$ が閉領域 $V$ 全体で連続微分可能（$C^1$ 級・特異点なし）であることの3点が成立条件です。"
+      },
+      {
+        "title": "球座標（球領域 $V_1$）のヤコビアンと対称性ワザ",
+        "formula": "$dV = r^2\\sin\\theta\\,dr\\,d\\theta\\,d\\varphi,\\quad dS_{r=R} = R^2\\sin\\theta\\,d\\theta\\,d\\varphi,\\quad \\mathbf{n}_1 = \\mathbf{e}_r = \\frac{\\mathbf{r}}{R}$",
+        "body": "体積要素 $r^2\\sin\\theta$ を落とさないのが鉄則です。また球面上の積分 $\\iint_{S_1}(x^4+y^4+z^4)\\,dS$ は直接 $\\sin^5\\theta(\\cos^4\\varphi+\\sin^4\\varphi)$ を積分しても解けますが、$x,y,z$ の対称性から $3\\iint_{S_1} z^4\\,dS$ に帰着させると検算が一瞬で終わります。"
+      },
+      {
+        "title": "円筒座標（円筒領域 $V_2$）の3面分解と開曲面テク",
+        "formula": "$S_2 = S_{\\text{bot}}(z=0)\\cup S_{\\text{top}}(z=h)\\cup S_{\\text{side}}(r_\\perp=a),\\quad dV = r_\\perp\\,dr_\\perp\\,d\\varphi\\,dz$",
+        "body": "円筒閉曲面は底面（$\\mathbf{n}=-\\mathbf{e}_z$）・上面（$\\mathbf{n}=+\\mathbf{e}_z$）・側面（$\\mathbf{n}=+\\mathbf{e}_{r_\\perp}$、面積要素 $a\\,d\\varphi\\,dz$）の3面を足し上げます。試験で側面や半球面などの「開曲面」だけを問われたときは、平らな蓋を足して閉曲面化し、後で蓋のフラックスを引き算します。"
+      },
+      {
+        "title": "単位・次元と極限による最終検算",
+        "formula": "$[\\mathbf{F}]=\\text{C/m}^2,\\ [\\nabla\\cdot\\mathbf{F}]=\\text{C/m}^3,\\ [\\Phi]=[\\alpha R^5]=[\\beta a^2 h^2]=\\text{C}$",
+        "body": "左辺は「場 $\\times$ 面積」、右辺は「発散 $\\times$ 体積」でどちらも総湧き出し量（電荷 $[\\text{C}]$）になります。さらに半径 $R,a\\to 0$ や高さ $h\\to 0$、定数 $\\alpha,\\beta\\to 0$ の極限でフラックスが滑らかに $0$ になるかを毎回チェックしましょう。"
+      }
+    ],
+    "roadmap": [
+      "Step 1：ガウスの発散定理の定式化と成立条件（閉曲面・外向き法線・特異点なし）を押さえる",
+      "Step 2〜6：【球領域 $V_1$】$\\mathbf{F}_1=\\alpha(x^3,y^3,z^3)$ の発散と体積積分（右辺）を求め、球面 $S_1$ の直接面積分（左辺）を球座標積分と対称性別解の両方で検証する",
+      "Step 7〜11：【円筒領域 $V_2$】$\\mathbf{F}_2=\\beta(xz,yz,z^2)$ の発散と体積積分（右辺）を求め、底面・上面・側面の3面の面積分を合算して両辺一致を確認する",
+      "Step 12〜14：開曲面の「蓋」テクニック・特異点処理と電磁気学の応用（ガウスの法則）・単位次元および極限条件の総検算を完結する"
+    ]
+  },
+  "questions": [
+    {
+      "id": "em-dt-01-q1",
+      "stepLabel": "Step 1 / 14：ガウスの発散定理の定式化と適用条件",
+      "question": "区分的に滑らかな閉曲面 $S = \\partial V$ で囲まれた有界な3次元領域 $V$ 上でベクトル場 $\\mathbf{F}(x, y, z)$ [C/m$^2$] が連続微分可能（$C^1$ 級）であるとき、ガウスの発散定理の正しい数式と単位法線ベクトル $\\mathbf{n}$ の向きの規約はどれ？",
+      "choices": [
+        "$\\iint_S \\mathbf{F}\\cdot\\mathbf{n}\\,dS = \\iiint_V (\\nabla\\cdot\\mathbf{F})\\,dV$。ここで $\\mathbf{n}$ は閉曲面 $S$ 上で領域 $V$ の外側を向く単位法線ベクトル（内向き $\\mathbf{n}_{\\text{in}}=-\\mathbf{n}$ をとると右辺に負号が付く）であり、$V$ 内部に特異点がないことが前提である",
+        "$\\iint_S \\mathbf{F}\\cdot\\mathbf{n}\\,dS = \\iiint_V (\\nabla\\times\\mathbf{F})\\,dV$。ここで $\\mathbf{n}$ は内向きを正にとるのが標準である",
+        "$\\oint_C \\mathbf{F}\\cdot d\\mathbf{r} = \\iiint_V (\\nabla\\cdot\\mathbf{F})\\,dV$。開曲面 $S$ であっても蓋をせずそのまま適用できる",
+        "$\\iint_S (\\mathbf{F}\\times\\mathbf{n})\\,dS = \\iiint_V (\\nabla\\cdot\\mathbf{F})\\,dV$。領域 $V$ 内部に $1/r^2$ の特異点があっても式は一切変わらない"
+      ],
+      "answer": 0,
+      "noteLine": "発散定理：$\\iint_{S=\\partial V}\\mathbf{F}\\cdot\\mathbf{n}\\,dS = \\iiint_V (\\nabla\\cdot\\mathbf{F})\\,dV$（閉曲面・外向き単位法線 $\\mathbf{n}$・$V$ 内で $C^1$ 級）",
+      "explanation": "【方針】ガウスの発散定理は、閉曲面 $S = \\partial V$ を外向き法線 $\\mathbf{n}$ の向きに貫く法線フラックスの総和（面積分）が、内部領域 $V$ における湧き出し密度 $\\nabla\\cdot\\mathbf{F}$ の総和（体積積分）に等しいという保存収支式です。【よくあるミス】① ストークスの定理（閉曲線 $\\leftrightarrow$ 曲面・$\\nabla\\times\\mathbf{F}$）との混同、② 開曲面にそのまま適用してしまうミス、③ 内向き法線なのにプラス符号のまま計算するミスに注意！"
+    },
+    {
+      "id": "em-dt-01-q2",
+      "stepLabel": "Step 2 / 14：【球領域 $V_1$】$\\mathbf{F}_1 = \\alpha(x^3, y^3, z^3)$ の発散 $\\nabla\\cdot\\mathbf{F}_1$",
+      "question": "まず Part (1) の球領域 $V_1$ について、ベクトル場 $\\mathbf{F}_1(x, y, z) = \\alpha(x^3,\\; y^3,\\; z^3)$ [C/m$^2$]（$\\alpha > 0$ [C/m$^5$]）の発散 $\\nabla \\cdot \\mathbf{F}_1$ [C/m$^3$] を計算し、原点からの距離 $r = \\sqrt{x^2+y^2+z^2}$ [m] で表すと？",
+      "choices": [
+        "$\\nabla\\cdot\\mathbf{F}_1 = \\frac{\\partial(\\alpha x^3)}{\\partial x} + \\frac{\\partial(\\alpha y^3)}{\\partial y} + \\frac{\\partial(\\alpha z^3)}{\\partial z} = 3\\alpha(x^2 + y^2 + z^2) = 3\\alpha r^2\\ \\text{[C/m}^3\\text{]}$",
+        "$\\nabla\\cdot\\mathbf{F}_1 = 3\\alpha(x^2,\\; y^2,\\; z^2)$（ベクトル量）",
+        "$\\nabla\\cdot\\mathbf{F}_1 = \\alpha(x^2 + y^2 + z^2) = \\alpha r^2\\ \\text{[C/m}^3\\text{]}$",
+        "$\\nabla\\cdot\\mathbf{F}_1 = 3\\alpha(x^3 + y^3 + z^3)\\ \\text{[C/m}^3\\text{]}$"
+      ],
+      "answer": 0,
+      "noteLine": "球領域 $\\mathbf{F}_1=\\alpha(x^3,y^3,z^3)$：$\\nabla\\cdot\\mathbf{F}_1 = 3\\alpha(x^2+y^2+z^2) = 3\\alpha r^2\\ [\\text{C/m}^3]$",
+      "explanation": "【途中式】発散の定義 $\\nabla\\cdot\\mathbf{F}_1 = \\frac{\\partial F_{1x}}{\\partial x} + \\frac{\\partial F_{1y}}{\\partial y} + \\frac{\\partial F_{1z}}{\\partial z}$ より、各偏微分は $3\\alpha x^2,\\; 3\\alpha y^2,\\; 3\\alpha z^2$ となります。これらを足し合わせると $3\\alpha(x^2+y^2+z^2) = 3\\alpha r^2$（スカラー場！）となり、ちょうど球対称な $r^2$ の関数にまとまります。【次元検算】$[\\alpha][r^2] = (\\text{C/m}^5)\\cdot\\text{m}^2 = \\text{C/m}^3$ で一致！"
+    },
+    {
+      "id": "em-dt-01-q3",
+      "stepLabel": "Step 3 / 14：【球領域 $V_1$】球座標による体積積分（右辺）の計算",
+      "question": "Step 2 の $\\nabla\\cdot\\mathbf{F}_1 = 3\\alpha r^2$ を半径 $R > 0$ [m] の球領域 $V_1 = \\{r \\le R\\}$ 全体で体積積分し、ガウスの発散定理の右辺 $\\text{RHS}_1 = \\iiint_{V_1} (\\nabla\\cdot\\mathbf{F}_1)\\,dV$ [C] を求めよう。球座標の体積要素 $dV = r^2\\sin\\theta\\,dr\\,d\\theta\\,d\\varphi$ を用いた正しい立式と値はどれ？",
+      "choices": [
+        "$\\text{RHS}_1 = \\int_0^{2\\pi} d\\varphi \\int_0^\\pi \\sin\\theta\\,d\\theta \\int_0^R (3\\alpha r^2)\\,r^2\\,dr = 4\\pi \\cdot \\left[\\frac{3}{5}\\alpha r^5\\right]_0^R = \\frac{12\\pi}{5}\\alpha R^5\\ \\text{[C]}$",
+        "$\\text{RHS}_1 = \\int_0^{2\\pi} d\\varphi \\int_0^\\pi \\sin\\theta\\,d\\theta \\int_0^R 3\\alpha r^2\\,dr = 4\\pi \\cdot \\alpha R^3 = 4\\pi\\alpha R^3\\ \\text{[C]}$",
+        "$\\text{RHS}_1 = 4\\pi \\int_0^R (3\\alpha r^2)\\,r\\,dr = 3\\pi\\alpha R^4\\ \\text{[C]}$",
+        "$\\text{RHS}_1 = (3\\alpha R^2) \\cdot \\frac{4}{3}\\pi R^3 = 4\\pi\\alpha R^5\\ \\text{[C]}$"
+      ],
+      "answer": 0,
+      "noteLine": "球体積積分（右辺）：$\\text{RHS}_1 = 4\\pi\\int_0^R 3\\alpha r^4\\,dr = \\frac{12\\pi}{5}\\alpha R^5\\ [\\text{C}]$",
+      "explanation": "【途中式】球座標のヤコビアンより $dV = r^2\\sin\\theta\\,dr\\,d\\theta\\,d\\varphi$ です。被積分関数 $3\\alpha r^2$ は角度 $(\\theta, \\varphi)$ に依存しないため、立体角の積分 $\\int_0^{2\\pi}d\\varphi \\int_0^\\pi \\sin\\theta\\,d\\theta = 2\\pi \\times [-\\cos\\theta]_0^\\pi = 4\\pi$ が分離します（半径 $r$ の球殻体積 $4\\pi r^2\\,dr$ と考えても同じ！）。残りの動径積分は $\\int_0^R 3\\alpha r^4\\,dr = \\frac{3}{5}\\alpha R^5$ より $\\text{RHS}_1 = \\frac{12\\pi}{5}\\alpha R^5$ [C] となります。【よくあるミス】体積要素の $r^2$ を掛け忘れて $r^2\\,dr$ で積分してしまうミス、および $r=R$ での最大値 $3\\alpha R^2$ を全体に掛けて $4\\pi\\alpha R^5$ にしてしまうミスに注意！"
+    },
+    {
+      "id": "em-dt-01-q4",
+      "stepLabel": "Step 4 / 14：【球領域 $V_1$】球面 $S_1$ の法線ベクトルと被積分関数 $\\mathbf{F}_1\\cdot\\mathbf{n}_1$",
+      "question": "次はガウスの発散定理の左辺（直接面積分）を計算して Step 3 と一致するか確かめよう。球面 $S_1: x^2+y^2+z^2 = R^2$ 上の外向き単位法線ベクトル $\\mathbf{n}_1$、および $\\mathbf{F}_1\\cdot\\mathbf{n}_1$ [C/m$^2$] を直交座標と球座標 $(R, \\theta, \\varphi)$ で表した正しい式はどれ？",
+      "choices": [
+        "$\\mathbf{n}_1 = \\mathbf{e}_r = \\frac{(x, y, z)}{R}$ より $\\mathbf{F}_1\\cdot\\mathbf{n}_1 = \\frac{\\alpha}{R}(x^4 + y^4 + z^4) = \\alpha R^3\\left[\\sin^4\\theta(\\cos^4\\varphi + \\sin^4\\varphi) + \\cos^4\\theta\\right]$",
+        "$\\mathbf{n}_1 = (x, y, z)$ より $\\mathbf{F}_1\\cdot\\mathbf{n}_1 = \\alpha(x^4 + y^4 + z^4) = \\alpha R^4\\left[\\sin^4\\theta(\\cos^4\\varphi + \\sin^4\\varphi) + \\cos^4\\theta\\right]$",
+        "$\\mathbf{n}_1 = \\frac{(x, y, z)}{R}$ より $\\mathbf{F}_1\\cdot\\mathbf{n}_1 = \\frac{\\alpha}{R}(x^3 + y^3 + z^3)$",
+        "$\\mathbf{n}_1 = \\frac{(x, y, z)}{R}$ より $\\mathbf{F}_1\\cdot\\mathbf{n}_1 = \\alpha R^3(\\sin^4\\theta + \\cos^4\\theta)$"
+      ],
+      "answer": 0,
+      "noteLine": "球面 $S_1$：$\\mathbf{n}_1=\\frac{\\mathbf{r}}{R},\\ \\mathbf{F}_1\\cdot\\mathbf{n}_1 = \\frac{\\alpha}{R}(x^4+y^4+z^4) = \\alpha R^3[\\sin^4\\theta(\\cos^4\\varphi+\\sin^4\\varphi)+\\cos^4\\theta]$",
+      "explanation": "【途中式】原点中心の球面 $r=R$ の外向き単位法線ベクトルは $\\mathbf{n}_1 = \\frac{\\mathbf{r}}{|\\mathbf{r}|} = \\frac{(x,y,z)}{R}$（大きさ $1$、無次元！）です。よって $\\mathbf{F}_1\\cdot\\mathbf{n}_1 = \\alpha(x^3,y^3,z^3)\\cdot\\frac{(x,y,z)}{R} = \\frac{\\alpha}{R}(x^4+y^4+z^4)$。ここに球座標 $x=R\\sin\\theta\\cos\\varphi,\\; y=R\\sin\\theta\\sin\\varphi,\\; z=R\\cos\\theta$ を代入すると $R^4/R = R^3$ が前に出て $\\alpha R^3[\\sin^4\\theta(\\cos^4\\varphi+\\sin^4\\varphi)+\\cos^4\\theta]$ となります。【次元検算】$[\\alpha R^3] = (\\text{C/m}^5)\\text{m}^3 = \\text{C/m}^2$ で $\\mathbf{F}_1$ の単位と一致！"
+    },
+    {
+      "id": "em-dt-01-q5",
+      "stepLabel": "Step 5 / 14：【球領域 $V_1$】直接面積分（左辺）の三角関数積分",
+      "question": "Step 4 の結果に球面の面積要素 $dS = R^2\\sin\\theta\\,d\\theta\\,d\\varphi$ を掛けて $\\text{LHS}_1 = \\iint_{S_1} \\mathbf{F}_1\\cdot\\mathbf{n}_1\\,dS$ を球座標で直接積分しよう。このときに現れる3つの定積分 $I_\\varphi = \\int_0^{2\\pi} (\\cos^4\\varphi + \\sin^4\\varphi)\\,d\\varphi$、$I_{\\theta 1} = \\int_0^\\pi \\sin^5\\theta\\,d\\theta$、$I_{\\theta 2} = \\int_0^\\pi \\cos^4\\theta\\sin\\theta\\,d\\theta$ の正しい値の組はどれ？",
+      "choices": [
+        "$I_\\varphi = \\frac{3\\pi}{2},\\quad I_{\\theta 1} = \\frac{16}{15},\\quad I_{\\theta 2} = \\frac{2}{5}$",
+        "$I_\\varphi = 2\\pi,\\quad I_{\\theta 1} = \\frac{16}{15},\\quad I_{\\theta 2} = \\frac{2}{5}$",
+        "$I_\\varphi = \\frac{3\\pi}{2},\\quad I_{\\theta 1} = \\frac{8}{15},\\quad I_{\\theta 2} = 0$",
+        "$I_\\varphi = \\pi,\\quad I_{\\theta 1} = \\frac{4}{3},\\quad I_{\\theta 2} = \\frac{1}{5}$"
+      ],
+      "answer": 0,
+      "noteLine": "三角積分：$I_\\varphi = \\frac{3\\pi}{2},\\quad I_{\\theta 1} = \\int_0^\\pi\\sin^5\\theta\\,d\\theta = \\frac{16}{15},\\quad I_{\\theta 2} = \\int_0^\\pi\\cos^4\\theta\\sin\\theta\\,d\\theta = \\frac{2}{5}$",
+      "explanation": "【途中式】① $\\cos^4\\varphi+\\sin^4\\varphi = (\\cos^2\\varphi+\\sin^2\\varphi)^2 - 2\\sin^2\\varphi\\cos^2\\varphi = 1 - \\frac{1}{2}\\sin^2(2\\varphi) = \\frac{3}{4} + \\frac{1}{4}\\cos(4\\varphi)$ より、$[0, 2\\pi]$ で積分すると $\\cos(4\\varphi)$ は消えて $I_\\varphi = \\frac{3}{4}\\times 2\\pi = \\frac{3\\pi}{2}$ です。② $u = \\cos\\theta$（$du = -\\sin\\theta\\,d\\theta$）とおくと $I_{\\theta 1} = \\int_{-1}^1 (1-u^2)^2\\,du = 2\\int_0^1 (1 - 2u^2 + u^4)\\,du = 2\\left(1 - \\frac{2}{3} + \\frac{1}{5}\\right) = \\frac{16}{15}$（ウォリス積分 $2\\cdot\\frac{4}{5}\\cdot\\frac{2}{3} = \\frac{16}{15}$ でも一致！）。③ 同様に $I_{\\theta 2} = \\int_{-1}^1 u^4\\,du = \\frac{2}{5}$ です！"
+    },
+    {
+      "id": "em-dt-01-q6",
+      "stepLabel": "Step 6 / 14：【球領域 $V_1$】直接面積分（左辺）の完成と対称性による別解検算",
+      "question": "Step 5 の値を $\\text{LHS}_1 = \\alpha R^5\\left(I_\\varphi\\cdot I_{\\theta 1} + 2\\pi\\cdot I_{\\theta 2}\\right)$ に代入して得られる値、および球面の対称性を使った一瞬の別解検算の正しい組はどれ？",
+      "choices": [
+        "$\\text{LHS}_1 = \\alpha R^5\\left(\\frac{3\\pi}{2}\\cdot\\frac{16}{15} + 2\\pi\\cdot\\frac{2}{5}\\right) = \\alpha R^5\\left(\\frac{8\\pi}{5} + \\frac{4\\pi}{5}\\right) = \\frac{12\\pi}{5}\\alpha R^5\\ \\text{[C]} = \\text{RHS}_1$。また球面上の対称性より $\\iint_{S_1}(x^4+y^4+z^4)\\,dS = 3\\iint_{S_1} z^4\\,dS = 3\\cdot(2\\pi R^6 I_{\\theta 2}) = \\frac{12\\pi}{5}R^6$ なので $\\frac{\\alpha}{R}\\cdot\\frac{12\\pi}{5}R^6 = \\frac{12\\pi}{5}\\alpha R^5$ と一致！",
+        "$\\text{LHS}_1 = \\alpha R^5\\left(\\frac{8\\pi}{5} + \\frac{2\\pi}{5}\\right) = 2\\pi\\alpha R^5$ となり右辺 $\\frac{12\\pi}{5}\\alpha R^5$ とは一致しない",
+        "$\\text{LHS}_1 = \\frac{12\\pi}{5}\\alpha R^4$ となり $R$ の次数が右辺と1次ずれる",
+        "球面上の対称性より $\\iint_{S_1} x^4\\,dS = \\iint_{S_1} y^4\\,dS = \\iint_{S_1} z^4\\,dS = 0$ となる"
+      ],
+      "answer": 0,
+      "noteLine": "球面積分（左辺）：$\\text{LHS}_1 = \\frac{12\\pi}{5}\\alpha R^5\\ [\\text{C}] = \\text{RHS}_1$（対称性 $3\\iint_{S_1}z^4\\,dS$ でも即一致！）",
+      "explanation": "【途中式＆別解検算】直接積分では $\\frac{3\\pi}{2}\\cdot\\frac{16}{15} = \\frac{8\\pi}{5}$ と $2\\pi\\cdot\\frac{2}{5} = \\frac{4\\pi}{5}$ の和が $\\frac{12\\pi}{5}$ となり、Step 3 の体積積分 $\\text{RHS}_1 = \\frac{12\\pi}{5}\\alpha R^5$ とピタリと一致しました！さらに検算ワザとして、球面 $S_1$ は $x, y, z$ 軸の入れ替えに対して完全対称なので $\\iint_{S_1} x^4\\,dS = \\iint_{S_1} y^4\\,dS = \\iint_{S_1} z^4\\,dS$ が成り立ち、$z = R\\cos\\theta$ だけの単純な積分 $3\\times\\frac{\\alpha}{R}\\int_0^{2\\pi}d\\varphi\\int_0^\\pi R^4\\cos^4\\theta\\,R^2\\sin\\theta\\,d\\theta = \\frac{12\\pi}{5}\\alpha R^5$ で即座に検算できます！"
+    },
+    {
+      "id": "em-dt-01-q7",
+      "stepLabel": "Step 7 / 14：【円筒領域 $V_2$】$\\mathbf{F}_2 = \\beta(xz, yz, z^2)$ の発散 $\\nabla\\cdot\\mathbf{F}_2$",
+      "question": "続いて Part (2) の円筒領域 $V_2 = \\{(x,y,z)\\mid x^2+y^2 \\le a^2,\\; 0 \\le z \\le h\\}$ を考えよう。ベクトル場 $\\mathbf{F}_2(x, y, z) = \\beta(xz,\\; yz,\\; z^2)$ [C/m$^2$]（$\\beta > 0$ [C/m$^4$]）の発散 $\\nabla\\cdot\\mathbf{F}_2$ [C/m$^3$] はどれ？",
+      "choices": [
+        "$\\nabla\\cdot\\mathbf{F}_2 = \\frac{\\partial(\\beta xz)}{\\partial x} + \\frac{\\partial(\\beta yz)}{\\partial y} + \\frac{\\partial(\\beta z^2)}{\\partial z} = \\beta z + \\beta z + 2\\beta z = 4\\beta z\\ \\text{[C/m}^3\\text{]}$",
+        "$\\nabla\\cdot\\mathbf{F}_2 = \\beta z + \\beta z + \\beta z = 3\\beta z\\ \\text{[C/m}^3\\text{]}$",
+        "$\\nabla\\cdot\\mathbf{F}_2 = \\beta(x + y + 2z)\\ \\text{[C/m}^3\\text{]}$",
+        "$\\nabla\\cdot\\mathbf{F}_2 = 2\\beta z\\ \\text{[C/m}^3\\text{]}$"
+      ],
+      "answer": 0,
+      "noteLine": "円筒領域 $\\mathbf{F}_2=\\beta(xz,yz,z^2)$：$\\nabla\\cdot\\mathbf{F}_2 = \\beta z + \\beta z + 2\\beta z = 4\\beta z\\ [\\text{C/m}^3]$",
+      "explanation": "【途中式】$x$ 偏微分：$\\frac{\\partial(\\beta xz)}{\\partial x} = \\beta z$、$y$ 偏微分：$\\frac{\\partial(\\beta yz)}{\\partial y} = \\beta z$、$z$ 偏微分：$\\frac{\\partial(\\beta z^2)}{\\partial z} = 2\\beta z$。すべて $z$ の1次式になり、合計 $\\nabla\\cdot\\mathbf{F}_2 = 4\\beta z$ [C/m$^3$] です。【よくあるミス】第3成分の $z^2$ の微分係数 $2$ を落として $3\\beta z$ としてしまうミスが非常に多いので要注意！次元も $[\\beta][z] = (\\text{C/m}^4)\\text{m} = \\text{C/m}^3$ で一致。"
+    },
+    {
+      "id": "em-dt-01-q8",
+      "stepLabel": "Step 8 / 14：【円筒領域 $V_2$】円筒座標による体積積分（右辺）の計算",
+      "question": "Step 7 の $\\nabla\\cdot\\mathbf{F}_2 = 4\\beta z$ を円筒領域 $V_2$（$0 \\le r_\\perp \\le a,\\; 0 \\le \\varphi \\lt 2\\pi,\\; 0 \\le z \\le h$）全体で体積積分し、発散定理の右辺 $\\text{RHS}_2 = \\iiint_{V_2}(\\nabla\\cdot\\mathbf{F}_2)\\,dV$ [C] を求めよう。円筒座標の体積要素 $dV = r_\\perp\\,dr_\\perp\\,d\\varphi\\,dz$ を用いた立式と結果はどれ？",
+      "choices": [
+        "$\\text{RHS}_2 = \\int_0^{2\\pi} d\\varphi \\int_0^a r_\\perp\\,dr_\\perp \\int_0^h (4\\beta z)\\,dz = 2\\pi \\cdot \\frac{a^2}{2} \\cdot \\left[2\\beta z^2\\right]_0^h = 2\\pi\\beta a^2 h^2\\ \\text{[C]}$",
+        "$\\text{RHS}_2 = \\int_0^{2\\pi} d\\varphi \\int_0^a dr_\\perp \\int_0^h (4\\beta z)\\,dz = 4\\pi\\beta a h^2\\ \\text{[C]}$",
+        "$\\text{RHS}_2 = \\pi a^2 \\int_0^h (4\\beta z)\\,dz = 4\\pi\\beta a^2 h^2\\ \\text{[C]}$",
+        "$\\text{RHS}_2 = (4\\beta h) \\cdot (\\pi a^2 h) = 4\\pi\\beta a^2 h^2\\ \\text{[C]}$"
+      ],
+      "answer": 0,
+      "noteLine": "円筒体積積分（右辺）：$\\text{RHS}_2 = \\pi a^2 \\int_0^h 4\\beta z\\,dz = 2\\pi\\beta a^2 h^2\\ [\\text{C}]$",
+      "explanation": "【途中式】円筒座標のヤコビアンより $dV = r_\\perp\\,dr_\\perp\\,d\\varphi\\,dz$ です。断面積の積分が $\\int_0^{2\\pi}d\\varphi\\int_0^a r_\\perp\\,dr_\\perp = 2\\pi\\cdot\\frac{a^2}{2} = \\pi a^2$（底面積！）、高さ方向の積分が $\\int_0^h 4\\beta z\\,dz = 4\\beta\\frac{h^2}{2} = 2\\beta h^2$。掛け合わせて $\\text{RHS}_2 = 2\\pi\\beta a^2 h^2$ [C] となります！【よくあるミス】ヤコビアン $r_\\perp$ の掛け忘れ（$a$ の次数が1つ落ちる）と $\\int_0^h z\\,dz = h^2/2$ の $1/2$ 忘れに注意。"
+    },
+    {
+      "id": "em-dt-01-q9",
+      "stepLabel": "Step 9 / 14：【円筒領域 $V_2$】閉曲面 $S_2$ の3分割と底面 $S_{\\text{bot}}$（$z=0$）",
+      "question": "ここからは円筒領域の境界閉曲面 $S_2$ を底面 $S_{\\text{bot}}$（$z=0,\\; r_\\perp \\le a$）、上面 $S_{\\text{top}}$（$z=h,\\; r_\\perp \\le a$）、側面 $S_{\\text{side}}$（$r_\\perp = a,\\; 0 \\le z \\le h$）の3つの滑らかな面に分割して直接面積分を計算しよう。まず3面すべての外向き単位法線ベクトルと、底面 $S_{\\text{bot}}$ 上の面積分 $\\Phi_{\\text{bot}} = \\iint_{S_{\\text{bot}}} \\mathbf{F}_2\\cdot\\mathbf{n}_{\\text{bot}}\\,dS$ [C] の正しい組はどれ？",
+      "choices": [
+        "外向き法線は $\\mathbf{n}_{\\text{bot}} = -\\mathbf{e}_z = (0,0,-1)$、$\\mathbf{n}_{\\text{top}} = +\\mathbf{e}_z = (0,0,1)$、$\\mathbf{n}_{\\text{side}} = \\mathbf{e}_{r_\\perp} = \\frac{(x,y,0)}{a}$。底面 $z=0$ 上では $\\mathbf{F}_2(x,y,0) = \\beta(0,0,0) = \\mathbf{0}$ なので $\\Phi_{\\text{bot}} = 0\\ \\text{[C]}$",
+        "底面の外向き法線は $+\\mathbf{e}_z = (0,0,1)$ であり、$\\Phi_{\\text{bot}} = -\\pi\\beta a^2 h^2\\ \\text{[C]}$",
+        "底面 $z=0$ 上では $\\mathbf{F}_2\\cdot\\mathbf{n}_{\\text{bot}} = -\\beta a^2$ なので $\\Phi_{\\text{bot}} = -\\pi\\beta a^4\\ \\text{[C]}$",
+        "円筒の閉曲面は側面 $S_{\\text{side}}$ だけを考えればよく、底面と上面の面積分は不要である"
+      ],
+      "answer": 0,
+      "noteLine": "3面法線：$\\mathbf{n}_{\\text{bot}}=-\\mathbf{e}_z,\\ \\mathbf{n}_{\\text{top}}=+\\mathbf{e}_z,\\ \\mathbf{n}_{\\text{side}}=\\mathbf{e}_{r_\\perp}$；底面($z=0$)は $\\mathbf{F}_2=\\mathbf{0} \\implies \\Phi_{\\text{bot}}=0$",
+      "explanation": "【方針・途中式】円筒は底面・上面・側面の3面で初めて閉じた曲面 $S_2$ を作ります。底面 $z=0$ では領域 $V_2$（$z \\ge 0$）の外側すなわち下向き $-\\mathbf{e}_z = (0, 0, -1)$ が外向き法線です。さらに底面上では $z=0$ を代入して $\\mathbf{F}_2(x, y, 0) = \\beta(x\\cdot 0, y\\cdot 0, 0^2) = \\mathbf{0}$ となるため、$\\Phi_{\\text{bot}} = 0$ [C] です！（※もし底面が $z=-h$ なら $\\mathbf{F}_2\\cdot(-\\mathbf{e}_z) = -\\beta h^2 \\neq 0$ になる点も後で比較します。）"
+    },
+    {
+      "id": "em-dt-01-q10",
+      "stepLabel": "Step 10 / 14：【円筒領域 $V_2$】上面 $S_{\\text{top}}$（$z=h$）の面積分 $\\Phi_{\\text{top}}$",
+      "question": "次に円筒の上面 $S_{\\text{top}}$（$z = h,\\; 0 \\le r_\\perp \\le a,\\; 0 \\le \\varphi \\lt 2\\pi$）における外向き単位法線 $\\mathbf{n}_{\\text{top}} = +\\mathbf{e}_z = (0, 0, 1)$ に沿う面積分 $\\Phi_{\\text{top}} = \\iint_{S_{\\text{top}}} \\mathbf{F}_2\\cdot\\mathbf{n}_{\\text{top}}\\,dS$ [C] を求めると？",
+      "choices": [
+        "$\\mathbf{F}_2\\cdot\\mathbf{n}_{\\text{top}}|_{z=h} = \\beta h^2$（面上で一定）より $\\Phi_{\\text{top}} = \\beta h^2 \\cdot (\\pi a^2) = \\pi\\beta a^2 h^2\\ \\text{[C]}$",
+        "$\\mathbf{F}_2\\cdot\\mathbf{n}_{\\text{top}}|_{z=h} = \\beta h$ より $\\Phi_{\\text{top}} = \\pi\\beta a^2 h\\ \\text{[C]}$",
+        "$\\mathbf{F}_2\\cdot\\mathbf{n}_{\\text{top}}|_{z=h} = 2\\beta h^2$ より $\\Phi_{\\text{top}} = 2\\pi\\beta a^2 h^2\\ \\text{[C]}$",
+        "$\\Phi_{\\text{top}} = -\\pi\\beta a^2 h^2\\ \\text{[C]}$（外向き法線が $-\\mathbf{e}_z$ だから）"
+      ],
+      "answer": 0,
+      "noteLine": "上面 $(z=h)$：$\\mathbf{n}_{\\text{top}}=+\\mathbf{e}_z,\\ \\mathbf{F}_2\\cdot\\mathbf{n}_{\\text{top}} = \\beta h^2 \\implies \\Phi_{\\text{top}} = \\pi\\beta a^2 h^2\\ [\\text{C}]$",
+      "explanation": "【途中式】上面 $S_{\\text{top}}$ では $\\mathbf{n}_{\\text{top}} = (0, 0, 1)$ なので内積は第3成分のみが残り $\\mathbf{F}_2\\cdot\\mathbf{n}_{\\text{top}} = \\beta z^2|_{z=h} = \\beta h^2$ [C/m$^2$] と定数になります。したがって面積要素 $dS = r_\\perp\\,dr_\\perp\\,d\\varphi$ で積分する（つまり円の面積 $\\pi a^2$ を掛ける）だけで $\\Phi_{\\text{top}} = \\pi\\beta a^2 h^2$ [C] が求まります！"
+    },
+    {
+      "id": "em-dt-01-q11",
+      "stepLabel": "Step 11 / 14：【円筒領域 $V_2$】側面 $S_{\\text{side}}$（$r_\\perp=a$）の面積分と両辺一致確認",
+      "question": "最後に円筒の側面 $S_{\\text{side}}$（$r_\\perp = a,\\; 0 \\le \\varphi \\lt 2\\pi,\\; 0 \\le z \\le h$）を考える。外向き単位法線 $\\mathbf{n}_{\\text{side}} = \\mathbf{e}_{r_\\perp} = \\frac{(x, y, 0)}{a} = (\\cos\\varphi, \\sin\\varphi, 0)$ と面積要素 $dS = a\\,d\\varphi\\,dz$ を用いて $\\Phi_{\\text{side}} = \\iint_{S_{\\text{side}}} \\mathbf{F}_2\\cdot\\mathbf{n}_{\\text{side}}\\,dS$ [C] を求め、3面の合計 $\\text{LHS}_2 = \\Phi_{\\text{bot}} + \\Phi_{\\text{top}} + \\Phi_{\\text{side}}$ を Step 8 の $\\text{RHS}_2$ と比較すると？",
+      "choices": [
+        "$\\mathbf{F}_2\\cdot\\mathbf{n}_{\\text{side}} = \\frac{\\beta(x^2 z + y^2 z)}{a} = \\beta a z$、よって $\\Phi_{\\text{side}} = \\int_0^{2\\pi}d\\varphi\\int_0^h (\\beta a z)\\,a\\,dz = 2\\pi\\beta a^2\\cdot\\frac{h^2}{2} = \\pi\\beta a^2 h^2\\ \\text{[C]}$。したがって $\\text{LHS}_2 = 0 + \\pi\\beta a^2 h^2 + \\pi\\beta a^2 h^2 = 2\\pi\\beta a^2 h^2\\ \\text{[C]} = \\text{RHS}_2$ で完全一致する！",
+        "$\\mathbf{F}_2\\cdot\\mathbf{n}_{\\text{side}} = \\beta a^2 z$ かつ $dS = a\\,d\\varphi\\,dz$ より $\\Phi_{\\text{side}} = \\pi\\beta a^3 h^2$ となる",
+        "$\\mathbf{F}_2\\cdot\\mathbf{n}_{\\text{side}} = \\beta a z$ だが $dS = d\\varphi\\,dz$ なので $\\Phi_{\\text{side}} = \\pi\\beta a h^2$ となる",
+        "$\\Phi_{\\text{side}} = 2\\pi\\beta a^2 h^2$ となり、上面 $\\Phi_{\\text{top}}$ と足すと $\\text{LHS}_2 = 3\\pi\\beta a^2 h^2 \\neq \\text{RHS}_2$ になる"
+      ],
+      "answer": 0,
+      "noteLine": "側面 $(r_\\perp=a)$：$\\mathbf{F}_2\\cdot\\mathbf{e}_{r_\\perp}=\\beta az,\\ dS=a\\,d\\varphi\\,dz \\implies \\Phi_{\\text{side}}=\\pi\\beta a^2 h^2 \\Rightarrow \\text{LHS}_2 = 2\\pi\\beta a^2 h^2 = \\text{RHS}_2$",
+      "explanation": "【途中式】側面 $r_\\perp^2 = x^2+y^2 = a^2$ 上で $\\mathbf{F}_2\\cdot\\mathbf{n}_{\\text{side}} = \\beta(xz, yz, z^2)\\cdot\\frac{(x,y,0)}{a} = \\frac{\\beta(x^2+y^2)z}{a} = \\beta a z$ [C/m$^2$]。さらに円柱側面の面積要素は周長方向 $a\\,d\\varphi$ と高さ方向 $dz$ の積 $dS = a\\,d\\varphi\\,dz$ なので、$\\Phi_{\\text{side}} = \\int_0^{2\\pi}d\\varphi\\int_0^h (\\beta a z)\\,a\\,dz = 2\\pi a^2\\beta\\cdot\\frac{h^2}{2} = \\pi\\beta a^2 h^2$ [C] となります！不思議なことに上面と側面がちょうど同じ $\\pi\\beta a^2 h^2$ を受け持ち、合計 $2\\pi\\beta a^2 h^2$ が Step 8 の体積積分と厳密に一致しました！"
+    },
+    {
+      "id": "em-dt-01-q12",
+      "stepLabel": "Step 12 / 14：開曲面（側面のみ・半球面のみ）への「蓋による閉曲面化」テクニック",
+      "question": "試験では「底も蓋もない円筒の側面 $S_{\\text{side}}$ だけ」や「上半球面 $S_{\\text{hemi}}: r=R,\\; z\\ge 0$（赤道円板なし）だけ」の面積分を、発散定理を使って効率よく求める問題もよく出る。開曲面に発散定理を使うときの正しい戦略と、$\\mathbf{F}_1$ の上半球面 $S_{\\text{hemi}}$（外向き $\\mathbf{n}_1 = \\mathbf{e}_r$）に対する面積分値 $\\Phi_{\\text{hemi}}$ [C] の組はどれ？",
+      "choices": [
+        "開曲面に平らな「蓋」を足して閉曲面を作り、発散定理の体積積分から「蓋の面積分」を差し引く（例：$\\Phi_{\\text{side}} = \\iiint_{V_2}(\\nabla\\cdot\\mathbf{F}_2)\\,dV - \\Phi_{\\text{top}} - \\Phi_{\\text{bot}}$）。上半球面 $S_{\\text{hemi}}$ に赤道円板 $S_{\\text{eq}}$（$z=0,\\; r_\\perp\\le R,\\; \\mathbf{n}_{\\text{eq}}=-\\mathbf{e}_z$）を蓋として補うと $\\mathbf{F}_1\\cdot\\mathbf{n}_{\\text{eq}} = -\\alpha z^3|_{z=0} = 0$ より $\\Phi_{\\text{hemi}} = \\iiint_{V_{\\text{hemi}}} 3\\alpha r^2\\,dV - 0 = \\frac{6\\pi}{5}\\alpha R^5\\ \\text{[C]}$",
+        "開曲面にもそのまま $\\iint_{S_{\\text{open}}} \\mathbf{F}\\cdot\\mathbf{n}\\,dS = \\iiint_V (\\nabla\\cdot\\mathbf{F})\\,dV$ が成り立つため、蓋の面積分を引く必要はなく $\\Phi_{\\text{side}} = 2\\pi\\beta a^2 h^2$ となる",
+        "上半球面 $S_{\\text{hemi}}$ の赤道円板 $z=0$ の外向き法線は $+\\mathbf{e}_z$ であり、$\\Phi_{\\text{eq}} = \\pi\\alpha R^5$ を差し引く必要がある",
+        "開曲面は体積を囲まないので、発散定理と蓋の組み合わせは一切使えない"
+      ],
+      "answer": 0,
+      "noteLine": "開曲面テク：蓋 $S_{\\text{cap}}$ で閉じ $\\Phi_{\\text{open}} = \\iiint_V(\\nabla\\cdot\\mathbf{F})dV - \\Phi_{\\text{cap}}$；上半球 $S_{\\text{hemi}}$ は蓋 $z=0$ が $0$ で $\\frac{6\\pi}{5}\\alpha R^5$",
+      "explanation": "【方針・応用】複雑に曲がった開曲面 $S_{\\text{open}}$ だけの面積分を直接計算する代わりに、計算が超簡単な平らな蓋 $S_{\\text{cap}}$ で閉じて閉曲面 $S = S_{\\text{open}} \\cup S_{\\text{cap}}$ を作れば $\\Phi_{\\text{open}} = \\iiint_V (\\nabla\\cdot\\mathbf{F})\\,dV - \\iint_{S_{\\text{cap}}}\\mathbf{F}\\cdot\\mathbf{n}_{\\text{cap}}\\,dS$ と分解できます！実際、円筒側面なら $2\\pi\\beta a^2 h^2 - \\pi\\beta a^2 h^2 - 0 = \\pi\\beta a^2 h^2$、また $\\mathbf{F}_1$ の上半球面なら半球体積積分 $\\frac{1}{2}\\cdot\\frac{12\\pi}{5}\\alpha R^5 = \\frac{6\\pi}{5}\\alpha R^5$ から $z=0$ 上の円板の積分（$\\mathbf{F}_1\\cdot(-\\mathbf{e}_z) = -\\alpha z^3 = 0$）を引いて $\\frac{6\\pi}{5}\\alpha R^5$ と一発で求まります！"
+    },
+    {
+      "id": "em-dt-01-q13",
+      "stepLabel": "Step 13 / 14：特異点を含む場合の注意と電磁気学への接続（ガウスの法則・連続の式）",
+      "question": "逆に発散定理の適用時に「領域 $V_1$（$r \\le R$）の内部に特異点がある場合」として、$\\mathbf{F}_{\\text{sing}} = \\frac{q}{4\\pi}\\frac{\\mathbf{r}}{r^3}$ [C/m$^2$]（点電荷 $q$ [C] の電束密度 $\\mathbf{D}$ に相当）を考える。$r > 0$ では $\\nabla\\cdot\\mathbf{F}_{\\text{sing}} = 0$ であるにもかかわらず、球面 $S_1$ の面積分が $q \\neq 0$ となる矛盾の正しい解消法と、電磁気学の2大積分形への接続はどれ？",
+      "choices": [
+        "$r=0$ に特異点があるため $V_1$ 全体では $C^1$ 級でない。原点を中心とする微小半径 $\\varepsilon$ の球を取り除いた殻領域 $V_{\\varepsilon, R} = \\{\\varepsilon \\le r \\le R\\}$ に発散定理を適用すれば（内側の穴では外向き法線が $-\\mathbf{e}_r$）、$\\Phi(R) - \\Phi(\\varepsilon) = \\iiint_{V_{\\varepsilon, R}} 0\\,dV = 0 \\implies \\Phi(R) = \\Phi(\\varepsilon) = q$（または超関数 $\\nabla\\cdot\\mathbf{F}_{\\text{sing}} = q\\delta(\\mathbf{r})$）で解決する。電磁気学では静電界のガウスの法則 $\\iint_S\\mathbf{D}\\cdot\\mathbf{n}\\,dS = \\iiint_V \\rho_v\\,dV = Q_{\\text{in}}$ や電流連続の式 $\\iint_S\\mathbf{J}\\cdot\\mathbf{n}\\,dS = -\\frac{d}{dt}\\iiint_V \\rho_v\\,dV$ に直結する",
+        "$r=0$ は1点だけ（体積ゼロ）なので無条件に発散定理が使え、$\\iint_{S_1}\\mathbf{F}_{\\text{sing}}\\cdot\\mathbf{n}_1\\,dS = 0$ が正しい",
+        "殻領域 $V_{\\varepsilon, R}$ の内側境界 $r=\\varepsilon$ の外向き法線は $+\\mathbf{e}_r$ なので $\\Phi(R) + \\Phi(\\varepsilon) = 0$ となる",
+        "静電界のガウスの法則は磁束密度 $\\nabla\\cdot\\mathbf{B} = \\rho_v$ から導かれ、電荷保存則とは無関係である"
+      ],
+      "answer": 0,
+      "noteLine": "特異点処理・応用：穴抜き殻 $\\Phi(R)=\\Phi(\\varepsilon)=q$（$\\nabla\\cdot\\mathbf{D}=\\rho_v\\Rightarrow \\iint_S\\mathbf{D}\\cdot\\mathbf{n}dS=Q_{\\text{in}}$、連続の式）",
+      "explanation": "【物理的意味】発散定理を「穴の空いた領域」に使うとき、穴の内壁 $r=\\varepsilon$ にとって領域の外側とは穴の中心向き（$-\\mathbf{e}_r$）なので、内壁フラックスが負号で入り $\\Phi(R) - \\Phi(\\varepsilon) = \\iiint (\\nabla\\cdot\\mathbf{F})\\,dV$ となります！これにより $\\nabla\\cdot\\mathbf{D} = \\rho_v$ から導かれるガウスの法則（任意形状の閉曲面を貫く電束が内部総電荷 $Q_{\\text{in}}$ に等しい）や、$\\nabla\\cdot\\mathbf{J}+\\partial\\rho_v/\\partial t=0$ の積分形（電荷保存則）が厳密に基礎づけられます。"
+    },
+    {
+      "id": "em-dt-01-q14",
+      "stepLabel": "Step 14 / 14：単位・次元・数値・極限条件の総検算（ゴール！）",
+      "question": "本問の全導出結果 $\\Phi_1 = \\frac{12\\pi}{5}\\alpha R^5$ および $\\Phi_2 = 2\\pi\\beta a^2 h^2$ について、単位・次元、数値代入（$\\alpha=1\\ \\text{C/m}^5,\\; R=1\\ \\text{m}$ および $\\beta=1\\ \\text{C/m}^4,\\; a=1\\ \\text{m},\\; h=2\\ \\text{m}$）、および極限・対称領域（$R, a, h, \\alpha, \\beta \\to 0$、および対称円筒 $-h \\le z \\le h$）での総検算として正しいものはどれ？",
+      "choices": [
+        "① 次元：$[\\Phi_1]=[\\alpha R^5]=(\\text{C/m}^5)\\text{m}^5=\\text{C}$、$[\\Phi_2]=[\\beta a^2 h^2]=(\\text{C/m}^4)\\text{m}^4=\\text{C}$ で左辺 $[(\\text{C/m}^2)\\cdot\\text{m}^2]$・右辺 $[(\\text{C/m}^3)\\cdot\\text{m}^3]$ と厳密一致。② 数値：$\\Phi_1 = \\frac{12\\pi}{5}\\ \\text{C}$、$\\Phi_2 = 8\\pi\\ \\text{C}$（うち上面 $4\\pi\\ \\text{C}$、側面 $4\\pi\\ \\text{C}$）。③ 極限：$R,a,h,\\alpha,\\beta\\to 0$ でいずれも $\\Phi\\to 0$ に収束し、$z$ 範囲を $-h\\le z\\le h$ にした円筒では $\\nabla\\cdot\\mathbf{F}_2=4\\beta z$ が奇関数かつ $\\Phi_{\\text{bot}}(-h)=-\\pi\\beta a^2 h^2$ が上面と相殺して両辺 $0\\ \\text{C}$ になる",
+        "① 次元：$[\\Phi_1] = \\text{C/m}$ であり、② 数値：$\\beta=1, a=1, h=2$ で $\\Phi_2 = 4\\pi\\ \\text{C}$、③ $-h \\le z \\le h$ では $\\Phi_2 = 4\\pi\\beta a^2 h^2$ と2倍になる",
+        "極限 $h\\to 0$（円筒の高さをゼロに潰す）では $\\Phi_{\\text{top}}$ だけが残るため $\\Phi_2$ はゼロに収束しない",
+        "単位は $[\\Phi_1] = \\text{C}\\cdot\\text{m}^2$ であり、極限 $R\\to 0$ では体積分のほうが先に $0$ になるため両辺の収束次数が一致しない"
+      ],
+      "answer": 0,
+      "noteLine": "検算OK：$[\\Phi]=\\text{C}$ 一致、$R,a,h,\\alpha,\\beta\\to 0 \\Rightarrow \\Phi\\to 0$、数値 $\\Phi_1=\\frac{12\\pi}{5}\\ \\text{C},\\ \\Phi_2=8\\pi\\ \\text{C}$、対称円筒 $[-h,h]\\Rightarrow 0$",
+      "explanation": "【総検算完了】① 次元：左辺は $[\\mathbf{F}]\\cdot[dS]=(\\text{C/m}^2)\\text{m}^2=\\text{C}$、右辺は $[\\nabla\\cdot\\mathbf{F}]\\cdot[dV]=(\\text{C/m}^3)\\text{m}^3=\\text{C}$、最終式 $[\\alpha R^5]=\\text{C},\\; [\\beta a^2 h^2]=\\text{C}$ と完全に一致しています。② 数値確認：$\\alpha=1, R=1$ で $\\frac{12\\pi}{5}\\ \\text{C}$、$\\beta=1, a=1, h=2$ で上面 $\\pi(1)^2(2)^2 = 4\\pi\\ \\text{C}$＋側面 $4\\pi\\ \\text{C} = 8\\pi\\ \\text{C}$。③ 極限・対称性：$R\\to 0$、$a\\to 0$（細い針金）、$h\\to 0$（薄い円板）、$\\alpha,\\beta\\to 0$ で体積も全フラックスも $0\\ \\text{C}$ へ収束します（$h\\to 0$ で上面・側面とも $O(h^2)\\to 0$！）。さらに $[-h, h]$ の対称円筒なら底面 $-\\pi\\beta a^2 h^2$ と上面 $+\\pi\\beta a^2 h^2$ が打ち消し合い、側面も $\\int_{-h}^h z\\,dz=0$、体積積分も $\\int_{-h}^h 4\\beta z\\,dz=0$ でやはり両辺一致します！EM-1-5 完全攻略です！"
+    }
+  ]
+}
