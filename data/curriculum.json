@@ -76,7 +76,9 @@
       "category": "electromagnetism",
       "topic": "ベクトル解析：線積分・保存場・スカラーポテンシャル",
       "detail": "F1=(2xy+z^3,x^2,3xz^2) と F2=(-y,x,0) の保存場判定、F1のスカラーポテンシャル、F2の経路依存性の確認",
-      "status": "pending"
+      "status": "done",
+      "setFile": "./data/sets/basic-em-line-integral-potential.json",
+      "completedAt": "2026-12-11"
     },
     {
       "id": "ec-1-4",

@@ -1,0 +1,241 @@
+{
+  "id": "basic-em-line-integral-potential-01",
+  "mode": "basic",
+  "category": "electromagnetism",
+  "title": "EM-1-4：ベクトル解析（線積分・保存場・スカラーポテンシャル）",
+  "createdAt": "2026-12-11",
+  "diagram": "./assets/diagrams/basic-em-line-integral-potential.svg",
+  "examPrompt": "3次元右手系直交座標系 $(x, y, z)$ [m]（単連結な全空間 $\\mathbb{R}^3$）において、2つの連続微分可能な力場 $\\mathbf{F}_1(x, y, z) = \\left(2\\alpha xy + \\beta z^3,\\; \\alpha x^2,\\; 3\\beta xz^2\\right)$ [N]（定数 $\\alpha = 1\\ \\text{N/m}^2,\\; \\beta = 1\\ \\text{N/m}^3$：数値表記では $(2xy+z^3,\\; x^2,\\; 3xz^2)$）および $\\mathbf{F}_2(x, y, z) = \\gamma(-y,\\; x,\\; 0)$ [N]（定数 $\\gamma = 1\\ \\text{N/m}$：数値表記では $(-y,\\; x,\\; 0)$）が与えられている。本問では電磁気学の標準規約に従い、保存場のスカラーポテンシャル $\\phi(x, y, z)$ [J] を $\\mathbf{F} = -\\nabla \\phi$（基準点は原点 $O(0, 0, 0)$ で $\\phi(0, 0, 0) = 0\\ \\text{J}$、仕事は $W_{A\\to B} = \\int_A^B \\mathbf{F}\\cdot d\\mathbf{r} = \\phi(A) - \\phi(B)$ [J]）と定義する（※数学書等で $\\mathbf{F} = +\\nabla\\psi$ と定義する流儀では符号が反転し $\\psi = -\\phi$ となる）。以下を求めよ。(1) 回転 $\\nabla \\times \\mathbf{F}_1$ [N/m] と $\\nabla \\times \\mathbf{F}_2$ [N/m] を計算し、定義域の単連結性に留意して各場が保存場か非保存場かを判定せよ。(2) 保存場 $\\mathbf{F}_1$ のスカラーポテンシャル $\\phi(x, y, z)$ [J] を、偏微分の逐次積分および座標軸沿いの折れ線積分 $O(0,0,0)\\to(x,0,0)\\to(x,y,0)\\to(x,y,z)$ の2通りで導出し、$O(0,0,0)$ から $P(1, 2, 1)$ [m] への線積分 $W_1 = \\int_O^P \\mathbf{F}_1\\cdot d\\mathbf{r}$ [J] が直線経路 $C_1: \\mathbf{r}(t)=(t, 2t, t)$ と放物線経路 $C_2: \\mathbf{r}(t)=(t, 2t^2, t^2)$（$0\\le t\\le 1$）で $\\phi(O)-\\phi(P)$ に一致する（経路非依存）ことを検証せよ。(3) 非保存場 $\\mathbf{F}_2$ について、$O(0,0,0)$ から $Q(1, 2, 0)$ [m] へ至る直線経路 $L_1$、下側折れ線 $L_2: O\\to A(1,0,0)\\to Q$、上側折れ線 $L_3: O\\to B(0,2,0)\\to Q$ の線積分を比較し、さらに長方形閉路 $L_2-L_3$ および半径 $R > 0$ [m] の円周 $C_R$（反時計回り）の周回積分を直接計算とストークスの定理の両方で検証せよ。(4) 非単連結領域での反例 $\\mathbf{F}_{\\text{sing}} = \\frac{\\kappa(-y,x,0)}{x^2+y^2}$、単位・次元、および極限条件（$\\alpha,\\beta,\\gamma\\to 0,\\; R\\to 0,\\; P\\to O$）を検算せよ。",
+  "audioTip": "オーディオアンプ基板やマイクプリアンプ、ギター用ピックアップでは、静電界（$\\nabla\\times\\mathbf{E}=\\mathbf{0},\\; \\mathbf{E}=-\\nabla\\phi$）なら配線経路によらず1点の電位が定まりますが、電源トランスやスイッチング電源からの変動磁束があると誘導電界 $\\nabla\\times\\mathbf{E}=-\\partial\\mathbf{B}/\\partial t \\neq \\mathbf{0}$（$\\mathbf{F}_2$ のような渦場）が生じ、閉ループ線積分 $\\oint \\mathbf{E}\\cdot d\\mathbf{l} = -d\\Phi_B/dt \\neq 0$ がハムノイズ（グラウンドループ雑音）を誘起します。スター接地やツイストペア配線はまさにこのループ面積を消して非保存場の影響を断つ設計技術です！",
+  "lesson": {
+    "headline": "「$\\nabla\\times\\mathbf{F}=\\mathbf{0}$ ⇔ 保存場・ポテンシャル」と「渦場 $\\mathbf{F}_2$ の経路依存性」を完全攻略",
+    "summary": "線積分 $\\int_C \\mathbf{F}\\cdot d\\mathbf{r}$ が「経路によらず始点と終点だけで決まる（保存場）」のか、それとも「遠回りや周回で値が変わってしまう（非保存場）」のかを見抜く最大の武器が回転 $\\nabla\\times\\mathbf{F}$ です。本セットでは保存場 $\\mathbf{F}_1$ からスカラーポテンシャル $\\phi$ を2通り（逐次積分＆軸沿い線積分）で導いて経路非依存性を確かめ、逆に非保存場 $\\mathbf{F}_2$ では3つの経路と円周周回積分・ストークスの定理を比較し、さらに試験の罠である「単連結でない領域の反例」まで単位・次元・極限検算込みで完全マスターします。",
+    "keyPoints": [
+      {
+        "title": "保存場の判定条件と単連結領域",
+        "formula": "$\\nabla \\times \\mathbf{F} = \\mathbf{0}\\ \\text{（単連結領域）} \\iff \\oint_C \\mathbf{F}\\cdot d\\mathbf{r} = 0 \\iff \\mathbf{F} = -\\nabla \\phi$",
+        "body": "ストークスの定理 $\\oint_C \\mathbf{F}\\cdot d\\mathbf{r} = \\iint_S (\\nabla\\times\\mathbf{F})\\cdot\\mathbf{n}\\,dS$ により、領域に穴（特異点）がなければ $\\nabla\\times\\mathbf{F}=\\mathbf{0}$ が保存場の必要十分条件になります。穴がある非単連結領域では $\\nabla\\times\\mathbf{F}=\\mathbf{0}$ でも周回積分が非ゼロになり得ます。"
+      },
+      {
+        "title": "スカラーポテンシャル $\\phi$ の符号規約と2通りの導出",
+        "formula": "$\\mathbf{F} = -\\nabla\\phi \\implies W_{A\\to B} = \\int_A^B \\mathbf{F}\\cdot d\\mathbf{r} = \\phi(A) - \\phi(B)$",
+        "body": "電磁気学・力学では位置エネルギーや静電位と同じくマイナス勾配 $\\mathbf{F}=-\\nabla\\phi$ を標準とします（仕事は始点電位引く終点電位）。逐次偏積分または原点からの軸沿い折れ線積分で $\\phi$ を求め、最後に $-\\nabla\\phi = \\mathbf{F}$ を微分検算するのが鉄則です。"
+      },
+      {
+        "title": "非保存場 $\\mathbf{F}_2 = \\gamma(-y, x, 0)$ の経路依存性とストークス検算",
+        "formula": "$\\nabla\\times\\mathbf{F}_2 = (0,\\; 0,\\; 2\\gamma) \\neq \\mathbf{0} \\implies \\oint_C \\mathbf{F}_2\\cdot d\\mathbf{r} = 2\\gamma S$",
+        "body": "回転がゼロでない渦場では、2点間の仕事が経路ごとに異なり、閉曲線 $C$ の周回積分は囲む面積 $S$ に渦度 $2\\gamma$ を掛けた値（符号付き）になります。直線・折れ線・円周の結果を面積で検算できればミスゼロです。"
+      },
+      {
+        "title": "次元・極限の検算チェックポイント",
+        "formula": "$[\\mathbf{F}] = \\text{N},\\quad [\\nabla\\times\\mathbf{F}] = \\text{N/m},\\quad [\\phi] = [W] = \\text{N}\\cdot\\text{m} = \\text{J}$",
+        "body": "座標 $x, y, z$ が長さ [m] を持つため、係数 $\\alpha\\ [\\text{N/m}^2],\\; \\beta\\ [\\text{N/m}^3],\\; \\gamma\\ [\\text{N/m}]$ を補うと全項の次元が揃います。また定数ゼロ・$R\\to 0$・始点と終点の一致で仕事が $0$ に収束するか必ず確認します。"
+      }
+    ],
+    "roadmap": [
+      "Step 1〜3：保存場の同値条件と単連結性を整理し、$\\nabla\\times\\mathbf{F}_1 = \\mathbf{0}$（保存場）と $\\nabla\\times\\mathbf{F}_2 = (0,0,2\\gamma)$（非保存場）を判定する",
+      "Step 4〜6：$\\mathbf{F}_1 = -\\nabla\\phi$ を偏微分の逐次積分と座標軸沿い線積分の2通りで解き、$\\phi(x,y,z) = -(\\alpha x^2 y + \\beta x z^3)$ を導出する",
+      "Step 7〜8：直線経路 $C_1$ と放物線経路 $C_2$ で $\\int_O^P \\mathbf{F}_1\\cdot d\\mathbf{r} = \\phi(O)-\\phi(P) = 3\\ \\text{J}$ となる経路非依存性を検証する",
+      "Step 9〜12：非保存場 $\\mathbf{F}_2$ について3経路 $L_1, L_2, L_3$ の経路依存性を示し、長方形閉路と円周 $C_R$ の周回積分をストークスの定理で検算する",
+      "Step 13〜14：非単連結領域の反例 $\\mathbf{F}_{\\text{sing}}$ と、単位・次元・極限条件・符号規約の総検算を完結する"
+    ]
+  },
+  "questions": [
+    {
+      "id": "em-lp-01-q1",
+      "stepLabel": "Step 1 / 14：保存場の定義と判定条件（単連結領域）",
+      "question": "3次元空間の領域 $D$ で連続微分可能なベクトル場 $\\mathbf{F}$ [N] が「保存場（conservative field）」であるための性質、および回転 $\\nabla \\times \\mathbf{F} = \\mathbf{0}$ から保存場であると結論づけるために必要な領域 $D$ の位相的条件の正しい組はどれ？",
+      "choices": [
+        "線積分 $\\int_A^B \\mathbf{F}\\cdot d\\mathbf{r}$ が経路によらない（$\\iff$ 任意の閉曲線で $\\oint_C \\mathbf{F}\\cdot d\\mathbf{r} = 0 \\iff \\mathbf{F}=-\\nabla\\phi$）。領域 $D$ が単連結（任意の閉曲線を内部で1点に連続収縮でき、穴や特異線がない）なら $\\nabla\\times\\mathbf{F}=\\mathbf{0}$ が保存場の必要十分条件になる",
+        "発散 $\\nabla \\cdot \\mathbf{F} = 0$ であれば領域の形状にかかわらず必ず保存場となり、スカラーポテンシャル $\\phi$ が存在する",
+        "回転 $\\nabla \\times \\mathbf{F} = \\mathbf{0}$ でありさえすれば、領域 $D$ に特異点や穴が含まれていても例外なく $\\oint_C \\mathbf{F}\\cdot d\\mathbf{r} = 0$ が成り立つ",
+        "線積分の値は始点と終点が同じでも、経路の長さ $L = \\int_C ds$ に比例して変化するのが保存場である"
+      ],
+      "answer": 0,
+      "noteLine": "保存場条件（単連結 $D$）：$\\nabla\\times\\mathbf{F}=\\mathbf{0} \\iff \\oint_C \\mathbf{F}\\cdot d\\mathbf{r}=0 \\iff \\mathbf{F}=-\\nabla\\phi$",
+      "explanation": "【方針】保存場は「(1) 線積分の経路非依存性」「(2) 任意閉曲線の周回積分 $=0$」「(3) 一価のスカラーポテンシャル $\\phi$ が存在して $\\mathbf{F}=-\\nabla\\phi$」の3つが互いに同値です。ストークスの定理 $\\oint_C \\mathbf{F}\\cdot d\\mathbf{r} = \\iint_S (\\nabla\\times\\mathbf{F})\\cdot\\mathbf{n}\\,dS$ を適用するには、閉曲線 $C$ の内部を完全に $D$ に含まれる滑らかな曲面 $S$ で張れること（＝単連結性）が必要になります。【よくあるミス】発散 $\\nabla\\cdot\\mathbf{F}=0$（湧き出しなし）と回転 $\\nabla\\times\\mathbf{F}=\\mathbf{0}$（渦なし）の混同、および単連結性の見落としに注意！"
+    },
+    {
+      "id": "em-lp-01-q2",
+      "stepLabel": "Step 2 / 14：$\\mathbf{F}_1$ の回転 $\\nabla \\times \\mathbf{F}_1$ と保存場判定",
+      "question": "全空間 $\\mathbb{R}^3$（単連結）で定義された力場 $\\mathbf{F}_1 = \\left(2\\alpha xy + \\beta z^3,\\; \\alpha x^2,\\; 3\\beta xz^2\\right)$ [N] について、回転 $\\nabla \\times \\mathbf{F}_1$ [N/m] の全3成分を計算した結果と保存場判定はどれ？",
+      "choices": [
+        "$\\nabla \\times \\mathbf{F}_1 = \\left(0 - 0,\\; 3\\beta z^2 - 3\\beta z^2,\\; 2\\alpha x - 2\\alpha x\\right) = (0,\\; 0,\\; 0) = \\mathbf{0}\\ \\text{N/m}$。定義域 $\\mathbb{R}^3$ は単連結なので $\\mathbf{F}_1$ は保存場である",
+        "$\\nabla \\times \\mathbf{F}_1 = \\left(0,\\; 0,\\; 4\\alpha x\\right) \\neq \\mathbf{0}\\ \\text{N/m}$。よって $\\mathbf{F}_1$ は非保存場である",
+        "$\\nabla \\times \\mathbf{F}_1 = \\left(0,\\; 3\\beta z^2 - 6\\beta xz,\\; 0\\right) \\neq \\mathbf{0}\\ \\text{N/m}$。よって $\\mathbf{F}_1$ は非保存場である",
+        "$\\nabla \\times \\mathbf{F}_1 = \\mathbf{0}$ だが、$\\nabla \\cdot \\mathbf{F}_1 = 2\\alpha y + 6\\beta xz \\neq 0$ なので保存場ではない"
+      ],
+      "answer": 0,
+      "noteLine": "$\\nabla\\times\\mathbf{F}_1 = (0,\\; 3\\beta z^2 - 3\\beta z^2,\\; 2\\alpha x - 2\\alpha x) = \\mathbf{0}\\ \\text{N/m} \\implies \\mathbf{F}_1$ は保存場",
+      "explanation": "【途中式】右手系直交座標の定義より各成分を計算します。$x$ 成分：$\\frac{\\partial(3\\beta xz^2)}{\\partial y} - \\frac{\\partial(\\alpha x^2)}{\\partial z} = 0 - 0 = 0$。$y$ 成分：$\\frac{\\partial(2\\alpha xy + \\beta z^3)}{\\partial z} - \\frac{\\partial(3\\beta xz^2)}{\\partial x} = 3\\beta z^2 - 3\\beta z^2 = 0$。$z$ 成分：$\\frac{\\partial(\\alpha x^2)}{\\partial x} - \\frac{\\partial(2\\alpha xy + \\beta z^3)}{\\partial y} = 2\\alpha x - 2\\alpha x = 0$。全成分が恒等的に $0$ であり、$\\mathbf{F}_1$ は単連結な全空間 $\\mathbb{R}^3$ 上で $C^\\infty$ 級なので、確実に保存場です！【次元検算】$[\\nabla\\times\\mathbf{F}_1] = \\text{N/m}$ で一致。"
+    },
+    {
+      "id": "em-lp-01-q3",
+      "stepLabel": "Step 3 / 14：$\\mathbf{F}_2$ の回転 $\\nabla \\times \\mathbf{F}_2$ と非保存場判定",
+      "question": "続いて力場 $\\mathbf{F}_2 = \\gamma(-y,\\; x,\\; 0)$ [N]（$\\gamma = 1\\ \\text{N/m}$）について、回転 $\\nabla \\times \\mathbf{F}_2$ [N/m] と発散 $\\nabla \\cdot \\mathbf{F}_2$ [N/m]、および保存場判定の正しい組はどれ？",
+      "choices": [
+        "$(\\nabla \\times \\mathbf{F}_2)_z = \\frac{\\partial(\\gamma x)}{\\partial x} - \\frac{\\partial(-\\gamma y)}{\\partial y} = \\gamma - (-\\gamma) = 2\\gamma$ より $\\nabla \\times \\mathbf{F}_2 = (0,\\; 0,\\; 2\\gamma) = (0,\\; 0,\\; 2)\\ \\text{N/m} \\neq \\mathbf{0}$（非保存場・渦場、なお $\\nabla\\cdot\\mathbf{F}_2 = 0$）",
+        "$(\\nabla \\times \\mathbf{F}_2)_z = \\gamma + (-\\gamma) = 0$ より $\\nabla \\times \\mathbf{F}_2 = \\mathbf{0}\\ \\text{N/m}$（保存場である）",
+        "$\\nabla \\times \\mathbf{F}_2 = (0,\\; 0,\\; -2\\gamma) = (0,\\; 0,\\; -2)\\ \\text{N/m}$（$x, y$ の微分順が逆のため負号）",
+        "$\\nabla \\times \\mathbf{F}_2 = (0,\\; 0,\\; \\gamma)$ かつ $\\nabla \\cdot \\mathbf{F}_2 = 2\\gamma$（非保存場）"
+      ],
+      "answer": 0,
+      "noteLine": "$\\nabla\\times\\mathbf{F}_2 = (0,\\; 0,\\; \\gamma-(-\\gamma)) = (0,\\; 0,\\; 2\\gamma)\\ \\text{N/m} \\neq \\mathbf{0} \\implies \\mathbf{F}_2$ は非保存場",
+      "explanation": "【途中式】$F_{2z}=0$ で $F_{2x}, F_{2y}$ も $z$ に依存しないため回転の $x, y$ 成分は $0$ です。$z$ 成分は $(\\nabla\\times\\mathbf{F}_2)_z = \\frac{\\partial F_{2y}}{\\partial x} - \\frac{\\partial F_{2x}}{\\partial y} = \\gamma - (-\\gamma) = 2\\gamma$ [N/m]（$\\gamma=1$ で $2\\ \\text{N/m}$）となり非ゼロです！よって $\\mathbf{F}_2$ は単一のスカラーポテンシャルを持たない非保存場（$z$ 軸周りの反時計回り剛体回転流に相当する渦場）です。【よくあるミス】$\\gamma - (-\\gamma)$ を $\\gamma - \\gamma = 0$ と見誤る符号ミスに要注意！また $\\nabla\\cdot\\mathbf{F}_2 = 0 + 0 + 0 = 0$（無発散）なので、無発散であっても無渦でなければ保存場にはなりません。"
+    },
+    {
+      "id": "em-lp-01-q4",
+      "stepLabel": "Step 4 / 14：$\\mathbf{F}_1$ のスカラーポテンシャル導出①（$x$ 偏積分）",
+      "question": "保存場 $\\mathbf{F}_1 = -\\nabla \\phi$（電磁気学規約）を満たすスカラーポテンシャル $\\phi(x, y, z)$ [J] を偏微分の逐次積分で求めよう。まず $x$ 成分の条件 $-\\frac{\\partial \\phi}{\\partial x} = F_{1x} = 2\\alpha xy + \\beta z^3$ を $x$ で不定積分した式（$y, z$ のみの任意関数を $g(y, z)$ とおく）はどれ？",
+      "choices": [
+        "$\\phi(x, y, z) = -\\left(\\alpha x^2 y + \\beta x z^3\\right) + g(y, z)$",
+        "$\\phi(x, y, z) = +\\left(\\alpha x^2 y + \\beta x z^3\\right) + g(y, z)$",
+        "$\\phi(x, y, z) = -\\left(\\alpha x^2 y + \\beta x z^3\\right) + C$（積分定数 $C$ のみで $y, z$ の関数は不要）",
+        "$\\phi(x, y, z) = -\\left(2\\alpha x^2 y + \\beta x z^3\\right) + g(y, z)$"
+      ],
+      "answer": 0,
+      "noteLine": "$-\\frac{\\partial\\phi}{\\partial x} = 2\\alpha xy + \\beta z^3 \\implies \\phi(x,y,z) = -(\\alpha x^2 y + \\beta x z^3) + g(y,z)$",
+      "explanation": "【方針・途中式】$\\frac{\\partial\\phi}{\\partial x} = -2\\alpha xy - \\beta z^3$ を $y, z$ を固定して $x$ で積分します。$\\int (-2\\alpha xy)\\,dx = -\\alpha x^2 y$、$\\int (-\\beta z^3)\\,dx = -\\beta x z^3$ となり、$x$ で偏微分すると消える任意の関数 $g(y, z)$ が積分定数として現れます。【よくあるミス】定数 $C$ だけにしてしまうと他の成分（もし $y, z$ だけの項を含む場合）を取りこぼすため、偏積分では必ず残りの変数の任意関数 $g(y, z)$ を残すのが鉄則です！"
+    },
+    {
+      "id": "em-lp-01-q5",
+      "stepLabel": "Step 5 / 14：$\\mathbf{F}_1$ のスカラーポテンシャル導出②（$y, z$ 比較と基準点）",
+      "question": "Step 4 の式 $\\phi(x, y, z) = -(\\alpha x^2 y + \\beta x z^3) + g(y, z)$ を残りの2条件 $-\\frac{\\partial\\phi}{\\partial y} = \\alpha x^2$、$-\\frac{\\partial\\phi}{\\partial z} = 3\\beta xz^2$ と比較し、基準点 $\\phi(0, 0, 0) = 0\\ \\text{J}$ を適用して求まる $\\phi(x, y, z)$ [J] はどれ？",
+      "choices": [
+        "$\\frac{\\partial g}{\\partial y} = 0,\\; \\frac{\\partial g}{\\partial z} = 0$ より $g = C = 0$、よって $\\phi(x, y, z) = -\\left(\\alpha x^2 y + \\beta x z^3\\right)$ [J]（数値式 $-\\left(x^2 y + x z^3\\right)$ [J]）",
+        "$\\frac{\\partial g}{\\partial y} = \\alpha x^2$ より $\\phi(x, y, z) = -\\left(2\\alpha x^2 y + \\beta x z^3\\right)$ [J]",
+        "$\\phi(x, y, z) = -\\left(\\alpha x^2 y + \\beta x z^3 + \\alpha x^2 y + 3\\beta x z^2\\right)$ [J]",
+        "$\\phi(x, y, z) = +\\left(\\alpha x^2 y + \\beta x z^3\\right)$ [J]"
+      ],
+      "answer": 0,
+      "noteLine": "$\\frac{\\partial g}{\\partial y}=\\frac{\\partial g}{\\partial z}=0,\\ \\phi(0,0,0)=0 \\implies \\phi(x,y,z) = -\\left(\\alpha x^2 y + \\beta x z^3\\right)\\ \\text{[J]}$",
+      "explanation": "【途中式】Step 4 の式を $y$ で偏微分すると $-\\frac{\\partial\\phi}{\\partial y} = \\alpha x^2 - \\frac{\\partial g}{\\partial y}$。これが $F_{1y} = \\alpha x^2$ と等しいので $\\frac{\\partial g}{\\partial y} = 0$、すなわち $g = h(z)$ は $z$ のみの関数になります。さらに $z$ で偏微分すると $-\\frac{\\partial\\phi}{\\partial z} = 3\\beta xz^2 - h'(z) = 3\\beta xz^2$ より $h'(z) = 0 \\implies g(y, z) = C$（定数）。基準点 $\\phi(0,0,0) = 0$ より $C = 0$ となり $\\phi(x,y,z) = -(\\alpha x^2 y + \\beta x z^3)$ [J] を得ます！【検算】$-\\nabla\\phi = (2\\alpha xy + \\beta z^3,\\; \\alpha x^2,\\; 3\\beta xz^2) = \\mathbf{F}_1$ かつ次元 $[\\alpha x^2 y] = (\\text{N/m}^2)\\text{m}^3 = \\text{J},\\; [\\beta x z^3] = (\\text{N/m}^3)\\text{m}^4 = \\text{J}$ で一致！"
+    },
+    {
+      "id": "em-lp-01-q6",
+      "stepLabel": "Step 6 / 14：別解検算（座標軸沿いの折れ線積分による $\\phi$ 導出）",
+      "question": "Step 5 の結果を別解で検算するため、基準点 $O(0,0,0)$ から座標軸に平行な3区間の折れ線 $O(0,0,0) \\to (x,0,0) \\to (x,y,0) \\to (x,y,z)$ に沿って $\\int_O^{(x,y,z)} \\mathbf{F}_1 \\cdot d\\mathbf{r}$ を計算し、$\\phi(x,y,z) = \\phi(0,0,0) - \\int_O^{(x,y,z)} \\mathbf{F}_1 \\cdot d\\mathbf{r}$ を求めると、各区間の積分値の組はどうなる？",
+      "choices": [
+        "区間1 $(0,0,0)\\to(x,0,0)$ が $0$、区間2 $(x,0,0)\\to(x,y,0)$ が $\\int_0^y \\alpha x^2\\,dy' = \\alpha x^2 y$、区間3 $(x,y,0)\\to(x,y,z)$ が $\\int_0^z 3\\beta x {z'}^2\\,dz' = \\beta x z^3$。合計 $\\alpha x^2 y + \\beta x z^3$ に負号を付けて $\\phi = -(\\alpha x^2 y + \\beta x z^3)$ で一致",
+        "区間1 が $\\int_0^x 2\\alpha x' y\\,dx' = \\alpha x^2 y$、区間2 が $\\alpha x^2 y$、区間3 が $\\beta x z^3$ となり合計が $2\\alpha x^2 y + \\beta x z^3$ にずれる",
+        "区間1 が $0$、区間2 が $\\alpha x^2 y$、区間3 が $3\\beta x z^3$ となる",
+        "各区間の和をそのまま正の符号で $\\phi = +(\\alpha x^2 y + \\beta x z^3)$ とする"
+      ],
+      "answer": 0,
+      "noteLine": "軸沿い別解：$\\int_O^{(x,y,z)} \\mathbf{F}_1\\cdot d\\mathbf{r} = 0 + \\alpha x^2 y + \\beta x z^3 \\implies \\phi = -(\\alpha x^2 y + \\beta x z^3)$（一致）",
+      "explanation": "【途中式】区間1では経路上で $y=0,\\; z=0,\\; d\\mathbf{r}=(dx', 0, 0)$ なので $F_{1x}(x',0,0) = 0$（積分 $=0$）。区間2では $x$ 固定、$z=0$、$d\\mathbf{r}=(0, dy', 0)$ より $\\int_0^y \\alpha x^2\\,dy' = \\alpha x^2 y$。区間3では $x, y$ 固定、$d\\mathbf{r}=(0, 0, dz')$ より $\\int_0^z 3\\beta x {z'}^2\\,dz' = \\beta x z^3$。したがって $\\phi(x,y,z) = 0 - (\\alpha x^2 y + \\beta x z^3)$ となり Step 5 と完全に一致します！【よくあるミス】区間1で $y$ を $0$ に固定し忘れるミスに注意！"
+    },
+    {
+      "id": "em-lp-01-q7",
+      "stepLabel": "Step 7 / 14：保存場 $\\mathbf{F}_1$ の線積分①（ポテンシャル差と直線経路 $C_1$）",
+      "question": "$\\alpha = 1\\ \\text{N/m}^2,\\; \\beta = 1\\ \\text{N/m}^3$ とし、原点 $O(0,0,0)$ から点 $P(1, 2, 1)$ [m] までの $\\mathbf{F}_1$ の仕事 $W_1 = \\int_O^P \\mathbf{F}_1 \\cdot d\\mathbf{r}$ [J] を求めよう。ポテンシャル差 $\\phi(O) - \\phi(P)$ による計算と、直線経路 $C_1: \\mathbf{r}(t) = (t,\\; 2t,\\; t)$ [m]（$0 \\le t \\le 1$）に沿う直接積分の正しい組はどれ？",
+      "choices": [
+        "$\\phi(O)-\\phi(P) = 0 - (-3) = 3\\ \\text{J}$。直線経路 $C_1$ では $d\\mathbf{r}=(1,2,1)\\,dt$、$\\mathbf{F}_1(\\mathbf{r}(t)) = (4\\alpha t^2 + \\beta t^3,\\; \\alpha t^2,\\; 3\\beta t^3)$ より $W_1(C_1) = \\int_0^1 (6t^2 + 4t^3)\\,dt = \\left[2t^3 + t^4\\right]_0^1 = 3\\ \\text{J}$",
+        "$\\phi(O)-\\phi(P) = -3\\ \\text{J}$、直線経路 $C_1$ でも $W_1(C_1) = -3\\ \\text{J}$",
+        "直線経路 $C_1$ で $d\\mathbf{r}=(1,1,1)\\,dt$ とおいて $W_1(C_1) = \\int_0^1 (5t^2 + 4t^3)\\,dt = \\frac{8}{3}\\ \\text{J}$",
+        "$\\phi(P) = -3\\ \\text{J}$ なので、仕事は $W_1 = \\phi(P) - \\phi(O) = -3\\ \\text{J}$"
+      ],
+      "answer": 0,
+      "noteLine": "$O\\to P(1,2,1)$：$W_1(C_1) = \\int_0^1 (6t^2 + 4t^3)\\,dt = 3\\ \\text{J} = \\phi(O) - \\phi(P)$",
+      "explanation": "【途中式】まずポテンシャル差：$\\phi(0,0,0)=0\\ \\text{J}$、$\\phi(1,2,1) = -\\{(1\\ \\text{N/m}^2)(1\\ \\text{m})^2(2\\ \\text{m}) + (1\\ \\text{N/m}^3)(1\\ \\text{m})(1\\ \\text{m})^3\\} = -(2 + 1) = -3\\ \\text{J}$ より $W_1 = \\phi(O) - \\phi(P) = 0 - (-3) = +3\\ \\text{J}$。次に直線経路 $C_1$: $x=t, y=2t, z=t$（単位 [m]）より $\\frac{d\\mathbf{r}}{dt} = (1, 2, 1)$ [m]、$\\mathbf{F}_1(\\mathbf{r}(t)) = (4t^2+t^3,\\; t^2,\\; 3t^3)$ [N]。内積をとると $(4t^2+t^3)\\cdot 1 + t^2\\cdot 2 + 3t^3\\cdot 1 = 6t^2 + 4t^3$ [J] となり、$[0, 1]$ で積分して $\\left[2t^3+t^4\\right]_0^1 = 3\\ \\text{J}$ と完璧に一致します！"
+    },
+    {
+      "id": "em-lp-01-q8",
+      "stepLabel": "Step 8 / 14：保存場 $\\mathbf{F}_1$ の線積分②（放物線経路 $C_2$ での経路非依存性）",
+      "question": "同じ始点 $O(0,0,0)$・終点 $P(1, 2, 1)$ [m] を結ぶ別の曲がった経路として放物線経路 $C_2: \\mathbf{r}(t) = (t,\\; 2t^2,\\; t^2)$ [m]（$0 \\le t \\le 1$）をとる。このとき $W_1(C_2) = \\int_{C_2} \\mathbf{F}_1 \\cdot d\\mathbf{r}$ [J] の被積分関数と積分値はどれ？",
+      "choices": [
+        "$\\frac{d\\mathbf{r}}{dt} = (1,\\; 4t,\\; 2t)$、$\\mathbf{F}_1(\\mathbf{r}(t)) = (4t^3 + t^6,\\; t^2,\\; 3t^5)$ より $\\mathbf{F}_1\\cdot d\\mathbf{r} = (8t^3 + 7t^6)\\,dt$、したがって $W_1(C_2) = \\int_0^1 (8t^3 + 7t^6)\\,dt = \\left[2t^4 + t^7\\right]_0^1 = 3\\ \\text{J} = W_1(C_1)$",
+        "$\\mathbf{F}_1\\cdot d\\mathbf{r} = (4t^3 + t^6 + t^2 + 3t^5)\\,dt$ より $W_1(C_2) = \\frac{41}{21}\\ \\text{J}$",
+        "$\\mathbf{F}_1\\cdot d\\mathbf{r} = (8t^3 + 7t^6)\\,dt$ だが原始関数が $8t^4 + 7t^7$ となり $W_1(C_2) = 15\\ \\text{J}$",
+        "放物線経路 $C_2$ は直線 $C_1$ より経路長が長いため $W_1(C_2) > W_1(C_1) = 3\\ \\text{J}$ になる"
+      ],
+      "answer": 0,
+      "noteLine": "$W_1(C_2) = \\int_0^1 (8t^3 + 7t^6)\\,dt = \\left[2t^4 + t^7\\right]_0^1 = 3\\ \\text{J} = W_1(C_1)$（経路非依存を確認）",
+      "explanation": "【途中式】$x=t, y=2t^2, z=t^2$ を $\\mathbf{F}_1$ に代入すると $F_{1x} = 2t(2t^2)+(t^2)^3 = 4t^3+t^6$、$F_{1y} = t^2$、$F_{1z} = 3t(t^2)^2 = 3t^5$。一方 $\\frac{d\\mathbf{r}}{dt} = (1,\\; 4t,\\; 2t)$ なので、内積は $(4t^3+t^6)\\cdot 1 + t^2\\cdot(4t) + 3t^5\\cdot(2t) = 8t^3 + 7t^6$ です。積分すると $\\left[2t^4 + t^7\\right]_0^1 = 2 + 1 = 3\\ \\text{J}$！被積分関数は直線経路の $(6t^2+4t^3)$ と全く異なるのに、積分の最終値はどちらも $3\\ \\text{J}$ に一致し、保存場の経路非依存性が確認できました！"
+    },
+    {
+      "id": "em-lp-01-q9",
+      "stepLabel": "Step 9 / 14：非保存場 $\\mathbf{F}_2$ の線積分①（直線経路 $L_1$ と直交性）",
+      "question": "ここからは非保存場 $\\mathbf{F}_2 = \\gamma(-y,\\; x,\\; 0)$ [N]（$\\gamma = 1\\ \\text{N/m}$）の経路依存性を調べよう。原点 $O(0,0,0)$ から点 $Q(1, 2, 0)$ [m] への直線経路 $L_1: \\mathbf{r}(t) = (t,\\; 2t,\\; 0)$ [m]（$0 \\le t \\le 1$）に沿う仕事 $W_2(L_1) = \\int_{L_1} \\mathbf{F}_2 \\cdot d\\mathbf{r}$ [J] と、その物理的・幾何学的理由はどれ？",
+      "choices": [
+        "$\\mathbf{F}_2(\\mathbf{r}(t))\\cdot\\frac{d\\mathbf{r}}{dt} = \\gamma(-2t\\cdot 1 + t\\cdot 2 + 0) = 0$ より $W_2(L_1) = 0\\ \\text{J}$。$xy$ 平面上で $\\mathbf{F}_2 \\cdot \\mathbf{r} = \\gamma(-yx + xy) \\equiv 0$ であり、力が常に原点からの動径線（直線経路）と直交するから",
+        "$\\mathbf{F}_2(\\mathbf{r}(t))\\cdot\\frac{d\\mathbf{r}}{dt} = \\gamma(-2t + t) = -\\gamma t$ より $W_2(L_1) = -0.5\\ \\text{J}$",
+        "$\\mathbf{F}_2(\\mathbf{r}(t))\\cdot\\frac{d\\mathbf{r}}{dt} = \\gamma(2t + t) = 3\\gamma t$ より $W_2(L_1) = 1.5\\ \\text{J}$",
+        "直線経路 $L_1$ が最短距離なので $W_2(L_1) = +2\\ \\text{J}$ になる"
+      ],
+      "answer": 0,
+      "noteLine": "$\\mathbf{F}_2$ 直線経路 $L_1(O\\to Q)$：$W_2(L_1) = \\int_0^1 \\gamma(-2t+2t)\\,dt = 0\\ \\text{J}\\ (\\because \\mathbf{F}_2 \\perp \\mathbf{r})$",
+      "explanation": "【途中式】$x=t,\\; y=2t,\\; z=0$ より $\\mathbf{F}_2 = \\gamma(-2t,\\; t,\\; 0)$、$\\frac{d\\mathbf{r}}{dt} = (1,\\; 2,\\; 0)$。内積をとると $\\gamma(-2t\\cdot 1 + t\\cdot 2) = 0$ なので $W_2(L_1) = 0\\ \\text{J}$ です！幾何学的にも $\\mathbf{F}_2 = \\gamma r_\\perp\\mathbf{e}_\\varphi$（円周接線方向）なので、原点から放射状に伸びるどの直線経路 $L_1$ とも常に $90^\\circ$ 直交して仕事をしません。"
+    },
+    {
+      "id": "em-lp-01-q10",
+      "stepLabel": "Step 10 / 14：非保存場 $\\mathbf{F}_2$ の線積分②（下側折れ線経路 $L_2$）",
+      "question": "同じ始点 $O(0,0,0)$・終点 $Q(1, 2, 0)$ [m] に対し、下側の折れ線経路 $L_2: O(0,0,0) \\to A(1, 0, 0) \\to Q(1, 2, 0)$ に沿って $\\mathbf{F}_2 = \\gamma(-y, x, 0)$（$\\gamma = 1\\ \\text{N/m}$）の線積分 $W_2(L_2)$ [J] を計算すると？",
+      "choices": [
+        "$O\\to A$（$y=0,\\; d\\mathbf{r}=(dx,0,0)$）は $\\int_0^1 0\\,dx = 0$、$A\\to Q$（$x=1\\ \\text{m}$ 固定、$d\\mathbf{r}=(0,dy,0)$）は $\\int_0^2 \\gamma(1\\ \\text{m})\\,dy = +2\\ \\text{J}$。よって $W_2(L_2) = +2\\ \\text{J} \\neq W_2(L_1)$",
+        "$O\\to A$ が $\\int_0^1 x\\,dx = 0.5\\ \\text{J}$、$A\\to Q$ が $2\\ \\text{J}$ で合計 $+2.5\\ \\text{J}$",
+        "$A\\to Q$ で $F_{2y} = -\\gamma y$ と取り違えて $\\int_0^2 (-y)\\,dy = -2\\ \\text{J}$",
+        "$L_1$ と始点・終点が同じなので $W_2(L_2) = 0\\ \\text{J}$"
+      ],
+      "answer": 0,
+      "noteLine": "下側経路 $L_2(O\\to A\\to Q)$：$W_2(L_2) = 0 + \\int_0^2 \\gamma(1)\\,dy = +2\\ \\text{J} \\neq W_2(L_1)$",
+      "explanation": "【途中式】区間 $O\\to A$ では $y=0$ かつ $d\\mathbf{r}=(dx,0,0)$ より $F_{2x}(x,0,0) = -\\gamma\\cdot 0 = 0$ で寄与は $0$。区間 $A\\to Q$ では $x = 1\\ \\text{m}$ 一定かつ $d\\mathbf{r}=(0,dy,0)$ より $F_{2y}(1,y,0) = \\gamma\\cdot(1\\ \\text{m}) = 1\\ \\text{N}$。よって $\\int_0^{2\\,\\text{m}} (1\\ \\text{N})\\,dy = +2\\ \\text{J}$ を得ます！反時計回り方向の渦 $\\mathbf{F}_2$ に乗って北上するため正の仕事 $+2\\ \\text{J}$ になり、直線経路の $0\\ \\text{J}$ とは明確に異なります！"
+    },
+    {
+      "id": "em-lp-01-q11",
+      "stepLabel": "Step 11 / 14：非保存場 $\\mathbf{F}_2$ の線積分③（上側折れ線経路 $L_3$ と経路依存性）",
+      "question": "続いて上側の折れ線経路 $L_3: O(0,0,0) \\to B(0, 2, 0) \\to Q(1, 2, 0)$ に沿う $\\mathbf{F}_2$（$\\gamma = 1\\ \\text{N/m}$）の線積分 $W_2(L_3)$ [J] と、$L_1, L_2, L_3$ の比較から得られる結論はどれ？",
+      "choices": [
+        "$O\\to B$（$x=0$）は $0$、$B\\to Q$（$y=2\\ \\text{m}$ 固定、$d\\mathbf{r}=(dx,0,0)$）は $\\int_0^1 (-\\gamma\\cdot 2\\ \\text{m})\\,dx = -2\\ \\text{J}$ より $W_2(L_3) = -2\\ \\text{J}$。すなわち $W_2(L_2)=+2\\ \\text{J},\\; W_2(L_1)=0\\ \\text{J},\\; W_2(L_3)=-2\\ \\text{J}$ と経路に依存し、スカラーポテンシャルを定義できない",
+        "$W_2(L_3) = +2\\ \\text{J}$ となり $L_2$ と一致する（直線 $L_1$ だけが例外）",
+        "$W_2(L_3) = -1\\ \\text{J}$ となる",
+        "$L_2$ と $L_3$ で符号が逆になるのは積分の向きを間違えたためであり、正しくはどちらも $0\\ \\text{J}$ である"
+      ],
+      "answer": 0,
+      "noteLine": "上側経路 $L_3(O\\to B\\to Q)$：$W_2(L_3) = 0 + \\int_0^1 (-2\\gamma)\\,dx = -2\\ \\text{J}$（$+2 \\neq 0 \\neq -2$：経路依存！）",
+      "explanation": "【途中式】区間 $O\\to B$ は $x=0$ 上で $d\\mathbf{r}=(0,dy,0)$ なので $F_{2y}(0,y,0) = 0$。区間 $B\\to Q$ は $y = 2\\ \\text{m}$ 一定かつ $d\\mathbf{r}=(dx,0,0)$ なので $F_{2x}(x,2,0) = -\\gamma(2\\ \\text{m}) = -2\\ \\text{N}$。これを $x=0$ から $1\\ \\text{m}$ まで積分して $-2\\ \\text{J}$ となります（$B\\to Q$ では渦の向きに逆らって右へ進むため負の仕事）。同じ $O\\to Q$ でも $+2\\ \\text{J},\\; 0\\ \\text{J},\\; -2\\ \\text{J}$ と3通りの値が出ており、非保存場の経路依存性が鮮やかに実証されました！"
+    },
+    {
+      "id": "em-lp-01-q12",
+      "stepLabel": "Step 12 / 14：閉曲線周回積分とストークスの定理による両辺検証",
+      "question": "長方形閉路 $C_{\\text{rect}} = L_2 - L_3$（$O\\to A\\to Q\\to B\\to O$ の反時計回り、面積 $S_{\\text{rect}} = 2\\ \\text{m}^2$）、および $xy$ 平面上の原点中心・半径 $R > 0$ [m] の反時計回り円周 $C_R$ に沿う周回積分 $\\oint \\mathbf{F}_2 \\cdot d\\mathbf{r}$ [J] を、直接計算とストークスの定理 $\\oint_C \\mathbf{F}_2\\cdot d\\mathbf{r} = \\iint_S (\\nabla\\times\\mathbf{F}_2)\\cdot\\mathbf{e}_z\\,dS$ でそれぞれ検証すると？",
+      "choices": [
+        "$C_{\\text{rect}}$ では $W_2(L_2)-W_2(L_3) = 2 - (-2) = 4\\ \\text{J} = (2\\gamma)\\cdot S_{\\text{rect}}$ で一致。円周 $C_R$ でも $\\mathbf{r}(\\theta)=R(\\cos\\theta, \\sin\\theta, 0)$ より $\\mathbf{F}_2\\cdot d\\mathbf{r} = \\gamma R^2\\,d\\theta \\implies \\oint_{C_R}\\mathbf{F}_2\\cdot d\\mathbf{r} = 2\\pi\\gamma R^2 = (2\\gamma)\\cdot(\\pi R^2)$ で完全一致",
+        "$C_{\\text{rect}}$ では $2-(-2)=4\\ \\text{J}$ だが、円周 $C_R$ の直接計算は $\\pi\\gamma R^2$ となり面積分の半分になる",
+        "$C_{\\text{rect}}$ では $W_2(L_2)-W_2(L_3)=2-2=0\\ \\text{J}$ となり閉路では保存する",
+        "円周 $C_R$ 上では $\\mathbf{F}_2$ と $d\\mathbf{r}$ が直交するため $\\oint_{C_R}\\mathbf{F}_2\\cdot d\\mathbf{r} = 0$ である"
+      ],
+      "answer": 0,
+      "noteLine": "ストークス検証：$\\oint_{C_{\\text{rect}}}\\mathbf{F}_2\\cdot d\\mathbf{r} = 4\\ \\text{J} = 2\\gamma S_{\\text{rect}},\\quad \\oint_{C_R}\\mathbf{F}_2\\cdot d\\mathbf{r} = 2\\pi\\gamma R^2$",
+      "explanation": "【途中式】$C_{\\text{rect}}$ の反対向き経路 $-L_3$ は $-W_2(L_3)=+2\\ \\text{J}$ なので、周回積分は $2+2=+4\\ \\text{J}$。一方ストークスの定理より $\\iint_{S_{\\text{rect}}} (2\\gamma\\mathbf{e}_z)\\cdot\\mathbf{e}_z\\,dS = (2\\ \\text{N/m})(2\\ \\text{m}^2) = 4\\ \\text{J}$ で一致！さらに円周 $C_R$ では $d\\mathbf{r} = R(-\\sin\\theta, \\cos\\theta, 0)\\,d\\theta$ と $\\mathbf{F}_2 = \\gamma R(-\\sin\\theta, \\cos\\theta, 0)$ が同方向（平行）なので、内積は $\\gamma R^2(\\sin^2\\theta+\\cos^2\\theta)\\,d\\theta = \\gamma R^2\\,d\\theta$ となり、$0$ から $2\\pi$ まで積分すると $2\\pi\\gamma R^2$（$=(2\\gamma)(\\pi R^2)$）でピタリと一致します！"
+    },
+    {
+      "id": "em-lp-01-q13",
+      "stepLabel": "Step 13 / 14：重要注意点（非単連結領域の反例 $\\mathbf{F}_{\\text{sing}}$）",
+      "question": "電磁気学（無限長直線電流まわりの磁界 $\\mathbf{H} = \\frac{I}{2\\pi r_\\perp}\\mathbf{e}_\\varphi$ など）で頻出の反例を確認しよう。$z$ 軸（$x=y=0$）を除いた非単連結領域 $D = \\mathbb{R}^3 \\setminus \\{z\\text{軸}\\}$ 上で $\\mathbf{F}_{\\text{sing}} = \\frac{\\kappa(-y,\\; x,\\; 0)}{x^2 + y^2}$ [N]（$\\kappa > 0$ [N$\\cdot$m]）を考えるとき、$D$ 上で成り立つ正しい性質はどれ？",
+      "choices": [
+        "$D$ 上（$x^2+y^2 > 0$）のいたる所で $\\nabla \\times \\mathbf{F}_{\\text{sing}} = \\mathbf{0}$ だが、$z$ 軸を囲む半径 $R$ の円周 $C_R$ 上では $\\oint_{C_R} \\mathbf{F}_{\\text{sing}}\\cdot d\\mathbf{r} = 2\\pi\\kappa \\neq 0$（$R$ によらず一定）となる。領域 $D$ が単連結でないため全領域で一価のポテンシャルを作れない",
+        "$D$ 上で $\\nabla \\times \\mathbf{F}_{\\text{sing}} = \\mathbf{0}$ なので、$z$ 軸を囲む円周 $C_R$ の周回積分も必ず $0$ になる",
+        "$D$ 上のいたる所で $\\nabla \\times \\mathbf{F}_{\\text{sing}} = \\left(0,\\; 0,\\; \\frac{2\\kappa}{x^2+y^2}\\right) \\neq \\mathbf{0}$ である",
+        "円周 $C_R$ の周回積分は $2\\pi\\kappa R^2$ となり、$R\\to 0$ でゼロに収束する"
+      ],
+      "answer": 0,
+      "noteLine": "非単連結反例：$\\mathbf{F}_{\\text{sing}}=\\frac{\\kappa(-y,x,0)}{x^2+y^2}$ は $r_\\perp>0$ で $\\nabla\\times\\mathbf{F}_{\\text{sing}}=\\mathbf{0}$ でも $\\oint_{C_R}\\mathbf{F}_{\\text{sing}}\\cdot d\\mathbf{r}=2\\pi\\kappa \\neq 0$",
+      "explanation": "【途中式】$r_\\perp^2 = x^2+y^2 > 0$ で偏微分すると $\\frac{\\partial}{\\partial x}\\left(\\frac{x}{x^2+y^2}\\right) = \\frac{y^2-x^2}{(x^2+y^2)^2}$、$\\frac{\\partial}{\\partial y}\\left(\\frac{-y}{x^2+y^2}\\right) = \\frac{y^2-x^2}{(x^2+y^2)^2}$ となり、差は厳密に $0$（つまり $D$ 上で $\\nabla\\times\\mathbf{F}_{\\text{sing}}=\\mathbf{0}$）です！ところが円周 $C_R$ 上では $\\mathbf{F}_{\\text{sing}}\\cdot d\\mathbf{r} = \\frac{\\kappa R^2\\,d\\theta}{R^2} = \\kappa\\,d\\theta$ より $\\oint_{C_R} \\mathbf{F}_{\\text{sing}}\\cdot d\\mathbf{r} = 2\\pi\\kappa \\neq 0$ になります（直線電流のアンペールの法則 $\\oint \\mathbf{H}\\cdot d\\mathbf{l} = I$ と同じ構造！）。$z$ 軸という特異線が穴になっているため単連結でなく、角度 $\\theta$ が1周で $2\\pi$ 増える多価ポテンシャルしか定義できません。"
+    },
+    {
+      "id": "em-lp-01-q14",
+      "stepLabel": "Step 14 / 14：単位・次元・極限条件・符号規約の総検算（ゴール！）",
+      "question": "本問の全導出に対する単位・次元、極限条件（$\\alpha,\\beta,\\gamma\\to 0,\\; R\\to 0,\\; P\\to O$）、およびスカラーポテンシャルの符号規約に関する検算として正しい記述はどれ？",
+      "choices": [
+        "$[\\mathbf{F}_{1,2}]=\\text{N}$、$[\\nabla\\times\\mathbf{F}]=\\text{N/m}$、$[\\phi]=[W]=\\text{N}\\cdot\\text{m}=\\text{J}$ で全式の次元が一致し、$\\alpha,\\beta,\\gamma\\to 0$ や $P\\to O$・$R\\to 0$ の極限で仕事・周回積分はすべて $0$ に収束する。また $\\mathbf{F}_1 = -\\nabla\\phi$ なら $W_{A\\to B}=\\phi(A)-\\phi(B)$、数学流儀 $\\mathbf{F}_1 = +\\nabla\\psi$ なら $\\psi = -\\phi = \\alpha x^2 y + \\beta x z^3$ かつ $W_{A\\to B}=\\psi(B)-\\psi(A)$ となり物理的な仕事 $W_1 = +3\\ \\text{J}$ は不変である",
+        "$[\\nabla\\times\\mathbf{F}_2] = \\text{N}\\cdot\\text{m}$ であり、$R\\to 0$ の極限でも $\\oint_{C_R}\\mathbf{F}_2\\cdot d\\mathbf{r}$ は非ゼロの定数 $2\\pi\\gamma$ に残る",
+        "数学流儀 $\\mathbf{F}_1 = +\\nabla\\psi$ を採用すると、仕事 $W_{O\\to P} = \\int_O^P \\mathbf{F}_1\\cdot d\\mathbf{r}$ の値も $+3\\ \\text{J}$ から $-3\\ \\text{J}$ に反転する",
+        "$[\\phi] = \\text{N/m}^2$ であり、極限 $P\\to O$ では $\\phi(P)$ が発散する"
+      ],
+      "answer": 0,
+      "noteLine": "検算OK：$[\\nabla\\times\\mathbf{F}]=\\text{N/m},\\ [\\phi]=[W]=\\text{J}$、$R\\to 0,\\ P\\to O \\Rightarrow W\\to 0$、符号流儀 $\\psi=-\\phi$ でも $W=3\\ \\text{J}$ 不変！",
+      "explanation": "【検算完了】演算子 $[\\nabla]=\\text{m}^{-1}$ より $[\\nabla\\times\\mathbf{F}]=\\text{N/m}$（$2\\gamma$ の単位と一致）、また $[\\phi]=[\\alpha x^2 y]=[\\beta x z^3]=\\text{N}\\cdot\\text{m}=\\text{J}$、$[\\oint_{C_R}\\mathbf{F}_2\\cdot d\\mathbf{r}]=[2\\pi\\gamma R^2]=(\\text{N/m})\\text{m}^2=\\text{J}$ で全式の次元が厳密に一致しています！極限 $\\alpha,\\beta,\\gamma\\to 0$（力ゼロ）、$P\\to O$（変位ゼロ）、$R\\to 0$（囲む面積 $\\pi R^2\\to 0$）でいずれも仕事が $0\\ \\text{J}$ に滑らかに収束します（一方、原点に特異点がある $\\mathbf{F}_{\\text{sing}}$ だけが $R\\to 0$ でも $2\\pi\\kappa$ を保つ点が対照的！）。さらにポテンシャルの定義符号を変えても $\\int_O^P \\mathbf{F}_1\\cdot d\\mathbf{r}=+3\\ \\text{J}$ は不変です。EM-1-4 完全攻略です！"
+    }
+  ]
+}
