@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" width="100%" height="auto">
+  <defs>
+    <marker id="arr-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#c084fc"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#22c55e"/>
+    </marker>
+    <marker id="arr-white" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f8fafc"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="640" height="250" rx="14" fill="#0f172a"/>
+  <text x="16" y="21" fill="#38bdf8" font-family="sans-serif" font-size="12.2" font-weight="bold">RL・RC・RLC並列交流回路と電圧基準フェーザ図（電流三角形・分流則）</text>
+
+  <!-- ==================== Panel 1: RL vs RC Parallel ==================== -->
+  <rect x="14" y="30" width="190" height="168" rx="10" fill="#111b2e" stroke="#334155"/>
+  <text x="109" y="45" text-anchor="middle" fill="#38bdf8" font-family="sans-serif" font-size="9.8" font-weight="bold">① 2素子並列（RL遅れ / RC進み）</text>
+
+  <!-- RL mini admittance triangle (4th quadrant: G=20mS, BL=25mS) -->
+  <line x1="24" y1="68" x2="86" y2="68" stroke="#475569" stroke-width="0.9" marker-end="url(#arr-slate)"/>
+  <line x1="36" y1="57" x2="36" y2="115" stroke="#475569" stroke-width="0.9" marker-end="url(#arr-slate)"/>
+  <text x="32" y="114" text-anchor="end" fill="#94a3b8" font-family="serif" font-size="7.5" font-style="italic">−j</text>
+  <line x1="36" y1="68" x2="59" y2="68" stroke="#f8fafc" stroke-width="1.8"/>
+  <line x1="59" y1="68" x2="59" y2="98" stroke="#fbbf24" stroke-width="1.8" marker-end="url(#arr-amber)"/>
+  <line x1="36" y1="68" x2="59" y2="98" stroke="#38bdf8" stroke-width="2.0" marker-end="url(#arr-cyan)"/>
+  <path d="M 48 68 A 12 12 0 0 1 43.5 77.4" fill="none" stroke="#fbbf24" stroke-width="1.1"/>
+  <text x="62" y="85" fill="#fbbf24" font-family="serif" font-size="7.1" font-style="italic">−j/ωL</text>
+  <text x="42" y="96" text-anchor="end" fill="#38bdf8" font-family="serif" font-size="7.8" font-weight="bold" font-style="italic">Y<tspan dy="1.5" font-size="5.8">RL</tspan></text>
+  <text x="47" y="64" text-anchor="middle" fill="#cbd5e1" font-family="serif" font-size="7.4" font-style="italic">G</text>
+
+  <text x="93" y="65" fill="#fbbf24" font-family="sans-serif" font-size="8.3" font-weight="bold">RL：Y = G − j/(ωL)</text>
+  <text x="93" y="79" fill="#e2e8f0" font-family="sans-serif" font-size="7.9">φ &lt; 0（電流が遅れ）</text>
+  <text x="93" y="93" fill="#38bdf8" font-family="sans-serif" font-size="7.5" font-weight="bold">0.02−j0.025 S</text>
+  <text x="93" y="106" fill="#94a3b8" font-family="sans-serif" font-size="7.3">(IRL=√41≈6.40A, −51.3°)</text>
+
+  <line x1="22" y1="121" x2="196" y2="121" stroke="#1e293b" stroke-width="1"/>
+
+  <!-- RC mini admittance triangle (1st quadrant: G=20mS, BC=40mS) -->
+  <line x1="24" y1="176" x2="86" y2="176" stroke="#475569" stroke-width="0.9" marker-end="url(#arr-slate)"/>
+  <line x1="36" y1="186" x2="36" y2="128" stroke="#475569" stroke-width="0.9" marker-end="url(#arr-slate)"/>
+  <text x="32" y="135" text-anchor="end" fill="#94a3b8" font-family="serif" font-size="7.5" font-style="italic">+j</text>
+  <line x1="36" y1="176" x2="55" y2="176" stroke="#f8fafc" stroke-width="1.8"/>
+  <line x1="55" y1="176" x2="55" y2="136" stroke="#c084fc" stroke-width="1.8" marker-end="url(#arr-purple)"/>
+  <line x1="36" y1="176" x2="55" y2="136" stroke="#38bdf8" stroke-width="2.0" marker-end="url(#arr-cyan)"/>
+  <path d="M 47 176 A 11 11 0 0 0 40.9 166.1" fill="none" stroke="#c084fc" stroke-width="1.1"/>
+  <text x="58" y="157" fill="#c084fc" font-family="serif" font-size="7.1" font-style="italic">+jωC</text>
+  <text x="41" y="156" text-anchor="end" fill="#38bdf8" font-family="serif" font-size="7.8" font-weight="bold" font-style="italic">Y<tspan dy="1.5" font-size="5.8">RC</tspan></text>
+  <text x="45" y="185" text-anchor="middle" fill="#cbd5e1" font-family="serif" font-size="7.4" font-style="italic">G</text>
+
+  <text x="93" y="140" fill="#c084fc" font-family="sans-serif" font-size="8.3" font-weight="bold">RC：Y = G + jωC</text>
+  <text x="93" y="154" fill="#e2e8f0" font-family="sans-serif" font-size="7.9">φ &gt; 0（電流が進み）</text>
+  <text x="93" y="168" fill="#22c55e" font-family="sans-serif" font-size="7.5" font-weight="bold">0.02+j0.04 S</text>
+  <text x="93" y="181" fill="#94a3b8" font-family="sans-serif" font-size="7.3">(IRC=4√5≈8.94A, +63.4°)</text>
+
+  <!-- ==================== Panel 2: RLC Parallel Circuit ==================== -->
+  <rect x="212" y="30" width="204" height="168" rx="10" fill="#111b2e" stroke="#334155"/>
+  <text x="314" y="45" text-anchor="middle" fill="#fbbf24" font-family="sans-serif" font-size="9.8" font-weight="bold">② RLC並列回路（電圧 E が共通）</text>
+
+  <!-- AC source E at x=244, between y=76 and y=132 -->
+  <line x1="244" y1="76" x2="244" y2="93" stroke="#cbd5e1" stroke-width="1.8"/>
+  <circle cx="244" cy="104" r="10.5" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+  <path d="M 237.5 104 Q 240.8 98.5, 244 104 T 250.5 104" fill="none" stroke="#38bdf8" stroke-width="1.6"/>
+  <line x1="244" y1="115" x2="244" y2="132" stroke="#cbd5e1" stroke-width="1.8"/>
+  <text x="230" y="99" text-anchor="end" fill="#38bdf8" font-family="serif" font-size="9.2" font-weight="bold" font-style="italic">E</text>
+  <text x="231" y="111" text-anchor="end" fill="#38bdf8" font-family="sans-serif" font-size="7.8">200V</text>
+  <text x="234" y="88" fill="#38bdf8" font-family="sans-serif" font-size="8.2" font-weight="bold">+</text>
+
+  <!-- Top & bottom parallel bus wires -->
+  <line x1="244" y1="76" x2="390" y2="76" stroke="#cbd5e1" stroke-width="1.8"/>
+  <line x1="244" y1="132" x2="390" y2="132" stroke="#cbd5e1" stroke-width="1.8"/>
+
+  <!-- Total current arrow I -->
+  <line x1="251" y1="68" x2="271" y2="68" stroke="#22c55e" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <text x="260" y="63" text-anchor="middle" fill="#22c55e" font-family="sans-serif" font-size="8.0" font-weight="bold">I=5A</text>
+
+  <!-- Branch 1: Resistor R at x=294 -->
+  <circle cx="294" cy="76" r="2.2" fill="#cbd5e1"/>
+  <circle cx="294" cy="132" r="2.2" fill="#cbd5e1"/>
+  <line x1="294" y1="76" x2="294" y2="90" stroke="#cbd5e1" stroke-width="1.7"/>
+  <rect x="288" y="90" width="12" height="28" rx="2" fill="#1e293b" stroke="#f8fafc" stroke-width="1.7"/>
+  <line x1="294" y1="118" x2="294" y2="132" stroke="#cbd5e1" stroke-width="1.7"/>
+  <line x1="305" y1="82" x2="305" y2="95" stroke="#f8fafc" stroke-width="1.3" marker-end="url(#arr-white)"/>
+  <text x="294" y="63" text-anchor="middle" fill="#f8fafc" font-family="sans-serif" font-size="7.8" font-weight="bold">R=50Ω</text>
+  <text x="294" y="144" text-anchor="middle" fill="#f8fafc" font-family="sans-serif" font-size="7.8" font-weight="bold">IR=4A</text>
+
+  <!-- Branch 2: Inductor L at x=342 -->
+  <circle cx="342" cy="76" r="2.2" fill="#cbd5e1"/>
+  <circle cx="342" cy="132" r="2.2" fill="#cbd5e1"/>
+  <line x1="342" y1="76" x2="342" y2="87" stroke="#cbd5e1" stroke-width="1.7"/>
+  <path d="M 342 87 C 351 89, 351 95, 342 97 C 351 99, 351 105, 342 107 C 351 109, 351 115, 342 117" fill="none" stroke="#fbbf24" stroke-width="1.9"/>
+  <line x1="342" y1="117" x2="342" y2="132" stroke="#cbd5e1" stroke-width="1.7"/>
+  <line x1="354" y1="82" x2="354" y2="95" stroke="#fbbf24" stroke-width="1.3" marker-end="url(#arr-amber)"/>
+  <text x="342" y="63" text-anchor="middle" fill="#fbbf24" font-family="sans-serif" font-size="7.8" font-weight="bold">XL=40Ω</text>
+  <text x="342" y="144" text-anchor="middle" fill="#fbbf24" font-family="sans-serif" font-size="7.8" font-weight="bold">IL=5A</text>
+
+  <!-- Branch 3: Capacitor C at x=390 -->
+  <line x1="390" y1="76" x2="390" y2="100" stroke="#cbd5e1" stroke-width="1.7"/>
+  <line x1="381" y1="100" x2="399" y2="100" stroke="#c084fc" stroke-width="2.4"/>
+  <line x1="381" y1="108" x2="399" y2="108" stroke="#c084fc" stroke-width="2.4"/>
+  <line x1="390" y1="108" x2="390" y2="132" stroke="#cbd5e1" stroke-width="1.7"/>
+  <line x1="401" y1="82" x2="401" y2="95" stroke="#c084fc" stroke-width="1.3" marker-end="url(#arr-purple)"/>
+  <text x="390" y="63" text-anchor="middle" fill="#c084fc" font-family="sans-serif" font-size="7.8" font-weight="bold">XC=25Ω</text>
+  <text x="390" y="144" text-anchor="middle" fill="#c084fc" font-family="sans-serif" font-size="7.8" font-weight="bold">IC=8A</text>
+
+  <!-- Panel 2 formula box -->
+  <rect x="220" y="151" width="188" height="39" rx="6" fill="#0f172a" stroke="#1e293b"/>
+  <text x="314" y="165" text-anchor="middle" fill="#fbbf24" font-family="serif" font-size="7.9" font-weight="bold">Y = 0.02 + j(0.04 − 0.025) = 0.02 + j0.015 S</text>
+  <text x="314" y="180" text-anchor="middle" fill="#e2e8f0" font-family="sans-serif" font-size="8.1">|Y| = 0.025 S (|Z|=40Ω),  φ = +36.87°</text>
+
+  <!-- ==================== Panel 3: Voltage-Reference Phasor Diagram ==================== -->
+  <rect x="424" y="30" width="202" height="168" rx="10" fill="#111b2e" stroke="#334155"/>
+  <text x="525" y="45" text-anchor="middle" fill="#22c55e" font-family="sans-serif" font-size="9.8" font-weight="bold">③ 電圧基準フェーザ図（E を +Re 軸）</text>
+
+  <!-- Axes (Origin = 464, 132; Scale = 9 px/A) -->
+  <line x1="440" y1="132" x2="616" y2="132" stroke="#475569" stroke-width="1.0" marker-end="url(#arr-slate)"/>
+  <line x1="464" y1="188" x2="464" y2="53" stroke="#475569" stroke-width="1.0" marker-end="url(#arr-slate)"/>
+  <text x="617" y="126" text-anchor="end" fill="#94a3b8" font-family="sans-serif" font-size="7.8">Re</text>
+  <text x="459" y="60" text-anchor="end" fill="#94a3b8" font-family="serif" font-size="8.2" font-style="italic">+j</text>
+  <text x="459" y="187" text-anchor="end" fill="#94a3b8" font-family="serif" font-size="8.2" font-style="italic">−j</text>
+
+  <!-- Reference Voltage E along +Re (longer cyan arrow) -->
+  <line x1="464" y1="132" x2="536" y2="132" stroke="#38bdf8" stroke-width="3.0" marker-end="url(#arr-cyan)"/>
+  <text x="618" y="145" text-anchor="end" fill="#38bdf8" font-family="sans-serif" font-size="7.9" font-weight="bold">E=200∠0°V (基準)</text>
+
+  <!-- I_R along +Re (4A -> 36px) -->
+  <line x1="464" y1="132" x2="500" y2="132" stroke="#f8fafc" stroke-width="2.0" marker-end="url(#arr-white)"/>
+  <text x="488" y="145" text-anchor="middle" fill="#f8fafc" font-family="sans-serif" font-size="7.9" font-weight="bold">IR=4A</text>
+
+  <!-- I_C along +j (8A -> 72px) -->
+  <line x1="464" y1="132" x2="464" y2="60" stroke="#c084fc" stroke-width="2.2" marker-end="url(#arr-purple)"/>
+  <text x="470" y="66" fill="#c084fc" font-family="sans-serif" font-size="8.1" font-weight="bold">IC = +j8A (+90°)</text>
+
+  <!-- I_L along -j (5A -> 45px) -->
+  <line x1="464" y1="132" x2="464" y2="177" stroke="#fbbf24" stroke-width="2.2" marker-end="url(#arr-amber)"/>
+  <text x="470" y="176" fill="#fbbf24" font-family="sans-serif" font-size="8.1" font-weight="bold">IL = −j5A (−90°)</text>
+
+  <!-- Current Triangle closing guides: (500,132) -> (500,105) and (464,105) -> (500,105) -->
+  <line x1="500" y1="132" x2="500" y2="107" stroke="#c084fc" stroke-width="1.6" stroke-dasharray="3,2" marker-end="url(#arr-purple)"/>
+  <line x1="464" y1="105" x2="500" y2="105" stroke="#475569" stroke-width="1.0" stroke-dasharray="2,2"/>
+  <text x="506" y="121" fill="#cbd5e1" font-family="sans-serif" font-size="7.7">IC+IL = +j3A</text>
+
+  <!-- Resultant I = 4 + j3 A (45px hypotenuse) -->
+  <line x1="464" y1="132" x2="500" y2="105" stroke="#22c55e" stroke-width="2.5" marker-end="url(#arr-green)"/>
+  <text x="505" y="92" fill="#22c55e" font-family="sans-serif" font-size="8.7" font-weight="bold">I = 4+j3 A</text>
+  <text x="505" y="102" fill="#94a3b8" font-family="sans-serif" font-size="7.7">(5A ∠+36.9° 進み)</text>
+
+  <!-- Angle arc phi = +36.87 deg -->
+  <path d="M 482 132 A 18 18 0 0 0 478.4 121.2" fill="none" stroke="#22c55e" stroke-width="1.3"/>
+  <text x="485" y="126" fill="#22c55e" font-family="serif" font-size="8.4" font-weight="bold" font-style="italic">φ</text>
+
+  <!-- ==================== Bottom Verification Strip ==================== -->
+  <rect x="14" y="205" width="612" height="37" rx="8" fill="#111b2e" stroke="#334155"/>
+  <text x="320" y="219" text-anchor="middle" fill="#fbbf24" font-family="sans-serif" font-size="8.3" font-weight="bold">電圧基準: E=200∠0°V, IR=4A(0°), IC=+j8A(+90°), IL=−j5A(−90°) ⇒ I=4+j3=5∠+36.9°A (IC&gt;Iでも相殺でKCL成立)</text>
+  <text x="320" y="234" text-anchor="middle" fill="#22c55e" font-family="sans-serif" font-size="8.2" font-weight="bold">分流則・極限: Ik=(Yk/Y)I ｜ P=800W, Q=−600var, S=1000VA ｜ ω→0: L短絡・C開放 ／ ω→∞: C短絡・L開放</text>
+</svg>

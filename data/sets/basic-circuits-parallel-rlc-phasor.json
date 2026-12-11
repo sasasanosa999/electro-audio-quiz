@@ -1,0 +1,240 @@
+{
+  "id": "basic-circuits-parallel-rlc-phasor-01",
+  "mode": "basic",
+  "category": "circuits",
+  "title": "EC-1-5：正弦波交流（RL・RC・RLC並列回路と分流則）",
+  "createdAt": "2026-12-11",
+  "diagram": "./assets/diagrams/basic-circuits-parallel-rlc-phasor.svg",
+  "examPrompt": "定常正弦波交流状態（角周波数 $\\omega = 2\\pi f > 0$ [rad/s]、時刻 $t$ [s]、虚数単位 $j$、$j^2 = -1$、複素共役 $*$）における RL・RC・RLC 並列回路を考える。正弦基準の実効値フェーザを $x(t) = \\text{Im}\\left[\\sqrt{2}\\,\\dot{X}e^{j\\omega t}\\right]$ と定め、並列回路の全枝に共通する端子電圧フェーザを基準 $\\dot{E} = E\\angle 0^\\circ = E$ [V]（$E > 0$ は実効値 [V]、$e(t) = \\sqrt{2}E\\sin(\\omega t)$ [V]）とする。受動符号規約に従い、全電流 $\\dot{I}$ [A] は電源正極から並列回路へ流入する向き、各枝電流 $\\dot{I}_R, \\dot{I}_L, \\dot{I}_C$ [A] は電圧降下と同方向に各枝を流れる向きを正とする。またアドミタンスを $\\dot{Y} = 1/\\dot{Z} = G + jB$ [S]（コンダクタンス $G = 1/R > 0$ [S]、誘導性サセプタンスの大きさ $B_L = 1/(\\omega L) > 0$ [S]、容量性サセプタンスの大きさ $B_C = \\omega C > 0$ [S]、正味サセプタンス $B = B_C - B_L = \\omega C - \\frac{1}{\\omega L}$ [S]）と定義する。(1) 2素子並列回路（RL並列・RC並列）について、合成アドミタンス $\\dot{Y}_{RL}, \\dot{Y}_{RC}$ [S]、合成インピーダンス $\\dot{Z}_{RL}, \\dot{Z}_{RC}$ [$\\Omega$]、位相差（電流の遅れ・進み）、$R = 50\\ \\Omega$、$X_L = \\omega L = 40\\ \\Omega$、$X_C = \\frac{1}{\\omega C} = 25\\ \\Omega$、$E = 200\\ \\text{V}$ の数値比較、および2枝・多枝の分流則を導出せよ。(2) 上記3素子すべてを並列接続した RLC 並列回路（例えば $\\omega = 1000\\ \\text{rad/s}$ にて $R = 50\\ \\Omega,\\; L = 40\\ \\text{mH},\\; C = 40\\ \\mu\\text{F}$）に $E = 200\\ \\text{V}$ を印加するとき、合成アドミタンス $\\dot{Y} = G + jB$ [S]、各枝電流 $\\dot{I}_R, \\dot{I}_L, \\dot{I}_C$ [A]、全電流 $\\dot{I}$ [A]、電圧基準フェーザ図（電流三角形）を求め、$I_C > I$ でも KCL が成立する理由を説明せよ。(3) 同一回路を電流源 $\\dot{I}_{\\text{src}} = 5\\angle 0^\\circ$ [A] で駆動したときの分流則と基準回転変換、等価インピーダンス $\\dot{Z} = 1/\\dot{Y}$ [$\\Omega$]、および $B_L$ と $B_C$ の大小3態（誘導性・容量性・並列共振／反共振）を求めよ。(4) 瞬時電流表示、力率 $\\cos\\phi$ と複素電力 $\\dot{S} = \\dot{E}\\dot{I}^* = P + jQ$、ならびに単位・次元および極限条件（$C\\to 0,\\; L\\to\\infty,\\; \\omega\\to 0,\\; \\omega\\to\\infty$）を検算せよ。",
+  "audioTip": "ダイナミックスピーカーの最低共振周波数 $f_0$ 付近の機械共振インピーダンスピークは、機械系の質量・コンプライアンス・制動を電気側に写した『RLC並列共振回路』そのもので、$f_0$ で全電流が最小・インピーダンスが最大になります。またマルチウェイスピーカーの並列クロスオーバーやライン出力段では、並列アドミタンスの和 $\\dot{Y} = \\sum \\dot{Y}_k$ と分流則によってアンプ出力電流が各ユニットやケーブル容量へどう配分されるかを正確に把握できます！",
+  "lesson": {
+    "headline": "『共通電圧 $\\dot{E}$ を基準』に RL・RC・RLC 並列回路・アドミタンス・分流則を攻略",
+    "summary": "並列回路ではすべての枝にまったく同じ端子電圧 $\\dot{E}$ が加わります。そのため、直列回路（電流基準・インピーダンス加算）とは見事に双対な『電圧基準 $\\dot{E} = E\\angle 0^\\circ$』と『アドミタンス $\\dot{Y} = G + jB$ の単純加算』を使うと、抵抗電流 $\\dot{I}_R$ が水平、容量電流 $\\dot{I}_C$ が真上（$+90^\\circ$）、誘導電流 $\\dot{I}_L$ が真下（$-90^\\circ$）に揃い、KCL が美しい直角三角形（電流三角形）として一発で解けます。2素子並列と分流則から RLC 並列・共振・極限検算まで体系的に押さえましょう。",
+    "keyPoints": [
+      {
+        "title": "電圧基準フェーザ図と合成アドミタンス（並列の定石）",
+        "formula": "$\\dot{E}=E\\angle 0^\\circ \\implies \\dot{I}_R=GE\\ (0^\\circ),\\quad \\dot{I}_C=+jB_C E\\ (+90^\\circ),\\quad \\dot{I}_L=-jB_L E\\ (-90^\\circ)$",
+        "body": "並列接続では各素子のアドミタンスを足すだけなので $\\dot{Y} = G + j(B_C - B_L) = \\frac{1}{R} + j\\left(\\omega C - \\frac{1}{\\omega L}\\right)$ となります。直列と違い $L$ が $-j$、$C$ が $+j$ になる符号反転に注意しましょう。"
+      },
+      {
+        "title": "RL並列（遅れ）vs RC並列（進み）の位相差",
+        "formula": "$\\dot{Y}_{RL}=\\frac{1}{R}-j\\frac{1}{\\omega L}\\ \\left(\\phi_{RL}=-\\arctan\\frac{R}{\\omega L}\\right),\\qquad \\dot{Y}_{RC}=\\frac{1}{R}+j\\omega C\\ \\left(\\phi_{RC}=+\\arctan(\\omega CR)\\right)$",
+        "body": "並列の RL 回路では電流の遅れ角の大きさが $\\arctan(R/(\\omega L))$ となり、直列の $\\arctan(\\omega L/R)$ と分子・分母が逆になります。$R\\to\\infty$ で純 $L$（$-90^\\circ$ 遅れ）になる極限で検算すれば絶対に間違えません。"
+      },
+      {
+        "title": "分流則（電流分配則）の2通りの表現",
+        "formula": "$\\dot{I}_k = \\frac{\\dot{Y}_k}{\\sum_m \\dot{Y}_m}\\dot{I} = \\frac{\\dot{Y}_k}{\\dot{Y}}\\dot{I},\\qquad \\text{2枝: } \\dot{I}_1 = \\frac{\\dot{Z}_2}{\\dot{Z}_1 + \\dot{Z}_2}\\dot{I}$",
+        "body": "アドミタンス比で書けば「流れやすい（$\\dot{Y}_k$ が大きい）枝ほど多く流れる」直感通りの式になります。インピーダンス比で2枝を書くときだけ分子に「相手側の $\\dot{Z}_2$」が来る点に注意します。"
+      },
+      {
+        "title": "電流拡大（$I_C > I$）と並列共振・極限検算",
+        "formula": "$I = \\sqrt{I_R^2 + (I_C - I_L)^2},\\qquad \\omega_0 = \\frac{1}{\\sqrt{LC}}\\ (B_L=B_C \\implies |\\dot{Z}|_{\\max}=R,\\ I_{\\min}=\\frac{E}{R})$",
+        "body": "$\\dot{I}_C$ と $\\dot{I}_L$ は $180^\\circ$ 逆相でタンク内を往復するため、枝電流 $I_C$ や $I_L$ が電源全電流 $I$ を超えても KCL に矛盾しません。また $\\omega\\to 0$ では $L$ が短絡、$\\omega\\to\\infty$ では $C$ が短絡します。"
+      }
+    ],
+    "roadmap": [
+      "Step 1〜4：電圧基準 KCL と合成アドミタンスの一般式を立て、RL並列（遅れ）とRC並列（進み）を数値比較する",
+      "Step 5〜8：分流則（2枝・多枝）を導出し、RLC並列（$R=50\\ \\Omega,\\; X_L=40\\ \\Omega,\\; X_C=25\\ \\Omega,\\; E=200\\ \\text{V}$）の $\\dot{Y}, \\dot{I}_R, \\dot{I}_L, \\dot{I}_C, \\dot{I}$ と電圧基準フェーザ図（電流三角形）を描く",
+      "Step 9〜12：過大枝電流 $I_C > I$ の KCL 検算、電流源駆動での分流則、等価インピーダンス $\\dot{Z}=1/\\dot{Y}$、および並列共振を含む3態分類を確認する",
+      "Step 13〜14：瞬時電流式・力率・電力 $(P, Q, S)$ の2通り検算、ならびに単位・次元および4つの極限条件を総検算する"
+    ]
+  },
+  "questions": [
+    {
+      "id": "ec-pr-01-q1",
+      "stepLabel": "Step 1 / 14：電圧基準フェーザ $\\dot{E} = E\\angle 0^\\circ$ と並列回路の KCL・合成アドミタンス",
+      "question": "RL・RC・RLC 並列回路ではすべての枝に共通の端子電圧が印加されるため、電圧フェーザを基準 $\\dot{E} = E\\angle 0^\\circ = E$ [V]（$E > 0$）にとるのが定石である。各素子のアドミタンス $\\dot{Y}_R, \\dot{Y}_L, \\dot{Y}_C$ [S]、各枝電流 $\\dot{I}_R, \\dot{I}_L, \\dot{I}_C$ [A]、およびキルヒホッフの電流則（KCL）による全電流 $\\dot{I}$ [A] の正しい関係式はどれ？",
+      "choices": [
+        "$\\dot{Y}_R = G = \\frac{1}{R},\\; \\dot{Y}_L = \\frac{1}{j\\omega L} = -j\\frac{1}{\\omega L},\\; \\dot{Y}_C = j\\omega C,\\quad \\dot{I} = \\dot{I}_R + \\dot{I}_L + \\dot{I}_C = \\left\\{\\frac{1}{R} + j\\left(\\omega C - \\frac{1}{\\omega L}\\right)\\right\\}\\dot{E}$",
+        "$\\dot{Y}_R = G = \\frac{1}{R},\\; \\dot{Y}_L = +j\\frac{1}{\\omega L},\\; \\dot{Y}_C = -j\\omega C,\\quad \\dot{I} = \\left\\{\\frac{1}{R} + j\\left(\\frac{1}{\\omega L} - \\omega C\\right)\\right\\}\\dot{E}$",
+        "$\\dot{Y}_R = R,\\; \\dot{Y}_L = j\\omega L,\\; \\dot{Y}_C = -j\\frac{1}{\\omega C},\\quad \\dot{I} = \\left\\{R + j\\left(\\omega L - \\frac{1}{\\omega C}\\right)\\right\\}\\dot{E}$",
+        "$I = |\\dot{I}_R| + |\\dot{I}_L| + |\\dot{I}_C| = \\left(\\frac{1}{R} + \\frac{1}{\\omega L} + \\omega C\\right)E$"
+      ],
+      "answer": 0,
+      "noteLine": "電圧基準 $\\dot{E}=E\\angle 0^\\circ$：$\\dot{I}=\\dot{I}_R+\\dot{I}_L+\\dot{I}_C=\\left\\{\\frac{1}{R}+j\\left(\\omega C-\\frac{1}{\\omega L}\\right)\\right\\}\\dot{E}$",
+      "explanation": "【方針・途中式】並列接続の節点に KCL を適用すると $\\dot{I} = \\dot{I}_R + \\dot{I}_L + \\dot{I}_C = (\\dot{Y}_R + \\dot{Y}_L + \\dot{Y}_C)\\dot{E}$ となります。各素子のアドミタンスはインピーダンスの逆数なので $\\dot{Y}_R = \\frac{1}{R} = G$、$\\dot{Y}_L = \\frac{1}{j\\omega L} = -j\\frac{1}{\\omega L}$、$\\dot{Y}_C = \\frac{1}{1/(j\\omega C)} = j\\omega C$ です。よって合成アドミタンスは $\\dot{Y} = G + jB = \\frac{1}{R} + j\\left(\\omega C - \\frac{1}{\\omega L}\\right)$ となります。【よくあるミス】インピーダンスの符号（$L$ が $+j$、$C$ が $-j$）と逆に、アドミタンスでは $C$ が $+j$、$L$ が $-j$ になる点を取り違えるミスに注意！"
+    },
+    {
+      "id": "ec-pr-01-q2",
+      "stepLabel": "Step 2 / 14：RL並列回路の合成アドミタンス・合成インピーダンス・位相差",
+      "question": "まず2素子並列回路として、抵抗 $R > 0$ [$\\Omega$] とインダクタ $L > 0$ [H] のみを並列接続した RL 並列回路（$C = 0$ の場合）を考える。合成アドミタンス $\\dot{Y}_{RL}$ [S]、大きさ $|\\dot{Y}_{RL}|$ [S]、電圧基準に対する全電流の偏角 $\\phi_{RL} = \\arg(\\dot{Y}_{RL})$ [rad]、および合成インピーダンス $\\dot{Z}_{RL} = 1/\\dot{Y}_{RL}$ [$\\Omega$] の正しい組はどれ？",
+      "choices": [
+        "$\\dot{Y}_{RL} = \\frac{1}{R} - j\\frac{1}{\\omega L},\\quad |\\dot{Y}_{RL}| = \\sqrt{\\frac{1}{R^2} + \\frac{1}{(\\omega L)^2}},\\quad \\phi_{RL} = -\\arctan\\left(\\frac{R}{\\omega L}\\right) \\in \\left(-\\frac{\\pi}{2}, 0\\right)$（電流が電圧より $|\\phi_{RL}|$ 遅れ）、$\\dot{Z}_{RL} = \\frac{j\\omega L R}{R + j\\omega L}$",
+        "$\\dot{Y}_{RL} = \\frac{1}{R} - j\\frac{1}{\\omega L},\\quad |\\dot{Y}_{RL}| = \\sqrt{\\frac{1}{R^2} + \\frac{1}{(\\omega L)^2}},\\quad \\phi_{RL} = -\\arctan\\left(\\frac{\\omega L}{R}\\right)$（電流が電圧より遅れ）、$\\dot{Z}_{RL} = R + j\\omega L$",
+        "$\\dot{Y}_{RL} = \\frac{1}{R} + j\\frac{1}{\\omega L},\\quad |\\dot{Y}_{RL}| = \\sqrt{\\frac{1}{R^2} + \\frac{1}{(\\omega L)^2}},\\quad \\phi_{RL} = +\\arctan\\left(\\frac{R}{\\omega L}\\right) > 0$（電流が電圧より進み）",
+        "$\\dot{Y}_{RL} = \\frac{1}{R} - j\\omega L,\\quad |\\dot{Y}_{RL}| = \\frac{1}{R} + \\frac{1}{\\omega L},\\quad \\phi_{RL} = -\\arctan(\\omega L R)$"
+      ],
+      "answer": 0,
+      "noteLine": "RL並列：$\\dot{Y}_{RL}=\\frac{1}{R}-j\\frac{1}{\\omega L},\\ \\phi_{RL}=-\\arctan\\frac{R}{\\omega L}\\lt 0$（電流が遅れ）,\\ $\\dot{Z}_{RL}=\\frac{j\\omega LR}{R+j\\omega L}$",
+      "explanation": "【方針・途中式】$\\dot{Y}_{RL} = G - jB_L = \\frac{1}{R} - j\\frac{1}{\\omega L}$ は第4象限にあるため、偏角は $\\phi_{RL} = \\arctan\\left(\\frac{-1/(\\omega L)}{1/R}\\right) = -\\arctan\\left(\\frac{R}{\\omega L}\\right) \\lt 0$ となり、全電流 $\\dot{I}_{RL} = \\dot{Y}_{RL}\\dot{E}$ は電圧 $\\dot{E}$ より遅れます。また合成インピーダンスは和分の積で $\\dot{Z}_{RL} = \\frac{R\\cdot j\\omega L}{R + j\\omega L}$ です。【極限検算・よくあるミス】並列では $\\arctan$ の中身が $\\frac{R}{\\omega L}$ になる（直列の $\\frac{\\omega L}{R}$ と逆！）のが重要ポイントです。実際、$R \\to \\infty$（抵抗開放で純 $L$）なら $\\frac{R}{\\omega L} \\to \\infty \\implies \\phi_{RL} \\to -90^\\circ$、$\\omega L \\to \\infty$（コイル開放で純 $R$）なら $\\phi_{RL} \\to 0^\\circ$ となり整合します。"
+    },
+    {
+      "id": "ec-pr-01-q3",
+      "stepLabel": "Step 3 / 14：RC並列回路の合成アドミタンス・位相差・折れ点条件",
+      "question": "次に抵抗 $R > 0$ [$\\Omega$] とコンデンサ $C > 0$ [F] のみを並列接続した RC 並列回路（$L \\to \\infty$ の場合）を考える。合成アドミタンス $\\dot{Y}_{RC}$ [S]、偏角 $\\phi_{RC}$ [rad]、合成インピーダンス $\\dot{Z}_{RC}$ [$\\Omega$]、および折れ点条件 $\\omega = \\frac{1}{CR}$ における値の正しい組はどれ？",
+      "choices": [
+        "$\\dot{Y}_{RC} = \\frac{1}{R} + j\\omega C,\\quad |\\dot{Y}_{RC}| = \\sqrt{\\frac{1}{R^2} + (\\omega C)^2},\\quad \\phi_{RC} = +\\arctan(\\omega CR) \\in \\left(0, \\frac{\\pi}{2}\\right)$（電流が電圧より進み）、$\\dot{Z}_{RC} = \\frac{R}{1 + j\\omega CR}$。$\\omega = \\frac{1}{CR}$ で $|\\dot{Y}_{RC}| = \\frac{\\sqrt{2}}{R},\\; |\\dot{Z}_{RC}| = \\frac{R}{\\sqrt{2}},\\; \\phi_{RC} = +45^\\circ$",
+        "$\\dot{Y}_{RC} = \\frac{1}{R} - j\\omega C,\\quad \\phi_{RC} = -\\arctan(\\omega CR) \\lt 0$（電流が遅れ）。$\\omega = \\frac{1}{CR}$ で $|\\dot{Z}_{RC}| = \\sqrt{2}R,\\; \\phi_{RC} = -45^\\circ$",
+        "$\\dot{Y}_{RC} = \\frac{1}{R} + j\\omega C,\\quad \\phi_{RC} = +\\arctan\\left(\\frac{1}{\\omega CR}\\right) > 0$。$\\omega = \\frac{1}{CR}$ で $|\\dot{Y}_{RC}| = \\frac{2}{R},\\; \\phi_{RC} = +45^\\circ$",
+        "$\\dot{Y}_{RC} = \\frac{1}{R} + j\\frac{1}{\\omega C},\\quad |\\dot{Z}_{RC}| = \\sqrt{R^2 + \\frac{1}{(\\omega C)^2}}$。$\\omega = \\frac{1}{CR}$ で $|\\dot{Z}_{RC}| = \\sqrt{2}R$"
+      ],
+      "answer": 0,
+      "noteLine": "RC並列：$\\dot{Y}_{RC}=\\frac{1}{R}+j\\omega C,\\ \\phi_{RC}=+\\arctan(\\omega CR)>0$（電流が進み、$\\omega=\\frac{1}{CR}$ で $+45^\\circ,\\ |\\dot{Z}_{RC}|=\\frac{R}{\\sqrt{2}}$）",
+      "explanation": "【途中式】$\\dot{Y}_{RC} = \\frac{1}{R} + j\\omega C = \\frac{1 + j\\omega CR}{R}$ は第1象限にあり、偏角 $\\phi_{RC} = +\\arctan\\left(\\frac{\\omega C}{1/R}\\right) = +\\arctan(\\omega CR) > 0$ となるため全電流は電圧より進みます。逆数をとれば $\\dot{Z}_{RC} = \\frac{R}{1 + j\\omega CR}$ です。特に $\\omega = \\frac{1}{CR}$ では $\\omega C = \\frac{1}{R}$ より $|\\dot{Y}_{RC}| = \\frac{\\sqrt{2}}{R}$、$|\\dot{Z}_{RC}| = \\frac{R}{\\sqrt{2}}$、$\\phi_{RC} = +45^\\circ$ となります（RC 直列の $|\\dot{Z}_{RC}| = \\sqrt{2}R$ と対比すると記憶に定着します！）。【次元検算】$[\\omega CR] = \\text{s}^{-1}\\cdot(\\text{s}/\\Omega)\\cdot\\Omega = 1$（無次元）で一致！"
+    },
+    {
+      "id": "ec-pr-01-q4",
+      "stepLabel": "Step 4 / 14：2素子並列の数値比較（RL並列 vs RC並列）",
+      "question": "今回の数値定数 $R = 50\\ \\Omega$、$X_L = \\omega L = 40\\ \\Omega$、$X_C = \\frac{1}{\\omega C} = 25\\ \\Omega$、端子電圧実効値 $E = 200\\ \\text{V}$（$\\dot{E} = 200\\angle 0^\\circ\\ \\text{V}$）を用いて、2素子並列回路 (a) $R$ と $L$ だけの RL 並列 と (b) $R$ と $C$ だけの RC 並列 を計算した正しい組はどれ？",
+      "choices": [
+        "(a) RL並列：$\\dot{Y}_{RL} = 0.020 - j0.025\\ \\text{S},\\; \\dot{I}_{RL} = 4 - j5\\ \\text{A},\\; I_{RL} = \\sqrt{41} \\approx 6.40\\ \\text{A}$（遅れ $\\arctan\\frac{5}{4} \\approx 51.34^\\circ$）。(b) RC並列：$\\dot{Y}_{RC} = 0.020 + j0.040\\ \\text{S},\\; \\dot{I}_{RC} = 4 + j8\\ \\text{A},\\; I_{RC} = 4\\sqrt{5} \\approx 8.94\\ \\text{A}$（進み $\\arctan 2 \\approx 63.43^\\circ,\\; \\dot{Z}_{RC} = 10 - j20\\ \\Omega$）",
+        "(a) RL並列：$\\dot{Y}_{RL} = 0.020 - j0.025\\ \\text{S},\\; I_{RL} = 9.0\\ \\text{A}$。(b) RC並列：$\\dot{Y}_{RC} = 0.020 + j0.040\\ \\text{S},\\; I_{RC} = 12.0\\ \\text{A}$",
+        "(a) RL並列：$\\dot{Y}_{RL} = 0.020 + j0.025\\ \\text{S},\\; \\dot{I}_{RL} = 4 + j5\\ \\text{A}$（進み $51.34^\\circ$）。(b) RC並列：$\\dot{Y}_{RC} = 0.020 - j0.040\\ \\text{S},\\; \\dot{I}_{RC} = 4 - j8\\ \\text{A}$（遅れ $63.43^\\circ$）",
+        "(a) RL並列：$\\phi_{RL} = -\\arctan\\frac{4}{5} \\approx -38.66^\\circ$。(b) RC並列：$\\dot{Z}_{RC} = 50 - j25\\ \\Omega,\\; I_{RC} = 4\\sqrt{5}\\ \\text{A}$"
+      ],
+      "answer": 0,
+      "noteLine": "2素子数値：RL $\\dot{Y}_{RL}=0.020-j0.025\\ \\text{S}\\ (\\dot{I}_{RL}=4-j5\\ \\text{A},\\ \\text{遅れ }51.34^\\circ)$ ／ RC $\\dot{Y}_{RC}=0.020+j0.040\\ \\text{S}\\ (\\dot{I}_{RC}=4+j8\\ \\text{A},\\ \\text{進み }63.43^\\circ)$",
+      "explanation": "【途中式】各コンダクタンス・サセプタンスは $G = 1/50 = 0.020\\ \\text{S}$、$B_L = 1/40 = 0.025\\ \\text{S}$、$B_C = 1/25 = 0.040\\ \\text{S}$、枝電流は $I_R = 200/50 = 4\\ \\text{A}$、$I_L = 200/40 = 5\\ \\text{A}$、$I_C = 200/25 = 8\\ \\text{A}$ です。(a) RL並列は $\\dot{I}_{RL} = 4 - j5\\ \\text{A}$ より $I_{RL} = \\sqrt{4^2 + 5^2} = \\sqrt{41} \\approx 6.403\\ \\text{A}$、$\\phi_{RL} = -\\arctan(5/4) \\approx -51.34^\\circ$（遅れ）。(b) RC並列は $\\dot{I}_{RC} = 4 + j8\\ \\text{A}$ より $I_{RC} = \\sqrt{4^2 + 8^2} = 4\\sqrt{5} \\approx 8.944\\ \\text{A}$、$\\phi_{RC} = +\\arctan(8/4) = +\\arctan 2 \\approx +63.43^\\circ$（進み）、さらに $\\dot{Z}_{RC} = \\frac{1}{0.02+j0.04} = \\frac{0.02-j0.04}{0.002} = 10 - j20\\ \\Omega$ と綺麗に整数になります！"
+    },
+    {
+      "id": "ec-pr-01-q5",
+      "stepLabel": "Step 5 / 14：分流則（電流分配則）の導出と2枝・多枝の表現",
+      "question": "並列接続された $N$ 個の枝（アドミタンス $\\dot{Y}_1, \\dot{Y}_2, \\dots, \\dot{Y}_N$ [S]、合成アドミタンス $\\dot{Y} = \\sum_{m=1}^N \\dot{Y}_m$）に全電流 $\\dot{I}$ [A] が流れ込むとき、第 $k$ 枝電流 $\\dot{I}_k$ [A] を表す多枝の分流則と、2枝並列（インピーダンス $\\dot{Z}_1 = 1/\\dot{Y}_1,\\; \\dot{Z}_2 = 1/\\dot{Y}_2$）のインピーダンス形分流則の正しい組はどれ？",
+      "choices": [
+        "多枝（アドミタンス比）：$\\dot{I}_k = \\frac{\\dot{Y}_k}{\\sum_{m=1}^N \\dot{Y}_m}\\dot{I} = \\frac{\\dot{Y}_k}{\\dot{Y}}\\dot{I}$。2枝（インピーダンス比）：$\\dot{I}_1 = \\frac{\\dot{Z}_2}{\\dot{Z}_1 + \\dot{Z}_2}\\dot{I},\\quad \\dot{I}_2 = \\frac{\\dot{Z}_1}{\\dot{Z}_1 + \\dot{Z}_2}\\dot{I}$",
+        "多枝（アドミタンス比）：$\\dot{I}_k = \\frac{\\dot{Y}_k}{\\dot{Y}}\\dot{I}$。2枝（インピーダンス比）：$\\dot{I}_1 = \\frac{\\dot{Z}_1}{\\dot{Z}_1 + \\dot{Z}_2}\\dot{I},\\quad \\dot{I}_2 = \\frac{\\dot{Z}_2}{\\dot{Z}_1 + \\dot{Z}_2}\\dot{I}$",
+        "多枝（インピーダンス比）：$\\dot{I}_k = \\frac{\\dot{Z}_k}{\\sum_{m=1}^N \\dot{Z}_m}\\dot{I}$。2枝：$\\dot{I}_1 = \\frac{\\dot{Y}_2}{\\dot{Y}_1 + \\dot{Y}_2}\\dot{I}$",
+        "多枝（アドミタンス比）：$\\dot{I}_k = \\frac{\\dot{Y}}{\\dot{Y}_k}\\dot{I}$。2枝：$\\dot{I}_1 = \\frac{\\dot{Z}_2}{\\dot{Z}_1}\\dot{I}$"
+      ],
+      "answer": 0,
+      "noteLine": "分流則：$\\dot{I}_k = \\frac{\\dot{Y}_k}{\\dot{Y}}\\dot{I}$（多枝）、2枝 $\\dot{I}_1 = \\frac{\\dot{Z}_2}{\\dot{Z}_1+\\dot{Z}_2}\\dot{I}$（相手側 $\\dot{Z}_2$ が分子）",
+      "explanation": "【途中式】全枝の端子電圧が等しいので $\\dot{E} = \\frac{\\dot{I}}{\\dot{Y}} = \\frac{\\dot{I}}{\\sum_m \\dot{Y}_m}$ が成り立ち、第 $k$ 枝の電流 $\\dot{I}_k = \\dot{Y}_k\\dot{E}$ に代入すれば直ちに $\\dot{I}_k = \\frac{\\dot{Y}_k}{\\dot{Y}}\\dot{I}$ が得られます。2枝の場合は $\\dot{I}_1 = \\frac{1/\\dot{Z}_1}{1/\\dot{Z}_1 + 1/\\dot{Z}_2}\\dot{I}$ の分母分子に $\\dot{Z}_1\\dot{Z}_2$ を掛けると $\\dot{I}_1 = \\frac{\\dot{Z}_2}{\\dot{Z}_1 + \\dot{Z}_2}\\dot{I}$ となります。【極限検算・よくあるミス】$\\dot{Z}_1 \\to 0$（枝1が短絡）なら全電流が枝1へ流れる（$\\dot{I}_1 \\to \\dot{I}$）はずなので、分子は必ず相手側の $\\dot{Z}_2$ になります。分圧則と混同して分子に $\\dot{Z}_1$ を置いてしまうミスが定番なので要チェック！"
+    },
+    {
+      "id": "ec-pr-01-q6",
+      "stepLabel": "Step 6 / 14：RLC並列の合成アドミタンス $\\dot{Y} = G + jB$・大きさ $|\\dot{Y}|$・偏角 $\\phi$",
+      "question": "ここからは3素子すべてを並列に接続した RLC 並列回路（$\\omega = 1000\\ \\text{rad/s}$ にて $R = 50\\ \\Omega,\\; L = 40\\ \\text{mH},\\; C = 40\\ \\mu\\text{F}$、すなわち $X_L = 40\\ \\Omega,\\; X_C = 25\\ \\Omega$）を解こう。合成アドミタンス $\\dot{Y} = G + jB$ [S]、大きさ $|\\dot{Y}|$ [S]、および偏角 $\\phi = \\arg(\\dot{Y})$ の正しい組はどれ？",
+      "choices": [
+        "$\\dot{Y} = 0.020 + j(0.040 - 0.025) = 0.020 + j0.015\\ \\text{S}\\ (20 + j15\\ \\text{mS}),\\quad |\\dot{Y}| = 0.025\\ \\text{S}\\ (25\\ \\text{mS}),\\quad \\phi = +\\arctan\\left(\\frac{3}{4}\\right) \\approx +36.87^\\circ\\ (0.644\\ \\text{rad})$",
+        "$\\dot{Y} = 0.020 - j0.015\\ \\text{S}\\ (20 - j15\\ \\text{mS}),\\quad |\\dot{Y}| = 0.025\\ \\text{S},\\quad \\phi = -\\arctan\\left(\\frac{3}{4}\\right) \\approx -36.87^\\circ$",
+        "$\\dot{Y} = 0.020 + j0.065\\ \\text{S}\\ (20 + j65\\ \\text{mS}),\\quad |\\dot{Y}| \\approx 0.0680\\ \\text{S},\\quad \\phi \\approx +72.90^\\circ$",
+        "$\\dot{Y} = 0.020 + j0.015\\ \\text{S},\\quad |\\dot{Y}| = 0.035\\ \\text{S},\\quad \\phi = +\\arctan\\left(\\frac{4}{3}\\right) \\approx +53.13^\\circ$"
+      ],
+      "answer": 0,
+      "noteLine": "RLC並列：$\\dot{Y} = 0.020 + j(0.040-0.025) = 0.020 + j0.015\\ \\text{S},\\quad |\\dot{Y}| = 0.025\\ \\text{S},\\quad \\phi = +\\arctan(3/4) \\approx +36.87^\\circ$",
+      "explanation": "【途中式】$G = \\frac{1}{50} = 0.020\\ \\text{S}$、$B_L = \\frac{1}{\\omega L} = \\frac{1}{40} = 0.025\\ \\text{S}$、$B_C = \\omega C = 1000\\times 40\\times 10^{-6} = 0.040\\ \\text{S}$ より、正味サセプタンスは $B = B_C - B_L = 0.040 - 0.025 = +0.015\\ \\text{S}$（$B_C > B_L$ なので容量性！）となります。$3:4:5$ の直角三角形（$15:20:25\\ \\text{mS}$）から $|\\dot{Y}| = \\sqrt{0.020^2 + 0.015^2} = 0.025\\ \\text{S}$、偏角は $\\phi = +\\arctan\\left(\\frac{0.015}{0.020}\\right) = +\\arctan\\left(\\frac{3}{4}\\right) \\approx +36.87^\\circ$（$\\cos\\phi = 0.8,\\; \\sin\\phi = 0.6$）です。"
+    },
+    {
+      "id": "ec-pr-01-q7",
+      "stepLabel": "Step 7 / 14：電圧基準における各枝電流 $\\dot{I}_R, \\dot{I}_L, \\dot{I}_C$ と全電流 $\\dot{I}$",
+      "question": "端子電圧を基準フェーザ $\\dot{E} = 200\\angle 0^\\circ = 200\\ \\text{V}$ とするとき、各枝電流フェーザ $\\dot{I}_R, \\dot{I}_L, \\dot{I}_C$ [A] と KCL による全電流フェーザ $\\dot{I}$ [A]（直交形式・極形式および実効値）の正しい組はどれ？",
+      "choices": [
+        "$\\dot{I}_R = 4 = 4\\angle 0^\\circ\\ \\text{A},\\quad \\dot{I}_L = -j5 = 5\\angle(-90^\\circ)\\ \\text{A},\\quad \\dot{I}_C = +j8 = 8\\angle(+90^\\circ)\\ \\text{A},\\quad \\dot{I} = 4 + j3 = 5\\angle(+36.87^\\circ)\\ \\text{A}\\ (I = 5.0\\ \\text{A})$",
+        "$\\dot{I}_R = 4\\angle 0^\\circ\\ \\text{A},\\quad \\dot{I}_L = +j5 = 5\\angle(+90^\\circ)\\ \\text{A},\\quad \\dot{I}_C = -j8 = 8\\angle(-90^\\circ)\\ \\text{A},\\quad \\dot{I} = 4 - j3 = 5\\angle(-36.87^\\circ)\\ \\text{A}$",
+        "$\\dot{I}_R = 4\\angle 0^\\circ\\ \\text{A},\\quad \\dot{I}_L = -j5\\ \\text{A},\\quad \\dot{I}_C = +j8\\ \\text{A},\\quad \\dot{I} = 4 + j13\\ \\text{A}\\ (I \\approx 13.6\\ \\text{A})$",
+        "$\\dot{I}_R = 2\\angle 0^\\circ\\ \\text{A},\\quad \\dot{I}_L = -j2.5\\ \\text{A},\\quad \\dot{I}_C = +j4\\ \\text{A},\\quad \\dot{I} = 2 + j1.5\\ \\text{A}\\ (I = 2.5\\ \\text{A})$"
+      ],
+      "answer": 0,
+      "noteLine": "枝電流・全電流（$\\dot{E}$ 基準）：$\\dot{I}_R=4\\angle 0^\\circ\\ \\text{A},\\; \\dot{I}_L=-j5\\ \\text{A},\\; \\dot{I}_C=+j8\\ \\text{A} \\implies \\dot{I}=4+j3=5\\angle(+36.87^\\circ)\\ \\text{A}$",
+      "explanation": "【途中式】共通電圧 $\\dot{E} = 200\\ \\text{V}$ に各アドミタンスを掛けると、$\\dot{I}_R = 0.020\\times 200 = 4\\angle 0^\\circ\\ \\text{A}$、$\\dot{I}_L = -j0.025\\times 200 = -j5 = 5\\angle(-90^\\circ)\\ \\text{A}$、$\\dot{I}_C = +j0.040\\times 200 = +j8 = 8\\angle(+90^\\circ)\\ \\text{A}$ となります。KCL より $\\dot{I} = \\dot{I}_R + \\dot{I}_L + \\dot{I}_C = 4 + j(8 - 5) = 4 + j3\\ \\text{A}$、大きさ $I = \\sqrt{4^2 + 3^2} = 5.0\\ \\text{A}$、偏角 $+\\arctan(3/4) \\approx +36.87^\\circ$（全電流が電圧より進み）であり、$\\dot{Y}\\dot{E} = (0.020+j0.015)\\times 200 = 4 + j3\\ \\text{A}$ と完全に一致します！"
+    },
+    {
+      "id": "ec-pr-01-q8",
+      "stepLabel": "Step 8 / 14：電圧基準フェーザ図と「電流三角形」の幾何構造",
+      "question": "Step 7 の結果を複素平面上に描いた「電圧基準フェーザ図」の幾何学的構造（電流三角形）と KCL の読み取りとして正しいものはどれ？",
+      "choices": [
+        "$\\dot{E} = 200\\angle 0^\\circ$ と $\\dot{I}_R = 4\\ \\text{A}$ は $+Re$ 軸（水平右向き）に重なり、$\\dot{I}_C = +j8\\ \\text{A}$ は $+j$ 軸（上向き）、$\\dot{I}_L = -j5\\ \\text{A}$ は $-j$ 軸（下向き）に伸びる。差引きの無効電流 $\\dot{I}_C + \\dot{I}_L = +j3\\ \\text{A}$ が $\\dot{I}_R = 4\\ \\text{A}$ と直交して直角三角形（電流三角形）の2辺を作り、斜辺が $\\dot{I} = 4 + j3\\ \\text{A}$（$5\\angle +36.87^\\circ$）となる",
+        "$\\dot{I}$ を $+Re$ 軸に水平に描き、$\\dot{I}_R$ が $+36.87^\\circ$ 上向き、$\\dot{I}_C$ が水平右向きになるのが電圧基準フェーザ図である",
+        "電圧基準フェーザ図では $\\dot{I}_L$ が $+j$ 軸（上向き）、$\\dot{I}_C$ が $-j$ 軸（下向き）に描かれるため、全電流 $\\dot{I}$ は第4象限を向く",
+        "$\\dot{I}_R = 4\\ \\text{A}$ と $\\dot{I}_C + \\dot{I}_L = +j3\\ \\text{A}$ は同一直線上に並ぶため、三角形ではなく一直線の和 $7\\ \\text{A}$ になる"
+      ],
+      "answer": 0,
+      "noteLine": "電圧基準フェーザ図：$\\dot{I}_R(4\\ \\text{A}) \\perp (\\dot{I}_C+\\dot{I}_L)(+j3\\ \\text{A})$ で斜辺 $\\dot{I}=4+j3\\ \\text{A}$ の電流三角形",
+      "explanation": "【方針・検算】並列回路のアドミタンス三角形（辺 $G=20\\ \\text{mS},\\; B_C-B_L=15\\ \\text{mS},\\; |\\dot{Y}|=25\\ \\text{mS}$）をそのまま共通電圧実効値 $E = 200\\ \\text{V}$ 倍に相似拡大したものが「電流三角形」（辺 $I_R = 4\\ \\text{A},\\; I_C - I_L = 3\\ \\text{A},\\; I = 5\\ \\text{A}$）です！電圧基準に取ると $\\dot{I}_R, \\dot{I}_C, \\dot{I}_L$ がすべて座標軸上に乗るため、直列回路の電圧三角形と完全な双対構造になります。"
+    },
+    {
+      "id": "ec-pr-01-q9",
+      "stepLabel": "Step 9 / 14：枝電流の過大現象（$I_C = 8\\ \\text{A} > I = 5\\ \\text{A}$）の KCL 検算",
+      "question": "Step 7 で求めたコンデンサ枝電流の実効値は $I_C = 8\\ \\text{A}$ であり、電源から流れ込む全電流 $I = 5\\ \\text{A}$ を大きく上回っている（また実効値の単純和は $I_R + I_L + I_C = 17\\ \\text{A}$）。これが KCL や電荷保存則に矛盾しない理由と正しい実効値関係式はどれ？",
+      "choices": [
+        "$\\dot{I}_C = +j8\\ \\text{A}$ と $\\dot{I}_L = -j5\\ \\text{A}$ が常に $180^\\circ$ 逆位相（$C$ と $L$ の間で無効電流が循環・相殺）であるため、瞬時値でも常に $i_R(t)+i_L(t)+i_C(t)=i(t)$ が成り立ち、実効値は $I = \\sqrt{I_R^2 + (I_C - I_L)^2} = \\sqrt{4^2 + (8 - 5)^2} = 5\\ \\text{A}$ で厳密一致する",
+        "枝電流 $I_C > I$ となること自体は KCL に反しているため、コンデンサ電流は全電流 $I = 5\\ \\text{A}$ で頭打ちになる",
+        "交流の実効値でもスカラー和 $I_R + I_L + I_C$ が全電流 $I$ に一致すべきなので、全電流は $17\\ \\text{A}$ である",
+        "$\\dot{I}_C$ と $\\dot{I}_L$ は同位相で強め合うため、$I_C + I_L = 13\\ \\text{A}$ となって $I$ を超える"
+      ],
+      "answer": 0,
+      "noteLine": "KCL検算OK：$\\dot{I}_C$ と $\\dot{I}_L$ が逆相相殺し $\\sqrt{4^2+(8-5)^2}=5\\ \\text{A}=I$（$I_C > I$ でも正常）",
+      "explanation": "【物理的意味・検算】どの時刻 $t$ でも $i_C(t) = +8\\sqrt{2}\\cos(\\omega t)$ と $i_L(t) = -5\\sqrt{2}\\cos(\\omega t)$ はちょうど逆符号であり、コンデンサが放電して送り出した電流の大部分（$5\\ \\text{A}$ 分）をそのまま隣りのコイルが吸収しています（タンク内循環電流！）。そのため電源が供給する無効電流の正味分は $8 - 5 = 3\\ \\text{A}$ に減り、$\\sqrt{4^2 + 3^2} = 5\\ \\text{A} = I$ となって KCL と完全に一致します。並列高 $Q$ 回路では素子・配線に電源電流以上の電流が流れるため、部品の定格電流設計で極めて重要です！"
+    },
+    {
+      "id": "ec-pr-01-q10",
+      "stepLabel": "Step 10 / 14：電流源駆動（$\\dot{I}_{\\text{src}} = 5\\angle 0^\\circ\\ \\text{A}$）での分流則と回転不変性",
+      "question": "同じ RLC 並列回路（$G=0.020\\ \\text{S},\\; \\dot{Y}_L = -j0.025\\ \\text{S},\\; \\dot{Y}_C = +j0.040\\ \\text{S},\\; \\dot{Y} = 0.020+j0.015\\ \\text{S}$）を、今度は電流源 $\\dot{I}_{\\text{src}} = 5\\angle 0^\\circ = 5\\ \\text{A}$ を基準として駆動する。分流則 $\\dot{I}_k' = \\frac{\\dot{Y}_k}{\\dot{Y}}\\dot{I}_{\\text{src}}$ により求まる各枝電流フェーザ $\\dot{I}_R', \\dot{I}_L', \\dot{I}_C'$ [A] と端子電圧フェーザ $\\dot{E}' = \\dot{I}_{\\text{src}}/\\dot{Y}$ [V] の正しい組はどれ？",
+      "choices": [
+        "$\\dot{I}_R' = 3.2 - j2.4 = 4\\angle(-36.87^\\circ)\\ \\text{A},\\quad \\dot{I}_L' = -3.0 - j4.0 = 5\\angle(-126.87^\\circ)\\ \\text{A},\\quad \\dot{I}_C' = 4.8 + j6.4 = 8\\angle(+53.13^\\circ)\\ \\text{A},\\quad \\dot{E}' = 160 - j120 = 200\\angle(-36.87^\\circ)\\ \\text{V}$（KCL $\\dot{I}_R'+\\dot{I}_L'+\\dot{I}_C'=5+j0\\ \\text{A}$ で一致し、電圧基準図全体を $-36.87^\\circ$ 回転しただけ）",
+        "$\\dot{I}_R' = 3.2 + j2.4\\ \\text{A},\\quad \\dot{I}_L' = 3.0 - j4.0\\ \\text{A},\\quad \\dot{I}_C' = -1.2 + j1.6\\ \\text{A},\\quad \\dot{E}' = 160 + j120\\ \\text{V}$",
+        "$\\dot{I}_R' = 4.0\\ \\text{A},\\quad \\dot{I}_L' = -j5.0\\ \\text{A},\\quad \\dot{I}_C' = +j8.0\\ \\text{A},\\quad \\dot{E}' = 200\\angle 0^\\circ\\ \\text{V}$（電流源を基準にしてもフェーザ図の角度は変わらない）",
+        "$\\dot{I}_R' = \\frac{5}{3}\\ \\text{A},\\quad \\dot{I}_L' = \\frac{5}{3}\\ \\text{A},\\quad \\dot{I}_C' = \\frac{5}{3}\\ \\text{A},\\quad \\dot{E}' = 200\\angle(-36.87^\\circ)\\ \\text{V}$"
+      ],
+      "answer": 0,
+      "noteLine": "電流基準分流則（$\\dot{I}_{\\text{src}}=5\\angle 0^\\circ$）：$\\dot{I}_R'=3.2-j2.4,\\; \\dot{I}_L'=-3.0-j4.0,\\; \\dot{I}_C'=4.8+j6.4\\ \\text{A},\\; \\dot{E}'=160-j120\\ \\text{V}$",
+      "explanation": "【途中式・検算】$|\\dot{Y}|^2 = 0.020^2 + 0.015^2 = 0.000625$ より、$\\dot{E}' = \\frac{5}{0.020+j0.015} = \\frac{5(0.020-j0.015)}{0.000625} = 160 - j120 = 200\\angle(-36.87^\\circ)\\ \\text{V}$。分流則 $\\dot{I}_k' = \\frac{\\dot{Y}_k}{\\dot{Y}}\\dot{I}_{\\text{src}} = \\dot{Y}_k\\dot{E}'$ から、$\\dot{I}_R' = 0.020(160-j120) = 3.2 - j2.4\\ \\text{A}$、$\\dot{I}_L' = -j0.025(160-j120) = -3.0 - j4.0\\ \\text{A}$、$\\dot{I}_C' = +j0.040(160-j120) = 4.8 + j6.4\\ \\text{A}$ となります。KCL 検算：実部 $3.2 - 3.0 + 4.8 = 5.0\\ \\text{A}$、虚部 $-2.4 - 4.0 + 6.4 = 0\\ \\text{A}$ で厳密一致！大きさ $(4, 5, 8\\ \\text{A})$ と相対位相差も一切不変です。"
+    },
+    {
+      "id": "ec-pr-01-q11",
+      "stepLabel": "Step 11 / 14：等価インピーダンス $\\dot{Z} = 1/\\dot{Y}$ と並列での誤算防止",
+      "question": "今回の RLC 並列回路（$\\dot{Y} = 0.020 + j0.015\\ \\text{S}$）全体の等価インピーダンス $\\dot{Z} = 1/\\dot{Y} = R_{\\text{eq}} + jX_{\\text{eq}}$ [$\\Omega$] と、並列回路で合成インピーダンスを求める際の注意点として正しいものはどれ？",
+      "choices": [
+        "$\\dot{Z} = \\frac{1}{0.020+j0.015} = \\frac{0.020-j0.015}{0.025^2} = 32 - j24\\ \\Omega$（$|\\dot{Z}| = 40\\ \\Omega,\\; \\theta = -36.87^\\circ$）。並列回路では $\\dot{Z}_R + \\dot{Z}_L + \\dot{Z}_C$ の単純和とは等しくならず、$\\frac{1}{\\dot{Z}} = \\frac{1}{\\dot{Z}_R} + \\frac{1}{\\dot{Z}_L} + \\frac{1}{\\dot{Z}_C} = \\dot{Y}$ の逆数から求める",
+        "$\\dot{Z} = 50 + j(40 - 25) = 50 + j15\\ \\Omega$（各枝インピーダンスの和をとればよい）",
+        "$\\dot{Z} = \\frac{0.020+j0.015}{0.000625} = 32 + j24\\ \\Omega$（容量性なので等価リアクタンスも正）",
+        "$\\dot{Z} = \\frac{1}{0.020} + \\frac{1}{j0.015} = 50 - j66.7\\ \\Omega$（実部と虚部を別々に逆数にする）"
+      ],
+      "answer": 0,
+      "noteLine": "$\\dot{Z} = \\frac{1}{0.020+j0.015} = 32 - j24\\ \\Omega\\ (|\\dot{Z}| = 40\\ \\Omega)$；並列で $\\dot{Z}_R+\\dot{Z}_L+\\dot{Z}_C$ や成分別逆数は不可",
+      "explanation": "【途中式・検算】$\\dot{Z} = \\frac{0.020-j0.015}{0.000625} = 32 - j24\\ \\Omega$（$|\\dot{Z}| = \\sqrt{32^2 + (-24)^2} = 40\\ \\Omega = 1/0.025\\ \\text{S}$）。検算として $\\dot{Z}\\dot{I} = (32 - j24)(4 + j3) = (128 + 72) + j(96 - 96) = 200 + j0 = \\dot{E}$ にピッタリ一致します！なお「実部・虚部を別々に逆数にして $\\frac{1}{G} + \\frac{1}{jB}$ とする」のも非常に多い誤答なので要注意（$B > 0$ の容量性並列回路は、直列等価では $32\\ \\Omega$ と $X_C' = 24\\ \\Omega$ の RC 直列 $32 - j24\\ \\Omega$ に等価になります）。"
+    },
+    {
+      "id": "ec-pr-01-q12",
+      "stepLabel": "Step 12 / 14：RLC並列の3態分類（誘導性・容量性・並列共振／反共振）",
+      "question": "$B_L = \\frac{1}{\\omega L}$ と $B_C = \\omega C$ の大小による RLC 並列回路の3つの動作状態、および本問（$R=50\\ \\Omega,\\; L=40\\ \\text{mH},\\; C=40\\ \\mu\\text{F},\\; E=200\\ \\text{V}$）から角周波数 $\\omega$ を並列共振角周波数 $\\omega_0 = \\frac{1}{\\sqrt{LC}}$ まで下げたときの共振時の値の組はどれ？",
+      "choices": [
+        "① $B_L > B_C$（$\\omega \\lt \\omega_0$、誘導性・遅れ電流、$\\phi \\lt 0$）、② $B_C > B_L$（$\\omega > \\omega_0$、容量性・進み電流、$\\phi > 0$）、③ $B_L = B_C$（並列共振／反共振、$\\phi = 0^\\circ$）。本問では $\\omega_0 = 250\\sqrt{10} \\approx 790.6\\ \\text{rad/s}$ にて $\\dot{Y} = G = 0.020\\ \\text{S}$（最小）、$|\\dot{Z}| = R = 50\\ \\Omega$（最大）、$I_0 = 4.0\\ \\text{A}$（最小）、$I_{L0} = I_{C0} = 2\\sqrt{10} \\approx 6.32\\ \\text{A}$",
+        "① $B_L > B_C$ で進み電流、② $B_C > B_L$ で遅れ電流、③ 並列共振では $|\\dot{Y}| \\to \\infty,\\; |\\dot{Z}| = 0\\ \\Omega$ で全電流が最大になる",
+        "並列共振角周波数 $\\omega_0$ では $B_{L0} = B_{C0} = \\frac{0.025 + 0.040}{2} = 0.0325\\ \\text{S}$ になり、$|\\dot{Z}| = 30.8\\ \\Omega$ になる",
+        "$B_L = B_C$ の並列共振時でも各枝電流 $I_{L0}, I_{C0}$ はともに $0\\ \\text{A}$ に消滅する"
+      ],
+      "answer": 0,
+      "noteLine": "3態分類：$B_L>B_C$ 遅れ / $B_C>B_L$ 進み / $B_L=B_C$ 並列共振（$|\\dot{Y}|_{\\min}=0.02\\ \\text{S},\\ |\\dot{Z}|_{\\max}=50\\ \\Omega,\\ I_0=4\\ \\text{A},\\ I_{L0}=I_{C0}\\approx 6.32\\ \\text{A}$）",
+      "explanation": "【途中式・直列との双対比較】並列回路では低周波（$\\omega \\lt \\omega_0$）でコイルの $B_L = 1/(\\omega L)$ が勝って誘導性（遅れ）、高周波（$\\omega > \\omega_0$）でコンデンサの $B_C = \\omega C$ が勝って容量性（進み）となり、直列回路とはちょうど逆転します。共振点 $\\omega_0 = \\frac{1}{\\sqrt{40\\times 10^{-3}\\times 40\\times 10^{-6}}} = 250\\sqrt{10} \\approx 790.6\\ \\text{rad/s}$ では $\\omega_0 L = \\frac{1}{\\omega_0 C} = \\sqrt{\\frac{L}{C}} = 10\\sqrt{10} \\approx 31.62\\ \\Omega$（元の $\\sqrt{40\\times 25}$！）で打ち消し合い、$\\dot{Y} = G = 0.020\\ \\text{S}$（最小）、$|\\dot{Z}| = R = 50\\ \\Omega$（最大＝反共振！）、$I_0 = 200/50 = 4.0\\ \\text{A}$（最小）となる一方、循環する枝電流は $I_{L0} = I_{C0} = 200/(10\\sqrt{10}) = 2\\sqrt{10} \\approx 6.32\\ \\text{A} > I_0$ となります！"
+    },
+    {
+      "id": "ec-pr-01-q13",
+      "stepLabel": "Step 13 / 14：瞬時電流式・力率 $\\cos\\phi$・電力 $(P, Q, S)$ の2通り検算",
+      "question": "元の条件（$e(t) = 200\\sqrt{2}\\sin(\\omega t)$ [V]、$R=50\\ \\Omega,\\; X_L=40\\ \\Omega,\\; X_C=25\\ \\Omega$、$\\dot{I}_R=4\\ \\text{A},\\; \\dot{I}_L=-j5\\ \\text{A},\\; \\dot{I}_C=+j8\\ \\text{A},\\; \\dot{I}=4+j3\\ \\text{A}$）において、瞬時電流式、力率 $\\cos\\phi$、および複素電力 $\\dot{S} = \\dot{E}\\dot{I}^* = P + jQ$ による $P, Q, S$ の2通り検算として正しい組はどれ？（$\\phi = \\arctan(3/4) \\approx 36.87^\\circ$）",
+      "choices": [
+        "$i_R(t)=4\\sqrt{2}\\sin(\\omega t),\\; i_L(t)=-5\\sqrt{2}\\cos(\\omega t),\\; i_C(t)=8\\sqrt{2}\\cos(\\omega t),\\; i(t)=5\\sqrt{2}\\sin(\\omega t+\\phi)$ [A]。力率 $\\cos\\phi = \\frac{G}{|\\dot{Y}|} = \\frac{I_R}{I} = 0.8$（進み）、$\\dot{S}=200(4-j3)=800-j600$ より $P=E^2G=I_R^2R=800\\ \\text{W}$、$Q=-E^2B=Q_L+Q_C=1000-1600=-600\\ \\text{var}$、$S=EI=\\sqrt{P^2+Q^2}=1000\\ \\text{VA}$",
+        "$i(t)=5\\sqrt{2}\\sin(\\omega t - \\phi)$ [A]、力率 $\\cos\\phi = 0.8$（遅れ）、$P = 800\\ \\text{W}$、$Q = +600\\ \\text{var}$、$S = 1000\\ \\text{VA}$",
+        "$i(t)=5\\sin(\\omega t + \\phi)$ [A]、$P = I^2 R = 5^2\\times 50 = 1250\\ \\text{W}$、$Q = +2600\\ \\text{var}$、$S = 1000\\ \\text{VA}$",
+        "$i_L(t)=+5\\sqrt{2}\\cos(\\omega t),\\; i_C(t)=-8\\sqrt{2}\\cos(\\omega t)$、力率 $\\cos\\phi = 0.6$（進み）、$P = 600\\ \\text{W}$、$Q = -800\\ \\text{var}$"
+      ],
+      "answer": 0,
+      "noteLine": "瞬時式＆電力検算：$i(t)=5\\sqrt{2}\\sin(\\omega t+\\phi)$、$\\cos\\phi=0.8$（進み）、$P=800\\ \\text{W},\\ Q=-600\\ \\text{var},\\ S=1000\\ \\text{VA}$",
+      "explanation": "【途中式・2通り検算】瞬時値は $x(t) = \\text{Im}[\\sqrt{2}\\dot{X}e^{j\\omega t}]$ より $i_L(t) = 5\\sqrt{2}\\sin(\\omega t - 90^\\circ) = -5\\sqrt{2}\\cos(\\omega t)$、$i_C(t) = 8\\sqrt{2}\\sin(\\omega t + 90^\\circ) = +8\\sqrt{2}\\cos(\\omega t)$、和は $4\\sqrt{2}\\sin(\\omega t) + 3\\sqrt{2}\\cos(\\omega t) = 5\\sqrt{2}\\sin(\\omega t + \\phi)$ となります。複素電力 $\\dot{S} = \\dot{E}\\dot{I}^* = 200(4 - j3) = 800 - j600$ より $P = 800\\ \\text{W}$、$Q = -600\\ \\text{var}$（進み＝負の無効電力）。素子別の検算でも $P = E^2/R = 200^2/50 = 800\\ \\text{W}$、$Q_L = E^2/X_L = 40000/40 = +1000\\ \\text{var}$、$Q_C = -E^2/X_C = -40000/25 = -1600\\ \\text{var}$ より $Q = Q_L + Q_C = -600\\ \\text{var}$、$S = \\sqrt{800^2 + (-600)^2} = 1000\\ \\text{VA} = EI$ で完全一致します！"
+    },
+    {
+      "id": "ec-pr-01-q14",
+      "stepLabel": "Step 14 / 14：単位・次元および4つの極限条件の総検算（ゴール！）",
+      "question": "本問で導いた RL・RC・RLC 並列回路の一般式 $\\dot{Y} = \\frac{1}{R} + j\\left(\\omega C - \\frac{1}{\\omega L}\\right)$ と分流則について、単位・次元および4つの極限条件の検算として正しい記述はどれ？",
+      "choices": [
+        "$[1/R]=[\\omega C]=[1/(\\omega L)]=[\\dot{Y}]=\\text{S}=\\Omega^{-1}$、$[I]=\\text{A}$、$[E]=\\text{V}$、$[P]=\\text{W}$ で次元一致。① $C\\to 0$ で RL並列、② $L\\to\\infty$ で RC並列に帰着し、③ $\\omega\\to 0$ では $C$ が開放（$I_C\\to 0$）・$L$ が短絡（$B_L\\to\\infty$、電流源駆動なら全電流が $L$ に流れて $E\\to 0$）、④ $\\omega\\to\\infty$ では $L$ が開放（$I_L\\to 0$）・$C$ が短絡（$B_C\\to\\infty$、電流源駆動なら全電流が $C$ に流れて $E\\to 0$）となる",
+        "$\\omega\\to 0$（直流）ではコンデンサが短絡して $I_C \\to \\infty$、$\\omega\\to\\infty$（高周波）ではコイルが短絡して $I_L \\to \\infty$ になる",
+        "$L \\to 0$ の極限で $B_L \\to 0$ となるため RC 並列に帰着し、$C \\to \\infty$ の極限で RL 並列に帰着する",
+        "$[\\omega C]$ の単位は $\\text{F/s}$ であり、$\\omega\\to 0$ と $\\omega\\to\\infty$ のどちらでも $I_R \\to I$ に近づく"
+      ],
+      "answer": 0,
+      "noteLine": "検算OK：次元 $\\text{S}/\\text{A}/\\text{V}/\\text{W}$ 一致、$C\\to 0$ で RL・$L\\to\\infty$ で RC、$\\omega\\to 0$ で $L$ 短絡・$\\omega\\to\\infty$ で $C$ 短絡",
+      "explanation": "【次元・極限総検算】全アドミタンス項の次元は $[1/R] = [\\omega C] = [1/(\\omega L)] = \\text{S} = \\Omega^{-1}$、分流則の比 $\\dot{Y}_k/\\dot{Y}$ は無次元、電力 $[\\dot{E}\\dot{I}^*] = \\text{V}\\cdot\\text{A} = \\text{W}/\\text{var}/\\text{VA}$ で厳密に整合します。極限では ① $C\\to 0 \\implies B_C=\\omega C\\to 0$ で $C$ 枝が消えて RL並列、② $L\\to\\infty \\implies B_L=1/(\\omega L)\\to 0$ で $L$ 枝が開放して RC並列に帰着し、③ $\\omega\\to 0$ では $L$ が短絡・$C$ が開放、④ $\\omega\\to\\infty$ では $C$ が短絡・$L$ が開放となります（並列回路では低周波の $L$・高周波の $C$ が回路をバイパスする点が直列との対比で最重要）。EC-1-5 完全攻略です！"
+    }
+  ]
+}

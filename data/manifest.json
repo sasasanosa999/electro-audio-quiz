@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-11T06:06:24.890Z",
-  "setCount": 21,
-  "totalQuestions": 220,
+  "generatedAt": "2026-12-11T09:07:46.521Z",
+  "setCount": 22,
+  "totalQuestions": 234,
   "files": [
     "./data/sets/advanced-amp-01.json",
     "./data/sets/advanced-dac-01.json",
@@ -10,6 +10,7 @@
     "./data/sets/advanced-speaker-01.json",
     "./data/sets/basic-circuits-element-impedance.json",
     "./data/sets/basic-circuits-euler-phasor.json",
+    "./data/sets/basic-circuits-parallel-rlc-phasor.json",
     "./data/sets/basic-circuits-rc-hpf.json",
     "./data/sets/basic-circuits-rc-transient.json",
     "./data/sets/basic-circuits-rlc-phasor.json",

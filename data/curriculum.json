@@ -109,7 +109,9 @@
       "category": "circuits",
       "topic": "正弦波交流：RL・RC・RLC並列回路と分流則",
       "detail": "RLC並列回路の合成アドミタンス Y=G+jB、各枝電流 I_R, I_L, I_C、全電流 I、電圧基準フェーザ図",
-      "status": "pending"
+      "status": "done",
+      "setFile": "./data/sets/basic-circuits-parallel-rlc-phasor.json",
+      "completedAt": "2026-12-11"
     },
     {
       "id": "em-1-6",
