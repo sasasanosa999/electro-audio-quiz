@@ -1,0 +1,240 @@
+{
+  "id": "basic-circuits-constant-resistance-01",
+  "mode": "basic",
+  "category": "circuits",
+  "title": "EC-1-6：正弦波交流（直並列複合回路と定抵抗回路）",
+  "createdAt": "2026-12-12",
+  "diagram": "./assets/diagrams/basic-circuits-constant-resistance.svg",
+  "examPrompt": "定常正弦波交流状態（角周波数 $\\omega = 2\\pi f > 0$ [rad/s]、時刻 $t$ [s]、虚数単位 $j$、$j^2 = -1$、複素共役 $*$）における直並列複合回路を考える。正弦基準の実効値フェーザを $x(t) = \\text{Im}\\left[\\sqrt{2}\\,\\dot{X}e^{j\\omega t}\\right]$ と定め、共通の端子電圧フェーザを基準 $\\dot{E} = E\\angle 0^\\circ = E$ [V]（$E > 0$ は実効値 [V]、$e(t) = \\sqrt{2}E\\sin(\\omega t)$ [V]）とする。回路は抵抗 $R_1 > 0$ [$\\Omega$] と理想インダクタ $L > 0$ [H] の直列枝（枝1、インピーダンス $\\dot{Z}_1$ [$\\Omega$]）と、抵抗 $R_2 > 0$ [$\\Omega$] と理想コンデンサ $C > 0$ [F] の直列枝（枝2、インピーダンス $\\dot{Z}_2$ [$\\Omega$]）を並列接続した構成であり、受動符号規約に従って電源正極から流入する全電流を $\\dot{I}$ [A]、各枝へ流れ込む電流を $\\dot{I}_1, \\dot{I}_2$ [A]（上から下向きを正）とする。(1) 一般のパラメータ $(R_1, L, R_2, C)$ に対する合成インピーダンス $\\dot{Z}(\\omega)$ [$\\Omega$]・合成アドミタンス $\\dot{Y}(\\omega)$ [S] を表し、具体数値 $R_1 = 10\\ \\Omega,\\; \\omega L = 10\\ \\Omega,\\; R_2 = 20\\ \\Omega,\\; \\frac{1}{\\omega C} = 20\\ \\Omega$ での $\\dot{Z}$ を「和分の積」と「アドミタンス和」の2通りで算出せよ。(2) 極限 $\\omega \\to 0^+,\\; \\omega \\to \\infty$ および複素数恒等式から、入力インピーダンス $\\dot{Z}(\\omega)$ が任意の角周波数 $\\omega > 0$ によらず一定値（純抵抗）となるための必要十分条件 $R_1 = R_2 = R = \\sqrt{L/C}$（時定数一致 $\\tau_L = L/R = CR = \\tau_C$）を導出し、非整合時（$R \\neq \\sqrt{L/C}$）のサセプタンス $B(\\omega)$ と単一周波数共振 $\\omega_0 = 1/\\sqrt{LC}$ との違いを明らかにせよ。(3) 定抵抗設計例 $R_1 = R_2 = R = 10\\ \\Omega,\\; L = 10\\ \\text{mH},\\; C = 100\\ \\mu\\text{F}$、電源電圧 $\\dot{E} = 100\\angle 0^\\circ$ [V] について、$\\omega_0 = 1000\\ \\text{rad/s}$ および $\\omega = 2000\\ \\text{rad/s}$ での $\\dot{Z}, \\dot{I}_1, \\dot{I}_2, \\dot{I}$ を求め、電圧基準フェーザ図における直交関係 $\\dot{I}_2 = j\\omega\\tau\\dot{I}_1$（半円軌跡）と各素子電圧 $\\dot{V}_{R1}, \\dot{V}_L, \\dot{V}_{R2}, \\dot{V}_C$（1次LPF/HPF相補関係）を示せ。(4) 複素電力 $\\dot{S} = \\dot{E}\\dot{I}^* = P + jQ$ と蓄積エネルギー $W_L, W_C$ の等価性、双対回路（$(R//L)$ と $(R//C)$ の直列接続）および過渡応答、ならびに単位・次元・感度・4つの極限条件を検算せよ。",
+  "audioTip": "スピーカーのウーファーはボイスコイルの抵抗とインダクタンスにより $R_e + j\\omega L_e$ の誘導性インピーダンスを示し、高域でインピーダンスが上昇してパッシブクロスオーバーの設計を狂わせます。そこでウーファーと並列に $R_z = R_e,\\; C_z = L_e/R_e^2$（すなわち $R_e = \\sqrt{L_e/C_z}$）を満たす RC 直列の「ゾベル（Zobel）補償回路」を接続すると、全周波数でインピーダンスが一定の純抵抗 $R_e$ になる「定抵抗回路」が実現します！さらに各枝抵抗に現れる電圧 $\\dot{V}_{R1}$ と $\\dot{V}_{R2}$ は和が常に $1$ となる理想的な 1 次相補型クロスオーバーにも直結します。",
+  "lesson": {
+    "headline": "『直列は和、並列は逆数和』から『全周波数で $\\dot{Z}(\\omega) \\equiv R$ となる定抵抗条件 $R = \\sqrt{L/C}$』を攻略",
+    "summary": "直並列複合回路は、まず「各直列枝のインピーダンス $\\dot{Z}_1, \\dot{Z}_2$ をそれぞれ求めてから、並列合成（和分の積またはアドミタンス和）をとる」のが鉄則です。通常、RL直列とRC直列を並列にした回路のインピーダンスは周波数 $\\omega$ に強く依存しますが、両枝の抵抗を等しくし、さらに $R = \\sqrt{L/C}$（言い換えると RL 時定数 $L/R$ と RC 時定数 $CR$ が等しい！）という魔法の整合条件を満たすと、誘導性と容量性のサセプタンスがすべての周波数でピタリと相殺し、全帯域にわたって完璧な純抵抗 $\\dot{Z}(\\omega) \\equiv R$ に化けます。大学試験で頻出の「必要十分条件の導出」から半円フェーザ軌跡・エネルギー等価・双対回路・極限検算まで一気にマスターしましょう。",
+    "keyPoints": [
+      {
+        "title": "直並列複合回路の 2 大合成公式",
+        "formula": "$\\dot{Z}_1 = R_1 + j\\omega L,\\quad \\dot{Z}_2 = R_2 - j\\frac{1}{\\omega C} \\implies \\dot{Z} = \\frac{\\dot{Z}_1\\dot{Z}_2}{\\dot{Z}_1+\\dot{Z}_2} = \\frac{1}{\\dot{Y}_1 + \\dot{Y}_2}$",
+        "body": "直並列回路を解く際は、いきなり全体の式を展開しようとせず、まず各直列枝 $\\dot{Z}_1, \\dot{Z}_2$ を整理します。数値計算では各枝のアドミタンス $\\dot{Y}_k = 1/\\dot{Z}_k$ を有理化して足す「アドミタンス和」の方が計算ミスが激減します。"
+      },
+      {
+        "title": "定抵抗条件 $R_1 = R_2 = R = \\sqrt{L/C}$ と時定数一致",
+        "formula": "$R_1 = R_2 = R = \\sqrt{\\frac{L}{C}} \\iff \\tau_L = \\frac{L}{R} = CR = \\tau_C \\implies \\dot{Z}(\\omega) \\equiv R$",
+        "body": "$\\omega \\to 0$ で $\\dot{Z} \\to R_1$、$\\omega \\to \\infty$ で $\\dot{Z} \\to R_2$ となるため、周波数不変にはまず $R_1=R_2=R$ が必須です。さらに $\\tau_L = \\tau_C = \\tau$（$x = \\omega\\tau$）とおくと $\\dot{Y}_1 + \\dot{Y}_2 = \\frac{1-jx + x^2+jx}{R(1+x^2)} = \\frac{1}{R}$ となり、実部が一定・虚部が恒等的にゼロになります！"
+      },
+      {
+        "title": "枝電流の直交性と Thales の半円軌跡・相補フィルタ",
+        "formula": "$\\dot{I}_2 = j\\omega\\tau\\,\\dot{I}_1\\ (\\dot{I}_1\\perp\\dot{I}_2),\\quad \\dot{V}_{R1}=\\dot{V}_C=\\frac{\\dot{E}}{1+jx},\\quad \\dot{V}_L=\\dot{V}_{R2}=\\frac{jx\\dot{E}}{1+jx}$",
+        "body": "定抵抗条件のもとでは、どの周波数でも $\\dot{I}_2$ が $\\dot{I}_1$ よりちょうど $90^\\circ$ 進むため、$\\dot{I}_1 + \\dot{I}_2 = \\dot{I} = E/R$ を直径とする半円上を動きます。また $R_1$ 両端が 1 次 LPF、$R_2$ 両端が 1 次 HPF となり、両者の和は常に $\\dot{E}$ に一致します。"
+      },
+      {
+        "title": "エネルギー等価（$W_L=W_C$）・双対回路・極限検算",
+        "formula": "$W_L = \\frac{1}{2}LI_1^2 = \\frac{1}{2}CV_C^2 = W_C \\implies Q \\equiv 0,\\qquad \\dot{Z}_{\\text{dual}} = (R//L) + (R//C) \\equiv R$",
+        "body": "全周波数で無効電力 $Q = 2\\omega(W_L - W_C) = 0$ となる背景には、$L$ と $C$ の平均蓄積エネルギーがすべての $\\omega$ で等しいという美しい事実があります。双対回路 $(R//L)$ と $(R//C)$ の直列も同一条件 $R = \\sqrt{L/C}$ で定抵抗となります。"
+      }
+    ],
+    "roadmap": [
+      "Step 1〜3：一般の直並列回路（RL直列 // RC直列）のインピーダンス・アドミタンス式と数値例を確認し、極限 $\\omega\\to 0,\\infty$ から必須条件 $R_1=R_2=R$ を導く",
+      "Step 4〜7：和分の積および時定数 $\\tau_L=\\tau_C$ によるアドミタンス和の両面から定抵抗条件 $R=\\sqrt{L/C}$ を証明し、非整合時のサセプタンス $B(\\omega)$ との違いを押さえる",
+      "Step 8〜11：定抵抗具体例（$R=10\\ \\Omega, L=10\\ \\text{mH}, C=100\\ \\mu\\text{F}, E=100\\ \\text{V}$）を $\\omega_0=1000$ と $\\omega=2000\\ \\text{rad/s}$ で解き、直交半円軌跡と素子電圧（LPF/HPF）を検証する",
+      "Step 12〜14：電力・エネルギー等価 $W_L=W_C$、双対回路と時間領域ステップ応答、および単位・次元・整合ズレ・4極限条件を総検算する"
+    ]
+  },
+  "questions": [
+    {
+      "id": "ec-cr-01-q1",
+      "stepLabel": "Step 1 / 14：直並列複合回路の各枝インピーダンスと合成式",
+      "question": "抵抗 $R_1 > 0$ [$\\Omega$] とインダクタ $L > 0$ [H] の直列枝（枝1）と、抵抗 $R_2 > 0$ [$\\Omega$] とコンデンサ $C > 0$ [F] の直列枝（枝2）が並列接続されている。角周波数 $\\omega > 0$ [rad/s] における各枝インピーダンス $\\dot{Z}_1, \\dot{Z}_2$ [$\\Omega$] と、回路全体の合成インピーダンス $\\dot{Z}(\\omega)$ [$\\Omega$] および合成アドミタンス $\\dot{Y}(\\omega)$ [S] の一般式の正しい組はどれ？",
+      "choices": [
+        "$\\dot{Z}_1 = R_1 + j\\omega L,\\quad \\dot{Z}_2 = R_2 - j\\frac{1}{\\omega C},\\quad \\dot{Z}(\\omega) = \\frac{\\dot{Z}_1\\dot{Z}_2}{\\dot{Z}_1 + \\dot{Z}_2},\\quad \\dot{Y}(\\omega) = \\frac{1}{\\dot{Z}_1} + \\frac{1}{\\dot{Z}_2} = \\frac{R_1 - j\\omega L}{R_1^2 + (\\omega L)^2} + \\frac{R_2 + j\\frac{1}{\\omega C}}{R_2^2 + \\frac{1}{(\\omega C)^2}}$",
+        "$\\dot{Z}_1 = R_1 + j\\omega L,\\quad \\dot{Z}_2 = R_2 + j\\frac{1}{\\omega C},\\quad \\dot{Z}(\\omega) = \\dot{Z}_1 + \\dot{Z}_2 = (R_1+R_2) + j\\left(\\omega L + \\frac{1}{\\omega C}\\right)$",
+        "$\\dot{Z}_1 = \\frac{j\\omega L R_1}{R_1 + j\\omega L},\\quad \\dot{Z}_2 = \\frac{R_2}{1 + j\\omega CR_2},\\quad \\dot{Z}(\\omega) = \\dot{Z}_1 + \\dot{Z}_2$",
+        "$\\dot{Z}_1 = R_1 + j\\omega L,\\quad \\dot{Z}_2 = R_2 - j\\frac{1}{\\omega C},\\quad \\dot{Z}(\\omega) = \\frac{\\dot{Z}_1 + \\dot{Z}_2}{\\dot{Z}_1\\dot{Z}_2},\\quad \\dot{Y}(\\omega) = \\frac{1}{R_1+R_2} + j\\left(\\omega C - \\frac{1}{\\omega L}\\right)$"
+      ],
+      "answer": 0,
+      "noteLine": "枝1 $\\dot{Z}_1=R_1+j\\omega L$、枝2 $\\dot{Z}_2=R_2-j\\frac{1}{\\omega C}$；合成 $\\dot{Z}=\\frac{\\dot{Z}_1\\dot{Z}_2}{\\dot{Z}_1+\\dot{Z}_2}=1/(\\dot{Y}_1+\\dot{Y}_2)$",
+      "explanation": "【方針・途中式】各枝は直列接続なのでインピーダンスの単純和となり、$\\dot{Z}_1 = R_1 + j\\omega L$、$\\dot{Z}_2 = R_2 + \\frac{1}{j\\omega C} = R_2 - j\\frac{1}{\\omega C}$ です。これら 2 本の枝が並列に接続されているため、全体の合成アドミタンスは $\\dot{Y} = \\dot{Y}_1 + \\dot{Y}_2 = \\frac{1}{\\dot{Z}_1} + \\frac{1}{\\dot{Z}_2}$、合成インピーダンスはその逆数（和分の積）$\\dot{Z} = \\frac{\\dot{Z}_1\\dot{Z}_2}{\\dot{Z}_1+\\dot{Z}_2}$ となります。各枝の逆数を共役複素数で有理化すると $\\dot{Y}_1 = \\frac{R_1 - j\\omega L}{R_1^2+(\\omega L)^2},\\; \\dot{Y}_2 = \\frac{R_2 + j/(\\omega C)}{R_2^2 + 1/(\\omega C)^2}$ が直ちに得られます。【よくあるミス】直列と並列を取り違えて $\\dot{Z}_1+\\dot{Z}_2$ とするミスや、4 素子のアドミタンスを勝手に並列公式 $\\frac{1}{R_1+R_2}+j(\\omega C-\\frac{1}{\\omega L})$ に当てはめるミスに注意！"
+    },
+    {
+      "id": "ec-cr-01-q2",
+      "stepLabel": "Step 2 / 14：一般の直並列回路（$R_1 \\neq R_2$）の数値計算",
+      "question": "定抵抗条件を満たす前の一般的な直並列回路の例として、ある角周波数 $\\omega$ において $R_1 = 10\\ \\Omega,\\; \\omega L = 10\\ \\Omega$（$\\dot{Z}_1 = 10 + j10\\ \\Omega$）および $R_2 = 20\\ \\Omega,\\; \\frac{1}{\\omega C} = 20\\ \\Omega$（$\\dot{Z}_2 = 20 - j20\\ \\Omega$）であるとき、全体の合成アドミタンス $\\dot{Y}$ [S] と合成インピーダンス $\\dot{Z}$ [$\\Omega$] を計算すると？（「和分の積」と「アドミタンス和」の両方で検算せよ）",
+      "choices": [
+        "$\\dot{Y}_1 = 0.050 - j0.050\\ \\text{S},\\quad \\dot{Y}_2 = 0.025 + j0.025\\ \\text{S},\\quad \\dot{Y} = 0.075 - j0.025\\ \\text{S},\\quad \\dot{Z} = 12 + j4\\ \\Omega$（$|\\dot{Z}| = 4\\sqrt{10} \\approx 12.65\\ \\Omega$、誘導性・遅れ電流）",
+        "$\\dot{Y}_1 = 0.050 + j0.050\\ \\text{S},\\quad \\dot{Y}_2 = 0.025 - j0.025\\ \\text{S},\\quad \\dot{Y} = 0.075 + j0.025\\ \\text{S},\\quad \\dot{Z} = 12 - j4\\ \\Omega$（容量性・進み電流）",
+        "$\\dot{Z} = \\frac{10\\cdot 20}{10+20} + j(10 - 20) = \\frac{20}{3} - j10\\ \\Omega$",
+        "$\\dot{Z} = (10+j10) + (20-j20) = 30 - j10\\ \\Omega,\\quad \\dot{Y} = 0.030 + j0.010\\ \\text{S}$"
+      ],
+      "answer": 0,
+      "noteLine": "一般数値例($10+j10$ // $20-j20$)：$\\dot{Y}=0.075-j0.025\\ \\text{S},\\; \\dot{Z}=12+j4\\ \\Omega$（周波数依存・誘導性）",
+      "explanation": "【途中式①：アドミタンス和】$\\dot{Y}_1 = \\frac{1}{10+j10} = \\frac{10-j10}{200} = 0.050 - j0.050\\ \\text{S}$、$\\dot{Y}_2 = \\frac{1}{20-j20} = \\frac{20+j20}{800} = 0.025 + j0.025\\ \\text{S}$。よって $\\dot{Y} = \\dot{Y}_1 + \\dot{Y}_2 = 0.075 - j0.025 = 0.025(3 - j1)\\ \\text{S}$。逆数をとると $\\dot{Z} = \\frac{1}{0.025(3 - j1)} = \\frac{40(3 + j1)}{3^2 + 1^2} = 4(3 + j1) = 12 + j4\\ \\Omega$。【途中式②：和分の積で検算】$\\dot{Z}_1\\dot{Z}_2 = (10+j10)(20-j20) = 200(1+j)(1-j) = 400\\ \\Omega^2$、$\\dot{Z}_1+\\dot{Z}_2 = 30 - j10\\ \\Omega$ より $\\dot{Z} = \\frac{400}{30-j10} = \\frac{40(3+j1)}{10} = 12 + j4\\ \\Omega$ で完全一致！一般にはこのように虚部が残り、$\\omega$ に依存して性質が変わります。"
+    },
+    {
+      "id": "ec-cr-01-q3",
+      "stepLabel": "Step 3 / 14：極限 $\\omega \\to 0^+$ と $\\omega \\to \\infty$ から導く必須条件 $R_1 = R_2 = R$",
+      "question": "ここからは、角周波数 $\\omega > 0$ の値にかかわらず回路全体の入力インピーダンス $\\dot{Z}(\\omega)$ が一定の純抵抗値 $R_0 > 0$ [$\\Omega$]（虚部ゼロ、$\\omega$ に無関係な定数）となる条件を調べよう。まず一般式に2つの周波数極限 $\\omega \\to 0^+$（直流極限）と $\\omega \\to +\\infty$（高周波極限）を適用することで直ちに導かれる必要条件はどれ？",
+      "choices": [
+        "$\\omega \\to 0^+$ で $L$ が短絡・$C$ が開放するため $\\dot{Z}(0^+) = R_1$、$\\omega \\to +\\infty$ で $L$ が開放・$C$ が短絡するため $\\dot{Z}(\\infty) = R_2$ となる。したがって全周波数で $\\dot{Z}(\\omega) = R_0$（一定）になるには、必ず $R_1 = R_2 = R_0$（共通抵抗値 $R$ とおく）が成り立たなければならない",
+        "$\\omega \\to 0^+$ で $L$ が開放・$C$ が短絡するため $\\dot{Z}(0^+) = R_2$、$\\omega \\to +\\infty$ で $\\dot{Z}(\\infty) = R_1$ となるため、$R_1 + R_2 = R_0$ が必要条件である",
+        "$\\omega \\to 0^+$ では $C$ も $L$ も短絡するため $\\dot{Z}(0^+) = R_1 // R_2 = \\frac{R_1 R_2}{R_1 + R_2}$ が必要条件である",
+        "$R_1$ と $R_2$ が異なっていても、$L$ と $C$ を適切に選べば全周波数で $\\dot{Z}(\\omega) = \\sqrt{R_1 R_2}$ 一定にできる"
+      ],
+      "answer": 0,
+      "noteLine": "極限条件：$\\omega\\to 0$ で $\\dot{Z}\\to R_1$、$\\omega\\to\\infty$ で $\\dot{Z}\\to R_2 \\implies$ 定抵抗には $R_1=R_2=R$ が必須",
+      "explanation": "【方針・極限解析】複雑な複素分数を展開する前に、両端の極限を見るのがエンジニアの定石です。① $\\omega \\to 0^+$ では $\\omega L \\to 0$（枝1は $R_1$ のみ）かつ $\\frac{1}{\\omega C} \\to \\infty$（枝2は遮断・開放）なので、電流はすべて枝1を通り $\\dot{Z}(0^+) = R_1$ となります。② $\\omega \\to +\\infty$ では $\\omega L \\to \\infty$（枝1が遮断・開放）かつ $\\frac{1}{\\omega C} \\to 0$（枝2は $R_2$ のみ）なので、電流はすべて枝2を通り $\\dot{Z}(\\infty) = R_2$ となります。よって全 $\\omega > 0$ で $\\dot{Z}(\\omega) = R_0$ 一定であるためには、$R_1 = R_0 = R_2$（共通抵抗値 $R$）が絶対に必要です！実際 Step 2 の例（$R_1=10\\ \\Omega, R_2=20\\ \\Omega$）は $10\\ \\Omega$ から $20\\ \\Omega$ へ遷移するため絶対に定抵抗になりません。"
+    },
+    {
+      "id": "ec-cr-01-q4",
+      "stepLabel": "Step 4 / 14：$R_1 = R_2 = R$ での合成インピーダンス $\\dot{Z}(\\omega)$ の展開",
+      "question": "Step 3 の必要条件 $R_1 = R_2 = R > 0$ [$\\Omega$] を代入して、合成インピーダンス $\\dot{Z}(\\omega) = \\frac{\\dot{Z}_1\\dot{Z}_2}{\\dot{Z}_1+\\dot{Z}_2} = \\frac{(R+j\\omega L)\\left(R - j\\frac{1}{\\omega C}\\right)}{(R+j\\omega L) + \\left(R - j\\frac{1}{\\omega C}\\right)}$ の分子・分母をそれぞれ実部と虚部に展開した正しい式はどれ？",
+      "choices": [
+        "$\\dot{Z}(\\omega) = \\frac{\\left(R^2 + \\frac{L}{C}\\right) + jR\\left(\\omega L - \\frac{1}{\\omega C}\\right)}{2R + j\\left(\\omega L - \\frac{1}{\\omega C}\\right)}$",
+        "$\\dot{Z}(\\omega) = \\frac{\\left(R^2 - \\frac{L}{C}\\right) + jR\\left(\\omega L - \\frac{1}{\\omega C}\\right)}{2R + j\\left(\\omega L - \\frac{1}{\\omega C}\\right)}$",
+        "$\\dot{Z}(\\omega) = \\frac{\\left(R^2 + \\frac{L}{C}\\right) + jR\\left(\\omega L + \\frac{1}{\\omega C}\\right)}{2R + j\\left(\\omega L + \\frac{1}{\\omega C}\\right)}$",
+        "$\\dot{Z}(\\omega) = \\frac{\\left(R^2 + \\frac{L}{C}\\right) + jR\\left(\\frac{1}{\\omega C} - \\omega L\\right)}{2R + j\\left(\\omega L - \\frac{1}{\\omega C}\\right)}$"
+      ],
+      "answer": 0,
+      "noteLine": "$R_1=R_2=R$：$\\dot{Z}(\\omega) = \\frac{(R^2+L/C) + jR(\\omega L - 1/(\\omega C))}{2R + j(\\omega L - 1/(\\omega C))}$",
+      "explanation": "【途中式】分子を展開すると、$(R + j\\omega L)\\left(R - j\\frac{1}{\\omega C}\\right) = R^2 - j\\frac{R}{\\omega C} + j\\omega LR - j^2\\frac{\\omega L}{\\omega C}$。ここで $j^2 = -1$ より $-j^2\\frac{L}{C} = +\\frac{L}{C}$、また $\\omega$ が約分されて実部が $R^2 + \\frac{L}{C}$ となります！虚部は $+jR\\left(\\omega L - \\frac{1}{\\omega C}\\right)$ です。分母は $(R + R) + j\\left(\\omega L - \\frac{1}{\\omega C}\\right) = 2R + j\\left(\\omega L - \\frac{1}{\\omega C}\\right)$ となります。【よくあるミス】$(+j\\omega L)(-j\\frac{1}{\\omega C}) = -j^2\\frac{L}{C} = +\\frac{L}{C}$ の符号を $-\\frac{L}{C}$ と誤るミスが最多なので要注意！"
+    },
+    {
+      "id": "ec-cr-01-q5",
+      "stepLabel": "Step 5 / 14：定抵抗条件 $R = \\sqrt{L/C}$ の導出（必要十分条件）",
+      "question": "Step 4 で得た $\\dot{Z}(\\omega) = \\frac{\\left(R^2 + \\frac{L}{C}\\right) + jR\\left(\\omega L - \\frac{1}{\\omega C}\\right)}{2R + j\\left(\\omega L - \\frac{1}{\\omega C}\\right)}$ が、すべての角周波数 $\\omega > 0$ に対して $\\dot{Z}(\\omega) \\equiv R$（一定）となるための $R, L, C$ の関係式およびその証明として正しいものはどれ？",
+      "choices": [
+        "$\\dot{Z}(\\omega) = R \\iff \\left(R^2 + \\frac{L}{C}\\right) + jR\\left(\\omega L - \\frac{1}{\\omega C}\\right) = R\\left\\{2R + j\\left(\\omega L - \\frac{1}{\\omega C}\\right)\\right\\}$。虚部は任意の $\\omega$ で恒等一致し、実部を比較して $R^2 + \\frac{L}{C} = 2R^2 \\iff R^2 = \\frac{L}{C} \\iff R = \\sqrt{\\frac{L}{C}}$（必要十分条件）を得る",
+        "$R^2 + \\frac{L}{C} = 0$ が必要なので $R = \\sqrt{-L/C}$ となり、実数の素子では実現できない",
+        "$2R + j\\left(\\omega L - \\frac{1}{\\omega C}\\right) = 0$ となるとき定抵抗になるため、条件は $\\omega = \\frac{1}{\\sqrt{LC}}$ かつ $R = \\sqrt{LC}$ である",
+        "実部の比較より $R^2 + \\frac{L}{C} = R^2$ となるため、条件は $L/C = 0$ である"
+      ],
+      "answer": 0,
+      "noteLine": "定抵抗条件：$R^2 + \\frac{L}{C} = 2R^2 \\iff R = \\sqrt{\\frac{L}{C}}$（すべての $\\omega>0$ で $\\dot{Z}(\\omega) \\equiv R$）",
+      "explanation": "【途中式・十分性と必要性】分母 $2R + j(\\omega L - \\frac{1}{\\omega C})$ は $R > 0$ よりすべての $\\omega > 0$ でゼロになりません。したがって $\\dot{Z}(\\omega) = R$ は分母を払った $\\left(R^2 + \\frac{L}{C}\\right) + jR\\left(\\omega L - \\frac{1}{\\omega C}\\right) = 2R^2 + jR\\left(\\omega L - \\frac{1}{\\omega C}\\right)$ と同値です。虚部の項 $jR(\\omega L - \\frac{1}{\\omega C})$ は両辺でまったく同じため $\\omega$ ごとに打ち消し合い、残る実部 $R^2 + \\frac{L}{C} = 2R^2 \\iff R^2 = \\frac{L}{C} \\iff R = \\sqrt{\\frac{L}{C}}$（$R, L, C > 0$）が、全周波数 $\\omega > 0$ で $\\dot{Z}(\\omega) \\equiv R$ となるための**必要十分条件**になります！逆に $R = \\sqrt{L/C}$ を代入すれば分子が $R\\{2R + j(\\omega L - \\frac{1}{\\omega C})\\}$ と因数分解され、分母と約分されて $\\dot{Z}(\\omega) \\equiv R$ となります。【次元検算】$[\\sqrt{L/C}] = \\sqrt{\\frac{\\text{V}\\cdot\\text{s}/\\text{A}}{\\text{A}\\cdot\\text{s}/\\text{V}}} = \\frac{\\text{V}}{\\text{A}} = \\Omega$ で一致！"
+    },
+    {
+      "id": "ec-cr-01-q6",
+      "stepLabel": "Step 6 / 14：アドミタンス和と時定数 $\\tau_L = \\tau_C$ による別導出",
+      "question": "条件 $R = \\sqrt{\\frac{L}{C}}$ は、RL 枝の時定数 $\\tau_L = \\frac{L}{R}$ [s] と RC 枝の時定数 $\\tau_C = CR$ [s] が等しいこと（$\\tau_L = \\tau_C = \\tau$）と完全に同値である。無次元周波数 $x = \\omega\\tau = \\omega\\frac{L}{R} = \\omega CR > 0$ を用いて各枝のアドミタンス $\\dot{Y}_1(x), \\dot{Y}_2(x)$ [S] を表し、合成アドミタンス $\\dot{Y} = \\dot{Y}_1 + \\dot{Y}_2$ が全周波数で $\\frac{1}{R}$ になる仕組みを最もよく表す式はどれ？",
+      "choices": [
+        "$\\dot{Y}_1 = \\frac{1}{R(1+jx)} = \\frac{1}{R}\\frac{1}{1+x^2} - j\\frac{1}{R}\\frac{x}{1+x^2},\\quad \\dot{Y}_2 = \\frac{1}{R(1-j/x)} = \\frac{1}{R}\\frac{x^2}{1+x^2} + j\\frac{1}{R}\\frac{x}{1+x^2}$。よってコンダクタンス和 $G_1+G_2 = \\frac{1}{R}\\frac{1+x^2}{1+x^2} = \\frac{1}{R}$ 一定、サセプタンス和 $B_1+B_2 = 0$ が全 $\\omega$ で成立する",
+        "$\\dot{Y}_1 = \\frac{1}{R}\\frac{x^2}{1+x^2} - j\\frac{1}{R}\\frac{x}{1+x^2},\\quad \\dot{Y}_2 = \\frac{1}{R}\\frac{1}{1+x^2} + j\\frac{1}{R}\\frac{x}{1+x^2}$",
+        "$\\dot{Y}_1 = \\frac{1}{R} - j\\frac{x}{R},\\quad \\dot{Y}_2 = \\frac{1}{R} + j\\frac{x}{R}$ より $\\dot{Y} = \\frac{2}{R}$ となる",
+        "$\\tau_L = R L$ と $\\tau_C = C/R$ が等しいとき $x = \\omega\\tau$ で虚部が打ち消し合う"
+      ],
+      "answer": 0,
+      "noteLine": "時定数一致 $\\tau=\\frac{L}{R}=CR,\\; x=\\omega\\tau$：$\\dot{Y}_1=\\frac{1-jx}{R(1+x^2)},\\; \\dot{Y}_2=\\frac{x^2+jx}{R(1+x^2)} \\implies \\dot{Y}=\\frac{1}{R}$",
+      "explanation": "【方針・途中式】$R^2 = \\frac{L}{C} \\iff \\frac{L}{R} = CR$ より両枝の時定数 $\\tau = \\frac{L}{R} = CR$ [s] が等しくなります。すると $\\dot{Z}_1 = R(1 + jx)$ なので $\\dot{Y}_1 = \\frac{1}{R(1+jx)} = \\frac{1-jx}{R(1+x^2)}$、一方 $\\dot{Z}_2 = R\\left(1 - j\\frac{1}{x}\\right) = R\\frac{1+jx}{jx}$ なので $\\dot{Y}_2 = \\frac{jx}{R(1+jx)} = \\frac{jx(1-jx)}{R(1+x^2)} = \\frac{x^2+jx}{R(1+x^2)}$ となります。ここで驚異的な相殺が起こります：実部（コンダクタンス）は $G_1+G_2 = \\frac{1+x^2}{R(1+x^2)} = \\frac{1}{R}$、虚部（サセプタンス）は $B_1+B_2 = \\frac{-x+x}{R(1+x^2)} = 0$ となり、すべての $x > 0$（すべての $\\omega > 0$）で $\\dot{Y} = \\frac{1}{R} + j0$ が保たれます！【次元検算】$[L/R]=\\frac{\\Omega\\cdot\\text{s}}{\\Omega}=\\text{s}$、$[CR]=\\frac{\\text{s}}{\\Omega}\\cdot\\Omega=\\text{s}$ で時定数の次元が一致！"
+    },
+    {
+      "id": "ec-cr-01-q7",
+      "stepLabel": "Step 7 / 14：非整合時のサセプタンス $B(\\omega)$ と「単一周波数共振 vs 全周波数定抵抗」",
+      "question": "$R_1 = R_2 = R$ であっても $R \\neq \\sqrt{L/C}$ の場合（非整合時）には定抵抗にはならない。このとき合成アドミタンスの虚部（サセプタンス）$B(\\omega) = \\text{Im}[\\dot{Y}(\\omega)]$ を因数分解した式と、両枝のリアクタンスが等しくなる周波数 $\\omega_0 = \\frac{1}{\\sqrt{LC}}$ における入力インピーダンス $\\dot{Z}(\\omega_0)$ の正しい組はどれ？",
+      "choices": [
+        "$B(\\omega) = \\frac{\\omega\\,(CR^2 - L)\\,(1 - \\omega^2 LC)}{(1 + \\omega^2 C^2 R^2)(R^2 + \\omega^2 L^2)}$。非整合時でも $\\omega = \\omega_0 = \\frac{1}{\\sqrt{LC}}$ だけは位相共振（$B(\\omega_0)=0$）により純実数 $\\dot{Z}(\\omega_0) = \\frac{R^2 + L/C}{2R}$ となるが、一般には $\\dot{Z}(\\omega_0) \\neq R$ であり、他の $\\omega$ では虚部も残る",
+        "$B(\\omega) = \\frac{\\omega\\,(CR^2 + L)\\,(1 - \\omega^2 LC)}{(1 + \\omega^2 C^2 R^2)(R^2 + \\omega^2 L^2)}$。よって $\\omega = \\omega_0$ で必ず $\\dot{Z}(\\omega_0) = R$ となる",
+        "$R \\neq \\sqrt{L/C}$ であっても $\\omega_0 = \\frac{1}{\\sqrt{LC}}$ 以外の周波数でも $B(\\omega) = 0$ が成り立つ",
+        "非整合時は $\\omega = \\omega_0$ でも $B(\\omega_0) \\neq 0$ であり、常に誘導性か容量性のどちらか一方になる"
+      ],
+      "answer": 0,
+      "noteLine": "非整合時 $B(\\omega)\\propto (CR^2-L)(1-\\omega^2 LC)$：$\\omega_0=\\frac{1}{\\sqrt{LC}}$ の位相共振だけでなく $R=\\sqrt{L/C}$ で全帯域 $\\dot{Z}=R$",
+      "explanation": "【途中式】$B(\\omega) = \\frac{\\omega C}{1+\\omega^2 C^2 R^2} - \\frac{\\omega L}{R^2+\\omega^2 L^2}$ を通分すると、分子は $\\omega\\left[C(R^2+\\omega^2 L^2) - L(1+\\omega^2 C^2 R^2)\\right] = \\omega\\left[(CR^2 - L) - \\omega^2 LC(CR^2 - L)\\right] = \\omega(CR^2 - L)(1 - \\omega^2 LC)$ と綺麗に因数分解できます！ここから重要事実が2つ見えます：① $\\omega = \\omega_0 = \\frac{1}{\\sqrt{LC}}$ では $1 - \\omega_0^2 LC = 0$ のため $R$ の値にかかわらず $B(\\omega_0)=0$（位相共振）になりますが、Step 4 の式へ $\\omega_0 L = \\frac{1}{\\omega_0 C}$ を代入すると $\\dot{Z}(\\omega_0) = \\frac{R^2 + L/C}{2R}$ となり、$R \\neq \\sqrt{L/C}$ なら $R$ と一致しません（たとえば $R=10\\ \\Omega, \\sqrt{L/C}=20\\ \\Omega$ なら $\\dot{Z}(\\omega_0)=25\\ \\Omega$）。② すべての $\\omega > 0$ で $B(\\omega)\\equiv 0$ となるのは $CR^2 - L = 0 \\iff R = \\sqrt{L/C}$ のときだけです！"
+    },
+    {
+      "id": "ec-cr-01-q8",
+      "stepLabel": "Step 8 / 14：定抵抗数値例の設計確認と $\\omega_0 = 1000\\ \\text{rad/s}$ での解析",
+      "question": "ここからは具体的な数値例として $R_1 = R_2 = R = 10\\ \\Omega$、$L = 10\\ \\text{mH}$、$C = 100\\ \\mu\\text{F}$、電源電圧 $\\dot{E} = 100\\angle 0^\\circ$ [V] を考える。まず定抵抗条件の成立・時定数 $\\tau$・交差角周波数 $\\omega_0 = \\frac{1}{\\sqrt{LC}}$ を確認し、$\\omega = \\omega_0 = 1000\\ \\text{rad/s}$ における各枝電流 $\\dot{I}_1, \\dot{I}_2$ [A] と全電流 $\\dot{I}$ [A] を求めると？",
+      "choices": [
+        "$\\sqrt{L/C} = \\sqrt{10^{-2}/10^{-4}} = 10\\ \\Omega = R$、$\\tau = 1.0\\ \\text{ms}$、$\\omega_0 = 1000\\ \\text{rad/s}$。$\\omega = 1000\\ \\text{rad/s}$ では $\\dot{Z}_1 = 10 + j10\\ \\Omega,\\; \\dot{Z}_2 = 10 - j10\\ \\Omega$ より $\\dot{I}_1 = 5 - j5 = 5\\sqrt{2}\\angle(-45^\\circ)\\ \\text{A},\\; \\dot{I}_2 = 5 + j5 = 5\\sqrt{2}\\angle(+45^\\circ)\\ \\text{A},\\; \\dot{I} = \\dot{I}_1 + \\dot{I}_2 = 10\\angle 0^\\circ\\ \\text{A}$（$\\dot{Z} = 10\\ \\Omega$）",
+        "$\\sqrt{L/C} = 10\\ \\Omega$、$\\omega_0 = 1000\\ \\text{rad/s}$。$\\dot{I}_1 = 5 + j5\\ \\text{A},\\; \\dot{I}_2 = 5 - j5\\ \\text{A},\\; \\dot{I} = 10\\angle 0^\\circ\\ \\text{A}$",
+        "$\\omega_0 = 1000\\ \\text{rad/s}$ では $\\dot{Z}_1$ と $\\dot{Z}_2$ の虚部が等しくなるため $\\dot{I}_1 = \\dot{I}_2 = 10\\ \\text{A}$ で $\\dot{I} = 20\\ \\text{A}$ になる",
+        "$\\tau = 10\\ \\text{ms}$、$\\omega_0 = 100\\ \\text{rad/s}$ であり、$\\dot{I}_1 = 5 - j5\\ \\text{A},\\; \\dot{I}_2 = 5 + j5\\ \\text{A}$"
+      ],
+      "answer": 0,
+      "noteLine": "定抵抗例($10\\ \\Omega, 10\\ \\text{mH}, 100\\ \\mu\\text{F}, E=100\\ \\text{V}$)：$\\omega_0=1000\\ \\text{rad/s}$ で $\\dot{I}_1=5-j5,\\; \\dot{I}_2=5+j5 \\implies \\dot{I}=10\\angle 0^\\circ\\ \\text{A}$",
+      "explanation": "【途中式】$\\sqrt{\\frac{L}{C}} = \\sqrt{\\frac{10\\times 10^{-3}}{100\\times 10^{-6}}} = \\sqrt{100} = 10\\ \\Omega = R$ より定抵抗条件を満たします！時定数は $\\tau = \\frac{L}{R} = \\frac{10^{-2}}{10} = 1.0\\ \\text{ms}$（$= CR = 10^{-4}\\times 10$）、交差角周波数は $\\omega_0 = \\frac{1}{\\tau} = \\frac{1}{\\sqrt{LC}} = 1000\\ \\text{rad/s}$（$x = 1$）です。$\\omega = 1000\\ \\text{rad/s}$ では $\\omega L = 10\\ \\Omega,\\; \\frac{1}{\\omega C} = 10\\ \\Omega$ より $\\dot{Z}_1 = 10+j10\\ \\Omega,\\; \\dot{Z}_2 = 10-j10\\ \\Omega$。したがって $\\dot{I}_1 = \\frac{100}{10+j10} = \\frac{10(1-j)}{2} = 5 - j5\\ \\text{A}$（大きさ $5\\sqrt{2}\\ \\text{A}$、$-45^\\circ$ 遅れ）、$\\dot{I}_2 = \\frac{100}{10-j10} = 5 + j5\\ \\text{A}$（大きさ $5\\sqrt{2}\\ \\text{A}$、$+45^\\circ$ 進み）、和は $\\dot{I} = (5-j5)+(5+j5) = 10 + j0\\ \\text{A}$ となり、確実に $\\dot{Z} = 100/10 = 10\\ \\Omega$ です！"
+    },
+    {
+      "id": "ec-cr-01-q9",
+      "stepLabel": "Step 9 / 14：周波数を 2 倍（$\\omega = 2000\\ \\text{rad/s}$）へ変えたときの不変性と分流則",
+      "question": "同じ定抵抗回路（$R=10\\ \\Omega,\\; L=10\\ \\text{mH},\\; C=100\\ \\mu\\text{F},\\; \\dot{E}=100\\angle 0^\\circ\\ \\text{V}$）において、角周波数を $\\omega = 2000\\ \\text{rad/s}$（$x = \\omega\\tau = 2$）へ 2 倍に上げたとき、各枝インピーダンス $\\dot{Z}_1, \\dot{Z}_2$、各枝アドミタンス $\\dot{Y}_1, \\dot{Y}_2$、各枝電流 $\\dot{I}_1, \\dot{I}_2$ [A]、および全電流 $\\dot{I}$ [A]・入力インピーダンス $\\dot{Z}$ [$\\Omega$] の正しい組はどれ？",
+      "choices": [
+        "$\\dot{Z}_1 = 10 + j20\\ \\Omega,\\; \\dot{Z}_2 = 10 - j5\\ \\Omega$；$\\dot{Y}_1 = 0.02 - j0.04\\ \\text{S},\\; \\dot{Y}_2 = 0.08 + j0.04\\ \\text{S}$；$\\dot{I}_1 = 2 - j4\\ \\text{A}\\ (I_1=2\\sqrt{5}\\ \\text{A}),\\; \\dot{I}_2 = 8 + j4\\ \\text{A}\\ (I_2=4\\sqrt{5}\\ \\text{A})$。よって $\\dot{I} = \\dot{I}_1 + \\dot{I}_2 = 10 + j0 = 10\\angle 0^\\circ\\ \\text{A},\\; \\dot{Z} = 10\\ \\Omega$ で完全に不変！",
+        "$\\dot{Z}_1 = 10 + j20\\ \\Omega,\\; \\dot{Z}_2 = 10 - j5\\ \\Omega$；$\\dot{I}_1 = 2 - j4\\ \\text{A},\\; \\dot{I}_2 = 8 - j4\\ \\text{A}$ より $\\dot{I} = 10 - j8\\ \\text{A}$ となり、$|\\dot{Z}|$ が変化する",
+        "$\\dot{Z}_1 = 10 + j20\\ \\Omega,\\; \\dot{Z}_2 = 10 - j20\\ \\Omega$ となり、$\\dot{I}_1 = 2 - j4\\ \\text{A},\\; \\dot{I}_2 = 2 + j4\\ \\text{A},\\; \\dot{I} = 4\\ \\text{A}$ に減る",
+        "$\\dot{Y}_1 = 0.04 - j0.08\\ \\text{S},\\; \\dot{Y}_2 = 0.06 + j0.08\\ \\text{S}$ より $\\dot{I}_1 = 4 - j8\\ \\text{A},\\; \\dot{I}_2 = 6 + j8\\ \\text{A}$ となる"
+      ],
+      "answer": 0,
+      "noteLine": "$\\omega=2000\\ \\text{rad/s}(x=2)$：$\\dot{I}_1=2-j4\\ \\text{A},\\; \\dot{I}_2=8+j4\\ \\text{A} \\implies \\dot{I}=10\\angle 0^\\circ\\ \\text{A}$（$\\dot{Z}=10\\ \\Omega$ 不変）",
+      "explanation": "【途中式】$\\omega = 2000\\ \\text{rad/s}$ では $\\omega L = 2000\\times 10^{-2} = 20\\ \\Omega$、$\\frac{1}{\\omega C} = \\frac{1}{2000\\times 10^{-4}} = 5\\ \\Omega$ です。したがって $\\dot{Z}_1 = 10 + j20\\ \\Omega,\\; \\dot{Z}_2 = 10 - j5\\ \\Omega$。それぞれの逆数（アドミタンス）を計算すると $\\dot{Y}_1 = \\frac{10-j20}{10^2+20^2} = \\frac{10-j20}{500} = 0.02 - j0.04\\ \\text{S}$、$\\dot{Y}_2 = \\frac{10+j5}{10^2+5^2} = \\frac{10+j5}{125} = 0.08 + j0.04\\ \\text{S}$ となります。$\\dot{E}=100\\ \\text{V}$ を掛ければ $\\dot{I}_1 = 2 - j4\\ \\text{A}$、$\\dot{I}_2 = 8 + j4\\ \\text{A}$。KCL で足すと $(2+8) + j(-4+4) = 10 + j0\\ \\text{A}$ にピタリ一致！周波数を 2 倍にしても全電流の大きさと位相は $\\omega_0$ のときと 1 ミリも動きません。"
+    },
+    {
+      "id": "ec-cr-01-q10",
+      "stepLabel": "Step 10 / 14：フェーザ図の幾何構造（$\\dot{I}_2 = j\\omega\\tau\\,\\dot{I}_1$ の直交性と半円軌跡）",
+      "question": "定抵抗条件 $R = \\sqrt{L/C}$（$\\tau = L/R = CR$）を満たすとき、すべての角周波数 $\\omega > 0$ に対して2つの枝電流フェーザ $\\dot{I}_1$ と $\\dot{I}_2$ の比 $\\frac{\\dot{I}_2}{\\dot{I}_1}$ および電圧基準フェーザ図上での軌跡として正しいものはどれ？",
+      "choices": [
+        "$\\frac{\\dot{I}_2}{\\dot{I}_1} = \\frac{\\dot{Z}_1}{\\dot{Z}_2} = \\frac{R(1+j\\omega\\tau)}{R(1+j\\omega\\tau)/(j\\omega\\tau)} = j\\omega\\tau = jx$。よって $\\dot{I}_2$ は常に $\\dot{I}_1$ よりちょうど $+90^\\circ$ 進み（$\\dot{I}_1 \\perp \\dot{I}_2$）、KCL $\\dot{I}_1 + \\dot{I}_2 = \\dot{I} = \\frac{E}{R}$ より $\\dot{I}_1, \\dot{I}_2$ の先端は直径 $\\frac{E}{R}$ の半円（タレスの半円）を描く（$\\omega=2000$ でも $(2\\sqrt{5})^2 + (4\\sqrt{5})^2 = 100 = 10^2$）",
+        "$\\dot{I}_1$ と $\\dot{I}_2$ の位相差は $\\omega$ とともに $0^\\circ$ から $180^\\circ$ まで連続的に変化し、半円は描かない",
+        "$\\frac{\\dot{I}_2}{\\dot{I}_1} = -j\\omega\\tau$ であるため、$\\dot{I}_1$ は第1象限の上半円、$\\dot{I}_2$ は第4象限の下半円上を動く",
+        "$\\dot{I}_1$ と $\\dot{I}_2$ の実効値の単純和 $I_1 + I_2$ が常に $\\frac{E}{R}$ に等しいので、先端は斜め直線の上を動く"
+      ],
+      "answer": 0,
+      "noteLine": "フェーザ軌跡：$\\dot{I}_2 = j\\omega\\tau\\,\\dot{I}_1$ より常に $\\dot{I}_1\\perp\\dot{I}_2$、$I_1^2+I_2^2=I^2$ で直径 $\\frac{E}{R}$ の半円上を移動",
+      "explanation": "【途中式・幾何検算】共通電圧 $\\dot{E}$ が両枝に掛かっているため $\\frac{\\dot{I}_2}{\\dot{I}_1} = \\frac{\\dot{Z}_1}{\\dot{Z}_2} = \\frac{R(1+jx)}{R(1-j/x)} = \\frac{1+jx}{(1+jx)/(jx)} = jx$ となります！純虚数 $jx$（$x > 0$）が掛かるため、どの周波数でも $\\dot{I}_2$ は $\\dot{I}_1$ に対して正確に $+90^\\circ$ 直交します。Step 9（$x=2$）でも $j2(2 - j4) = 8 + j4 = \\dot{I}_2$、内積 $2\\cdot 8 + (-4)\\cdot 4 = 0$、ピタゴラスの定理 $I_1^2 + I_2^2 = 20 + 80 = 100 = I^2$ が完璧に成立します！一定ベクトル $\\dot{I} = \\frac{E}{R}$ を斜辺とする直角三角形の頂点 $\\dot{I}_2$（第1象限）と $\\dot{I}_1$（第4象限）は、中心 $\\left(\\frac{E}{2R}, 0\\right)$・直径 $\\frac{E}{R}$ の円周（半円）上を美しく移動します。"
+    },
+    {
+      "id": "ec-cr-01-q11",
+      "stepLabel": "Step 11 / 14：各素子の電圧と 1 次相補型クロスオーバー・平衡ブリッジ特性",
+      "question": "定抵抗条件（$R = \\sqrt{L/C},\\; x = \\omega\\tau$）のもとで、各素子両端の電圧フェーザ $\\dot{V}_{R1}, \\dot{V}_L$（枝1）と $\\dot{V}_{R2}, \\dot{V}_C$（枝2）を $x$ の式で表し、Step 9（$\\omega=2000\\ \\text{rad/s},\\; x=2,\\; \\dot{E}=100\\angle 0^\\circ\\ \\text{V}$）での値を計算した正しい組はどれ？",
+      "choices": [
+        "$\\dot{V}_{R1} = \\dot{V}_C = \\frac{\\dot{E}}{1 + jx}$［1次 LPF 型］、$\\dot{V}_L = \\dot{V}_{R2} = \\frac{jx\\dot{E}}{1 + jx}$［1次 HPF 型］（常に $\\dot{V}_{R1} + \\dot{V}_{R2} = \\dot{E}$）。$x = 2$ では $\\dot{V}_{R1} = \\dot{V}_C = 20 - j40\\ \\text{V}$、$\\dot{V}_L = \\dot{V}_{R2} = 80 + j40\\ \\text{V}$",
+        "$\\dot{V}_{R1} = \\dot{V}_{R2} = \\frac{\\dot{E}}{1+jx}$、$\\dot{V}_L = \\dot{V}_C = \\frac{jx\\dot{E}}{1+jx}$。$x = 2$ では $\\dot{V}_{R1} = \\dot{V}_{R2} = 20 - j40\\ \\text{V}$",
+        "$\\dot{V}_{R1} = 20 - j40\\ \\text{V},\\; \\dot{V}_L = 80 + j40\\ \\text{V}$ だが、枝2では $\\dot{V}_{R2} = 20 + j40\\ \\text{V},\\; \\dot{V}_C = 80 - j40\\ \\text{V}$ となる",
+        "枝1は LPF だが枝2は BPF になるため、$\\dot{V}_{R1}$ と $\\dot{V}_{R2}$ の和は $\\dot{E}$ に一致しない"
+      ],
+      "answer": 0,
+      "noteLine": "素子電圧：$\\dot{V}_{R1}=\\dot{V}_C=\\frac{\\dot{E}}{1+jx}$ (LPF)、$\\dot{V}_L=\\dot{V}_{R2}=\\frac{jx\\dot{E}}{1+jx}$ (HPF)、和は常に $\\dot{E}$",
+      "explanation": "【途中式】Step 6 の $\\dot{I}_1 = \\frac{\\dot{E}}{R(1+jx)},\\; \\dot{I}_2 = \\frac{jx\\dot{E}}{R(1+jx)}$ を用いると、$\\dot{V}_{R1} = R\\dot{I}_1 = \\frac{\\dot{E}}{1+jx}$、$\\dot{V}_L = jxR\\dot{I}_1 = \\frac{jx\\dot{E}}{1+jx}$、$\\dot{V}_{R2} = R\\dot{I}_2 = \\frac{jx\\dot{E}}{1+jx}$、$\\dot{V}_C = \\frac{R}{jx}\\dot{I}_2 = \\frac{\\dot{E}}{1+jx}$ となります！驚くべきことに $\\dot{V}_{R1} \\equiv \\dot{V}_C$（1次 LPF）かつ $\\dot{V}_L \\equiv \\dot{V}_{R2}$（1次 HPF）がすべての $\\omega$ で成り立ち、$H_{\\text{LPF}}(j\\omega)+H_{\\text{HPF}}(j\\omega)=1$ かつ入力インピーダンスも $R$ 一定になる「定抵抗型1次相補クロスオーバー」になっています（さらに $R_1$-$L$ 中点と $C$-$R_2$ 中点間に素子を繋いでも電流ゼロ＝全周波数平衡ブリッジ！）。数値検算（$x=2$）：$\\dot{V}_{R1}=10(2-j4)=20-j40\\ \\text{V}$、$\\dot{V}_L=j20(2-j4)=80+j40\\ \\text{V}$（和 $=100\\ \\text{V}$）；$\\dot{V}_{R2}=10(8+j4)=80+j40\\ \\text{V}$、$\\dot{V}_C=-j5(8+j4)=20-j40\\ \\text{V}$（和 $=100\\ \\text{V}$）で完全一致！"
+    },
+    {
+      "id": "ec-cr-01-q12",
+      "stepLabel": "Step 12 / 14：電力 $(P, Q, S)$ と蓄積エネルギー等価性 $W_L = W_C$ の検算",
+      "question": "Step 9・11（$R=10\\ \\Omega,\\; L=10\\ \\text{mH},\\; C=100\\ \\mu\\text{F},\\; \\omega=2000\\ \\text{rad/s},\\; \\dot{E}=100\\angle 0^\\circ\\ \\text{V}$）における各枝の有効電力 $P_1, P_2$ [W]、無効電力 $Q_1, Q_2$ [var]、全体の複素電力 $\\dot{S} = \\dot{E}\\dot{I}^* = P + jQ$、および $L$ と $C$ に蓄えられる時間平均エネルギー $W_L = \\frac{1}{2}LI_1^2,\\; W_C = \\frac{1}{2}CV_C^2$ [J] の正しい組はどれ？",
+      "choices": [
+        "$P_1 = 200\\ \\text{W},\\; P_2 = 800\\ \\text{W} \\implies P = 1000\\ \\text{W}$；$Q_1 = +400\\ \\text{var},\\; Q_2 = -400\\ \\text{var} \\implies Q = 0\\ \\text{var}$；$\\dot{S} = 1000 + j0\\ \\text{VA}$ で力率 $\\cos\\phi = 1.0$。平均エネルギーは $W_L = \\frac{1}{2}L I_1^2 = 0.10\\ \\text{J} = \\frac{1}{2}C V_C^2 = W_C$ で等しく、実は全周波数で $W_L(\\omega) \\equiv W_C(\\omega)$ が成り立つ",
+        "$P_1 = 500\\ \\text{W},\\; P_2 = 500\\ \\text{W} \\implies P = 1000\\ \\text{W}$；$Q_1 = +400\\ \\text{var},\\; Q_2 = -100\\ \\text{var} \\implies Q = +300\\ \\text{var}$",
+        "$P = 1000\\ \\text{W}$ だが、$x=2$ なので $W_L = 0.10\\ \\text{J}$ と $W_C = 0.40\\ \\text{J}$ は異なり、$Q = -300\\ \\text{var}$ になる",
+        "$Q_1 = -400\\ \\text{var},\\; Q_2 = +400\\ \\text{var}$ であり、$S = EI = 100\\times 10\\sqrt{2} = 1414\\ \\text{VA}$"
+      ],
+      "answer": 0,
+      "noteLine": "電力・エネルギー：$P=1000\\ \\text{W}, Q=Q_1+Q_2=0\\ \\text{var}\\ (\\cos\\phi=1)$；全 $\\omega$ で $W_L=W_C=\\frac{L E^2}{2R^2(1+x^2)}$",
+      "explanation": "【途中式・2通り検算】複素電力 $\\dot{S} = \\dot{E}\\dot{I}^* = 100\\times 10 = 1000 + j0$ より全 $\\omega$ で $P = 1000\\ \\text{W},\\; Q = 0\\ \\text{var},\\; \\cos\\phi = 1.0$ です。素子別検算（$x=2$）：$I_1^2 = 2^2 + (-4)^2 = 20\\ \\text{A}^2$、$I_2^2 = 8^2 + 4^2 = 80\\ \\text{A}^2$ より $P_1 = I_1^2 R = 200\\ \\text{W},\\; P_2 = I_2^2 R = 800\\ \\text{W} \\implies P = 1000\\ \\text{W}$。$Q_1 = +I_1^2(\\omega L) = 20\\times 20 = +400\\ \\text{var}$、$Q_2 = -I_2^2\\left(\\frac{1}{\\omega C}\\right) = -80\\times 5 = -400\\ \\text{var} \\implies Q = 0\\ \\text{var}$！さらに $V_C^2 = 20^2 + (-40)^2 = 2000\\ \\text{V}^2$ より $W_L = \\frac{1}{2}(0.01)(20) = 0.10\\ \\text{J}$、$W_C = \\frac{1}{2}(10^{-4})(2000) = 0.10\\ \\text{J}$ と一致します。一般の $\\omega$ でも $W_L = \\frac{1}{2}L\\frac{E^2}{R^2(1+x^2)}$、$W_C = \\frac{1}{2}C\\frac{E^2}{1+x^2}$ なので、$R^2=L/C \\iff C=L/R^2$ より全 $\\omega$ で $W_L \\equiv W_C$ が成立し、それゆえ $Q = 2\\omega(W_L - W_C) \\equiv 0$ になるのです！"
+    },
+    {
+      "id": "ec-cr-01-q13",
+      "stepLabel": "Step 13 / 14：双対回路（$(R//L)$ と $(R//C)$ の直列）と時間領域の定抵抗性",
+      "question": "元の回路（$R$-$L$直列 と $R$-$C$直列 の並列）の「双対回路」にあたる、$(R // L)$ 並列ブロックと $(R // C)$ 並列ブロックを直列接続した回路の合成インピーダンス $\\dot{Z}_{\\text{dual}}(\\omega)$ [$\\Omega$] における定抵抗条件、および元の回路に $t = 0$ で直流ステップ電圧 $e(t) = E\\,u(t)$ [V]（初期エネルギーゼロ：$i_1(0^-)=0,\\; v_C(0^-)=0$）を印加したときの過渡電流 $i(t) = i_1(t) + i_2(t)$ [A] の正しい組はどれ？",
+      "choices": [
+        "双対回路も同一条件 $R = \\sqrt{\\frac{L}{C}}$（$\\tau = \\frac{L}{R} = CR,\\; x = \\omega\\tau$）で $\\dot{Z}_{\\text{dual}}(\\omega) = \\frac{jxR}{1+jx} + \\frac{R}{1+jx} = R$（全 $\\omega$ で定抵抗）となる。また元の定抵抗回路のステップ応答は $i_1(t) = \\frac{E}{R}(1 - e^{-t/\\tau}),\\; i_2(t) = \\frac{E}{R}e^{-t/\\tau}$ となるため、過渡時も含め全時刻 $t > 0$ で $i(t) = i_1(t) + i_2(t) \\equiv \\frac{E}{R}$ 一定（リンギング・過渡変動ゼロ）となる",
+        "双対回路では並列が2つ並ぶため定抵抗条件は $R = \\sqrt{\\frac{C}{L}}$ に逆転し、元の回路のステップ電流 $i(t)$ は時定数 $\\tau$ で指数減衰する",
+        "双対回路の定抵抗条件は $R = 2\\sqrt{\\frac{L}{C}}$ であり、元の回路では $t = 0^+$ に $C$ の突入電流で $i(0^+) = \\frac{2E}{R}$ に跳ね上がる",
+        "元の回路で $i(t) = \\frac{E}{R}$ が一定になるのは正弦波定常状態だけであり、ステップ入力では過渡振動が必ず現れる"
+      ],
+      "answer": 0,
+      "noteLine": "双対・過渡：$(R//L)$ と $(R//C)$ の直列も $R=\\sqrt{L/C}$ で定抵抗；過渡電流和も $i_1+i_2=\\frac{E}{R}$ 一定",
+      "explanation": "【途中式・ラプラス領域検算】双対回路では $\\dot{Z}_{R//L} = \\frac{j\\omega L R}{R + j\\omega L} = \\frac{jxR}{1+jx}$、$\\dot{Z}_{R//C} = \\frac{R}{1 + j\\omega CR} = \\frac{R}{1+jx}$（$\\tau = L/R = CR$ のとき）なので、直列和をとると分子が $(jx+1)R$ となって $\\dot{Z}_{\\text{dual}}(\\omega) = R\\frac{1+jx}{1+jx} \\equiv R$ になります！さらに元の回路をラプラス $s$ 領域で書くと $Z(s) = \\frac{(R+sL)(R+1/(sC))}{2R+sL+1/(sC)} = R$（$R^2C = L$ のとき恒等式）となるため、正弦波だけでなく**任意波形（ステップ・方形波・音楽信号）に対しても純抵抗 $R$ として振る舞います**。時間領域でも $i_1(t) = \\frac{E}{R}(1-e^{-t/\\tau})$（$t=0^+$ で $0 \\to t\\to\\infty$ で $E/R$）と $i_2(t) = \\frac{E}{R}e^{-t/\\tau}$（$t=0^+$ で $E/R \\to t\\to\\infty$ で $0$）の和がすべての $t > 0$ でぴったり $\\frac{E}{R}$ になります！"
+    },
+    {
+      "id": "ec-cr-01-q14",
+      "stepLabel": "Step 14 / 14：単位・次元・整合ズレ感度および 4 つの極限条件の総検算（ゴール！）",
+      "question": "本問で扱った直並列複合回路および定抵抗回路（$R_1=R_2=R=\\sqrt{L/C}$）について、単位・次元、整合条件から外れたときの振る舞い（感度）、および 4 つの極限条件の総検算として正しい記述はどれ？",
+      "choices": [
+        "$[\\sqrt{L/C}]=\\Omega,\\; [L/R]=[CR]=\\text{s},\\; [W_L]=[W_C]=\\text{J}$ で次元一致。整合条件からズレて $R \\lt \\sqrt{L/C}$（$CR^2 \\lt L$）となると、$B(\\omega) = \\frac{\\omega(CR^2-L)(1-\\omega^2 LC)}{(1+\\omega^2C^2R^2)(R^2+\\omega^2L^2)}$ より $\\omega \\lt \\omega_0$ で誘導性・$\\omega > \\omega_0$ で容量性へ変化する。また一般回路での極限は ① $\\omega\\to 0^+$ で $\\dot{Z}\\to R_1$、② $\\omega\\to\\infty$ で $\\dot{Z}\\to R_2$、③ $L\\to 0$（$R_1=R_2=R$ 固定）で $\\dot{Z}\\to R // (R - \\frac{j}{\\omega C})$、④ $C\\to\\infty$（同固定）で $\\dot{Z}\\to (R+j\\omega L) // R$ へ帰着する",
+        "$[\\sqrt{L/C}]$ の単位は $\\text{s}$ であり、$R \\lt \\sqrt{L/C}$ のときは $\\omega \\lt \\omega_0$ で容量性・$\\omega > \\omega_0$ で誘導性となる",
+        "$L \\to 0$ の極限では枝1が開放されるため $\\dot{Z} \\to R - \\frac{j}{\\omega C}$ に帰着し、$C \\to \\infty$ の極限では枝2が開放される",
+        "定抵抗回路では $\\omega \\to 0$ で $|\\dot{Z}| \\to 0$、$\\omega \\to \\infty$ で $|\\dot{Z}| \\to \\infty$ に発散する"
+      ],
+      "answer": 0,
+      "noteLine": "総検算OK：$[\\sqrt{L/C}]=\\Omega,\\ [\\tau]=\\text{s}$ 一致；$\\omega\\to 0$ で $R_1$、$\\omega\\to\\infty$ で $R_2$、$L\\to 0$・$C\\to\\infty$ で各極限帰着",
+      "explanation": "【単位・次元・極限総検算】次元は $[\\sqrt{L/C}] = \\sqrt{(\\Omega\\cdot\\text{s})/(\\text{s}/\\Omega)} = \\Omega$、時定数 $[L/R]=[CR]=\\text{s}$、エネルギー $[\\frac{1}{2}LI_1^2] = [\\frac{1}{2}CV_C^2] = \\text{J}$ で完全に一致します。Step 7 の式 $B(\\omega) = \\frac{\\omega(CR^2-L)(1-\\omega^2 LC)}{\\text{正の分母}}$ から、$R \\lt \\sqrt{L/C}$（たとえば $R=10\\ \\Omega, L=10\\ \\text{mH}, C=25\\ \\mu\\text{F}$）では $CR^2 - L \\lt 0$ となるため $\\omega \\lt \\omega_0$（$1-\\omega^2 LC > 0$）で $B \\lt 0$（誘導性）、$\\omega > \\omega_0$ で $B > 0$（容量性）になります（$R > \\sqrt{L/C}$ なら逆！）。さらに極限では ① $\\omega\\to 0^+$：$L$ 短絡・$C$ 開放で $\\dot{Z}\\to R_1$、② $\\omega\\to\\infty$：$L$ 開放・$C$ 短絡で $\\dot{Z}\\to R_2$、③ $L\\to 0$：$L$ が導線となり $R // (R - \\frac{j}{\\omega C})$、④ $C\\to\\infty$：$C$ が短絡となり $(R+j\\omega L) // R$ へと矛盾なく帰着します。EC-1-6 完全攻略です！"
+    }
+  ]
+}
