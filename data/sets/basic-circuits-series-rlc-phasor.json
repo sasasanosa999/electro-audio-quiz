@@ -1,0 +1,240 @@
+{
+  "id": "basic-circuits-series-rlc-phasor-01",
+  "mode": "basic",
+  "category": "circuits",
+  "title": "EC-1-4：正弦波交流（RL・RC・RLC直列回路とフェーザ図）",
+  "createdAt": "2026-12-11",
+  "diagram": "./assets/diagrams/basic-circuits-series-rlc-phasor.svg",
+  "examPrompt": "定常正弦波交流状態（角周波数 $\\omega = 2\\pi f > 0$ [rad/s]、時刻 $t$ [s]、虚数単位 $j$、$j^2 = -1$）における RL・RC・RLC 直列回路を考える。正弦基準の実効値フェーザを $x(t) = \\text{Im}\\left[\\sqrt{2}\\,\\dot{X}e^{j\\omega t}\\right]$ と定め、受動符号規約に従って回路に時計回りへ流れる共通電流の正の向きをとり、直列回路の基準フェーザを電流 $\\dot{I} = I\\angle 0^\\circ = I$ [A]（$I > 0$ は実効値 [A]）とする。(1) 抵抗 $R > 0$ [$\\Omega$]、自己インダクタンス $L > 0$ [H]、静電容量 $C > 0$ [F] による2素子直列回路（RL直列・RC直列）について、合成インピーダンス $\\dot{Z}_{RL}, \\dot{Z}_{RC}$ [$\\Omega$]、大きさ、位相差（電流の遅れ・進み）、および $R = 30\\ \\Omega$、$X_L = \\omega L = 80\\ \\Omega$、$X_C = \\frac{1}{\\omega C} = 40\\ \\Omega$、電源電圧実効値 $E = 100\\ \\text{V}$ の比較値を求めよ。(2) これらをすべて直列に接続した RLC 直列回路（例えば $\\omega = 1000\\ \\text{rad/s}$ にて $R = 30\\ \\Omega,\\; L = 80\\ \\text{mH},\\; C = 25\\ \\mu\\text{F}$）に実効値 $E = 100\\ \\text{V}$ の電源を印加するとき、合成インピーダンス $\\dot{Z}$ [$\\Omega$]、電流実効値 $I$ [A]、電流基準フェーザ $\\dot{I}$ [A] に対する電源電圧フェーザ $\\dot{E}$ [V]・各素子電圧フェーザ $\\dot{V}_R, \\dot{V}_L, \\dot{V}_C$ [V]、位相差 $\\theta$、および電流基準フェーザ図（電圧三角形）を求め、$V_L > E$ でもKVLが成立する理由を説明せよ。(3) 瞬時波形表示と電圧基準（$\\dot{E}' = E\\angle 0^\\circ$）への回転変換、$X_L$ と $X_C$ の大小3態（誘導性・容量性・直列共振）、力率 $\\cos\\theta$ と電力 $(P, Q, S)$、アドミタンス $\\dot{Y} = 1/\\dot{Z}$ [S]、ならびに単位・次元および極限条件（$L\\to 0,\\; C\\to\\infty,\\; \\omega\\to 0,\\; \\omega\\to\\infty$）を検算せよ。",
+  "audioTip": "スピーカーのパッシブクロスオーバー回路では、ウーファーのボイスコイル（$R + j\\omega L$ の RL直列負荷）がもつ高域インピーダンス上昇を打ち消すため、並列に RC直列の「ゾベル（Zobel）補償回路」を入れて定抵抗化します。またクロスオーバーの LC 直列付近では個別の素子電圧 $V_L, V_C$ が電源電圧 $E$ を上回るため、コンデンサやコイルの耐圧・定格電流設計に電流基準フェーザ図が直結します！",
+  "lesson": {
+    "headline": "『共通電流 $\\dot{I}$ を基準』に RL・RC・RLC 直列回路と電圧三角形を一発で攻略",
+    "summary": "直列回路ではすべての素子にまったく同じ電流 $\\dot{I}$ が流れます。そのため、あえて電源電圧ではなく『電流 $\\dot{I} = I\\angle 0^\\circ$』を水平軸（基準）に固定してフェーザ図を描くと、抵抗電圧 $\\dot{V}_R$ が水平、コイル電圧 $\\dot{V}_L$ が真上（$+90^\\circ$）、コンデンサ電圧 $\\dot{V}_C$ が真下（$-90^\\circ$）に整然と並び、KVL がきれいな直角三角形（電圧三角形）として視覚化できます。まず RL・RC の2素子で遅れ・進みの感覚を掴んでから、RLC の数値計算・電力・共振・極限検算まで一気にマスターしましょう。",
+    "keyPoints": [
+      {
+        "title": "電流基準フェーザ図（直列回路の定石）",
+        "formula": "$\\dot{I} = I\\angle 0^\\circ \\implies \\dot{V}_R = RI\\ (0^\\circ),\\quad \\dot{V}_L = jX_L I\\ (+90^\\circ),\\quad \\dot{V}_C = -jX_C I\\ (-90^\\circ)$",
+        "body": "直列回路は電流が共通なので、$\\dot{I}$ を基準に置くと各素子電圧が実軸・虚軸上にまっすぐ乗ります。そのベクトル和 $\\dot{E} = \\dot{V}_R + (\\dot{V}_L + \\dot{V}_C) = \\dot{Z}\\dot{I}$ が第1象限なら「電圧が電流より進み（＝電流が遅れ）」、第4象限なら「電流が進み」と即座に判定できます。"
+      },
+      {
+        "title": "RL直列（遅れ）vs RC直列（進み）",
+        "formula": "$\\dot{Z}_{RL} = R + j\\omega L\\ (\\theta > 0),\\qquad \\dot{Z}_{RC} = R - j\\frac{1}{\\omega C}\\ (\\theta \\lt 0)$",
+        "body": "インピーダンスの偏角 $\\theta = \\arg(\\dot{Z})$ は「電流に対する電圧の進み角（＝電圧に対する電流の遅れ角）」です。RL直列では $\\theta > 0$ で電流が遅れ、RC直列では $\\theta \\lt 0$ で電流が進みます。"
+      },
+      {
+        "title": "RLC直列の電圧三角形と過電圧現象",
+        "formula": "$E = |\\dot{E}| = \\sqrt{V_R^2 + (V_L - V_C)^2},\\qquad V_L > E\\ \\text{でも}\\ \\dot{V}_R + \\dot{V}_L + \\dot{V}_C = \\dot{E}$",
+        "body": "$\\dot{V}_L$ と $\\dot{V}_C$ は常に $180^\\circ$ 逆相で打ち消し合うため、単独の実効値 $V_L$ や $V_C$ が電源電圧 $E$ を超えることがあります。実効値の単純和 $V_R + V_L + V_C$ ではなく、必ずベクトル和（ピタゴラスの定理）で $E$ を検算します。"
+      },
+      {
+        "title": "基準切替の回転不変性と極限検算",
+        "formula": "電圧基準: $\\dot{X}' = \\dot{X}\\,e^{-j\\theta}$ ／ $\\omega\\to 0: V_C\\to E$ ／ $\\omega\\to\\infty: V_L\\to E$",
+        "body": "電流基準と電圧基準は複素平面全体を $-\\theta$ だけ回転しただけの関係で、大きさ・位相差・電力は完全に不変です。また低周波極限では開放となる $C$ に、高周波極限では開放となる $L$ に全電圧 $E$ が集中します。"
+      }
+    ],
+    "roadmap": [
+      "Step 1〜4：電流基準KVLの一般式を立て、RL直列（遅れ）とRC直列（進み）の2素子回路を数値比較する",
+      "Step 5〜8：RLC直列（$R=30\\ \\Omega,\\; \\omega L=80\\ \\Omega,\\; 1/(\\omega C)=40\\ \\Omega,\\; E=100\\ \\text{V}$）の $\\dot{Z}, I, \\dot{E}, \\dot{V}_R, \\dot{V}_L, \\dot{V}_C$ と電流基準フェーザ図を完成させる",
+      "Step 9〜11：過電圧 $V_L > E$ のKVL検算、瞬時波形・電圧基準への回転変換、3態分類（誘導性・容量性・直列共振）を確認する",
+      "Step 12〜14：電力三角形 $(P, Q, S)$・アドミタンス $\\dot{Y}$ の注意点・単位次元および4極限条件を総検算する"
+    ]
+  },
+  "questions": [
+    {
+      "id": "ec-sr-01-q1",
+      "stepLabel": "Step 1 / 14：電流基準フェーザ $\\dot{I} = I\\angle 0^\\circ$ と直列回路のKVL",
+      "question": "RL・RC・RLC直列回路ではすべての素子に共通の電流が流れるため、電流フェーザを基準 $\\dot{I} = I\\angle 0^\\circ = I$ [A]（$I > 0$）にとるのが定石である。受動符号規約のもとで、各素子の電圧フェーザ $\\dot{V}_R, \\dot{V}_L, \\dot{V}_C$ [V] とキルヒホッフの電圧則（KVL）による電源電圧フェーザ $\\dot{E}$ [V] の正しい関係式はどれ？",
+      "choices": [
+        "$\\dot{V}_R = R\\dot{I},\\; \\dot{V}_L = j\\omega L\\dot{I},\\; \\dot{V}_C = -j\\frac{1}{\\omega C}\\dot{I},\\quad \\dot{E} = \\dot{V}_R + \\dot{V}_L + \\dot{V}_C = \\left\\{R + j\\left(\\omega L - \\frac{1}{\\omega C}\\right)\\right\\}\\dot{I}$",
+        "$\\dot{V}_R = R\\dot{I},\\; \\dot{V}_L = j\\omega L\\dot{I},\\; \\dot{V}_C = +j\\frac{1}{\\omega C}\\dot{I},\\quad \\dot{E} = \\left\\{R + j\\left(\\omega L + \\frac{1}{\\omega C}\\right)\\right\\}\\dot{I}$",
+        "$\\dot{V}_R = R\\dot{I},\\; \\dot{V}_L = -j\\omega L\\dot{I},\\; \\dot{V}_C = +j\\frac{1}{\\omega C}\\dot{I},\\quad \\dot{E} = \\left\\{R - j\\left(\\omega L - \\frac{1}{\\omega C}\\right)\\right\\}\\dot{I}$",
+        "$\\dot{E} = |\\dot{V}_R| + |\\dot{V}_L| + |\\dot{V}_C| = \\left(R + \\omega L + \\frac{1}{\\omega C}\\right)I$"
+      ],
+      "answer": 0,
+      "noteLine": "電流基準 $\\dot{I}=I\\angle 0^\\circ$：$\\dot{E}=\\dot{V}_R+\\dot{V}_L+\\dot{V}_C=\\left\\{R+j\\left(\\omega L-\\frac{1}{\\omega C}\\right)\\right\\}\\dot{I}$",
+      "explanation": "【方針・途中式】直列閉路に KVL を適用すると、フェーザ領域でも直流と同様に $\\dot{E} = \\dot{V}_R + \\dot{V}_L + \\dot{V}_C$ が成り立ちます。各素子のインピーダンス $\\dot{Z}_R=R,\\; \\dot{Z}_L=j\\omega L,\\; \\dot{Z}_C=\\frac{1}{j\\omega C}=-j\\frac{1}{\\omega C}$ を代入し、共通の $\\dot{I}$ で括れば $\\dot{E} = \\left\\{R + j\\left(\\omega L - \\frac{1}{\\omega C}\\right)\\right\\}\\dot{I} = \\dot{Z}\\dot{I}$ が得られます。【よくあるミス】$\\frac{1}{j}=-j$ の負号を忘れて $\\omega L + \\frac{1}{\\omega C}$ と足してしまう誤りと、複素ベクトル和ではなく実効値のスカラー和にしてしまう誤りに注意！"
+    },
+    {
+      "id": "ec-sr-01-q2",
+      "stepLabel": "Step 2 / 14：RL直列回路のインピーダンス・位相差・遅れ電流",
+      "question": "まず2素子回路として、抵抗 $R > 0$ [$\\Omega$] とインダクタ $L > 0$ [H] のみを直列接続した RL直列回路（$X_C = 0$ の場合）を考える。合成インピーダンス $\\dot{Z}_{RL}$ [$\\Omega$]、大きさ $|\\dot{Z}_{RL}|$ [$\\Omega$]、偏角 $\\theta_{RL}$ [rad]、および電圧・電流の位相関係の正しい組はどれ？",
+      "choices": [
+        "$\\dot{Z}_{RL} = R + j\\omega L,\\quad |\\dot{Z}_{RL}| = \\sqrt{R^2 + (\\omega L)^2},\\quad \\theta_{RL} = \\arctan\\left(\\frac{\\omega L}{R}\\right) \\in \\left(0, \\frac{\\pi}{2}\\right)$。電流基準図で $\\dot{E}$ は第1象限（$+\\theta_{RL}$ 進み）となり、電流は電圧より $\\theta_{RL}$ 遅れる",
+        "$\\dot{Z}_{RL} = R + j\\omega L,\\quad |\\dot{Z}_{RL}| = R + \\omega L,\\quad \\theta_{RL} = \\arctan\\left(\\frac{R}{\\omega L}\\right)$。電流は電圧より $\\theta_{RL}$ 進む",
+        "$\\dot{Z}_{RL} = R - j\\omega L,\\quad |\\dot{Z}_{RL}| = \\sqrt{R^2 + (\\omega L)^2},\\quad \\theta_{RL} = -\\arctan\\left(\\frac{\\omega L}{R}\\right)$。電流は電圧より $|\\theta_{RL}|$ 進む",
+        "$\\dot{Z}_{RL} = R + j\\omega L,\\quad |\\dot{Z}_{RL}| = \\sqrt{R^2 + (\\omega L)^2},\\quad \\theta_{RL} = \\arctan\\left(\\frac{\\omega L}{R}\\right)$。電流基準図で $\\dot{E}$ が第1象限なので電流も電圧より $\\theta_{RL}$ 進む"
+      ],
+      "answer": 0,
+      "noteLine": "RL直列：$\\dot{Z}_{RL}=R+j\\omega L,\\ |\\dot{Z}_{RL}|=\\sqrt{R^2+(\\omega L)^2},\\ \\theta_{RL}=\\arctan\\frac{\\omega L}{R}>0$（電流が遅れ）",
+      "explanation": "【方針・途中式】RL直列では $\\dot{V}_R = RI$（$+Re$ 軸）と $\\dot{V}_L = j\\omega L I$（$+j$ 軸）のベクトル和 $\\dot{E} = (R + j\\omega L)I$ が第1象限を向きます。したがって $\\dot{E}$ は $\\dot{I}$ より $\\theta_{RL} = \\arctan(\\omega L / R) > 0$ だけ進んでおり、言い換えれば「電流 $\\dot{I}$ は電源電圧 $\\dot{E}$ より $\\theta_{RL}$ だけ遅れる（遅れ力率）」ことになります。【極限検算】$\\omega L \\ll R$ なら $\\theta_{RL} \\to 0$（純抵抗）、$\\omega L \\gg R$ なら $\\theta_{RL} \\to +90^\\circ$（純インダクタ）で整合します。"
+    },
+    {
+      "id": "ec-sr-01-q3",
+      "stepLabel": "Step 3 / 14：RC直列回路のインピーダンス・位相差・進み電流",
+      "question": "次に抵抗 $R > 0$ [$\\Omega$] とコンデンサ $C > 0$ [F] のみを直列接続した RC直列回路（$L = 0$ の場合）を考える。合成インピーダンス $\\dot{Z}_{RC}$ [$\\Omega$]、偏角 $\\theta_{RC}$ [rad]、位相関係、および折れ点条件 $\\omega = \\frac{1}{RC}$ のときの値はどれ？",
+      "choices": [
+        "$\\dot{Z}_{RC} = R - j\\frac{1}{\\omega C},\\quad |\\dot{Z}_{RC}| = \\sqrt{R^2 + \\frac{1}{(\\omega C)^2}},\\quad \\theta_{RC} = -\\arctan\\left(\\frac{1}{\\omega CR}\\right) \\in \\left(-\\frac{\\pi}{2}, 0\\right)$。電流は電圧より $|\\theta_{RC}|$ 進み、$\\omega = \\frac{1}{RC}$ で $|\\dot{Z}_{RC}| = \\sqrt{2}R,\\; \\theta_{RC} = -45^\\circ$",
+        "$\\dot{Z}_{RC} = R + j\\frac{1}{\\omega C},\\quad \\theta_{RC} = +\\arctan\\left(\\frac{1}{\\omega CR}\\right) > 0$。電流は電圧より $\\theta_{RC}$ 遅れ、$\\omega = \\frac{1}{RC}$ で $\\theta_{RC} = +45^\\circ$",
+        "$\\dot{Z}_{RC} = R - j\\omega C,\\quad \\theta_{RC} = -\\arctan(\\omega CR)$。$\\omega = \\frac{1}{RC}$ で $|\\dot{Z}_{RC}| = 2R,\\; \\theta_{RC} = -45^\\circ$",
+        "$\\dot{Z}_{RC} = R - j\\frac{1}{\\omega C}$ であり、電流基準図で $\\dot{E}$ が第4象限にあるため電流は電圧より遅れる"
+      ],
+      "answer": 0,
+      "noteLine": "RC直列：$\\dot{Z}_{RC}=R-j\\frac{1}{\\omega C},\\ \\theta_{RC}=-\\arctan\\frac{1}{\\omega CR}\\lt 0$（電流が進み、$\\omega=\\frac{1}{RC}$ で $-45^\\circ$）",
+      "explanation": "【方針・途中式】RC直列では $\\dot{V}_R = RI$（$+Re$ 軸）と $\\dot{V}_C = -j\\frac{I}{\\omega C}$（$-j$ 軸）の和 $\\dot{E} = \\left(R - j\\frac{1}{\\omega C}\\right)I$ が第4象限を向きます。つまり電圧 $\\dot{E}$ が基準電流 $\\dot{I}$ より $|\\theta_{RC}|$ 遅れているため、物理的には「電流が電圧より $|\\theta_{RC}| = \\arctan\\frac{1}{\\omega CR}$ だけ進む（進み力率）」となります。特に $\\omega = \\frac{1}{RC}$ では $R = \\frac{1}{\\omega C}$ より $|\\dot{Z}_{RC}| = \\sqrt{R^2 + R^2} = \\sqrt{2}R$、$\\theta_{RC} = -\\arctan(1) = -45^\\circ$ です。【次元検算】$[\\omega CR] = \\text{s}^{-1}\\cdot(\\text{s}/\\Omega)\\cdot\\Omega = 1$（無次元）で一致！"
+    },
+    {
+      "id": "ec-sr-01-q4",
+      "stepLabel": "Step 4 / 14：2素子比較（RL直列 vs RC直列の数値計算）",
+      "question": "今回の数値定数 $R = 30\\ \\Omega$、$X_L = \\omega L = 80\\ \\Omega$、$X_C = \\frac{1}{\\omega C} = 40\\ \\Omega$、電源電圧実効値 $E = 100\\ \\text{V}$ を用いて、2素子回路 (a) $R$ と $L$ だけの RL直列 と (b) $R$ と $C$ だけの RC直列 をそれぞれ計算した正しい組はどれ？",
+      "choices": [
+        "(a) RL直列：$\\dot{Z}_{RL} = 30 + j80\\ \\Omega,\\; |\\dot{Z}_{RL}| = 10\\sqrt{73} \\approx 85.44\\ \\Omega,\\; I_{RL} = \\frac{10}{\\sqrt{73}} \\approx 1.17\\ \\text{A}$（遅れ $\\approx 69.4^\\circ$）。(b) RC直列：$\\dot{Z}_{RC} = 30 - j40\\ \\Omega,\\; |\\dot{Z}_{RC}| = 50\\ \\Omega,\\; I_{RC} = 2.0\\ \\text{A}$（進み $\\approx 53.1^\\circ,\\; V_R=60\\ \\text{V},\\; V_C=80\\ \\text{V}$）",
+        "(a) RL直列：$|\\dot{Z}_{RL}| = 110\\ \\Omega,\\; I_{RL} \\approx 0.91\\ \\text{A}$。(b) RC直列：$|\\dot{Z}_{RC}| = 70\\ \\Omega,\\; I_{RC} \\approx 1.43\\ \\text{A}$",
+        "(a) RL直列：$|\\dot{Z}_{RL}| = 10\\sqrt{73}\\ \\Omega,\\; I_{RL} \\approx 1.17\\ \\text{A}$（進み）。(b) RC直列：$\\dot{Z}_{RC} = 30 + j40\\ \\Omega,\\; |\\dot{Z}_{RC}| = 50\\ \\Omega,\\; I_{RC} = 2.0\\ \\text{A}$（遅れ）",
+        "(a) RL直列：$\\dot{Z}_{RL} = 30 + j80\\ \\Omega,\\; |\\dot{Z}_{RL}| = 50\\ \\Omega$。(b) RC直列：$\\dot{Z}_{RC} = 30 - j40\\ \\Omega,\\; |\\dot{Z}_{RC}| = 10\\sqrt{7}\\ \\Omega$"
+      ],
+      "answer": 0,
+      "noteLine": "2素子数値：RL $\\dot{Z}_{RL}=30+j80\\ \\Omega\\ (I_{RL}\\approx 1.17\\ \\text{A}\\text{ 遅れ})$ ／ RC $\\dot{Z}_{RC}=30-j40\\ \\Omega\\ (|\\dot{Z}_{RC}|=50\\ \\Omega,\\ I_{RC}=2.0\\ \\text{A}\\text{ 進み})$",
+      "explanation": "【途中式】(a) RL直列は $|\\dot{Z}_{RL}| = \\sqrt{30^2 + 80^2} = \\sqrt{900 + 6400} = \\sqrt{7300} = 10\\sqrt{73} \\approx 85.44\\ \\Omega$、$I_{RL} = 100/(10\\sqrt{73}) = 10/\\sqrt{73} \\approx 1.170\\ \\text{A}$、$\\theta_{RL} = \\arctan(8/3) \\approx +69.44^\\circ$（電流が遅れ）。(b) RC直列は $3:4:5$ の直角三角形そのものなので $|\\dot{Z}_{RC}| = \\sqrt{30^2 + (-40)^2} = 50\\ \\Omega$、$I_{RC} = 100/50 = 2.0\\ \\text{A}$、$V_R = 60\\ \\text{V},\\; V_C = 80\\ \\text{V}$、$\\theta_{RC} = -\\arctan(4/3) \\approx -53.13^\\circ$（電流が進み）です！【検算】$\\sqrt{60^2+80^2} = 100\\ \\text{V} = E$ で一致。"
+    },
+    {
+      "id": "ec-sr-01-q5",
+      "stepLabel": "Step 5 / 14：RLC直列の合成インピーダンス $\\dot{Z}$・大きさ $|\\dot{Z}|$・偏角 $\\theta$",
+      "question": "ここからは3素子すべてを直列に接続した RLC直列回路（$R = 30\\ \\Omega,\\; \\omega L = 80\\ \\Omega,\\; \\frac{1}{\\omega C} = 40\\ \\Omega$）を解こう。合成インピーダンス $\\dot{Z}$ [$\\Omega$]、大きさ $|\\dot{Z}|$ [$\\Omega$]、および偏角 $\\theta = \\arg(\\dot{Z})$ の正しい組はどれ？",
+      "choices": [
+        "$\\dot{Z} = 30 + j(80 - 40) = 30 + j40\\ \\Omega,\\quad |\\dot{Z}| = 50\\ \\Omega,\\quad \\theta = \\arctan\\left(\\frac{4}{3}\\right) \\approx +53.13^\\circ\\ (0.927\\ \\text{rad})$",
+        "$\\dot{Z} = 30 + j(80 + 40) = 30 + j120\\ \\Omega,\\quad |\\dot{Z}| = 30\\sqrt{17} \\approx 123.7\\ \\Omega,\\quad \\theta \\approx +76.0^\\circ$",
+        "$\\dot{Z} = 30 - j40\\ \\Omega,\\quad |\\dot{Z}| = 50\\ \\Omega,\\quad \\theta = -\\arctan\\left(\\frac{4}{3}\\right) \\approx -53.13^\\circ$",
+        "$\\dot{Z} = 30 + j40\\ \\Omega,\\quad |\\dot{Z}| = 70\\ \\Omega,\\quad \\theta = \\arctan\\left(\\frac{3}{4}\\right) \\approx +36.87^\\circ$"
+      ],
+      "answer": 0,
+      "noteLine": "RLC直列：$\\dot{Z} = 30 + j(80-40) = 30 + j40\\ \\Omega,\\quad |\\dot{Z}| = 50\\ \\Omega,\\quad \\theta = \\arctan(4/3) \\approx +53.13^\\circ$",
+      "explanation": "【途中式】正味のリアクタンスは $X = X_L - X_C = 80 - 40 = +40\\ \\Omega$（$X_L > X_C$ なので誘導性）となり、$\\dot{Z} = 30 + j40\\ \\Omega$ です。$3:4:5$ の直角三角形から大きさ $|\\dot{Z}| = \\sqrt{30^2 + 40^2} = 50\\ \\Omega$、偏角は $\\theta = \\arctan(40/30) = \\arctan(4/3) \\approx +53.13^\\circ$（$\\cos\\theta = 0.6,\\; \\sin\\theta = 0.8$）となります。【面白い比較】Step 4 の RC直列 $\\dot{Z}_{RC} = 30 - j40\\ \\Omega$ とは大きさが同じ $50\\ \\Omega$ で、虚部の符号だけが反転しています！"
+    },
+    {
+      "id": "ec-sr-01-q6",
+      "stepLabel": "Step 6 / 14：電流実効値 $I$ と電流基準フェーザ $\\dot{I}, \\dot{E}$",
+      "question": "電源電圧の実効値が $E = 100\\ \\text{V}$ のとき、RLC直列回路を流れる電流の実効値 $I$ [A]、電流基準での電流フェーザ $\\dot{I}$ [A]、および電源電圧フェーザ $\\dot{E} = \\dot{Z}\\dot{I}$ [V] の正しい組はどれ？",
+      "choices": [
+        "$I = \\frac{E}{|\\dot{Z}|} = 2.0\\ \\text{A},\\quad \\dot{I} = 2\\angle 0^\\circ = 2 + j0\\ \\text{A},\\quad \\dot{E} = (30+j40)\\cdot 2 = 60 + j80 = 100\\angle(+53.13^\\circ)\\ \\text{V}$",
+        "$I = 2.0\\ \\text{A},\\quad \\dot{I} = 2\\angle 0^\\circ\\ \\text{A},\\quad \\dot{E} = 100\\angle 0^\\circ\\ \\text{V}$",
+        "$I = 2.0\\ \\text{A},\\quad \\dot{I} = 2\\angle 0^\\circ\\ \\text{A},\\quad \\dot{E} = 60 - j80 = 100\\angle(-53.13^\\circ)\\ \\text{V}$",
+        "$I = \\frac{E}{R} = \\frac{100}{30} \\approx 3.33\\ \\text{A},\\quad \\dot{I} = 3.33\\angle 0^\\circ\\ \\text{A},\\quad \\dot{E} = 100 + j133.3\\ \\text{V}$"
+      ],
+      "answer": 0,
+      "noteLine": "$I = \\frac{100}{50} = 2.0\\ \\text{A}$、電流基準 $\\dot{I} = 2\\angle 0^\\circ\\ \\text{A} \\implies \\dot{E} = 60 + j80 = 100\\angle(+53.13^\\circ)\\ \\text{V}$",
+      "explanation": "【途中式】まず大きさの関係より $I = \\frac{E}{|\\dot{Z}|} = \\frac{100}{50} = 2.0\\ \\text{A}$ です。電流基準では $\\dot{I} = 2\\angle 0^\\circ = 2\\ \\text{A}$ と置くので、電源電圧フェーザは $\\dot{E} = \\dot{Z}\\dot{I} = (30 + j40)\\times 2 = 60 + j80\\ \\text{V}$、極形式では $|\\dot{E}| = \\sqrt{60^2 + 80^2} = 100\\ \\text{V}$、偏角 $+53.13^\\circ$ となります。つまり電圧が電流より $+53.13^\\circ$ 進んでいる（電流が電圧より $53.13^\\circ$ 遅れている）ことが一目でわかります！"
+    },
+    {
+      "id": "ec-sr-01-q7",
+      "stepLabel": "Step 7 / 14：電流基準における各素子電圧フェーザ $\\dot{V}_R, \\dot{V}_L, \\dot{V}_C$",
+      "question": "電流基準フェーザ $\\dot{I} = 2\\angle 0^\\circ\\ \\text{A}$ に対して、抵抗・コイル・コンデンサの両端電圧フェーザ $\\dot{V}_R, \\dot{V}_L, \\dot{V}_C$ [V]（直交形式・極形式および実効値）を求めると？",
+      "choices": [
+        "$\\dot{V}_R = 60 = 60\\angle 0^\\circ\\ \\text{V}\\ (V_R=60\\ \\text{V}),\\quad \\dot{V}_L = j160 = 160\\angle(+90^\\circ)\\ \\text{V}\\ (V_L=160\\ \\text{V}),\\quad \\dot{V}_C = -j80 = 80\\angle(-90^\\circ)\\ \\text{V}\\ (V_C=80\\ \\text{V})$",
+        "$\\dot{V}_R = 60\\ \\text{V},\\quad \\dot{V}_L = -j160\\ \\text{V}\\ (160\\angle -90^\\circ),\\quad \\dot{V}_C = +j80\\ \\text{V}\\ (80\\angle +90^\\circ)$",
+        "$\\dot{V}_R = 30\\ \\text{V},\\quad \\dot{V}_L = j80\\ \\text{V},\\quad \\dot{V}_C = -j40\\ \\text{V}$",
+        "$\\dot{V}_R = 60\\ \\text{V},\\quad \\dot{V}_L = j160\\ \\text{V},\\quad \\dot{V}_C = +j80\\ \\text{V}$"
+      ],
+      "answer": 0,
+      "noteLine": "各素子電圧（$\\dot{I}$ 基準）：$\\dot{V}_R = 60\\angle 0^\\circ\\ \\text{V},\\quad \\dot{V}_L = j160 = 160\\angle(+90^\\circ)\\ \\text{V},\\quad \\dot{V}_C = -j80 = 80\\angle(-90^\\circ)\\ \\text{V}$",
+      "explanation": "【途中式】共通電流 $\\dot{I} = 2\\ \\text{A}$ を各素子のインピーダンスに掛けるだけで求まります：$\\dot{V}_R = R\\dot{I} = 30\\times 2 = 60\\ \\text{V}$、$\\dot{V}_L = jX_L\\dot{I} = j80\\times 2 = j160\\ \\text{V}$、$\\dot{V}_C = -jX_C\\dot{I} = -j40\\times 2 = -j80\\ \\text{V}$。【電流基準のメリット】もし電圧基準 $\\dot{E}=100\\angle 0^\\circ$ だと各電圧の成分に $\\cos\\theta, \\sin\\theta$ が混ざって斜めになりますが、電流基準なら $\\dot{V}_R, \\dot{V}_L, \\dot{V}_C$ が軸上に綺麗に揃います！"
+    },
+    {
+      "id": "ec-sr-01-q8",
+      "stepLabel": "Step 8 / 14：電流基準フェーザ図と「電圧三角形」の幾何構造",
+      "question": "Step 6〜7 の結果を複素平面上に描いた「電流基準フェーザ図」の幾何学的構造（電圧三角形）と、KVL $\\dot{V}_R + \\dot{V}_L + \\dot{V}_C = \\dot{E}$ の読み取りとして正しいものはどれ？",
+      "choices": [
+        "$\\dot{I} = 2\\angle 0^\\circ$ と $\\dot{V}_R = 60\\ \\text{V}$ は $+Re$ 軸（水平右向き）に重なり、$\\dot{V}_L = j160\\ \\text{V}$ は $+j$ 軸（上向き）、$\\dot{V}_C = -j80\\ \\text{V}$ は $-j$ 軸（下向き）に伸びる。差引きのリアクタンス電圧 $\\dot{V}_L + \\dot{V}_C = +j80\\ \\text{V}$ が $\\dot{V}_R = 60\\ \\text{V}$ と直交して直角三角形（電圧三角形）の2辺を作り、斜辺が $\\dot{E} = 60 + j80\\ \\text{V}$（$100\\angle +53.13^\\circ$）となる",
+        "$\\dot{E}$ を $+Re$ 軸に水平に描き、$\\dot{V}_R$ が $+53.13^\\circ$ 上向き、$\\dot{V}_L$ が水平右向きになるのが電流基準フェーザ図である",
+        "$\\dot{V}_R = 60\\ \\text{V}$ と $\\dot{V}_L + \\dot{V}_C = +j80\\ \\text{V}$ は同一直線上に並ぶため、三角形ではなく一直線の和 $140\\ \\text{V}$ になる",
+        "電流基準フェーザ図では $\\dot{V}_L$ が $-j$ 軸（下向き）、$\\dot{V}_C$ が $+j$ 軸（上向き）となるため $\\dot{E}$ は第4象限を向く"
+      ],
+      "answer": 0,
+      "noteLine": "電流基準フェーザ図：$\\dot{V}_R(60\\ \\text{V}) \\perp (\\dot{V}_L+\\dot{V}_C)(+j80\\ \\text{V})$ で斜辺 $\\dot{E}=60+j80\\ \\text{V}$ の電圧三角形",
+      "explanation": "【方針・検算】直列回路のインピーダンス三角形（辺 $R, X_L-X_C, |\\dot{Z}|$）をそのまま共通電流実効値 $I = 2\\ \\text{A}$ 倍に相似拡大したものが「電圧三角形」（辺 $V_R=60\\ \\text{V},\\; V_L-V_C=80\\ \\text{V},\\; E=100\\ \\text{V}$）です！電流基準では $\\dot{I}$ と $\\dot{V}_R$ が $+Re$ 軸、$\\dot{V}_L$ が $+j$ 軸、$\\dot{V}_C$ が $-j$ 軸に一致するため、作図と KVL 確認が驚くほど明快になります。"
+    },
+    {
+      "id": "ec-sr-01-q9",
+      "stepLabel": "Step 9 / 14：コイル過電圧（$V_L = 160\\ \\text{V} > E = 100\\ \\text{V}$）のKVL検算",
+      "question": "Step 7 で求めたコイル両端の実効値電圧は $V_L = 160\\ \\text{V}$ であり、電源電圧 $E = 100\\ \\text{V}$ を大きく上回っている（またスカラー和は $V_R + V_L + V_C = 300\\ \\text{V}$）。これがKVLやエネルギー保存則に矛盾しない理由と、正しい実効値関係式はどれ？",
+      "choices": [
+        "$\\dot{V}_L = +j160\\ \\text{V}$ と $\\dot{V}_C = -j80\\ \\text{V}$ が常に $180^\\circ$ 逆位相（瞬時値では $v_L(t)$ が正のとき $v_C(t)$ は負）で互いに打ち消し合うため、瞬時値でも常に $v_R(t)+v_L(t)+v_C(t)=e(t)$ が成り立ち、実効値は $E = \\sqrt{V_R^2 + (V_L - V_C)^2} = \\sqrt{60^2 + (160 - 80)^2} = 100\\ \\text{V}$ で厳密一致する",
+        "実効値 $V_L > E$ となること自体は KVL に反しているため、実際にはコイル電圧は $E = 100\\ \\text{V}$ で頭打ち（クリップ）される",
+        "交流の実効値でもスカラー和 $V_R + V_L + V_C$ が $E$ に一致すべきなので、電流 $I$ を $100/150 = 0.67\\ \\text{A}$ に修正する必要がある",
+        "$\\dot{V}_L$ と $\\dot{V}_C$ は常に同相で強め合うため、$V_L + V_C = 240\\ \\text{V}$ となって $E$ を超える"
+      ],
+      "answer": 0,
+      "noteLine": "KVL検算OK：$\\dot{V}_L$ と $\\dot{V}_C$ が逆相相殺し $\\sqrt{60^2+(160-80)^2}=100\\ \\text{V}=E$（$V_L>E$ でも正常）",
+      "explanation": "【物理的意味・検算】どの時刻 $t$ でも $v_L(t) = 160\\sqrt{2}\\cos(\\omega t)$ と $v_C(t) = -80\\sqrt{2}\\cos(\\omega t)$ はちょうど正負が逆向きです！したがって両端の合計は $v_L(t) + v_C(t) = +80\\sqrt{2}\\cos(\\omega t)$（実効値 $80\\ \\text{V}$）に減少し、さらに $v_R(t) = 60\\sqrt{2}\\sin(\\omega t)$ と直交するため、実効値は $\\sqrt{60^2 + 80^2} = 100\\ \\text{V} = E$ とピタリ一致します。高 $Q$ 共振回路ではさらに大きな過電圧が生じるため、実際の部品耐圧設計で極めて重要です。"
+    },
+    {
+      "id": "ec-sr-01-q10",
+      "stepLabel": "Step 10 / 14：瞬時式表示と「電圧基準フェーザ図」への回転変換",
+      "question": "電流基準（$i(t) = 2\\sqrt{2}\\sin(\\omega t)$ [A]）における各瞬時電圧 $e(t), v_R(t), v_L(t), v_C(t)$ [V] と、基準を電源電圧 $\\dot{E}' = 100\\angle 0^\\circ$ [V]（$e'(t) = 100\\sqrt{2}\\sin(\\omega t)$）へ切り替えたときの回転変換の正しい組はどれ？（$\\theta = \\arctan(4/3) \\approx 53.13^\\circ$）",
+      "choices": [
+        "電流基準では $e(t) = 100\\sqrt{2}\\sin(\\omega t + \\theta),\\; v_R(t) = 60\\sqrt{2}\\sin(\\omega t),\\; v_L(t) = 160\\sqrt{2}\\cos(\\omega t),\\; v_C(t) = -80\\sqrt{2}\\cos(\\omega t)$ [V]。電圧基準 $\\dot{E}'=100\\angle 0^\\circ$ に移すと全フェーザが一律に $-\\theta$ 回転（$\\times e^{-j\\theta} = 0.6 - j0.8$）し、$\\dot{I}' = 1.2 - j1.6\\ \\text{A}$ となるが、大きさ・相対位相差は完全に不変である",
+        "電流基準では $e(t) = 100\\sqrt{2}\\sin(\\omega t - \\theta),\\; v_L(t) = -160\\sqrt{2}\\cos(\\omega t)$ であり、電圧基準に移すと各素子の実効値 $V_R, V_L, V_C$ も $\\cos\\theta$ 倍に変化する",
+        "電圧基準 $\\dot{E}'=100\\angle 0^\\circ$ に移すと $\\dot{I}' = 1.2 + j1.6\\ \\text{A}$（進み電流）に反転する",
+        "電流基準では瞬時電圧の最大値に $\\sqrt{2}$ が不要で、$v_L(t) = 160\\cos(\\omega t)$ となる"
+      ],
+      "answer": 0,
+      "noteLine": "瞬時式＆回転変換：$e(t)=100\\sqrt{2}\\sin(\\omega t+\\theta)$；電圧基準へは全図を $\\times e^{-j\\theta}$ 回転（$\\dot{I}'=1.2-j1.6\\ \\text{A}$）",
+      "explanation": "【途中式・検算】実効値フェーザ $\\dot{X}$ から瞬時値へ戻す際は $\\text{Im}[\\sqrt{2}\\dot{X}e^{j\\omega t}]$ より $v_L = 160\\sqrt{2}\\sin(\\omega t + \\frac{\\pi}{2}) = 160\\sqrt{2}\\cos(\\omega t)$、$v_C = 80\\sqrt{2}\\sin(\\omega t - \\frac{\\pi}{2}) = -80\\sqrt{2}\\cos(\\omega t)$ となります。和をとると $60\\sqrt{2}\\sin(\\omega t) + 80\\sqrt{2}\\cos(\\omega t) = 100\\sqrt{2}(0.6\\sin\\omega t + 0.8\\cos\\omega t) = 100\\sqrt{2}\\sin(\\omega t + \\theta) = e(t)$ で恒等一致！また $e^{-j\\theta} = \\cos\\theta - j\\sin\\theta = 0.6 - j0.8$ を全フェーザに掛けると $\\dot{E}' = (60+j80)(0.6-j0.8) = 100 + j0\\ \\text{V}$、$\\dot{I}' = 2(0.6-j0.8) = 1.2 - j1.6\\ \\text{A}$ となり、剛体回転するだけなので三角形の形も物理現象も一切変わりません。"
+    },
+    {
+      "id": "ec-sr-01-q11",
+      "stepLabel": "Step 11 / 14：RLC直列の3態分類（誘導性・容量性・直列共振）",
+      "question": "$X_L = \\omega L$ と $X_C = \\frac{1}{\\omega C}$ の大小によるRLC直列回路の3つの動作状態、および今回の条件（$R=30\\ \\Omega,\\; X_L=80\\ \\Omega,\\; X_C=40\\ \\Omega,\\; E=100\\ \\text{V}$）から角周波数 $\\omega$ を共振角周波数 $\\omega_0 = \\frac{1}{\\sqrt{LC}}$ まで下げたときの共振時の値の組はどれ？",
+      "choices": [
+        "① $X_L > X_C$（誘導性・遅れ電流、$\\theta > 0$）、② $X_L \\lt X_C$（容量性・進み電流、$\\theta \\lt 0$）、③ $X_L = X_C$（直列共振、$\\theta = 0^\\circ$）。今回の $L/C = X_L X_C = 3200\\ \\Omega^2$ より共振時は $\\omega_0 L = \\frac{1}{\\omega_0 C} = 40\\sqrt{2} \\approx 56.6\\ \\Omega$、$\\dot{Z} = R = 30\\ \\Omega$（最小）、$I_0 = \\frac{10}{3} \\approx 3.33\\ \\text{A}$（最大）、$V_{L0} = V_{C0} = \\frac{400\\sqrt{2}}{3} \\approx 188.6\\ \\text{V}$",
+        "① $X_L > X_C$ で進み電流、② $X_L \\lt X_C$ で遅れ電流、③ 共振時は $|\\dot{Z}| \\to \\infty$ で電流 $I_0 = 0\\ \\text{A}$ になる",
+        "共振角周波数 $\\omega_0$ ではリアクタンスが $80\\ \\Omega$ と $40\\ \\Omega$ の平均 $60\\ \\Omega$ になり、$|\\dot{Z}| = 30\\ \\Omega,\\; V_{L0} = 200\\ \\text{V}$ になる",
+        "$X_L = X_C$ の共振時でも $\\dot{V}_L$ と $\\dot{V}_C$ はそれぞれ $0\\ \\text{V}$ になる"
+      ],
+      "answer": 0,
+      "noteLine": "3態分類：$X_L>X_C$ 遅れ / $X_L<X_C$ 進み / $X_L=X_C$ 共振（$\\dot{Z}=30\\ \\Omega,\\ I_0=\\frac{10}{3}\\ \\text{A},\\ V_{L0}=V_{C0}\\approx 188.6\\ \\text{V}$）",
+      "explanation": "【途中式】元の角周波数 $\\omega_1$ で $\\omega_1 L = 80\\ \\Omega,\\; \\frac{1}{\\omega_1 C} = 40\\ \\Omega$ なので、積をとると $\\omega_1$ が消えて特性インピーダンスの2乗 $\\frac{L}{C} = 80 \\times 40 = 3200\\ \\Omega^2$ が決まります。共振条件 $\\omega_0 = \\frac{1}{\\sqrt{LC}}$（今の $\\omega_1/\\sqrt{2}$ に相当）では $\\omega_0 L = \\frac{1}{\\omega_0 C} = \\sqrt{\\frac{L}{C}} = 40\\sqrt{2} \\approx 56.57\\ \\Omega$ で完全に打ち消し合い、$\\dot{Z} = R = 30\\ \\Omega$（最小）、$I_0 = 100/30 = \\frac{10}{3}\\ \\text{A}$、$V_{L0} = V_{C0} = \\frac{10}{3}\\times 40\\sqrt{2} = \\frac{400\\sqrt{2}}{3} \\approx 188.6\\ \\text{V}$ に達します！"
+    },
+    {
+      "id": "ec-sr-01-q12",
+      "stepLabel": "Step 12 / 14：力率 $\\cos\\theta$ と電力三角形 $(P, Q, S)$ の2通り検算",
+      "question": "元の条件（$R=30\\ \\Omega,\\; X_L=80\\ \\Omega,\\; X_C=40\\ \\Omega,\\; E=100\\ \\text{V},\\; I=2.0\\ \\text{A},\\; V_R=60\\ \\text{V},\\; V_L=160\\ \\text{V},\\; V_C=80\\ \\text{V}$）において、力率 $\\cos\\theta$、有効電力 $P$ [W]、無効電力 $Q$ [var]、および皮相電力 $S$ [VA] を求めて検算すると？",
+      "choices": [
+        "$\\cos\\theta = \\frac{R}{|\\dot{Z}|} = \\frac{V_R}{E} = 0.6$（遅れ力率）、$P = I^2 R = E I \\cos\\theta = 120\\ \\text{W}$、$Q = I^2(X_L - X_C) = E I \\sin\\theta = +160\\ \\text{var}$、$S = EI = \\sqrt{P^2 + Q^2} = 200\\ \\text{VA}$",
+        "$\\cos\\theta = 0.6$、$P = 120\\ \\text{W}$、$Q = +320\\ \\text{var}$、$S = 200\\ \\text{VA}$",
+        "$\\cos\\theta = 0.8$（進み力率）、$P = 160\\ \\text{W}$、$Q = -120\\ \\text{var}$、$S = 200\\ \\text{VA}$",
+        "$\\cos\\theta = 0.6$、$P = V_R I + V_L I + V_C I = 600\\ \\text{W}$、$Q = 0\\ \\text{var}$"
+      ],
+      "answer": 0,
+      "noteLine": "電力検算：$\\cos\\theta=0.6$（遅れ）、$P=120\\ \\text{W},\\ Q=+160\\ \\text{var},\\ S=\\sqrt{120^2+160^2}=200\\ \\text{VA}=EI$",
+      "explanation": "【途中式・2通り検算】複素電力 $\\dot{S} = \\dot{E}\\dot{I}^* = (60+j80)\\times 2 = 120 + j160$ より $P = 120\\ \\text{W}$、$Q = +160\\ \\text{var}$。素子別の検算でも $P = I^2 R = 2^2\\times 30 = 120\\ \\text{W}$、$Q_L = I^2 X_L = 4\\times 80 = +320\\ \\text{var}$、$Q_C = -I^2 X_C = -4\\times 40 = -160\\ \\text{var}$ より $Q = Q_L + Q_C = 320 - 160 = +160\\ \\text{var}$ で完全一致！さらに $S = \\sqrt{120^2 + 160^2} = 200\\ \\text{VA} = 100\\times 2 = EI$ が成り立ちます（電力三角形も $3:4:5$！）。"
+    },
+    {
+      "id": "ec-sr-01-q13",
+      "stepLabel": "Step 13 / 14：アドミタンス $\\dot{Y} = 1/\\dot{Z}$ と直列回路での誤算防止",
+      "question": "今回の RLC直列回路（$\\dot{Z} = 30 + j40\\ \\Omega$）全体の複素アドミタンス $\\dot{Y} = 1/\\dot{Z} = G + jB$ [S] と、直列回路でアドミタンスを求める際の注意点として正しいものはどれ？",
+      "choices": [
+        "$\\dot{Y} = \\frac{1}{30+j40} = \\frac{30-j40}{30^2+40^2} = 0.012 - j0.016\\ \\text{S}$（$12 - j16\\ \\text{mS}$、$|\\dot{Y}| = 0.02\\ \\text{S}$）。直列回路では各素子のアドミタンスの単純和 $\\frac{1}{R} + \\frac{1}{jX_L} + j\\omega C$ とは等しくならず、必ず合成 $\\dot{Z}$ を求めてから逆数をとる",
+        "$\\dot{Y} = \\frac{1}{30} + \\frac{1}{j80} + j\\frac{1}{40} = 0.0333 + j0.0125\\ \\text{S}$（各素子のアドミタンスを足せばよい）",
+        "$\\dot{Y} = \\frac{30+j40}{2500} = 0.012 + j0.016\\ \\text{S}$（誘導性なのでサセプタンス $B$ も正）",
+        "$\\dot{Y} = \\frac{1}{30} - j\\frac{1}{40} = 0.0333 - j0.025\\ \\text{S}$"
+      ],
+      "answer": 0,
+      "noteLine": "$\\dot{Y} = \\frac{1}{30+j40} = 0.012 - j0.016\\ \\text{S}$（直列で $\\dot{Y}_R+\\dot{Y}_L+\\dot{Y}_C$ は不可、$\\dot{Z}\\dot{Y}=1$）",
+      "explanation": "【途中式】$\\dot{Y} = \\frac{30-j40}{(30+j40)(30-j40)} = \\frac{30-j40}{2500} = 0.012 - j0.016\\ \\text{S}$。【検算】$\\dot{Z}\\dot{Y} = (30+j40)(0.012-j0.016) = 0.36 + 0.64 + j(0.48 - 0.48) = 1$、また電圧基準の電流 $\\dot{I}' = \\dot{E}'\\dot{Y} = 100(0.012 - j0.016) = 1.2 - j1.6\\ \\text{A}$ と Step 10 に一致！なお $\\frac{1}{R} + \\frac{1}{j\\omega L} + j\\omega C$ は「並列接続」の公式であり、直列回路で使ってしまうのは典型的な誤答です。"
+    },
+    {
+      "id": "ec-sr-01-q14",
+      "stepLabel": "Step 14 / 14：単位・次元および4つの極限条件の総検算（ゴール！）",
+      "question": "本問で導いた RL・RC・RLC 直列回路の一般式 $\\dot{Z} = R + j\\left(\\omega L - \\frac{1}{\\omega C}\\right)$ と各素子電圧について、単位・次元および4つの極限条件の検算として正しい記述はどれ？",
+      "choices": [
+        "$[R]=[\\omega L]=[1/(\\omega C)]=[\\dot{Z}]=\\Omega$、$[I]=\\text{A}$、$[V]=\\text{V}$、$[P]=\\text{W}$ で次元一致。① $L\\to 0$ で RC直列、② $C\\to\\infty$（$X_C\\to 0$）で RL直列に帰着し、③ $\\omega\\to 0$ では $C$ が開放（$I\\to 0,\\; V_R=V_L\\to 0,\\; V_C\\to E$）、④ $\\omega\\to\\infty$ では $L$ が開放（$I\\to 0,\\; V_R=V_C\\to 0,\\; V_L\\to E$）となる",
+        "$\\omega\\to 0$（直流）ではコイルが開放して $V_L \\to E$、$\\omega\\to\\infty$（高周波）ではコンデンサが開放して $V_C \\to E$ になる",
+        "$C \\to \\infty$ の極限では $X_C \\to \\infty$ となるため回路が開放（$I \\to 0$）になり、$C \\to 0$ の極限で RL直列に帰着する",
+        "$[\\omega L]$ の単位は $\\text{H/s}$ であり、$\\omega\\to 0$ と $\\omega\\to\\infty$ のどちらでも $V_R \\to E$ に近づく"
+      ],
+      "answer": 0,
+      "noteLine": "検算OK：次元 $\\Omega/\\text{A}/\\text{V}/\\text{W}$ 一致、$L\\to 0$ で RC・$C\\to\\infty$ で RL、$\\omega\\to 0$ で $V_C\\to E$・$\\omega\\to\\infty$ で $V_L\\to E$",
+      "explanation": "【次元・極限総検算】全リアクタンス項の次元は $[\\omega L] = [1/(\\omega C)] = \\Omega$、$\\arctan(X/R)$ の引数は無次元、電力 $[\\dot{E}\\dot{I}^*]=\\text{V}\\cdot\\text{A}=\\text{W}/\\text{var}/\\text{VA}$ で厳密に整合します。極限では ① $L\\to 0 \\implies \\dot{Z}\\to R-j/(\\omega C)$（RC直列）、② $C\\to\\infty \\implies X_C\\to 0 \\implies \\dot{Z}\\to R+j\\omega L$（RL直列）、③ $\\omega\\to 0$ では $C$ が開放して全電源電圧 $E$ が $C$ に掛かり（$V_C = \\frac{X_C}{|\\dot{Z}|}E \\to E$）、④ $\\omega\\to\\infty$ では $L$ が開放して全電圧が $L$ に掛かります（$V_L = \\frac{X_L}{|\\dot{Z}|}E \\to E$）。EC-1-4 完全攻略です！"
+    }
+  ]
+}

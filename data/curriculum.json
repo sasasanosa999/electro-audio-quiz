@@ -87,7 +87,9 @@
       "category": "circuits",
       "topic": "正弦波交流：RL・RC・RLC直列回路とフェーザ図",
       "detail": "R=30Ω, ωL=80Ω, 1/ωC=40Ω, 100V 直列回路の Z, I, V_R, V_L, V_C、位相差、電流基準フェーザ図",
-      "status": "pending"
+      "status": "done",
+      "setFile": "./data/sets/basic-circuits-series-rlc-phasor.json",
+      "completedAt": "2026-12-11"
     },
     {
       "id": "em-1-5",
