@@ -1,0 +1,241 @@
+{
+  "id": "basic-em-stokes-theorem-01",
+  "mode": "basic",
+  "category": "electromagnetism",
+  "title": "EM-1-6：ベクトル解析（ストークスの定理の適用と両辺検証）",
+  "createdAt": "2026-12-11",
+  "diagram": "./assets/diagrams/basic-em-stokes-theorem.svg",
+  "examPrompt": "3次元右手系直交座標系 $(x, y, z)$ [m] において、球座標 $(r, \\theta, \\varphi)$（$r = \\sqrt{x^2+y^2+z^2} \\ge 0$ [m]、天頂角 $0 \\le \\theta \\le \\pi$ [rad]、方位角 $0 \\le \\varphi \\lt 2\\pi$ [rad]、$x = r\\sin\\theta\\cos\\varphi,\\; y = r\\sin\\theta\\sin\\varphi,\\; z = r\\cos\\theta$）および $xy$ 平面極座標 $(r_\\perp, \\varphi)$（$r_\\perp = \\sqrt{x^2+y^2} \\ge 0$ [m]）を定義する。全空間 $\\mathbb{R}^3$ 上で連続微分可能（$C^\\infty$ 級）な磁気ベクトルポテンシャル型ベクトル場 $\\mathbf{A}(x, y, z) = (-\\alpha y,\\; \\alpha x,\\; \\beta z^2)$ [Wb/m = T$\\cdot$m]（定数 $\\alpha > 0$ [T = Wb/m$^2$], $\\beta > 0$ [T/m]、標準の数値省略表記 $\\alpha = 1\\ \\text{T},\\; \\beta = 1\\ \\text{T/m}$ では $(-y,\\; x,\\; z^2)$）を考える。半径 $R > 0$ [m] の上半球面 $S = \\{(x, y, z) \\mid x^2 + y^2 + z^2 = R^2,\\; z \\ge 0\\}$ の境界である $xy$ 平面上の赤道円周 $C = \\partial S = \\{(x, y, 0) \\mid x^2 + y^2 = R^2\\}$ を $+z$ 側から見て反時計回り（$\\varphi$ が $0$ から $2\\pi$ へ増加する向き）を正の向きにとり、$S$ の単位法線ベクトル $\\mathbf{n}$ は右ねじの法則（右手親指の向き＝外向き・上向き $n_z \\ge 0$）に従って定める。以下を求めよ。(1) 境界円周 $C$ をパラメータ表示して線素 $d\\mathbf{r}$ と $\\mathbf{A}\\cdot d\\mathbf{r}$ を求め、左辺の線積分 $\\oint_C \\mathbf{A}\\cdot d\\mathbf{r}$ [Wb] を直接計算せよ。(2) 回転 $\\nabla \\times \\mathbf{A}$ [T = Wb/m$^2$] を求め（第3成分 $\\beta z^2$ が消える理由をゲージ変換の観点から確認し）、球座標パラメータ表示から半球面 $S$ の単位法線 $\\mathbf{n} = \\mathbf{e}_r$ と面積要素 $dS$ を導いて、右辺の面積分 $\\iint_S (\\nabla \\times \\mathbf{A})\\cdot\\mathbf{n}\\,dS$ [Wb] を直接計算し、ストークスの定理の両辺一致を検証せよ。(3) 直交座標射影 $n_z\\,dS = dx\\,dy$ による別解、同一境界 $C$ を共有する平円板 $S_{\\text{disk}}$ と下半球面 $S_{\\text{lower}}$（曲面非依存性と閉球面での零確認）、および境界を高さ $z = z_0 = R\\cos\\theta_0$ に上げた球冠面 $S_{\\text{cap}}$ を検証せよ。(4) 向き反転・特異線（渦糸 $\\mathbf{A}_{\\text{sing}}$）の穴抜き処理、電磁気学の積分法則（磁束 $\\Phi_B = \\oint_C \\mathbf{A}\\cdot d\\mathbf{r}$・ファラデーの法則・アンペールの法則）への接続、ならびに単位・次元・数値（$R=2\\ \\text{m},\\; \\alpha=1\\ \\text{T},\\; \\beta=1\\ \\text{T/m}$）・極限条件（$R,\\alpha,\\theta_0 \\to 0$、$\\beta$ 非依存性）を検算せよ。",
+  "audioTip": "ギターのシングルコイルピックアップやダイナミックマイクのボイスコイル、ゲーム機の非接触充電・触覚振動コイルの設計では、空間に張った曲面 $S$ を貫く磁束 $\\Phi_B = \\iint_S \\mathbf{B}\\cdot\\mathbf{n}\\,dS$ の時間変化を、コイル導線の閉ループ $C=\\partial S$ に沿う誘導起電力 $\\oint_C \\mathbf{E}\\cdot d\\mathbf{r} = -d\\Phi_B/dt$（ファラデーの法則＝ストークスの定理そのもの！）として拾います。また $\\Phi_B = \\oint_C \\mathbf{A}\\cdot d\\mathbf{r}$ により、どんな曲面 $S$ を選んでも境界ループ $C$ が同じなら鎖交磁束が不変であることが保証されます！",
+  "lesson": {
+    "headline": "「境界閉曲線の線積分 ＝ 内部曲面の回転面積分」を半球面 $S$ と境界円周 $C$ の両辺計算で完全攻略",
+    "summary": "ストークスの定理 $\\oint_{C=\\partial S} \\mathbf{A}\\cdot d\\mathbf{r} = \\iint_S (\\nabla\\times\\mathbf{A})\\cdot\\mathbf{n}\\,dS$ は、1次元の周回線積分と2次元の回転面積分を結びつけ、ファラデーの電磁誘導の法則やアンペールの法則を生み出す電磁気学の要です。大学2年の試験では「線積分（左辺）と半球面での面積分（右辺）を両方独立に計算して一致を示せ」という両辺検証が王道です。$\\mathbf{A}=(-\\alpha y, \\alpha x, \\beta z^2)$ を題材に、右ねじの向き規約、$A_z=\\beta z^2$ が両辺から消える美しい理由、球座標 $dS=R^2\\sin\\theta\\,d\\theta\\,d\\varphi$ と射影別解 $n_z\\,dS=dx\\,dy$、曲面非依存性から特異線の穴抜き処理まで完璧に身につけましょう。",
+    "keyPoints": [
+      {
+        "title": "ストークスの定理と「右ねじの法則」の向き規約",
+        "formula": "$\\oint_{C=\\partial S} \\mathbf{A}\\cdot d\\mathbf{r} = \\iint_S (\\nabla\\times\\mathbf{A})\\cdot\\mathbf{n}\\,dS$",
+        "body": "右手の4本指を境界閉曲線 $C$ の進行方向に巻いたとき、親指が指す向きが曲面 $S$ の正の単位法線 $\\mathbf{n}$ です（$C$ に沿って頭を $\\mathbf{n}$ 向きに歩くと常に曲面 $S$ が左手側に見える向き）。また $S$ と $C$ を含む領域で $\\mathbf{A}$ が連続微分可能（$C^1$ 級・特異点なし）であることが前提です。"
+      },
+      {
+        "title": "左辺（境界円周 $C$）と第3成分 $\\beta z^2$ の役割",
+        "formula": "$\\mathbf{r}(\\varphi)=(R\\cos\\varphi,\\, R\\sin\\varphi,\\, 0) \\implies d\\mathbf{r}=(-R\\sin\\varphi,\\, R\\cos\\varphi,\\, 0)\\,d\\varphi$",
+        "body": "円周 $C$ は $z=0$ 平面上にあるため $z=0$ かつ $dz=0$ となり、$\\mathbf{A}$ の $z$ 成分 $\\beta z^2$ は線積分に一切寄与しません。実は $(0, 0, \\beta z^2) = \\nabla(\\frac{1}{3}\\beta z^3)$ は回転がゼロの純粋な勾配（ゲージ項）であるため、右辺の $\\nabla\\times\\mathbf{A}$ からも綺麗に消えます。"
+      },
+      {
+        "title": "右辺（半球面 $S$）の球座標計算と射影別解",
+        "formula": "$\\mathbf{n}=\\mathbf{e}_r,\\quad dS=R^2\\sin\\theta\\,d\\theta\\,d\\varphi\\ \\left(0\\le\\theta\\le\\frac{\\pi}{2}\\right),\\quad n_z\\,dS = dx\\,dy$",
+        "body": "上半球 $z\\ge 0$ は天頂角 $\\theta\\in[0, \\pi/2]$ に対応し、$(\\nabla\\times\\mathbf{A})\\cdot\\mathbf{e}_r = 2\\alpha\\cos\\theta$ と面積要素の $\\sin\\theta$ の積 $\\sin\\theta\\cos\\theta$ を積分します。また $\\nabla\\times\\mathbf{A}$ が $z$ 方向のみなら射影 $n_z\\,dS=dx\\,dy$ で円板面積 $2\\alpha(\\pi R^2)$ として一瞬で検算できます！"
+      },
+      {
+        "title": "曲面非依存性・単位次元・極限の検算",
+        "formula": "$[\\mathbf{A}]=\\text{Wb/m},\\quad [\\nabla\\times\\mathbf{A}]=\\text{T}=\\text{Wb/m}^2,\\quad [\\Phi]=[2\\pi\\alpha R^2]=\\text{Wb}$",
+        "body": "境界 $C$ を共有するどんな曲面（半球面・平円板・下半球面）を選んでも、右ねじに沿う法線なら面積分は同じ $2\\pi\\alpha R^2$ になります。最後に半径 $R\\to 0$ や $\\alpha\\to 0$ で $0$ になるか、$\\beta$ によらないかを必ず検算しましょう。"
+      }
+    ],
+    "roadmap": [
+      "Step 1：ストークスの定理の定式化・成立条件・右ねじの法則（境界 $C$ と法線 $\\mathbf{n}$ の対応）を整理する",
+      "Step 2〜4：【左辺：線積分】円周 $C$ のパラメータ表示 $\\mathbf{r}(\\varphi)$ と $d\\mathbf{r}$ を立て、$\\oint_C \\mathbf{A}\\cdot d\\mathbf{r} = 2\\pi\\alpha R^2$ を求める",
+      "Step 5〜8：【右辺：回転面積分】$\\nabla\\times\\mathbf{A}=(0,0,2\\alpha)$ と半球面 $S$ の法線 $\\mathbf{n}=\\mathbf{e}_r$・面積要素 $dS$ を求め、球座標積分で $2\\pi\\alpha R^2$ の両辺一致を検証する",
+      "Step 9〜11：【別解・曲面変形の検証】射影 $n_z\\,dS=dx\\,dy$、平円板 $S_{\\text{disk}}$・下半球 $S_{\\text{lower}}$（曲面非依存性）、高さ $z=z_0$ の球冠面 $S_{\\text{cap}}$ を計算する",
+      "Step 12〜14：【罠と応用・総検算】向き反転と特異線 $\\mathbf{A}_{\\text{sing}}$ の穴抜き処理、電磁気学（$\\Phi_B$・ファラデー則・アンペール則）への接続、単位次元・数値・極限条件を総検算する"
+    ]
+  },
+  "questions": [
+    {
+      "id": "em-st-01-q1",
+      "stepLabel": "Step 1 / 14：ストークスの定理の定式化と右ねじの法則（向き規約）",
+      "question": "区分的に滑らかな境界閉曲線 $C = \\partial S$ をもつ向き付け可能な開曲面 $S$ 上で、ベクトル場 $\\mathbf{A}(x, y, z)$ [Wb/m] が連続微分可能（$C^1$ 級）であるとき、ストークスの定理の数式および境界 $C$（$+z$ 側から見て反時計回り）と半球面 $S$（$r=R,\\; z\\ge 0$）の単位法線 $\\mathbf{n}$ の正しい関係はどれ？",
+      "choices": [
+        "$\\oint_{C=\\partial S} \\mathbf{A}\\cdot d\\mathbf{r} = \\iint_S (\\nabla\\times\\mathbf{A})\\cdot\\mathbf{n}\\,dS$。右手の4本指を $C$ の進行向き（反時計回り）に巻いたとき親指が向く側が正の単位法線 $\\mathbf{n}$ であり、上半球面 $S$ では外向き・上向き法線 $\\mathbf{n} = +\\mathbf{e}_r$（$n_z \\ge 0$）を選ぶ",
+        "$\\oint_C \\mathbf{A}\\cdot d\\mathbf{r} = \\iint_S (\\nabla\\cdot\\mathbf{A})\\,dS$。境界 $C$ の向きにかかわらず $\\mathbf{n}$ は常に内向き $-\\mathbf{e}_r$ にとる",
+        "$\\iint_S \\mathbf{A}\\cdot\\mathbf{n}\\,dS = \\iiint_V (\\nabla\\times\\mathbf{A})\\,dV$。曲面 $S$ は必ず閉曲面でなければならない",
+        "$\\oint_C (\\mathbf{A}\\times d\\mathbf{r}) = \\iint_S (\\nabla\\times\\mathbf{A})\\,dS$。$S$ を貫く特異線があってもそのまま適用できる"
+      ],
+      "answer": 0,
+      "noteLine": "ストークスの定理：$\\oint_{C=\\partial S}\\mathbf{A}\\cdot d\\mathbf{r} = \\iint_S (\\nabla\\times\\mathbf{A})\\cdot\\mathbf{n}\\,dS$（$C$ と $\\mathbf{n}$ は右ねじの法則・$S$ 上で $C^1$ 級）",
+      "explanation": "【方針】ストークスの定理は、開曲面 $S$ 全体にわたる微小渦（回転 $\\nabla\\times\\mathbf{A}$）の法線フラックスをすべて足し上げると、内部の隣り合う微小ループ同士が打ち消し合い、最外周の境界閉曲線 $C = \\partial S$ に沿う周回線積分だけが残るという定理です。向きは**右ねじの法則**（親指が $\\mathbf{n}$、4本指が $C$、あるいは頭を $\\mathbf{n}$ 方向にして $C$ を歩いたとき曲面 $S$ が左手側）で一意に結びつきます。【よくあるミス】発散定理（閉曲面 $\\leftrightarrow$ 体積・$\\nabla\\cdot\\mathbf{A}$）との混同、および右ねじと逆向きの法線を選んで負号を落とすミスに注意！"
+    },
+    {
+      "id": "em-st-01-q2",
+      "stepLabel": "Step 2 / 14：【左辺：線積分】境界円周 $C$ のパラメータ表示と線素 $d\\mathbf{r}$",
+      "question": "まず左辺 $\\text{LHS} = \\oint_C \\mathbf{A}\\cdot d\\mathbf{r}$ を直接計算しよう。$xy$ 平面（$z = 0$）上の原点中心・半径 $R > 0$ [m] の円周 $C$ を $+z$ 側から見て反時計回りに1周するとき、方位角 $\\varphi$（$0 \\le \\varphi \\lt 2\\pi$ [rad]）を用いた位置ベクトル $\\mathbf{r}(\\varphi)$ [m] と微小変位ベクトル（線素）$d\\mathbf{r}$ [m] の正しい組はどれ？",
+      "choices": [
+        "$\\mathbf{r}(\\varphi) = (R\\cos\\varphi,\\; R\\sin\\varphi,\\; 0),\\quad d\\mathbf{r} = (-R\\sin\\varphi,\\; R\\cos\\varphi,\\; 0)\\,d\\varphi = R\\mathbf{e}_\\varphi\\,d\\varphi$",
+        "$\\mathbf{r}(\\varphi) = (R\\sin\\varphi,\\; R\\cos\\varphi,\\; 0),\\quad d\\mathbf{r} = (R\\cos\\varphi,\\; -R\\sin\\varphi,\\; 0)\\,d\\varphi$",
+        "$\\mathbf{r}(\\varphi) = (R\\cos\\varphi,\\; R\\sin\\varphi,\\; R),\\quad d\\mathbf{r} = (-R\\sin\\varphi,\\; R\\cos\\varphi,\\; R)\\,d\\varphi$",
+        "$\\mathbf{r}(\\varphi) = (R\\cos\\varphi,\\; R\\sin\\varphi,\\; 0),\\quad d\\mathbf{r} = (R\\cos\\varphi,\\; R\\sin\\varphi,\\; 0)\\,d\\varphi$"
+      ],
+      "answer": 0,
+      "noteLine": "境界円周 $C$：$\\mathbf{r}(\\varphi) = (R\\cos\\varphi,\\; R\\sin\\varphi,\\; 0),\\quad d\\mathbf{r} = (-R\\sin\\varphi,\\; R\\cos\\varphi,\\; 0)\\,d\\varphi\\ (0\\le\\varphi\\lt 2\\pi)$",
+      "explanation": "【途中式】$xy$ 平面（$z=0$）で $+x$ 軸方向（$\\varphi=0$）から $+y$ 軸方向（$\\varphi=\\pi/2$）へ回る反時計回り円周は $x = R\\cos\\varphi,\\; y = R\\sin\\varphi,\\; z = 0$ と表せます。これを $\\varphi$ で微分すると $dx = -R\\sin\\varphi\\,d\\varphi,\\; dy = R\\cos\\varphi\\,d\\varphi,\\; dz = 0$ より $d\\mathbf{r} = (-R\\sin\\varphi,\\; R\\cos\\varphi,\\; 0)\\,d\\varphi$ です。【向き検算】$\\varphi=0$ で $\\mathbf{r}(0)=(R,0,0)$、$\\frac{d\\mathbf{r}}{d\\varphi}(0)=(0,R,0)=+R\\mathbf{e}_y$ となり確実に反時計回りです！【よくあるミス】$(R\\sin\\varphi, R\\cos\\varphi, 0)$ は時計回りになってしまうので要注意。"
+    },
+    {
+      "id": "em-st-01-q3",
+      "stepLabel": "Step 3 / 14：【左辺：線積分】円周 $C$ 上の $\\mathbf{A}(\\mathbf{r}(\\varphi))$ と内積 $\\mathbf{A}\\cdot d\\mathbf{r}$",
+      "question": "ベクトル場 $\\mathbf{A}(x, y, z) = (-\\alpha y,\\; \\alpha x,\\; \\beta z^2)$ [Wb/m] に Step 2 の $\\mathbf{r}(\\varphi) = (R\\cos\\varphi,\\; R\\sin\\varphi,\\; 0)$ を代入し、$C$ 上での $\\mathbf{A}(\\mathbf{r}(\\varphi))$ および内積 $\\mathbf{A}\\cdot d\\mathbf{r}$ [Wb] を計算すると？",
+      "choices": [
+        "$\\mathbf{A}(\\mathbf{r}(\\varphi)) = (-\\alpha R\\sin\\varphi,\\; \\alpha R\\cos\\varphi,\\; 0)$、よって $\\mathbf{A}\\cdot d\\mathbf{r} = \\alpha R^2(\\sin^2\\varphi + \\cos^2\\varphi)\\,d\\varphi = \\alpha R^2\\,d\\varphi$",
+        "$\\mathbf{A}(\\mathbf{r}(\\varphi)) = (-\\alpha R\\sin\\varphi,\\; \\alpha R\\cos\\varphi,\\; \\beta R^2)$、よって $\\mathbf{A}\\cdot d\\mathbf{r} = (\\alpha + \\beta)R^2\\,d\\varphi$",
+        "$\\mathbf{A}(\\mathbf{r}(\\varphi)) = (-\\alpha R\\sin\\varphi,\\; \\alpha R\\cos\\varphi,\\; 0)$、よって $\\mathbf{A}\\cdot d\\mathbf{r} = \\alpha R^2(\\cos^2\\varphi - \\sin^2\\varphi)\\,d\\varphi = \\alpha R^2\\cos(2\\varphi)\\,d\\varphi$",
+        "$\\mathbf{A}(\\mathbf{r}(\\varphi)) = (\\alpha R\\cos\\varphi,\\; -\\alpha R\\sin\\varphi,\\; 0)$、よって $\\mathbf{A}\\cdot d\\mathbf{r} = 0$"
+      ],
+      "answer": 0,
+      "noteLine": "$C$ 上の内積：$\\mathbf{A}(\\mathbf{r}(\\varphi)) = (-\\alpha R\\sin\\varphi,\\; \\alpha R\\cos\\varphi,\\; 0) \\implies \\mathbf{A}\\cdot d\\mathbf{r} = \\alpha R^2(\\sin^2\\varphi+\\cos^2\\varphi)\\,d\\varphi = \\alpha R^2\\,d\\varphi$",
+      "explanation": "【途中式】$x = R\\cos\\varphi,\\; y = R\\sin\\varphi,\\; z = 0$ を $\\mathbf{A} = (-\\alpha y, \\alpha x, \\beta z^2)$ に代入すると $\\mathbf{A}(\\mathbf{r}(\\varphi)) = (-\\alpha R\\sin\\varphi,\\; \\alpha R\\cos\\varphi,\\; 0)$ となります。ここで第3成分は $z=0$ かつ $dz=0$ の二重の理由でゼロです！Step 2 の $d\\mathbf{r} = (-R\\sin\\varphi,\\; R\\cos\\varphi,\\; 0)\\,d\\varphi$ と内積をとると $(-\\alpha R\\sin\\varphi)(-R\\sin\\varphi) + (\\alpha R\\cos\\varphi)(R\\cos\\varphi) = \\alpha R^2(\\sin^2\\varphi + \\cos^2\\varphi) = \\alpha R^2$ となり、$\\varphi$ によらない定数になります！【次元検算】$[\\alpha R^2] = (\\text{Wb/m}^2)\\cdot\\text{m}^2 = \\text{Wb}$ で一致！"
+    },
+    {
+      "id": "em-st-01-q4",
+      "stepLabel": "Step 4 / 14：【左辺：線積分】周回積分 $\\oint_C \\mathbf{A}\\cdot d\\mathbf{r}$ の算出（左辺確定）",
+      "question": "Step 3 の $\\mathbf{A}\\cdot d\\mathbf{r} = \\alpha R^2\\,d\\varphi$ を $\\varphi = 0$ から $2\\pi$ まで積分して得られる左辺の値 $\\text{LHS} = \\oint_C \\mathbf{A}\\cdot d\\mathbf{r}$ [Wb] と、その幾何学的な直感検算の正しい組はどれ？",
+      "choices": [
+        "$\\text{LHS} = \\int_0^{2\\pi} \\alpha R^2\\,d\\varphi = 2\\pi\\alpha R^2\\ \\text{[Wb]}$（数値表記 $\\alpha=1$ では $2\\pi R^2$）。幾何学的にも $C$ 上で $\\mathbf{A} = \\alpha R\\mathbf{e}_\\varphi$ は常に円周接線方向（大きさ $\\alpha R$）で $d\\mathbf{r}$ と平行なため、$(\\text{接線成分 } \\alpha R) \\times (\\text{円周長 } 2\\pi R) = 2\\pi\\alpha R^2$ で一致する",
+        "$\\text{LHS} = \\int_0^{\\pi} \\alpha R^2\\,d\\varphi = \\pi\\alpha R^2\\ \\text{[Wb]}$（上半球なので半周だけ積分するから）",
+        "$\\text{LHS} = \\int_0^{2\\pi} \\alpha R^2\\cos(2\\varphi)\\,d\\varphi = 0\\ \\text{[Wb]}$",
+        "$\\text{LHS} = 2\\pi\\alpha R\\ \\text{[Wb]}$（円周長 $2\\pi R$ を掛けて $R$ が1次になる）"
+      ],
+      "answer": 0,
+      "noteLine": "線積分（左辺）：$\\text{LHS} = \\oint_C \\mathbf{A}\\cdot d\\mathbf{r} = \\int_0^{2\\pi} \\alpha R^2\\,d\\varphi = 2\\pi\\alpha R^2\\ [\\text{Wb}]$",
+      "explanation": "【途中式＆幾何学検算】境界円周 $C$ を1周するので積分範囲は $0 \\le \\varphi \\lt 2\\pi$ です（半球面といっても境界の赤道円周は丸ごと1周！）。$\\alpha R^2$ は定数なので $\\text{LHS} = \\alpha R^2 \\cdot 2\\pi = 2\\pi\\alpha R^2$ [Wb] です。さらに $C$ 上では $\\mathbf{A} = \\alpha R(-\\sin\\varphi, \\cos\\varphi, 0) = \\alpha R\\mathbf{e}_\\varphi$ であり、常に長さ $\\alpha R$ で円の接線と同じ向きに吹いているため、$\"\\text{強さ } \\alpha R \\times \\text{一周の長さ } 2\\pi R = 2\\pi\\alpha R^2\"$ と積分の手間すらかけずに暗算検算できます！"
+    },
+    {
+      "id": "em-st-01-q5",
+      "stepLabel": "Step 5 / 14：【右辺：面積分】ベクトル場 $\\mathbf{A}$ の回転 $\\nabla\\times\\mathbf{A}$ と $\\beta z^2$ 項の正体",
+      "question": "次は右辺の面積分を準備しよう。ベクトル場 $\\mathbf{A}(x, y, z) = (-\\alpha y,\\; \\alpha x,\\; \\beta z^2)$ [Wb/m] の回転 $\\nabla \\times \\mathbf{A}$ [T = Wb/m$^2$] の全3成分を計算した結果、および $z$ 成分 $\\beta z^2$ が $\\nabla\\times\\mathbf{A}$ に一切現れない数学的・物理的理由の正しい組はどれ？",
+      "choices": [
+        "$\\nabla\\times\\mathbf{A} = \\left(\\frac{\\partial(\\beta z^2)}{\\partial y}-\\frac{\\partial(\\alpha x)}{\\partial z},\\; \\frac{\\partial(-\\alpha y)}{\\partial z}-\\frac{\\partial(\\beta z^2)}{\\partial x},\\; \\frac{\\partial(\\alpha x)}{\\partial x}-\\frac{\\partial(-\\alpha y)}{\\partial y}\\right) = (0,\\; 0,\\; 2\\alpha) = 2\\alpha\\mathbf{e}_z\\ \\text{[T]}$。$(0,0,\\beta z^2) = \\nabla\\left(\\frac{1}{3}\\beta z^3\\right)$ は純粋な勾配場（ゲージ変換項）であり $\\nabla\\times(\\nabla\\chi)\\equiv\\mathbf{0}$ だから回転に寄与しない",
+        "$\\nabla\\times\\mathbf{A} = (0,\\; 0,\\; \\alpha - \\alpha) = \\mathbf{0}\\ \\text{[T]}$。そのため面積分は必ずゼロになる",
+        "$\\nabla\\times\\mathbf{A} = (0,\\; 2\\beta z,\\; 2\\alpha)\\ \\text{[T]}$。$z$ 成分の微分で $2\\beta z$ が $y$ 成分に残る",
+        "$\\nabla\\times\\mathbf{A} = (0,\\; 0,\\; -2\\alpha)\\ \\text{[T]}$。$x$ 微分と $y$ 微分の符号を差し引くため $-2\\alpha$ になる"
+      ],
+      "answer": 0,
+      "noteLine": "回転計算：$\\nabla\\times\\mathbf{A} = (0,\\; 0,\\; \\alpha-(-\\alpha)) = (0,\\; 0,\\; 2\\alpha) = 2\\alpha\\,\\mathbf{e}_z\\ [\\text{T}]$（$\\beta z^2$ は勾配項で消滅）",
+      "explanation": "【途中式】$x$ 成分：$\\partial_y(\\beta z^2) - \\partial_z(\\alpha x) = 0$。$y$ 成分：$\\partial_z(-\\alpha y) - \\partial_x(\\beta z^2) = 0$。$z$ 成分：$\\partial_x(\\alpha x) - \\partial_y(-\\alpha y) = \\alpha - (-\\alpha) = 2\\alpha$ [T]。つまり $\\nabla\\times\\mathbf{A} = 2\\alpha\\,\\mathbf{e}_z$ は空間全体で $+z$ 向きの一様な渦（磁束密度 $\\mathbf{B}$）です！また $(0,0,\\beta z^2)$ は $x, y$ に依存しないため $\\nabla(\\frac{1}{3}\\beta z^3)$ と書け、恒等式 $\\nabla\\times(\\nabla\\chi)\\equiv\\mathbf{0}$ により完全に消滅します（電磁気学では $\\mathbf{A} \\to \\mathbf{A}+\\nabla\\chi$ のゲージ変換をしても磁束密度 $\\mathbf{B}=\\nabla\\times\\mathbf{A}$ が不変であることに対応！）。"
+    },
+    {
+      "id": "em-st-01-q6",
+      "stepLabel": "Step 6 / 14：【右辺：面積分】半球面 $S$ の単位法線 $\\mathbf{n}$ と面積要素 $dS$（$\\theta$ の範囲）",
+      "question": "半径 $R > 0$ [m] の上半球面 $S = \\{(x,y,z) \\mid x^2+y^2+z^2 = R^2,\\; z \\ge 0\\}$ を球座標 $(R, \\theta, \\varphi)$ でパラメータ表示 $\\mathbf{r}(\\theta,\\varphi) = R(\\sin\\theta\\cos\\varphi,\\; \\sin\\theta\\sin\\varphi,\\; \\cos\\theta)$ とおく。右ねじの法則（Step 1）に合う単位法線ベクトル $\\mathbf{n}$、面積要素 $dS$ [m$^2$]、および上半球に対応する $(\\theta, \\varphi)$ の積分範囲の正しい組はどれ？",
+      "choices": [
+        "$\\mathbf{n} = \\mathbf{e}_r = \\frac{(x,y,z)}{R} = (\\sin\\theta\\cos\\varphi,\\; \\sin\\theta\\sin\\varphi,\\; \\cos\\theta)$、$dS = \\left|\\frac{\\partial\\mathbf{r}}{\\partial\\theta}\\times\\frac{\\partial\\mathbf{r}}{\\partial\\varphi}\\right|d\\theta\\,d\\varphi = R^2\\sin\\theta\\,d\\theta\\,d\\varphi$、積分範囲は $0 \\le \\theta \\le \\frac{\\pi}{2},\\; 0 \\le \\varphi \\lt 2\\pi$",
+        "$\\mathbf{n} = \\mathbf{e}_r = (\\sin\\theta\\cos\\varphi,\\; \\sin\\theta\\sin\\varphi,\\; \\cos\\theta)$、$dS = R^2\\sin\\theta\\,d\\theta\\,d\\varphi$、積分範囲は $0 \\le \\theta \\le \\pi,\\; 0 \\le \\varphi \\lt 2\\pi$",
+        "$\\mathbf{n} = \\mathbf{e}_r$、$dS = R^2\\,d\\theta\\,d\\varphi$（$\\sin\\theta$ は不要）、積分範囲は $0 \\le \\theta \\le \\frac{\\pi}{2},\\; 0 \\le \\varphi \\lt 2\\pi$",
+        "$\\mathbf{n} = \\mathbf{e}_z = (0, 0, 1)$、$dS = R^2\\sin\\theta\\,d\\theta\\,d\\varphi$、積分範囲は $0 \\le \\theta \\le \\frac{\\pi}{2},\\; 0 \\le \\varphi \\lt 2\\pi$"
+      ],
+      "answer": 0,
+      "noteLine": "半球面 $S$（$0\\le\\theta\\le\\frac{\\pi}{2}$）：$\\mathbf{n} = \\mathbf{e}_r = (\\sin\\theta\\cos\\varphi,\\; \\sin\\theta\\sin\\varphi,\\; \\cos\\theta),\\quad dS = R^2\\sin\\theta\\,d\\theta\\,d\\varphi$",
+      "explanation": "【途中式】$\\frac{\\partial\\mathbf{r}}{\\partial\\theta} = R(\\cos\\theta\\cos\\varphi,\\; \\cos\\theta\\sin\\varphi,\\; -\\sin\\theta) = R\\mathbf{e}_\\theta$、$\\frac{\\partial\\mathbf{r}}{\\partial\\varphi} = R(-\\sin\\theta\\sin\\varphi,\\; \\sin\\theta\\cos\\varphi,\\; 0) = R\\sin\\theta\\,\\mathbf{e}_\\varphi$。右手系直交基底 $(\\mathbf{e}_r, \\mathbf{e}_\\theta, \\mathbf{e}_\\varphi)$ では $\\mathbf{e}_\\theta\\times\\mathbf{e}_\\varphi = \\mathbf{e}_r$ なので、面要素ベクトルは $d\\mathbf{S} = \\left(\\frac{\\partial\\mathbf{r}}{\\partial\\theta}\\times\\frac{\\partial\\mathbf{r}}{\\partial\\varphi}\\right)d\\theta\\,d\\varphi = R^2\\sin\\theta\\,\\mathbf{e}_r\\,d\\theta\\,d\\varphi$ となります！$z = R\\cos\\theta \\ge 0$ より上半球の天頂角は $0 \\le \\theta \\le \\frac{\\pi}{2}$ です。【よくあるミス】全閉球面の $0 \\le \\theta \\le \\pi$ にしてしまうミスと、ヤコビアン $\\sin\\theta$ の掛け忘れに注意！"
+    },
+    {
+      "id": "em-st-01-q7",
+      "stepLabel": "Step 7 / 14：【右辺：面積分】内積 $(\\nabla\\times\\mathbf{A})\\cdot\\mathbf{n}$ と球座標積分の立式",
+      "question": "Step 5 の $\\nabla\\times\\mathbf{A} = (0,\\; 0,\\; 2\\alpha)$ と Step 6 の $\\mathbf{n} = \\mathbf{e}_r = (\\sin\\theta\\cos\\varphi,\\; \\sin\\theta\\sin\\varphi,\\; \\cos\\theta)$、$dS = R^2\\sin\\theta\\,d\\theta\\,d\\varphi$ を用いて、$(\\nabla\\times\\mathbf{A})\\cdot\\mathbf{n}$ [T] および右辺の面積分 $\\text{RHS} = \\iint_S (\\nabla\\times\\mathbf{A})\\cdot\\mathbf{n}\\,dS$ [Wb] を立式すると？",
+      "choices": [
+        "$(\\nabla\\times\\mathbf{A})\\cdot\\mathbf{n} = 2\\alpha\\cos\\theta$、よって $\\text{RHS} = \\int_0^{2\\pi} d\\varphi \\int_0^{\\pi/2} (2\\alpha\\cos\\theta)\\,(R^2\\sin\\theta)\\,d\\theta = 2\\alpha R^2 \\int_0^{2\\pi} d\\varphi \\int_0^{\\pi/2} \\sin\\theta\\cos\\theta\\,d\\theta$",
+        "$(\\nabla\\times\\mathbf{A})\\cdot\\mathbf{n} = 2\\alpha$（定数）、よって $\\text{RHS} = 2\\alpha \\times (\\text{半球面 } S \\text{ の表面積 } 2\\pi R^2) = 4\\pi\\alpha R^2$",
+        "$(\\nabla\\times\\mathbf{A})\\cdot\\mathbf{n} = 2\\alpha\\sin\\theta$、よって $\\text{RHS} = 2\\alpha R^2 \\int_0^{2\\pi} d\\varphi \\int_0^{\\pi/2} \\sin^2\\theta\\,d\\theta$",
+        "$(\\nabla\\times\\mathbf{A})\\cdot\\mathbf{n} = 2\\alpha\\cos\\theta$、よって $\\text{RHS} = 2\\alpha R^2 \\int_0^{2\\pi} d\\varphi \\int_0^{\\pi/2} \\cos\\theta\\,d\\theta$"
+      ],
+      "answer": 0,
+      "noteLine": "面積分の立式：$(\\nabla\\times\\mathbf{A})\\cdot\\mathbf{n} = 2\\alpha\\cos\\theta \\implies \\text{RHS} = \\int_0^{2\\pi}d\\varphi \\int_0^{\\pi/2} 2\\alpha R^2\\sin\\theta\\cos\\theta\\,d\\theta$",
+      "explanation": "【途中式】$\\nabla\\times\\mathbf{A} = (0, 0, 2\\alpha)$ は $z$ 成分しかもたないため、$\\mathbf{n} = (\\sin\\theta\\cos\\varphi,\\; \\sin\\theta\\sin\\varphi,\\; \\cos\\theta)$ との内積は $z$ 成分の積 $2\\alpha\\cos\\theta$ だけが残ります！物理的にも、北極（$\\theta=0$）では法線 $\\mathbf{n}$ が $+\\mathbf{e}_z$ と平行なので $2\\alpha\\cos 0 = 2\\alpha$ が丸々貫き、赤道（$\\theta=\\pi/2$）では $\\mathbf{n}$ が水平で $\\mathbf{e}_z$ と直交するため $2\\alpha\\cos(\\pi/2) = 0$ になります。【よくあるミス】$2\\alpha$ に半球の表面積 $2\\pi R^2$ をそのまま掛けて $4\\pi\\alpha R^2$ にしてしまう（$\\mathbf{n}$ が一定ではない！）ミスが非常に多いので要注意！"
+    },
+    {
+      "id": "em-st-01-q8",
+      "stepLabel": "Step 8 / 14：【右辺：面積分】三角関数積分の実行と両辺一致の検証",
+      "question": "Step 7 の積分 $\\text{RHS} = 2\\alpha R^2 \\int_0^{2\\pi} d\\varphi \\int_0^{\\pi/2} \\sin\\theta\\cos\\theta\\,d\\theta$ を計算し、Step 4 の左辺 $\\text{LHS}$ と比較した正しい結論はどれ？",
+      "choices": [
+        "$\\int_0^{2\\pi}d\\varphi = 2\\pi$、$\\int_0^{\\pi/2}\\sin\\theta\\cos\\theta\\,d\\theta = \\left[\\frac{\\sin^2\\theta}{2}\\right]_0^{\\pi/2} = \\frac{1}{2}$ より $\\text{RHS} = 2\\alpha R^2 \\cdot 2\\pi \\cdot \\frac{1}{2} = 2\\pi\\alpha R^2\\ \\text{[Wb]} = \\text{LHS}$ となり、ストークスの定理の両辺が厳密に一致する！",
+        "$\\int_0^{\\pi/2}\\sin\\theta\\cos\\theta\\,d\\theta = 1$ より $\\text{RHS} = 4\\pi\\alpha R^2\\ \\text{[Wb]} \\neq \\text{LHS}$",
+        "$\\int_0^{\\pi/2}\\sin\\theta\\cos\\theta\\,d\\theta = \\frac{\\pi}{4}$ より $\\text{RHS} = \\pi^2\\alpha R^2\\ \\text{[Wb]}$",
+        "$\\int_0^{\\pi/2}\\sin\\theta\\cos\\theta\\,d\\theta = 0$ より $\\text{RHS} = 0\\ \\text{[Wb]}$"
+      ],
+      "answer": 0,
+      "noteLine": "面積分（右辺）：$\\text{RHS} = 4\\pi\\alpha R^2\\left[\\frac{\\sin^2\\theta}{2}\\right]_0^{\\pi/2} = 2\\pi\\alpha R^2\\ [\\text{Wb}] = \\text{LHS}$（両辺一致！）",
+      "explanation": "【途中式】$u = \\sin\\theta$ とおけば $du = \\cos\\theta\\,d\\theta$ なので $\\int_0^{\\pi/2}\\sin\\theta\\cos\\theta\\,d\\theta = \\int_0^1 u\\,du = \\frac{1}{2}$ です（倍角公式 $\\sin\\theta\\cos\\theta = \\frac{1}{2}\\sin(2\\theta)$ を使っても $\\frac{1}{2}\\left[-\\frac{\\cos(2\\theta)}{2}\\right]_0^{\\pi/2} = \\frac{1}{2}$ で同じ！）。よって $\\text{RHS} = 2\\alpha R^2 \\cdot 2\\pi \\cdot \\frac{1}{2} = 2\\pi\\alpha R^2$ [Wb] となり、Step 4 で求めた境界線積分 $\\text{LHS} = 2\\pi\\alpha R^2$ [Wb] と寸分違わず一致しました！"
+    },
+    {
+      "id": "em-st-01-q9",
+      "stepLabel": "Step 9 / 14：【別解検算】直交座標の射影面積要素 $n_z\\,dS = dx\\,dy$ による一発検算",
+      "question": "球座標の三角積分を使わずに、半球面 $S$（$z = \\sqrt{R^2 - x^2 - y^2} \\ge 0$、$n_z = z/R \\ge 0$）の $xy$ 平面への正射影を使って $\\text{RHS} = \\iint_S (\\nabla\\times\\mathbf{A})\\cdot\\mathbf{n}\\,dS$ を一瞬で検算しよう。面素 $dS$ と $z$ 方向射影 $n_z\\,dS$ の正しい関係および検算結果はどれ？",
+      "choices": [
+        "$\\mathbf{n} = \\frac{(x,y,z)}{R}$ より $n_z = \\frac{z}{R}$、また $dS = \\sqrt{1 + \\left(\\frac{\\partial z}{\\partial x}\\right)^2 + \\left(\\frac{\\partial z}{\\partial y}\\right)^2}\\,dx\\,dy = \\frac{R}{z}\\,dx\\,dy$ なので $n_z\\,dS = \\frac{z}{R}\\cdot\\frac{R}{z}\\,dx\\,dy = dx\\,dy$。よって $\\iint_S (2\\alpha\\mathbf{e}_z)\\cdot\\mathbf{n}\\,dS = \\iint_{x^2+y^2\\le R^2} 2\\alpha\\,dx\\,dy = 2\\alpha(\\pi R^2) = 2\\pi\\alpha R^2\\ \\text{[Wb]}$",
+        "$n_z = \\frac{z}{R}$ かつ $dS = dx\\,dy$ なので $n_z\\,dS = \\frac{z}{R}\\,dx\\,dy$ となり、円板積分と一致しない",
+        "$n_z\\,dS = \\frac{R}{z}\\,dx\\,dy$ となるため、赤道 $z \\to 0$ で積分が発散する",
+        "曲面 $z = f(x,y)$ 上での $z$ 方向射影は常に $n_z\\,dS = 2\\,dx\\,dy$ になる"
+      ],
+      "answer": 0,
+      "noteLine": "射影別解検算：$n_z\\,dS = \\frac{z}{R}\\cdot\\frac{R}{z}\\,dx\\,dy = dx\\,dy \\implies \\iint_{x^2+y^2\\le R^2} 2\\alpha\\,dx\\,dy = 2\\pi\\alpha R^2$",
+      "explanation": "【別解検算ワザ】任意の曲面 $z = f(x, y)$（上向き法線 $n_z > 0$）に対して、$\\frac{\\partial\\mathbf{r}}{\\partial x}\\times\\frac{\\partial\\mathbf{r}}{\\partial y} = (1,0,f_x)\\times(0,1,f_y) = (-f_x, -f_y, 1)$ となるため、ベクトル面積要素は $\\mathbf{n}\\,dS = (-\\partial_x z,\\; -\\partial_y z,\\; 1)\\,dx\\,dy$ と表せます！とくに第3成分を見れば常に $n_z\\,dS = dx\\,dy$（傾いて面積 $dS$ が $1/n_z$ 倍に伸びる分と、法線射影 $n_z$ 倍が相殺！）が成立します。今回 $\\nabla\\times\\mathbf{A} = (0, 0, 2\\alpha)$ は $z$ 成分のみなので、$xy$ 平面の影（半径 $R$ の円板 $\\pi R^2$）に $2\\alpha$ を掛けるだけで $2\\pi\\alpha R^2$ と即座に検算できます！"
+    },
+    {
+      "id": "em-st-01-q10",
+      "stepLabel": "Step 10 / 14：【曲面非依存性】平円板 $S_{\\text{disk}}$ と下半球面 $S_{\\text{lower}}$・閉球面の性質",
+      "question": "同じ境界円周 $C$（$+z$ 側から見て反時計回り）を共有する別の2つの曲面として、① 平らな赤道円板 $S_{\\text{disk}} = \\{x^2+y^2\\le R^2,\\; z=0\\}$、② 下半球面 $S_{\\text{lower}} = \\{x^2+y^2+z^2=R^2,\\; z\\le 0\\}$（$\\frac{\\pi}{2}\\le\\theta\\le\\pi$）を考える。右ねじの法則に適合する法線ベクトル $\\mathbf{n}_{\\text{disk}},\\; \\mathbf{n}_{\\text{lower}}$ と面積分の値、および両半球を合わせた閉球面 $S\\cup S_{\\text{lower}}$ 全体を外向き法線 $+\\mathbf{e}_r$ で積分した値の正しい組はどれ？",
+      "choices": [
+        "$\\mathbf{n}_{\\text{disk}} = +\\mathbf{e}_z$ で $\\iint_{S_{\\text{disk}}} = +2\\pi\\alpha R^2$；下半球は $C$ の左手に面を保つため内向き・上向き $\\mathbf{n}_{\\text{lower}} = -\\mathbf{e}_r$（$n_z = -\\cos\\theta \\ge 0$）となり、$\\int_0^{2\\pi}d\\varphi\\int_{\\pi/2}^\\pi (-2\\alpha\\cos\\theta)R^2\\sin\\theta\\,d\\theta = +2\\pi\\alpha R^2$ で一致！一方、閉球面全体を外向き $+\\mathbf{e}_r$ で積分すると $+2\\pi\\alpha R^2 - 2\\pi\\alpha R^2 = 0$（$\\because \\nabla\\cdot(\\nabla\\times\\mathbf{A})\\equiv 0$）となる",
+        "下半球 $S_{\\text{lower}}$ でも外向き法線 $+\\mathbf{e}_r$ が右ねじに適合するため、面積分は $-2\\pi\\alpha R^2$ となって境界が同じでも値は変わる",
+        "平円板 $S_{\\text{disk}}$ は曲面でないためストークスの定理は適用できず、面積分は $0$ になる",
+        "閉球面 $S\\cup S_{\\text{lower}}$ 全体を外向き $+\\mathbf{e}_r$ で面積分すると $4\\pi\\alpha R^2$ になる"
+      ],
+      "answer": 0,
+      "noteLine": "曲面非依存：$S_{\\text{disk}}(\\mathbf{n}=+\\mathbf{e}_z)$ も下半球 $S_{\\text{lower}}(\\mathbf{n}=-\\mathbf{e}_r)$ も $+2\\pi\\alpha R^2$（閉球外向き和は $0$）",
+      "explanation": "【深い理解】ストークスの定理の最大の威力は「同じ境界 $C$ に張った曲面なら、半球でも平円板でも袋状に膨らんだ曲面でも、$\\nabla\\times\\mathbf{A}$ の面積分がすべて一致する（曲面非依存性）」ことです！下半球 $S_{\\text{lower}}$ では境界 $C$ を反時計回りに歩いたとき、曲面は下方（$-\\mathbf{e}_z$）側にあるため左手側に曲面を置くには頭が**球の内向き**（$\\mathbf{n}_{\\text{lower}} = -\\mathbf{e}_r$、南極 $\\theta=\\pi$ では $+\\mathbf{e}_z$！）を向きます。実際 $\\int_{\\pi/2}^\\pi (-2\\alpha\\cos\\theta)R^2\\sin\\theta\\,d\\theta = 2\\alpha R^2\\left[-\\frac{\\sin^2\\theta}{2}\\right]_{\\pi/2}^\\pi = +\\alpha R^2$ に $2\\pi$ を掛けて $+2\\pi\\alpha R^2$ です！逆に閉球面全体を外向き $+\\mathbf{e}_r$ に揃えるとガウスの発散定理 $\\iiint_V \\nabla\\cdot(\\nabla\\times\\mathbf{A})\\,dV = 0$ により合計は必ず $0$ になります。"
+    },
+    {
+      "id": "em-st-01-q11",
+      "stepLabel": "Step 11 / 14：【発展検証】高さ $z = z_0$ の球冠面 $S_{\\text{cap}}$（$z\\neq 0$ でも $\\beta z^2$ が効かない確認）",
+      "question": "境界が $z = 0$ 上にあるから $A_z = \\beta z^2$ が消えただけではないことを確かめよう。半球面のうち $z \\ge z_0 = R\\cos\\theta_0$（$0 \\lt \\theta_0 \\lt \\frac{\\pi}{2}$、境界円周 $C_{\\text{cap}}$ は $z = z_0 > 0$ の水平面上にある半径 $a = R\\sin\\theta_0$ の反時計回り円周）を切り取った球冠面 $S_{\\text{cap}}$（$0 \\le \\theta \\le \\theta_0$）に対して、左辺 $\\oint_{C_{\\text{cap}}}\\mathbf{A}\\cdot d\\mathbf{r}$ と右辺 $\\iint_{S_{\\text{cap}}}(\\nabla\\times\\mathbf{A})\\cdot\\mathbf{e}_r\\,dS$ を両辺計算すると？",
+      "choices": [
+        "$C_{\\text{cap}}$ 上は $z = z_0 \\neq 0$ だが一定のため $dz = 0$ より $A_z\\,dz = \\beta z_0^2\\cdot 0 = 0$ となり、$\\text{LHS}_{\\text{cap}} = 2\\pi\\alpha a^2 = 2\\pi\\alpha R^2\\sin^2\\theta_0$。右辺も $4\\pi\\alpha R^2\\int_0^{\\theta_0}\\sin\\theta\\cos\\theta\\,d\\theta = 4\\pi\\alpha R^2\\cdot\\frac{\\sin^2\\theta_0}{2} = 2\\pi\\alpha R^2\\sin^2\\theta_0 = 2\\pi\\alpha a^2$ で厳密に一致する！",
+        "$C_{\\text{cap}}$ 上では $z = z_0 > 0$ なので $\\text{LHS}_{\\text{cap}} = 2\\pi\\alpha a^2 + 2\\pi\\beta z_0^2 a$ となり、右辺とずれる",
+        "右辺は $\\int_0^{\\theta_0}\\sin\\theta\\cos\\theta\\,d\\theta = \\frac{1 - \\cos\\theta_0}{2}$ より $2\\pi\\alpha R^2(1 - \\cos\\theta_0)$ となる",
+        "$z = z_0 > 0$ の水平面上の円周にはストークスの定理を適用できない"
+      ],
+      "answer": 0,
+      "noteLine": "球冠面 $S_{\\text{cap}}(0\\le\\theta\\le\\theta_0)$：境界 $z=z_0$ でも $dz=0$ より両辺 $= 2\\pi\\alpha R^2\\sin^2\\theta_0 = 2\\pi\\alpha a^2$",
+      "explanation": "【途中式】$C_{\\text{cap}}$ のパラメータ表示は $\\mathbf{r}(\\varphi) = (a\\cos\\varphi,\\; a\\sin\\varphi,\\; z_0)$（$a = R\\sin\\theta_0$）なので、$d\\mathbf{r} = (-a\\sin\\varphi,\\; a\\cos\\varphi,\\; 0)\\,d\\varphi$ です。$A_z = \\beta z_0^2 \\neq 0$ でも $dz = 0$ なので線積分は $2\\pi\\alpha a^2$ になります（※仮に上下に波打つ斜めループで $dz \\neq 0$ になっても、$\\int_C \\beta z^2\\,dz = \\left[\\frac{1}{3}\\beta z^3\\right]_{\\text{始点}}^{\\text{終点}=\\text{始点}} = 0$ と完全微分で必ずゼロになります！）。右辺も $\\int_0^{\\theta_0}\\sin\\theta\\cos\\theta\\,d\\theta = \\frac{1}{2}\\sin^2\\theta_0$ より $2\\pi\\alpha R^2\\sin^2\\theta_0 = 2\\pi\\alpha a^2$ でピタリと一致します。"
+    },
+    {
+      "id": "em-st-01-q12",
+      "stepLabel": "Step 12 / 14：【適用限界・罠】向き反転則と特異線（渦糸 $\\mathbf{A}_{\\text{sing}}$）の穴抜き処理",
+      "question": "ストークスの定理における符号と特異点の2大トラップを確認しよう。① もし境界 $C$ を時計回り（または法線を $-\\mathbf{e}_r$）に反転させると積分の値はどう変わるか？ ② また $z$ 軸上に特異線をもつ場 $\\mathbf{A}_{\\text{sing}} = \\frac{\\Phi_0}{2\\pi}\\frac{(-y,\\; x,\\; 0)}{x^2+y^2}$ [Wb/m]（$\\Phi_0 \\neq 0$ [Wb]）では、$r_\\perp = \\sqrt{x^2+y^2} > 0$ の至るところで $\\nabla\\times\\mathbf{A}_{\\text{sing}} = \\mathbf{0}$ なのに $\\oint_C \\mathbf{A}_{\\text{sing}}\\cdot d\\mathbf{r} = \\Phi_0 \\neq 0$ となる。この矛盾の正しい解消法はどれ？",
+      "choices": [
+        "① $C$ または $\\mathbf{n}$ のどちらか一方だけを反転すると積分の符号が $-1$ 倍（$-2\\pi\\alpha R^2$）になる（両方反転なら不変）。② $z$ 軸（$r_\\perp=0$）が曲面 $S$ を貫通しているため $S$ 上で $C^1$ 級でない。$r_\\perp \\le \\varepsilon$ の小穴を抜いた環帯領域 $S_\\varepsilon$（内周 $C_\\varepsilon^+$ は反対向き＝時計回り）にストークスの定理を適用すると $\\oint_C \\mathbf{A}_{\\text{sing}}\\cdot d\\mathbf{r} - \\oint_{C_\\varepsilon^+}\\mathbf{A}_{\\text{sing}}\\cdot d\\mathbf{r} = \\iint_{S_\\varepsilon} 0\\,dS = 0 \\implies \\oint_C = \\oint_{C_\\varepsilon^+} = \\Phi_0$（超関数 $\\nabla\\times\\mathbf{A}_{\\text{sing}} = \\Phi_0\\delta(x)\\delta(y)\\mathbf{e}_z$）で解決する",
+        "① $C$ を時計回りに反転すると絶対値も $0$ になる。② $r_\\perp=0$ は面積ゼロの1点なので無条件にストークスの定理が使え、$\\oint_C \\mathbf{A}_{\\text{sing}}\\cdot d\\mathbf{r} = 0$ が正しい",
+        "② 穴を抜いた環帯 $S_\\varepsilon$ の内周 $C_\\varepsilon$ は外周 $C$ と同じ反時計回りを正にとるため、$\\oint_C + \\oint_{C_\\varepsilon^+} = 0$ となる",
+        "① 境界 $C$ と法線 $\\mathbf{n}$ は無関係なので、どちらを反転しても符号は変わらない"
+      ],
+      "answer": 0,
+      "noteLine": "向き反転と特異点：向き反転で符号 $-1$ 倍；渦糸 $\\mathbf{A}_{\\text{sing}}=\\frac{\\Phi_0}{2\\pi}\\frac{(-y,x,0)}{x^2+y^2}$ は穴抜き環帯で $\\oint_C=\\oint_{C_\\varepsilon^+}=\\Phi_0$",
+      "explanation": "【罠と解消法】① 同じ向き規約のまま $C$ だけ（または $\\mathbf{n}$ だけ）を逆にすると内積の符号が反転し $-2\\pi\\alpha R^2$ になります。② $\\mathbf{A}_{\\text{sing}}$ は無限に細いソレノイド（磁束 $\\Phi_0$ のアハラノフ＝ボーム磁束管）や直線電流の周囲の場に相当し、$r_\\perp=0$ で分母がゼロ発散します。小穴 $r_\\perp \\le \\varepsilon$ を抜いた環帯 $S_\\varepsilon$ で $\\partial S_\\varepsilon = C - C_\\varepsilon^+$（内側の穴沿いは曲面を左に見て歩くため時計回り！）とすれば、環帯内では $\\nabla\\times\\mathbf{A}_{\\text{sing}}=\\mathbf{0}$ が厳密に成り立ち、外周と内周の周回積分が一致 $\\Phi_0$ します！"
+    },
+    {
+      "id": "em-st-01-q13",
+      "stepLabel": "Step 13 / 14：【電磁気学への応用】磁束・ファラデーの法則・アンペールの法則との接続",
+      "question": "本問で扱ったベクトル場 $\\mathbf{A} = (-\\alpha y,\\; \\alpha x,\\; \\beta z^2)$ [Wb/m] を「一様磁束密度 $\\mathbf{B} = \\nabla\\times\\mathbf{A} = (0, 0, 2\\alpha)$ [T] を生む磁気ベクトルポテンシャル」と解釈するとき、ストークスの定理から導かれる磁束 $\\Phi_B$ [Wb] の公式、およびマクスウェル方程式の2つの回転法則（ファラデーの電磁誘導の法則・アンペール–マクスウェルの法則）の正しい組はどれ？",
+      "choices": [
+        "鎖交磁束 $\\Phi_B = \\iint_S \\mathbf{B}\\cdot\\mathbf{n}\\,dS = \\iint_S (\\nabla\\times\\mathbf{A})\\cdot\\mathbf{n}\\,dS = \\oint_C \\mathbf{A}\\cdot d\\mathbf{r} = 2\\pi\\alpha R^2\\ \\text{[Wb]}$（$\\mathbf{A} = \\frac{1}{2}\\mathbf{B}\\times\\mathbf{r} + \\nabla\\chi$ の一例）。さらに $\\nabla\\times\\mathbf{E} = -\\frac{\\partial\\mathbf{B}}{\\partial t} \\iff \\oint_C \\mathbf{E}\\cdot d\\mathbf{r} = -\\frac{d\\Phi_B}{dt}$（ファラデーの法則）、$\\nabla\\times\\mathbf{H} = \\mathbf{J} + \\frac{\\partial\\mathbf{D}}{\\partial t} \\iff \\oint_C \\mathbf{H}\\cdot d\\mathbf{r} = I_{\\text{enc}} + \\frac{d\\Psi_D}{dt}$（アンペール–マクスウェルの法則）がストークスの定理で結ばれる",
+        "磁束 $\\Phi_B = \\iint_S \\mathbf{A}\\cdot\\mathbf{n}\\,dS = \\oint_C \\mathbf{B}\\cdot d\\mathbf{r}$ であり、ファラデーの法則はガウスの発散定理から導かれる",
+        "一様磁界 $\\mathbf{B} = (0,0,2\\alpha)$ のベクトルポテンシャルは $\\mathbf{A} = (-\\alpha y, \\alpha x, 0)$ ただ1通りに決まり、$\\beta z^2$ を足すと磁束密度 $\\mathbf{B}$ が変わる",
+        "アンペールの法則は $\\nabla\\cdot\\mathbf{H} = \\mathbf{J}$ にストークスの定理を適用して得られる"
+      ],
+      "answer": 0,
+      "noteLine": "電磁気学への接続：$\\Phi_B=\\iint_S\\mathbf{B}\\cdot\\mathbf{n}\\,dS=\\oint_C\\mathbf{A}\\cdot d\\mathbf{r}$、ファラデー則 $\\oint\\mathbf{E}\\cdot d\\mathbf{r}=-\\frac{d\\Phi_B}{dt}$、アンペール則",
+      "explanation": "【物理的意味】一様磁束密度 $\\mathbf{B} = (0, 0, B_0)$（$B_0 = 2\\alpha$）に対する標準的なベクトルポテンシャルは $\\mathbf{A}_0 = \\frac{1}{2}\\mathbf{B}\\times\\mathbf{r} = (-\\frac{B_0}{2}y,\\; \\frac{B_0}{2}x,\\; 0) = (-\\alpha y, \\alpha x, 0)$ です。ここに任意のゲージ勾配 $\\nabla\\left(\\frac{1}{3}\\beta z^3\\right) = (0, 0, \\beta z^2)$ を足しても $\\mathbf{B}=\\nabla\\times\\mathbf{A}$ は変わらず、境界 $C$ 上の周回積分でそのまま全磁束 $\\Phi_B = 2\\pi\\alpha R^2 = B_0(\\pi R^2)$ が求まります！電磁気学の4大法則のうち回転（$\\nabla\\times$）を含むファラデー則とアンペール–マクスウェル則の微分形 $\\leftrightarrow$ 積分形をつなぐのが、まさにストークスの定理です。"
+    },
+    {
+      "id": "em-st-01-q14",
+      "stepLabel": "Step 14 / 14：【総検算】単位・次元・数値代入・極限条件の検証（ゴール！）",
+      "question": "本問で導出した結果 $\\Phi = \\oint_C \\mathbf{A}\\cdot d\\mathbf{r} = \\iint_S (\\nabla\\times\\mathbf{A})\\cdot\\mathbf{n}\\,dS = 2\\pi\\alpha R^2$ について、単位・次元、数値代入（$R = 2\\ \\text{m},\\; \\alpha = 1\\ \\text{T},\\; \\beta = 1\\ \\text{T/m}$）、および極限条件（$R \\to 0,\\; \\alpha \\to 0,\\; \\beta \\to \\infty,\\; \\theta_0 \\to 0$）の総検算として正しいものはどれ？",
+      "choices": [
+        "① 次元：$[\\mathbf{A}] = [\\alpha R] = [\\beta z^2] = \\text{T}\\cdot\\text{m} = \\text{Wb/m}$、$[\\nabla\\times\\mathbf{A}] = \\text{T} = \\text{Wb/m}^2$、よって左辺 $[\\mathbf{A}][d\\mathbf{r}] = (\\text{Wb/m})\\text{m} = \\text{Wb}$・右辺 $[\\nabla\\times\\mathbf{A}][dS] = (\\text{Wb/m}^2)\\text{m}^2 = \\text{Wb}$・最終式 $[2\\pi\\alpha R^2] = \\text{T}\\cdot\\text{m}^2 = \\text{Wb}$ が厳密一致。② 数値：$R=2\\ \\text{m},\\; \\alpha=1\\ \\text{T},\\; \\beta=1\\ \\text{T/m}$ で両辺 $= 8\\pi\\ \\text{Wb}$。③ 極限：$R\\to 0$ で $O(R^2)\\to 0$、$\\alpha\\to 0$（純粋ゲージ場 $\\mathbf{A}=(0,0,\\beta z^2)$）で任意の $\\beta$ に対し $\\Phi=0$、結果は $\\beta$ に完全に非依存であり、球冠角 $\\theta_0\\to 0$ でも $2\\pi\\alpha R^2\\sin^2\\theta_0\\to 0$ に収束する",
+        "① 次元：$[\\Phi] = \\text{Wb/m}$ であり、② 数値：$R=2\\ \\text{m},\\; \\alpha=1\\ \\text{T},\\; \\beta=1\\ \\text{T/m}$ で $\\Phi = 4\\pi\\ \\text{Wb}$、③ $\\beta$ が大きくなるほど $\\Phi$ も増大する",
+        "極限 $\\alpha \\to 0$ では $\\beta z^2$ が残るため、半球面の面積分は非ゼロ定数 $2\\pi\\beta R^3$ に収束する",
+        "極限 $R \\to 0$ では、線積分（$O(R)$）と面積分（$O(R^2)$）の収束次数が一致しない"
+      ],
+      "answer": 0,
+      "noteLine": "総検算OK：$[\\mathbf{A}]=\\text{Wb/m},\\ [\\Phi]=\\text{Wb}$ 一致；数値($R=2,\\alpha=1$) $8\\pi\\ \\text{Wb}$；極限 $R,\\alpha,\\theta_0\\to 0 \\Rightarrow 0$（$\\beta$ 非依存）",
+      "explanation": "【総検算完了】① 次元一致：第1・2成分 $[\\alpha y] = \\text{T}\\cdot\\text{m} = \\text{Wb/m}$ と第3成分 $[\\beta z^2] = (\\text{T/m})\\cdot\\text{m}^2 = \\text{Wb/m}$ が揃い、最終結果 $[2\\pi\\alpha R^2] = \\text{T}\\cdot\\text{m}^2 = \\text{Wb}$（磁束の単位ウェーバ）で左右両辺と完全に一致します。② 数値確認：$R=2\\ \\text{m},\\; \\alpha=1\\ \\text{T}$ で $2\\pi(1)(2)^2 = 8\\pi\\ \\text{Wb}$。③ 極限・パラメータ検証：$\\mathbf{A}$ の $x, y$ 成分は大きさ $\\propto R$、円周長も $\\propto R$ なので線積分も面積分もともに $O(R^2)$ で $R\\to 0$ にて $0$ へ収束します。また $\\alpha\\to 0$ で $\\mathbf{A}=(0,0,\\beta z^2)=\\nabla(\\frac{1}{3}\\beta z^3)$ となるため、どんな $\\beta$ でも両辺ゼロ（$\\beta$ 非依存）です！EM-1-6 完全攻略です！"
+    }
+  ]
+}

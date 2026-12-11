@@ -120,7 +120,9 @@
       "category": "electromagnetism",
       "topic": "ベクトル解析：ストークスの定理の適用と両辺検証",
       "detail": "A=(-y,x,z^2) の半球面S（境界円周C）に対する線積分と回転の面積分の両辺検証",
-      "status": "pending"
+      "status": "done",
+      "setFile": "./data/sets/basic-em-stokes-theorem.json",
+      "completedAt": "2026-12-11"
     },
     {
       "id": "ec-1-6",

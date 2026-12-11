@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-11T09:07:46.521Z",
-  "setCount": 22,
-  "totalQuestions": 234,
+  "generatedAt": "2026-12-11T12:06:16.683Z",
+  "setCount": 23,
+  "totalQuestions": 248,
   "files": [
     "./data/sets/advanced-amp-01.json",
     "./data/sets/advanced-dac-01.json",
@@ -22,6 +22,7 @@
     "./data/sets/basic-em-line-integral-potential.json",
     "./data/sets/basic-em-maxwell-wave.json",
     "./data/sets/basic-em-position-delta.json",
+    "./data/sets/basic-em-stokes-theorem.json",
     "./data/sets/basic-em-vector-calculus.json",
     "./data/sets/basic-em-vector-directional.json",
     "./data/sets/basic-em-vector-identities.json"

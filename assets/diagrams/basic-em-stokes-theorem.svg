@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" width="100%" height="auto">
+  <defs>
+    <marker id="arr-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#22c55e"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#c084fc"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="640" height="240" rx="14" fill="#0f172a"/>
+  <text x="18" y="22" fill="#38bdf8" font-family="sans-serif" font-size="12.4" font-weight="bold">ストークスの定理：A = (−αy, αx, βz²) の半球面 S と境界円周 C の両辺検証</text>
+
+  <!-- ==================== Panel 1: LHS Line Integral along C ==================== -->
+  <rect x="16" y="32" width="300" height="151" rx="10" fill="#111b2e" stroke="#334155"/>
+  <text x="166" y="48" text-anchor="middle" fill="#38bdf8" font-family="sans-serif" font-size="10.0" font-weight="bold">① 左辺(LHS)：境界円周 C (z=0, r=R) の線積分</text>
+
+  <!-- Subtle xy axes in Panel 1 centered at (82, 102) -->
+  <line x1="82" y1="102" x2="82" y2="62" stroke="#475569" stroke-width="1" stroke-dasharray="2,2" marker-end="url(#arr-slate)"/>
+  <line x1="82" y1="102" x2="132" y2="102" stroke="#475569" stroke-width="1" stroke-dasharray="2,2" marker-end="url(#arr-slate)"/>
+  <text x="86" y="65" fill="#94a3b8" font-family="serif" font-size="8.0" font-style="italic">z</text>
+  <text x="135" y="105" fill="#94a3b8" font-family="serif" font-size="8.0" font-style="italic">y</text>
+
+  <!-- Equatorial circle C in 3D perspective: center (82,102), rx=42, ry=15 -->
+  <!-- Back half (dashed) -->
+  <path d="M 40 102 A 42 15 0 0 1 124 102" fill="none" stroke="#38bdf8" stroke-width="1.3" stroke-dasharray="3,2" opacity="0.65"/>
+  <!-- Front half (solid with CCW arrow) -->
+  <path d="M 40 102 A 42 15 0 0 0 124 102" fill="none" stroke="#38bdf8" stroke-width="2.1" marker-end="url(#arr-cyan)"/>
+
+  <!-- Radius vector R to point (110, 113) -->
+  <line x1="82" y1="102" x2="109" y2="112" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="93" y="113" fill="#cbd5e1" font-family="serif" font-size="8.2" font-style="italic" font-weight="bold">R</text>
+
+  <!-- Tangent A and dr arrow on front-bottom of circle -->
+  <line x1="82" y1="117" x2="104" y2="117" stroke="#fbbf24" stroke-width="1.8" marker-end="url(#arr-amber)"/>
+  <text x="78" y="131" text-anchor="middle" fill="#fbbf24" font-family="serif" font-size="7.9" font-weight="bold">A ∥ dr (反時計回り C)</text>
+
+  <!-- Origin O -->
+  <circle cx="82" cy="102" r="2.4" fill="#fbbf24"/>
+  <text x="73" y="99" fill="#fbbf24" font-family="serif" font-size="8.0" font-weight="bold">O</text>
+
+  <!-- Right-hand thumb rule hint -->
+  <text x="51" y="75" text-anchor="middle" fill="#22c55e" font-family="sans-serif" font-size="7.6" font-weight="bold">右ねじ⇒n上向</text>
+  <line x1="56" y1="97" x2="56" y2="81" stroke="#22c55e" stroke-width="1.5" marker-end="url(#arr-green)"/>
+
+  <!-- Summary box inside Panel 1 -->
+  <rect x="148" y="56" width="160" height="83" rx="6" fill="rgba(15,23,42,0.84)" stroke="#1e293b"/>
+  <text x="228" y="69" text-anchor="middle" fill="#e2e8f0" font-family="serif" font-size="7.9">r(φ) = (R cosφ, R sinφ, 0)</text>
+  <text x="228" y="83" text-anchor="middle" fill="#38bdf8" font-family="serif" font-size="7.7">dr = (−R sinφ, R cosφ, 0)dφ</text>
+  <text x="228" y="97" text-anchor="middle" fill="#cbd5e1" font-family="serif" font-size="7.7">A(C) = α(−R sinφ, R cosφ, 0)</text>
+  <text x="228" y="111" text-anchor="middle" fill="#22c55e" font-family="serif" font-size="7.9" font-weight="bold">A·dr = αR²(sin²φ+cos²φ)dφ</text>
+  <text x="228" y="126" text-anchor="middle" fill="#fbbf24" font-family="serif" font-size="8.7" font-weight="bold">∮ A·dr = 2παR²  [Wb]</text>
+
+  <!-- Panel 1 bottom formula pill -->
+  <rect x="23" y="145" width="286" height="32" rx="6" fill="#0f172a" stroke="#1e293b"/>
+  <text x="166" y="158" text-anchor="middle" fill="#fbbf24" font-family="serif" font-size="8.3" font-weight="bold">LHS = ∫<tspan dy="2.2" dx="0.5" font-size="5.6">0</tspan><tspan dy="-5.0" dx="-2.6" font-size="5.6">2π</tspan><tspan dy="2.8" dx="1.5"> αR² dφ = 2παR²  [Wb]</tspan></text>
+  <text x="166" y="172" text-anchor="middle" fill="#cbd5e1" font-family="sans-serif" font-size="7.7">A<tspan dy="1.4" font-size="5.6">z</tspan><tspan dy="-1.4"> = βz² は C 上で z=0 かつ dz=0 のため寄与ゼロ！</tspan></text>
+
+  <!-- ==================== Panel 2: RHS Surface Integral over Hemisphere S ==================== -->
+  <rect x="324" y="32" width="300" height="151" rx="10" fill="#111b2e" stroke="#334155"/>
+  <text x="474" y="48" text-anchor="middle" fill="#c084fc" font-family="sans-serif" font-size="9.9" font-weight="bold">② 右辺(RHS)：半球面 S (r=R, z≥0) の回転面積分</text>
+
+  <!-- Hemisphere S centered at (382, 114), radius 36 -->
+  <!-- Base ellipse -->
+  <path d="M 346 114 A 36 10.5 0 0 1 418 114" fill="none" stroke="#475569" stroke-width="1.0" stroke-dasharray="3,2"/>
+  <path d="M 346 114 A 36 10.5 0 0 0 418 114" fill="rgba(56,189,248,0.08)" stroke="#38bdf8" stroke-width="1.4" marker-end="url(#arr-cyan)"/>
+  <!-- Hemisphere dome -->
+  <path d="M 346 114 A 36 36 0 0 1 418 114" fill="rgba(192,132,252,0.12)" stroke="#c084fc" stroke-width="1.7"/>
+  <!-- Latitude / meridian guide -->
+  <path d="M 353 95 A 29 7.5 0 0 0 411 95" fill="none" stroke="#c084fc" stroke-width="0.8" stroke-dasharray="2,2" opacity="0.6"/>
+
+  <!-- z-axis and uniform curl field (0, 0, 2alpha) -->
+  <line x1="382" y1="114" x2="382" y2="61" stroke="#c084fc" stroke-width="1.5" marker-end="url(#arr-purple)"/>
+  <line x1="364" y1="112" x2="364" y2="69" stroke="#c084fc" stroke-width="1.1" stroke-dasharray="2,2" marker-end="url(#arr-purple)" opacity="0.85"/>
+  <text x="352" y="64" text-anchor="middle" fill="#c084fc" font-family="serif" font-size="7.7" font-weight="bold">∇×A=2αe<tspan dy="1.5" font-size="5.6">z</tspan></text>
+
+  <!-- Outward normal n = e_r at ~42 deg from z-axis: surface point (406, 87) -->
+  <line x1="382" y1="114" x2="406" y2="87" stroke="#cbd5e1" stroke-width="1.1" stroke-dasharray="2,2"/>
+  <line x1="406" y1="87" x2="420" y2="71" stroke="#22c55e" stroke-width="1.9" marker-end="url(#arr-green)"/>
+  <text x="421" y="67" fill="#22c55e" font-family="serif" font-size="8.0" font-weight="bold">n=e<tspan dy="1.5" font-size="5.8">r</tspan></text>
+
+  <!-- Angle theta arc -->
+  <path d="M 382 97 A 17 17 0 0 1 393 101" fill="none" stroke="#fbbf24" stroke-width="1.2"/>
+  <text x="390" y="95" fill="#fbbf24" font-family="serif" font-size="7.8" font-style="italic">θ</text>
+
+  <!-- Labels S and C -->
+  <text x="342" y="88" fill="#c084fc" font-family="serif" font-size="8.2" font-weight="bold">S</text>
+  <text x="382" y="134" text-anchor="middle" fill="#38bdf8" font-family="serif" font-size="7.9" font-weight="bold">C = ∂S (0≤θ≤π/2)</text>
+
+  <!-- Summary box inside Panel 2 -->
+  <rect x="448" y="56" width="168" height="83" rx="6" fill="rgba(15,23,42,0.84)" stroke="#1e293b"/>
+  <text x="532" y="69" text-anchor="middle" fill="#c084fc" font-family="serif" font-size="8.1" font-weight="bold">∇×A = (0, 0, 2α)  [T]</text>
+  <text x="532" y="83" text-anchor="middle" fill="#22c55e" font-family="serif" font-size="7.8">(∇×A)·n = 2α cosθ</text>
+  <text x="532" y="97" text-anchor="middle" fill="#cbd5e1" font-family="serif" font-size="7.5">dS = R²sinθ dθ dφ (0≤θ≤π/2)</text>
+  <text x="532" y="111" text-anchor="middle" fill="#e2e8f0" font-family="serif" font-size="7.6">4παR² ∫<tspan dy="2.2" dx="0.6" font-size="5.4">0</tspan><tspan dy="-5.0" dx="-2.2" font-size="5.4">π/2</tspan><tspan dy="2.8" dx="1.5"> sinθ cosθ dθ</tspan></text>
+  <text x="532" y="126" text-anchor="middle" fill="#fbbf24" font-family="serif" font-size="8.7" font-weight="bold">= 2παR²  [Wb] = LHS</text>
+
+  <!-- Panel 2 bottom formula pill -->
+  <rect x="331" y="145" width="286" height="32" rx="6" fill="#0f172a" stroke="#1e293b"/>
+  <text x="474" y="158" text-anchor="middle" fill="#fbbf24" font-family="serif" font-size="8.2" font-weight="bold">∬<tspan dy="1.5" font-size="6.0">S</tspan><tspan dy="-1.5"> (∇×A)·n dS = ∬</tspan><tspan dy="1.5" font-size="5.8">x²+y²≤R²</tspan><tspan dy="-1.5"> 2α dxdy = 2παR²</tspan></text>
+  <text x="474" y="172" text-anchor="middle" fill="#cbd5e1" font-family="sans-serif" font-size="7.6">同境界 C なら平円板 S<tspan dy="1.4" font-size="5.6">disk</tspan><tspan dy="-1.4"> も下半球(n=−e</tspan><tspan dy="1.4" font-size="5.6">r</tspan><tspan dy="-1.4">)も +2παR²！</tspan></text>
+
+  <!-- ==================== Bottom Verification Strip ==================== -->
+  <rect x="16" y="191" width="608" height="40" rx="8" fill="#111b2e" stroke="#334155"/>
+  <text x="320" y="207" text-anchor="middle" fill="#fbbf24" font-family="sans-serif" font-size="9.0" font-weight="bold">ストークスの定理：∮<tspan dy="1.5" font-size="6.8">C=∂S</tspan><tspan dy="-1.5"> A·dr = ∬</tspan><tspan dy="1.5" font-size="6.8">S</tspan><tspan dy="-1.5"> (∇×A)·n dS （Cとnは右ねじの法則・S上でAはC¹級）</tspan></text>
+  <text x="320" y="223" text-anchor="middle" fill="#22c55e" font-family="sans-serif" font-size="8.6" font-weight="bold">検算：[A]=Wb/m, [∇×A]=T, [Φ]=Wb ／ 極限 R,α→0 で Φ→0（β非依存）／ 特異線は穴抜き処理</text>
+</svg>
