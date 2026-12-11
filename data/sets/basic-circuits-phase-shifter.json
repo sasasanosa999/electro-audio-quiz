@@ -1,0 +1,240 @@
+{
+  "id": "basic-circuits-phase-shifter-01",
+  "mode": "basic",
+  "category": "circuits",
+  "title": "EC-1-7：正弦波交流（ブリッジ型移相回路の解析）",
+  "createdAt": "2026-12-12",
+  "diagram": "./assets/diagrams/basic-circuits-phase-shifter.svg",
+  "examPrompt": "定常正弦波交流状態（角周波数 $\\omega = 2\\pi f \\gt 0$ [rad/s]、時刻 $t$ [s]、虚数単位 $j$、$j^2 = -1$、複素共役 $*$）における 4 素子ブリッジ型移相回路を考える。正弦基準の実効値フェーザを $x(t) = \\text{Im}\\left[\\sqrt{2}\\,\\dot{X}e^{j\\omega t}\\right]$ と定め、入力端子 $A$（正極）・$B$（負極・基準電位 $\\dot{V}_B = 0$）間に入力電圧フェーザ $\\dot{V}_{\\text{in}} = V_{\\text{in}}\\angle 0^\\circ = V_{\\text{in}}$ [V]（$V_{\\text{in}} \\gt 0$ は実効値 [V]、$v_{\\text{in}}(t) = \\sqrt{2}V_{\\text{in}}\\sin(\\omega t)$ [V]）が印加されている。ブリッジの左腕（$A\\to M\\to B$）は等しい固定抵抗 $R_0 \\gt 0$ [$\\Omega$]（$A$-$M$ 間）と $R_0 \\gt 0$ [$\\Omega$]（$M$-$B$ 間）の直列、右腕（$A\\to N\\to B$）は可変抵抗 $R \\ge 0$ [$\\Omega$]（$A$-$N$ 間）と理想コンデンサ $C \\gt 0$ [F]（$N$-$B$ 間）の直列で構成される。出力端子は $N$（正極）・$M$（負極）とし、まず無負荷（出力電流 $\\dot{I}_{\\text{out}} = 0$ [A]）として出力電圧フェーザを $\\dot{V}_{\\text{out}} = \\dot{V}_{NM} = \\dot{V}_N - \\dot{V}_M$ [V] と定義する。(1) 出力電圧比（伝達関数）$\\dot{H} = \\frac{\\dot{V}_{\\text{out}}}{\\dot{V}_{\\text{in}}}$ を求め、$R$（および $\\omega, C$）を変化させても振幅比 $|\\dot{V}_{\\text{out}}/\\dot{V}_{\\text{in}}| = \\frac{1}{2}$ が一定で、位相 $\\theta = \\arg(\\dot{V}_{\\text{out}}/\\dot{V}_{\\text{in}})$ のみが $R: 0 \\to \\infty$ に応じて $0 \\to -\\pi$（位相遅れ $0\\sim\\pi$ rad）へ連続変化することを、数式とフェーザ図（タレスの半円軌跡）の両面から示せ。(2) $V_{\\text{in}} = 10$ [V]、$\\omega = 1000$ [rad/s]（$f = 500/\\pi$ [Hz]）、$C = 1.0$ [$\\mu$F]、$R_0 = 1.0$ [k$\\Omega$] のとき、$R = 0,\\; 500\\ \\Omega,\\; 1.0\\ \\text{k}\\Omega,\\; 2.0\\ \\text{k}\\Omega$ における $\\dot{V}_{\\text{out}}$ を求め、さらに位相遅れ $60^\\circ$（$\\theta = -60^\\circ$）および $120^\\circ$（$\\theta = -120^\\circ$）を得るための $R$ を設計せよ。(3) 素子入替（$C$ 上・$R$ 下、および $R$-$L$ 腕）による進み位相（$0\\sim +\\pi$）、左腕非対称（$R_1\\neq R_2$）の検証、電源から見た入力アドミタンス $\\dot{Y}_{\\text{in}}$ と電力、有限負荷 $R_L$ 接続時のテブナン等価回路 $\\dot{Z}_{\\text{th}}$、ならびに中間タップ変圧器／オペアンプによる振幅 $1$ 倍化（全域通過回路）を解析せよ。(4) $s$ 平面の極零点対称性・群遅延 $\\tau_g(\\omega)$・瞬時値 $v_{\\text{out}}(t)$、ならびに単位・次元・4つの極限条件（$R\\to 0, R\\to\\infty, \\omega\\to 0, \\omega\\to\\infty$）を検算せよ。",
+  "audioTip": "ギターやシンセサイザーの定番エフェクター「フェイザー（Phaser）」の正体は、まさにこの 1 次移相回路（全域通過フィルタ／All-Pass Filter）を 4〜12 段直列につなぎ、LFO で位相遅れを揺らしながら原音と加算して特定の周波数だけを深く打ち消す（移動ノッチ／コムフィルタを作る）回路です！また $90^\\circ$ 移相はアナログ SSB/I・Q 変調やスピーカー／クロスオーバーの位相整合、電力制御の点弧角調整にも直結しています。",
+  "lesson": {
+    "headline": "『半円上の円周角』と $\\frac{1-j\\omega CR}{1+j\\omega CR}$ で、振幅一定・位相 $0\\sim\\pi$ 連続制御を完全攻略",
+    "summary": "移相回路（Phase Shifter / All-Pass Network）は、信号の大きさ（振幅）を一切変えずに位相角 $\\theta$ だけを $0$ から $\\pi$（$180^\\circ$）まで自在にスライドさせる魔法の回路です。4素子ブリッジ型では、左腕の抵抗分割 $R_0$-$R_0$ が入力電圧のちょうど中央 $\\dot{V}_M = \\frac{1}{2}\\dot{V}_{\\text{in}}$ を作り、右腕の $R$-$C$ 直列分圧点 $\\dot{V}_N$ が $\\dot{V}_C \\perp \\dot{V}_R$ によって「$M$ を中心、半径 $\\frac{1}{2}V_{\\text{in}}$ の半円」の上を滑ります。そのため中心から円周へのベクトル $\\dot{V}_{\\text{out}} = \\dot{V}_N - \\dot{V}_M$ は長さが常に $\\frac{1}{2}V_{\\text{in}}$ で一定のまま、角度だけが $-2\\arctan(\\omega CR)$ と綺麗に回転するのです！",
+    "keyPoints": [
+      {
+        "title": "ブリッジ型移相回路の伝達関数と振幅不変性",
+        "formula": "$\\frac{\\dot{V}_{\\text{out}}}{\\dot{V}_{\\text{in}}} = \\frac{1}{1+j\\omega CR} - \\frac{1}{2} = \\frac{1}{2}\\cdot\\frac{1 - j\\omega CR}{1 + j\\omega CR} \\implies \\left|\\frac{\\dot{V}_{\\text{out}}}{\\dot{V}_{\\text{in}}}\\right| \\equiv \\frac{1}{2}$",
+        "body": "分子 $1-j\\omega CR$ と分母 $1+j\\omega CR$ が互いに複素共役であるため、絶対値が必ず $\\sqrt{1+(\\omega CR)^2}$ で約分され、$R$ や $\\omega$ を変えても振幅比が厳密に $\\frac{1}{2}$ 一定になります（左腕は $R_1=R_2=R_0$ の等分圧が必須）。"
+      },
+      {
+        "title": "位相角 $\\theta = -2\\arctan(\\omega CR)$ と象限の罠",
+        "formula": "$\\theta = \\arg\\left(\\frac{1-j\\omega CR}{1+j\\omega CR}\\right) = -\\alpha - \\alpha = -2\\arctan(\\omega CR)\\quad \\big(\\alpha = \\arctan(\\omega CR) \\in [0, \\tfrac{\\pi}{2})\\big)$",
+        "body": "分子の偏角が $-\\alpha$、分母の偏角が $+\\alpha$ なので、商の偏角は $-2\\alpha$ となり $R: 0\\to\\infty$ で $0 \\to -\\pi$（位相遅れ $0\\sim\\pi$）へ連続変化します。実部・虚部から $\\arctan(\\text{Im}/\\text{Re})$ を使うと $\\omega CR \\gt 1$ で第3象限の $\\pi$ 飛びが起きるので極形式で計算するのが鉄則です。"
+      },
+      {
+        "title": "タレスの半円と円周角 $2\\alpha$ による幾何学的証明",
+        "formula": "$\\dot{V}_C \\perp \\dot{V}_R,\\quad \\dot{V}_C + \\dot{V}_R = \\dot{V}_{\\text{in}} \\implies |\\dot{V}_N - \\dot{V}_M| = \\frac{1}{2}V_{\\text{in}}$",
+        "body": "右腕の $C$ と $R$ の電圧は常に直交するため、点 $N$ は直径 $BA = \\dot{V}_{\\text{in}}$・中心 $M$ の半円上を動きます。$B$ から見た円周角 $\\alpha$ に対して中心 $M$ から見た中心角は必ず $2\\alpha$ になるという中学幾何の定理が、移相特性そのものです！"
+      },
+      {
+        "title": "素子入替・テブナン出力・振幅 $1$ 倍全域通過回路",
+        "formula": "$\\dot{Z}_{\\text{th}} = \\frac{R_0}{2} + \\frac{R}{1+j\\omega CR},\\qquad \\dot{V}_{\\text{out,1x}} = 2(\\dot{V}_N - \\dot{V}_M) = \\frac{1 - j\\omega CR}{1 + j\\omega CR}\\dot{V}_{\\text{in}}$",
+        "body": "$C$ と $R$ を入れ替えると $\\pi - 2\\arctan(\\omega CR)$、$R$-$L$ 腕にすると $+2\\arctan(R/(\\omega L))$ の進み位相になります。また、負荷接続時の振幅崩れを防ぐため、実際には高入力インピーダンスのバッファやオペアンプ／中間タップ変圧器で振幅 $1$ 倍化します。"
+      }
+    ],
+    "roadmap": [
+      "Step 1〜4：無負荷分圧から $\\dot{V}_{\\text{out}}/\\dot{V}_{\\text{in}}$ を導出し、振幅比 $1/2$ 一定と位相 $\\theta = -2\\arctan(\\omega CR)$（$0\\to -\\pi$ 連続変化）を証明する",
+      "Step 5〜7：タレスの半円による幾何証明を押さえ、具体数値（$V_{\\text{in}}=10\\ \\text{V}, \\omega=1000\\ \\text{rad/s}, C=1\\ \\mu\\text{F}$）での計算と $\\theta=-60^\\circ, -120^\\circ$ の逆設計を解く",
+      "Step 8〜11：$C$-$R$ 入替・$R$-$L$ 型の進み位相、左腕非対称（$R_1\\neq R_2$）の破綻条件、入力インピーダンス $\\dot{Z}_{\\text{in}}$、有限負荷 $R_L$ 時のテブナン等価回路 $\\dot{Z}_{\\text{th}}$ を攻略する",
+      "Step 12〜14：中間タップ変圧器／オペアンプによる振幅 $1$ 倍全域通過回路、$s$ 平面極零点対称と群遅延・瞬時値、および単位・次元・4極限条件を総検算する"
+    ]
+  },
+  "questions": [
+    {
+      "id": "ec-ps-01-q1",
+      "stepLabel": "Step 1 / 14：無負荷ブリッジの両腕分圧（$\\dot{V}_M$ と $\\dot{V}_N$ の立式）",
+      "question": "入力端子 $A$-$B$ 間（$\\dot{V}_B = 0$ を基準、$\\dot{V}_A = \\dot{V}_{\\text{in}}$）に、左腕（$A\\to M\\to B$：$R_0$ と $R_0$ の直列）と右腕（$A\\to N\\to B$：可変抵抗 $R$ とコンデンサ $C$ の直列）を並列接続したブリッジを考える。出力端子 $N$-$M$ 間が無負荷（$\\dot{I}_{\\text{out}} = 0$）のとき、基準点 $B$ に対する節点電位フェーザ $\\dot{V}_M$ [V] と $\\dot{V}_N$ [V] の正しい組はどれ？",
+      "choices": [
+        "$\\dot{V}_M = \\frac{R_0}{R_0 + R_0}\\dot{V}_{\\text{in}} = \\frac{1}{2}\\dot{V}_{\\text{in}},\\qquad \\dot{V}_N = \\frac{\\frac{1}{j\\omega C}}{R + \\frac{1}{j\\omega C}}\\dot{V}_{\\text{in}} = \\frac{1}{1 + j\\omega CR}\\dot{V}_{\\text{in}}$",
+        "$\\dot{V}_M = \\frac{1}{2}\\dot{V}_{\\text{in}},\\qquad \\dot{V}_N = \\frac{R}{R + \\frac{1}{j\\omega C}}\\dot{V}_{\\text{in}} = \\frac{j\\omega CR}{1 + j\\omega CR}\\dot{V}_{\\text{in}}$",
+        "$\\dot{V}_M = \\frac{1}{2}\\dot{V}_{\\text{in}},\\qquad \\dot{V}_N = \\frac{1}{1 - j\\omega CR}\\dot{V}_{\\text{in}}$",
+        "$\\dot{V}_M = \\frac{R_0}{R_0 + R}\\dot{V}_{\\text{in}},\\qquad \\dot{V}_N = \\frac{\\frac{1}{j\\omega C}}{R_0 + \\frac{1}{j\\omega C}}\\dot{V}_{\\text{in}}$"
+      ],
+      "answer": 0,
+      "noteLine": "$\\dot{V}_M = \\frac{1}{2}\\dot{V}_{\\text{in}},\\quad \\dot{V}_N = \\frac{1}{1 + j\\omega CR}\\dot{V}_{\\text{in}}$（無負荷 $\\dot{I}_{\\text{out}} = 0$ の分圧）",
+      "explanation": "【方針・途中式】出力端子が開放（$\\dot{I}_{\\text{out}} = 0$）なので、左腕と右腕は互いに電流をやり取りせず、それぞれ独立した分圧回路として扱えます。左腕は等しい抵抗 $R_0$ が直列なので $\\dot{V}_M = \\frac{R_0}{2R_0}\\dot{V}_{\\text{in}} = \\frac{1}{2}\\dot{V}_{\\text{in}}$ です。右腕は $A$-$N$ 間が $R$、$N$-$B$ 間が $\\dot{Z}_C = \\frac{1}{j\\omega C}$ なので、分圧則より $\\dot{V}_N = \\frac{1/(j\\omega C)}{R + 1/(j\\omega C)}\\dot{V}_{\\text{in}}$。分母・分子に $j\\omega C$ を掛けると $\\dot{V}_N = \\frac{1}{1 + j\\omega CR}\\dot{V}_{\\text{in}}$ が得られます。【極限検算】$\\omega\\to 0$（$C$ 開放）で $\\dot{V}_N \\to \\dot{V}_{\\text{in}}$、$\\omega\\to\\infty$（$C$ 短絡）で $\\dot{V}_N \\to 0$ となり物理と一致します。【よくあるミス】上側素子 $R$ の電圧 $\\frac{j\\omega CR}{1+j\\omega CR}\\dot{V}_{\\text{in}}$ を $\\dot{V}_N$ としてしまうミスに注意（$\\dot{V}_N$ は基準点 $B$ に対する電位＝下側素子 $C$ の電圧です）。"
+    },
+    {
+      "id": "ec-ps-01-q2",
+      "stepLabel": "Step 2 / 14：出力電圧比 $\\dot{V}_{\\text{out}}/\\dot{V}_{\\text{in}}$ の導出",
+      "question": "出力電圧を $\\dot{V}_{\\text{out}} = \\dot{V}_{NM} = \\dot{V}_N - \\dot{V}_M$ [V] と定義する。Step 1 の $\\dot{V}_M, \\dot{V}_N$ を代入して通分・整理した出力電圧比（伝達関数）$\\dot{H} = \\frac{\\dot{V}_{\\text{out}}}{\\dot{V}_{\\text{in}}}$ の式はどれ？",
+      "choices": [
+        "$\\frac{\\dot{V}_{\\text{out}}}{\\dot{V}_{\\text{in}}} = \\frac{1}{1 + j\\omega CR} - \\frac{1}{2} = \\frac{1}{2}\\cdot\\frac{1 - j\\omega CR}{1 + j\\omega CR}$",
+        "$\\frac{\\dot{V}_{\\text{out}}}{\\dot{V}_{\\text{in}}} = \\frac{1}{1 + j\\omega CR} - \\frac{1}{2} = \\frac{1}{2}\\cdot\\frac{1 + j\\omega CR}{1 - j\\omega CR}$",
+        "$\\frac{\\dot{V}_{\\text{out}}}{\\dot{V}_{\\text{in}}} = \\frac{1}{2}\\cdot\\frac{j\\omega CR - 1}{1 + j\\omega CR}$",
+        "$\\frac{\\dot{V}_{\\text{out}}}{\\dot{V}_{\\text{in}}} = \\frac{1 - j\\omega CR}{1 + j\\omega CR}$（係数 $\\frac{1}{2}$ は付かない）"
+      ],
+      "answer": 0,
+      "noteLine": "$\\frac{\\dot{V}_{\\text{out}}}{\\dot{V}_{\\text{in}}} = \\frac{1}{1 + j\\omega CR} - \\frac{1}{2} = \\frac{1}{2}\\cdot\\frac{1 - j\\omega CR}{1 + j\\omega CR}$",
+      "explanation": "【途中式】$\\frac{\\dot{V}_{\\text{out}}}{\\dot{V}_{\\text{in}}} = \\frac{\\dot{V}_N - \\dot{V}_M}{\\dot{V}_{\\text{in}}} = \\frac{1}{1 + j\\omega CR} - \\frac{1}{2}$ を分母 $2(1 + j\\omega CR)$ で通分すると、分子は $2 - (1 + j\\omega CR) = 1 - j\\omega CR$ となります。したがって $\\frac{\\dot{V}_{\\text{out}}}{\\dot{V}_{\\text{in}}} = \\frac{1}{2}\\cdot\\frac{1 - j\\omega CR}{1 + j\\omega CR}$ が得られます。【よくあるミス】引き算の向きを逆（$\\dot{V}_M - \\dot{V}_N$）にすると分子が $j\\omega CR - 1$ となり符号が反転します。また $4$ 素子パッシブブリッジでは左腕の $1/2$ 分圧があるため、全体の係数 $\\frac{1}{2}$ を落とさないよう注意しましょう。"
+    },
+    {
+      "id": "ec-ps-01-q3",
+      "stepLabel": "Step 3 / 14：振幅比 $|\\dot{V}_{\\text{out}}/\\dot{V}_{\\text{in}}| = 1/2$ 一定の証明（2通り検算）",
+      "question": "Step 2 で得た $\\dot{H} = \\frac{1}{2}\\cdot\\frac{1 - j\\omega CR}{1 + j\\omega CR}$ について、直交形式（実部＋虚部）への有理化および絶対値計算から、可変抵抗 $R$（および $\\omega, C$）を変えても出力振幅比 $|\\dot{V}_{\\text{out}}/\\dot{V}_{\\text{in}}|$ が一定であることを示す正しい記述はどれ？",
+      "choices": [
+        "分子・分母が複素共役なので $|\\dot{H}| = \\frac{1}{2}\\cdot\\frac{\\sqrt{1+(\\omega CR)^2}}{\\sqrt{1+(\\omega CR)^2}} = \\frac{1}{2}$ 一定。また有理化すると $\\dot{H} = \\frac{1 - (\\omega CR)^2}{2\\{1+(\\omega CR)^2\\}} - j\\frac{\\omega CR}{1+(\\omega CR)^2}$ となり、実部$^2+$虚部$^2 = \\frac{\\{1+(\\omega CR)^2\\}^2}{4\\{1+(\\omega CR)^2\\}^2} = \\frac{1}{4}$ から $|\\dot{H}| = \\frac{1}{2}$ が確認できる",
+        "有理化すると $\\dot{H} = \\frac{1 + (\\omega CR)^2}{2\\{1+(\\omega CR)^2\\}} - j\\frac{\\omega CR}{1+(\\omega CR)^2}$ となるため、$\\omega CR$ が変わると $|\\dot{H}|$ も変化する",
+        "$|1 - j\\omega CR| = 1 - \\omega CR$、$|1 + j\\omega CR| = 1 + \\omega CR$ なので、振幅比は $\\frac{1}{2}\\left|\\frac{1-\\omega CR}{1+\\omega CR}\\right|$ となる",
+        "振幅が $\\frac{1}{2}$ になるのは共振点 $\\omega CR = 1$ のときだけで、それ以外の $R$ では減衰する"
+      ],
+      "answer": 0,
+      "noteLine": "振幅不変：$|\\dot{H}| = \\frac{1}{2}\\cdot\\frac{\\sqrt{1+(\\omega CR)^2}}{\\sqrt{1+(\\omega CR)^2}} = \\frac{1}{2}$ 一定（$\\text{Re}^2+\\text{Im}^2=\\frac{1}{4}$）",
+      "explanation": "【方針・途中式】複素数の商の絶対値は絶対値の商 $|z_1/z_2| = |z_1|/|z_2|$ です。$x = \\omega CR$（実数）とおくと $|1 - jx| = \\sqrt{1^2 + (-x)^2} = \\sqrt{1 + x^2}$、$|1 + jx| = \\sqrt{1^2 + x^2} = \\sqrt{1 + x^2}$ なので、分子と分母の大きさが $x$ の値によらず恒等的に約分されて $|\\dot{H}| = \\frac{1}{2}$ となります！念のため分母・分子に $(1 - jx)$ を掛けて有理化しても $\\dot{H} = \\frac{(1-x^2) - j2x}{2(1+x^2)}$ となり、実部$^2+$虚部$^2 = \\frac{(1-2x^2+x^4)+4x^2}{4(1+x^2)^2} = \\frac{(1+x^2)^2}{4(1+x^2)^2} = \\frac{1}{4}$ より $|\\dot{H}| = \\frac{1}{2}$ が完璧に検算できます。【よくあるミス】$|a + jb|$ を $a + b$ と計算したり、有理化の $(1-jx)^2 = 1 - x^2 - j2x$ で $j^2=-1$ の符号を誤るミスに注意。"
+    },
+    {
+      "id": "ec-ps-01-q4",
+      "stepLabel": "Step 4 / 14：位相角 $\\theta = -2\\arctan(\\omega CR)$ と $0 \\to -\\pi$ 連続変化の証明",
+      "question": "$\\omega, C \\gt 0$ のもとで可変抵抗 $R$ を $0$ から $+\\infty$ まで連続的に変化させるとき、出力電圧比 $\\dot{H} = \\frac{1}{2}\\cdot\\frac{1 - j\\omega CR}{1 + j\\omega CR}$ の偏角（位相角）$\\theta = \\arg(\\dot{V}_{\\text{out}}/\\dot{V}_{\\text{in}})$ の表式と、その変化範囲の正しい記述はどれ？",
+      "choices": [
+        "$\\alpha = \\arctan(\\omega CR) \\in [0, \\frac{\\pi}{2})$ とおくと、分子が偏角 $-\\alpha$・分母が偏角 $+\\alpha$ なので $\\theta = -\\alpha - \\alpha = -2\\arctan(\\omega CR)$。$R: 0 \\to \\infty$ で $\\theta$ は $0 \\to -\\pi$（位相遅れ $0\\sim\\pi$ rad）まで連続に変化する",
+        "$\\theta = \\arctan\\left(\\frac{-2\\omega CR}{1 - (\\omega CR)^2}\\right)$ であり、$\\omega CR \\gt 1$ では正の値になるため $-\\frac{\\pi}{2} \\sim +\\frac{\\pi}{2}$ の範囲しか動かない",
+        "分子が $-j\\omega CR$、分母が $+j\\omega CR$ なので $\\theta = 0$ または $\\pi$ の 2 値しかとらない",
+        "$\\theta = +2\\arctan(\\omega CR)$ であり、$R: 0 \\to \\infty$ で出力位相は $0 \\to +\\pi$ へ進む"
+      ],
+      "answer": 0,
+      "noteLine": "位相変化：$\\theta = -2\\arctan(\\omega CR)$（$R:0\\to\\infty$ で $0 \\to -\\pi$、位相遅れ $0\\sim\\pi$）",
+      "explanation": "【方針・途中式】$x = \\omega CR \\ge 0$ なので複素数 $1 + jx$ は第1象限（実部 $1 \\gt 0$）にあり、その偏角は $\\alpha = \\arctan(x) \\in [0, \\frac{\\pi}{2})$ と一意に定まります。共役な分子 $1 - jx$ の偏角は $-\\alpha$ です。複素数の割り算では偏角が引き算になるため、$\\theta = \\arg(1-jx) - \\arg(1+jx) = (-\\alpha) - (+\\alpha) = -2\\alpha = -2\\arctan(\\omega CR)$ となります！$R = 0$ で $\\theta = 0$、$R = \\frac{1}{\\omega C}$ で $\\theta = -\\frac{\\pi}{2}$（$90^\\circ$ 遅れ）、$R \\to \\infty$ で $\\theta \\to -\\pi$（$180^\\circ$ 遅れ）へと滑らかに $0\\sim\\pi$ 変化します。【よくあるミス】有理化した式から機械的に $\\arctan(\\text{Im}/\\text{Re}) = \\arctan\\big(\\frac{-2x}{1-x^2}\\big)$ と書くと、$x \\gt 1$ で $\\text{Re} \\lt 0$ となる第3象限を見落とし、$-90^\\circ$ から $+90^\\circ$ へ誤ってジャンプさせてしまいます。必ず分母・分子を極形式にして偏角を引き算しましょう！"
+    },
+    {
+      "id": "ec-ps-01-q5",
+      "stepLabel": "Step 5 / 14：フェーザ図の幾何学的証明（タレスの半円と円周角の定理）",
+      "question": "基準電位 $B$ を複素平面の原点 $0$、入力電圧 $\\dot{V}_{\\text{in}}$ を正の実軸上の線分 $BA$（$A = V_{\\text{in}} \\gt 0$）としてフェーザ図を描くとき、$R$ を変えても $|\\dot{V}_{\\text{out}}| = \\frac{1}{2}V_{\\text{in}}$ 一定で位相が $-2\\alpha$（$\\alpha = \\arctan(\\omega CR)$）になる幾何学的な理由として正しいものはどれ？",
+      "choices": [
+        "右腕の KVL $\\dot{V}_C + \\dot{V}_R = \\dot{V}_{\\text{in}}$ において $\\dot{V}_C \\perp \\dot{V}_R$（$90^\\circ$ 直交）が成り立つため、節点 $N$ は直径 $BA$・中心 $M = \\frac{1}{2}\\dot{V}_{\\text{in}}$ の下半円周上に乗る。よって出力 $\\dot{V}_{\\text{out}} = \\overrightarrow{MN}$ は常に円の半径 $\\frac{1}{2}V_{\\text{in}}$ に等しく、円周角 $\\angle ABN = \\alpha$ に対して中心角 $\\angle AMN = 2\\alpha$ だけ時計回り（$-2\\alpha$）に回転する",
+        "$\\dot{V}_C$ と $\\dot{V}_R$ が同相であるため、点 $N$ は線分 $BA$ 上を直線移動し、$\\overrightarrow{MN}$ の長さは $R$ とともに変化する",
+        "点 $N$ は上半円周上に乗るため、$\\dot{V}_{\\text{out}} = \\overrightarrow{MN}$ は常に進み位相 $+2\\alpha$ となる",
+        "左腕の電位 $M$ が半円周上を動くため、$\\dot{V}_{\\text{out}}$ の長さが一定に保たれる"
+      ],
+      "answer": 0,
+      "noteLine": "幾何証明：$\\dot{V}_C\\perp\\dot{V}_R$ より $N$ は中心 $M$・半径 $\\frac{V_{\\text{in}}}{2}$ の下半円上（中心角 $2\\alpha$ で回転）",
+      "explanation": "【幾何学的解説】右腕を流れる電流を $\\dot{I}_2$ とすると、コンデンサ電圧 $\\dot{V}_C = \\dot{V}_N - \\dot{V}_B$ は $\\dot{I}_2$ より $90^\\circ$ 遅れ、抵抗電圧 $\\dot{V}_R = \\dot{V}_A - \\dot{V}_N$ は $\\dot{I}_2$ と同相なので、両者は常に直角 $\\dot{V}_C \\perp \\dot{V}_R$ をなします（また $\\dot{I}_2 = \\frac{j\\omega C}{1+j\\omega CR}\\dot{V}_{\\text{in}}$ は進むため $\\dot{V}_C$ は第4象限向き、よって $N$ は下半円上です）。タレスの定理より直角三角形 $BNA$ の頂点 $N$ は直径 $BA = V_{\\text{in}}$ の半円周上にあり、その中心はまさに左腕の中点 $M = \\frac{1}{2}V_{\\text{in}}$！したがって中心 $M$ から円周上の点 $N$ へ向かうベクトル $\\overrightarrow{MN} = \\dot{V}_N - \\dot{V}_M = \\dot{V}_{\\text{out}}$ の長さは常に半径 $\\frac{1}{2}V_{\\text{in}}$ で不変となり、円周角の定理より $\\angle ABN = \\alpha = \\arctan(\\omega CR)$ に対して中心角 $\\angle AMN = 2\\alpha$（時計回りなので $-2\\alpha$）となります！"
+    },
+    {
+      "id": "ec-ps-01-q6",
+      "stepLabel": "Step 6 / 14：具体数値検証①（$R = 0, 500\\ \\Omega, 1.0\\ \\text{k}\\Omega, 2.0\\ \\text{k}\\Omega$ での計算）",
+      "question": "具体的な回路定数として $\\dot{V}_{\\text{in}} = 10\\angle 0^\\circ$ [V]、$\\omega = 1000$ [rad/s]（$f = \\frac{500}{\\pi}$ [Hz]）、$C = 1.0$ [$\\mu$F]（リアクタンス $X_C = \\frac{1}{\\omega C} = 1.0\\ \\text{k}\\Omega$）、$R_0 = 1.0$ [k$\\Omega$] を考える。$\\dot{V}_M = 5.0$ [V] に注意して、$R = 0,\\; 500\\ \\Omega,\\; 1.0\\ \\text{k}\\Omega,\\; 2.0\\ \\text{k}\\Omega$ の 4 通りにおける出力電圧 $\\dot{V}_{\\text{out}} = \\dot{V}_N - \\dot{V}_M$ [V] と振幅 $|\\dot{V}_{\\text{out}}|$ [V] の正しい組はどれ？",
+      "choices": [
+        "$R=0 \\implies 5.0\\ \\text{V}\\ (0^\\circ)$、$R=500\\ \\Omega \\implies 3.0 - j4.0\\ \\text{V}\\ (-53.1^\\circ)$、$R=1.0\\ \\text{k}\\Omega \\implies -j5.0\\ \\text{V}\\ (-90^\\circ)$、$R=2.0\\ \\text{k}\\Omega \\implies -3.0 - j4.0\\ \\text{V}\\ (-126.9^\\circ)$。すべて $|\\dot{V}_{\\text{out}}| = 5.0\\ \\text{V}$ で一定",
+        "$R=0 \\implies 5.0\\ \\text{V}$、$R=500\\ \\Omega \\implies 4.0 - j3.0\\ \\text{V}$、$R=1.0\\ \\text{k}\\Omega \\implies -j5.0\\ \\text{V}$、$R=2.0\\ \\text{k}\\Omega \\implies -4.0 - j3.0\\ \\text{V}$",
+        "$R=0 \\implies 10\\ \\text{V}$、$R=500\\ \\Omega \\implies 8.0 - j4.0\\ \\text{V}$、$R=1.0\\ \\text{k}\\Omega \\implies 5.0 - j5.0\\ \\text{V}$、$R=2.0\\ \\text{k}\\Omega \\implies 2.0 - j4.0\\ \\text{V}$",
+        "$R=0 \\implies 5.0\\ \\text{V}$、$R=500\\ \\Omega \\implies 3.0 + j4.0\\ \\text{V}$、$R=1.0\\ \\text{k}\\Omega \\implies +j5.0\\ \\text{V}$、$R=2.0\\ \\text{k}\\Omega \\implies -3.0 + j4.0\\ \\text{V}$"
+      ],
+      "answer": 0,
+      "noteLine": "数値例($10\\ \\text{V}, X_C=1\\ \\text{k}\\Omega$)：$R=0\\to 5\\ \\text{V}$、$500\\ \\Omega\\to 3-j4\\ \\text{V}$、$1\\ \\text{k}\\Omega\\to -j5\\ \\text{V}$、$2\\ \\text{k}\\Omega\\to -3-j4\\ \\text{V}$（すべて $|\\dot{V}_{\\text{out}}|=5\\ \\text{V}$）",
+      "explanation": "【途中式】$\\omega C = 1000\\times 10^{-6} = 10^{-3}\\ \\text{S}$（$X_C = 1000\\ \\Omega$）より $x = \\omega CR = R/1000$ となります。① $R=0$（$x=0$）：$\\dot{V}_{\\text{out}} = 5\\cdot\\frac{1}{1} = 5.0\\ \\text{V}$。② $R=500\\ \\Omega$（$x=0.5$）：$\\dot{V}_N = \\frac{10}{1+j0.5} = 8 - j4\\ \\text{V}$ より $\\dot{V}_{\\text{out}} = (8-j4)-5 = 3.0 - j4.0\\ \\text{V}$（大きさ $\\sqrt{3^2+4^2}=5.0\\ \\text{V}$、偏角 $-2\\arctan(0.5) \\approx -53.13^\\circ$）。③ $R=1.0\\ \\text{k}\\Omega$（$x=1$）：$\\dot{V}_N = \\frac{10}{1+j} = 5 - j5\\ \\text{V}$ より $\\dot{V}_{\\text{out}} = -j5.0\\ \\text{V} = 5.0\\angle(-90^\\circ)\\ \\text{V}$。④ $R=2.0\\ \\text{k}\\Omega$（$x=2$）：$\\dot{V}_N = \\frac{10}{1+j2} = 2 - j4\\ \\text{V}$ より $\\dot{V}_{\\text{out}} = -3.0 - j4.0\\ \\text{V}$（大きさ $5.0\\ \\text{V}$、偏角 $-2\\arctan(2) \\approx -126.87^\\circ$）。美しい 3-4-5 の直角三角形で全点が半径 $5.0\\ \\text{V}$ の半円に乗ることが一目で確認できます！"
+    },
+    {
+      "id": "ec-ps-01-q7",
+      "stepLabel": "Step 7 / 14：具体数値検証②（逆設計：指定位相遅れ $-60^\\circ, -120^\\circ$ の $R$ 決定）",
+      "question": "Step 6 と同じ回路定数（$\\dot{V}_{\\text{in}} = 10\\angle 0^\\circ$ [V], $\\omega = 1000$ [rad/s], $C = 1.0$ [$\\mu$F]）において、出力位相角をそれぞれ (a) $\\theta = -60^\\circ$（$60^\\circ$ 遅れ）および (b) $\\theta = -120^\\circ$（$120^\\circ$ 遅れ）に設定したい。必要な可変抵抗値 $R$ [$\\Omega$] とそのときの $\\dot{V}_{\\text{out}}$ [V] の正しい組はどれ？",
+      "choices": [
+        "(a) $\\omega CR = \\tan 30^\\circ = \\frac{1}{\\sqrt{3}} \\implies R = \\frac{1000}{\\sqrt{3}} \\approx 577\\ \\Omega,\\; \\dot{V}_{\\text{out}} = 2.5 - j2.5\\sqrt{3}\\ \\text{V}$；(b) $\\omega CR = \\tan 60^\\circ = \\sqrt{3} \\implies R = 1000\\sqrt{3} \\approx 1.73\\ \\text{k}\\Omega,\\; \\dot{V}_{\\text{out}} = -2.5 - j2.5\\sqrt{3}\\ \\text{V}$",
+        "(a) $\\omega CR = \\tan 60^\\circ = \\sqrt{3} \\implies R \\approx 1.73\\ \\text{k}\\Omega$；(b) $\\omega CR = \\tan 120^\\circ = -\\sqrt{3}$（負の抵抗が必要なため $90^\\circ$ を超える遅れは作れない）",
+        "(a) $\\omega CR = \\sin 30^\\circ = 0.5 \\implies R = 500\\ \\Omega$；(b) $\\omega CR = \\cos 30^\\circ = \\frac{\\sqrt{3}}{2} \\implies R \\approx 866\\ \\Omega$",
+        "(a) $R = 577\\ \\Omega,\\; \\dot{V}_{\\text{out}} = 2.5\\sqrt{3} - j2.5\\ \\text{V}$；(b) $R = 1.73\\ \\text{k}\\Omega,\\; \\dot{V}_{\\text{out}} = -2.5\\sqrt{3} - j2.5\\ \\text{V}$"
+      ],
+      "answer": 0,
+      "noteLine": "逆設計：$\\theta=-60^\\circ\\to R=\\frac{X_C}{\\sqrt{3}}\\approx 577\\ \\Omega$、$\\theta=-120^\\circ\\to R=\\sqrt{3}X_C\\approx 1.73\\ \\text{k}\\Omega$（半角 $\\theta/2$ が鍵）",
+      "explanation": "【方針・途中式】位相公式 $\\theta = -2\\arctan(\\omega CR)$ を $R$ について解くと、半角 $\\alpha = \\frac{|\\theta|}{2}$ を用いて $\\omega CR = \\tan\\left(\\frac{|\\theta|}{2}\\right) \\implies R = \\frac{1}{\\omega C}\\tan\\left(\\frac{|\\theta|}{2}\\right)$ となります！(a) $\\theta = -60^\\circ$ のとき $\\alpha = 30^\\circ$ より $R = 1000\\tan 30^\\circ = \\frac{1000}{\\sqrt{3}} \\approx 577.4\\ \\Omega$、出力は $5(\\cos(-60^\\circ)+j\\sin(-60^\\circ)) = 2.5 - j2.5\\sqrt{3}\\ \\text{V}$。(b) $\\theta = -120^\\circ$ のとき $\\alpha = 60^\\circ$ より $R = 1000\\tan 60^\\circ = 1000\\sqrt{3} \\approx 1732\\ \\Omega$、出力は $5(\\cos(-120^\\circ)+j\\sin(-120^\\circ)) = -2.5 - j2.5\\sqrt{3}\\ \\text{V}$ です。【よくあるミス】半角 $\\frac{|\\theta|}{2}$ ではなくそのまま $\\tan|\\theta|$ を使ってしまうミスが定番中の定番なので、必ず「2倍角の半分 $\\alpha = |\\theta|/2$」を意識しましょう。"
+    },
+    {
+      "id": "ec-ps-01-q8",
+      "stepLabel": "Step 8 / 14：素子入替（$C$ 上・$R$ 下）および $R$-$L$ 型による進み位相（$0 \\sim +\\pi$）",
+      "question": "出力極性 $\\dot{V}_{\\text{out}} = \\dot{V}_N - \\dot{V}_M$ を固定したまま、右腕の構成を変更した 2 つのバリエーション：(I) 上側（$A$-$N$）をコンデンサ $C$、下側（$N$-$B$）を抵抗 $R$ に入れ替えた RC ブリッジ、(II) 上側（$A$-$N$）を抵抗 $R$、下側（$N$-$B$）をインダクタ $L \\gt 0$ にした RL ブリッジ。それぞれの伝達関数 $\\dot{H}_{\\text{(I)}}, \\dot{H}_{\\text{(II)}}$ と位相変化の正しい組はどれ？",
+      "choices": [
+        "(I) $\\dot{H}_{\\text{(I)}} = \\frac{1}{2}\\cdot\\frac{j\\omega CR - 1}{1 + j\\omega CR} = \\frac{1}{2}e^{+j\\{\\pi - 2\\arctan(\\omega CR)\\}}$（進み位相 $\\pi \\to 0$ へ変化）；(II) $\\dot{H}_{\\text{(II)}} = \\frac{1}{2}\\cdot\\frac{j\\omega L - R}{R + j\\omega L} = \\frac{1}{2}\\cdot\\frac{1 + j\\frac{R}{\\omega L}}{1 - j\\frac{R}{\\omega L}} = \\frac{1}{2}e^{+j\\,2\\arctan\\left(\\frac{R}{\\omega L}\\right)}$（$R:0\\to\\infty$ で進み位相 $0 \\to +\\pi$ へ単調増加）",
+        "(I) $\\dot{H}_{\\text{(I)}} = \\frac{1}{2}\\cdot\\frac{1 - j\\omega CR}{1 + j\\omega CR}$（元の回路と完全に同一）；(II) $\\dot{H}_{\\text{(II)}} = \\frac{1}{2}e^{-j\\,2\\arctan\\left(\\frac{R}{\\omega L}\\right)}$",
+        "(I) では振幅が周波数に比例して増大し定振幅でなくなる；(II) も同様である",
+        "(II) の位相は $\\theta = +2\\arctan\\left(\\frac{\\omega L}{R}\\right)$ となり、$R: 0 \\to \\infty$ で $+\\pi \\to 0$ へ減少する"
+      ],
+      "answer": 0,
+      "noteLine": "進み位相型：$C$ 上 $R$ 下で $\\theta=+\\pi-2\\arctan(\\omega CR)$、$R$ 上 $L$ 下で $\\theta=+2\\arctan\\frac{R}{\\omega L}$ ($0\\to+\\pi$)",
+      "explanation": "【途中式】(I) $C$ 上・$R$ 下では $\\dot{V}_N = \\frac{j\\omega CR}{1+j\\omega CR}\\dot{V}_{\\text{in}}$ より $\\dot{H}_{\\text{(I)}} = \\frac{j\\omega CR}{1+j\\omega CR} - \\frac{1}{2} = \\frac{1}{2}\\cdot\\frac{j\\omega CR - 1}{1 + j\\omega CR} = -\\frac{1}{2}\\cdot\\frac{1-j\\omega CR}{1+j\\omega CR}$。虚部が常に $+2\\omega CR/\\{2(1+(\\omega CR)^2)\\} \\gt 0$ で上半円を描くため、偏角は $\\pi - 2\\arctan(\\omega CR) \\in (0, \\pi]$（進み位相！）となります（なお出力端子を入れ替えて $\\dot{V}_M - \\dot{V}_N$ を取れば元の $0\\to -\\pi$ に戻ります）。(II) $R$ 上・$L$ 下では $\\dot{V}_N = \\frac{j\\omega L}{R+j\\omega L}\\dot{V}_{\\text{in}}$ より $\\dot{H}_{\\text{(II)}} = \\frac{1}{2}\\cdot\\frac{j\\omega L - R}{R + j\\omega L}$。分母・分子を $j\\omega L$ で割ると $\\frac{1}{2}\\cdot\\frac{1 + j(R/(\\omega L))}{1 - j(R/(\\omega L))} = \\frac{1}{2}e^{+j\\,2\\arctan(R/(\\omega L))}$ となり、$R:0\\to\\infty$ で正確に $0 \\to +\\pi$ の進み位相が得られます！【極限検算】RL 型で $R=0$ なら $N=A$ で $+\\frac{1}{2}\\dot{V}_{\\text{in}}$（$0^\\circ$）、$R\\to\\infty$ なら $N=B$ で $-\\frac{1}{2}\\dot{V}_{\\text{in}}$（$+\\pi$）、$R=\\omega L$ なら $\\frac{j-1}{1+j}=+j$（$+90^\\circ$）で完全一致！"
+    },
+    {
+      "id": "ec-ps-01-q9",
+      "stepLabel": "Step 9 / 14：左腕の抵抗条件（$R_1 = R_2 = R_0$ の必要性と $R_0$ 値への非依存性）",
+      "question": "元のブリッジ回路において、左腕の抵抗を上側 $R_1 \\gt 0$、下側 $R_2 \\gt 0$ と一般化し、分圧比を $k = \\frac{R_2}{R_1 + R_2} \\in (0, 1)$ とおく（右腕は上側 $R$・下側 $C$、無負荷 $\\dot{I}_{\\text{out}}=0$）。すべての $R \\ge 0$（および $\\omega \\gt 0$）に対して出力振幅比 $|\\dot{V}_{\\text{out}}/\\dot{V}_{\\text{in}}|$ が一定になるための左腕条件と、$R_0$ の絶対値の影響について正しい記述はどれ？",
+      "choices": [
+        "$\\dot{H} = \\frac{(1-k) - jk\\omega CR}{1 + j\\omega CR}$ より $|\\dot{H}(0)| = 1 - k,\\; |\\dot{H}(\\infty)| = k$。全 $R$ で振幅一定になるには $1 - k = k \\iff R_1 = R_2 = R_0$（等分圧 $k = \\frac{1}{2}$）が必要十分であり、この条件を満たせば無負荷時 $\\dot{V}_{\\text{out}}/\\dot{V}_{\\text{in}}$ は $R_0$ の大きさ自体には一切依存しない",
+        "振幅一定を保つには左腕の抵抗も右腕の可変抵抗と連動させて $R_1 = R_2 = R$ とする必要があり、$R_0$ 固定では振幅が崩れる",
+        "$R_1 \\neq R_2$ でも常に一定振幅 $\\sqrt{k(1-k)}$ が得られ、左腕の抵抗比は自由でよい",
+        "$R_1 = R_2 = R_0$ のとき $R_0$ を 2 倍にすると出力振幅は $\\frac{1}{4}$ 倍に減少する"
+      ],
+      "answer": 0,
+      "noteLine": "左腕条件：振幅不変には $k=\\frac{R_2}{R_1+R_2}=\\frac{1}{2}\\ (R_1=R_2=R_0)$ が必要十分（無負荷なら $R_0$ 値は無関係）",
+      "explanation": "【途中式】$\\dot{V}_M = k\\dot{V}_{\\text{in}}$ なので $\\dot{H}(x) = \\frac{1}{1+jx} - k = \\frac{(1-k) - jkx}{1+jx}$（$x = \\omega CR$）となります。$x=0$ で $|\\dot{H}(0)| = 1-k$、$x\\to\\infty$ で $|\\dot{H}(\\infty)| = k$、また $x=1$ で $|\\dot{H}(1)| = \\sqrt{\\frac{(1-k)^2+k^2}{2}}$ です。よって全 $x$ で振幅が一定になるには $1-k = k \\iff k = \\frac{1}{2} \\iff R_1 = R_2$ が絶対に必要で（幾何学的にも点 $M$ が直径 $BA$ の中心＝中点である条件！）、逆に $R_1 = R_2 = R_0$ さえ満たせば $R_0$ が $100\\ \\Omega$ でも $10\\ \\text{k}\\Omega$ でも分圧比 $\\frac{R_0}{R_0+R_0}=\\frac{1}{2}$ は不変です。【よくあるミス】$R_0 = R$（あるいは $R_0 = \\frac{1}{\\omega C}$）が必要と誤解するミスが多いですが、無負荷時は「左腕の2本が等しいこと」だけが条件です！"
+    },
+    {
+      "id": "ec-ps-01-q10",
+      "stepLabel": "Step 10 / 14：電源側から見た入力アドミタンス $\\dot{Y}_{\\text{in}}$・入力電流・電力の解析",
+      "question": "無負荷ブリッジ回路（$R_1 = R_2 = R_0$）を電源端子 $A$-$B$ から見た入力アドミタンス $\\dot{Y}_{\\text{in}}$ [S] を求め、さらに Step 6 の数値例（$\\dot{V}_{\\text{in}} = 10\\angle 0^\\circ$ [V], $R_0 = 1.0$ [k$\\Omega$], $R = 1.0$ [k$\\Omega$], $\\omega = 1000$ [rad/s], $C = 1.0$ [$\\mu$F]）での入力インピーダンス $\\dot{Z}_{\\text{in}}$ [$\\Omega$]、電源電流 $\\dot{I}_{\\text{in}}$ [mA]、複素電力 $\\dot{S}_{\\text{in}} = \\dot{V}_{\\text{in}}\\dot{I}_{\\text{in}}^* = P + jQ$ [mVA] を求めると？",
+      "choices": [
+        "$\\dot{Y}_{\\text{in}} = \\frac{1}{2R_0} + \\frac{j\\omega C}{1+j\\omega CR} = \\frac{1}{2R_0} + \\frac{\\omega^2 C^2 R + j\\omega C}{1+(\\omega CR)^2}$。数値例では $\\dot{Y}_{\\text{in}} = 1.0 + j0.5\\ \\text{mS},\\; \\dot{Z}_{\\text{in}} = 800 - j400\\ \\Omega,\\; \\dot{I}_{\\text{in}} = 10 + j5\\ \\text{mA},\\; \\dot{S}_{\\text{in}} = 100 - j50\\ \\text{mVA}$（$P=100\\ \\text{mW},\\; Q=-50\\ \\text{mvar}$ 容量性）",
+        "$\\dot{Y}_{\\text{in}} = \\frac{1}{2R_0} + \\frac{j\\omega C}{1+j\\omega CR}$。数値例では $\\dot{Z}_{\\text{in}} = 1000 - j500\\ \\Omega,\\; \\dot{I}_{\\text{in}} = 8 + j4\\ \\text{mA},\\; P = 80\\ \\text{mW}$",
+        "定振幅移相回路なので入力インピーダンスも $R$ に依らず常に純抵抗 $2R_0 = 2.0\\ \\text{k}\\Omega$ 一定となり、$Q = 0\\ \\text{mvar}$ である",
+        "$\\dot{Y}_{\\text{in}} = \\frac{1}{R_0} + \\frac{1}{R} + j\\omega C$ より $\\dot{I}_{\\text{in}} = 20 + j10\\ \\text{mA},\\; P = 200\\ \\text{mW}$"
+      ],
+      "answer": 0,
+      "noteLine": "入力特性：$\\dot{Y}_{\\text{in}}=\\frac{1}{2R_0}+\\frac{j\\omega C}{1+j\\omega CR}$；数値例($R=1\\ \\text{k}\\Omega$)で $\\dot{Z}_{\\text{in}}=800-j400\\ \\Omega,\\ \\dot{I}_{\\text{in}}=10+j5\\ \\text{mA},\\ P=100\\ \\text{mW}$",
+      "explanation": "【途中式】$\\dot{I}_{\\text{out}}=0$ なので左腕（$2R_0$）と右腕（$R + \\frac{1}{j\\omega C}$）の純粋な並列です。よって $\\dot{Y}_{\\text{in}} = \\frac{1}{2R_0} + \\frac{1}{R - j/(\\omega C)} = \\frac{1}{2R_0} + \\frac{j\\omega C}{1+j\\omega CR}$。数値例（$2R_0 = 2\\ \\text{k}\\Omega,\\; R = 1\\ \\text{k}\\Omega,\\; X_C = 1\\ \\text{k}\\Omega$）では $\\dot{Y}_L = 0.5\\ \\text{mS}$、$\\dot{Y}_R = \\frac{1}{1000-j1000} = 0.5 + j0.5\\ \\text{mS}$ となり $\\dot{Y}_{\\text{in}} = 1.0 + j0.5\\ \\text{mS}$。逆数は $\\dot{Z}_{\\text{in}} = \\frac{1000}{1+j0.5} = \\frac{1000(1-j0.5)}{1.25} = 800 - j400\\ \\Omega$ です。電流は $\\dot{I}_{\\text{in}} = 10\\times(1.0+j0.5)\\times 10^{-3} = 10 + j5\\ \\text{mA}$、複素電力は $\\dot{S}_{\\text{in}} = 10(10 - j5) = 100 - j50\\ \\text{mVA}$（左腕 $P_L = 10^2/2000 = 50\\ \\text{mW}$、右腕 $P_R = I_2^2 R = |5+j5|^2\\times 10^{-6}\\times 1000 = 50\\ \\text{mW}$ で総消費 $100\\ \\text{mW}$ に一致！）。入力インピーダンスは $R$ により変動するため、電源側には内部インピーダンスが十分小さい電圧源が必要です。"
+    },
+    {
+      "id": "ec-ps-01-q11",
+      "stepLabel": "Step 11 / 14：有限負荷 $R_L$ 接続時のテブナン等価回路 $\\dot{Z}_{\\text{th}}$ と負荷変動",
+      "question": "実用回路で出力端子 $N$（正極）・$M$（負極）間に有限の負荷抵抗 $R_L$ [$\\Omega$] を接続したときの影響を調べるため、$N$-$M$ 間から回路側を見たテブナン等価回路（開放電圧 $\\dot{V}_{\\text{th}}$、等価出力インピーダンス $\\dot{Z}_{\\text{th}}$）を求めよ。さらに数値例（$R_0 = R = 1.0\\ \\text{k}\\Omega,\\; X_C = 1.0\\ \\text{k}\\Omega$）における $\\dot{Z}_{\\text{th}}$ [$\\Omega$] と負荷接続時の注意点として正しいものはどれ？",
+      "choices": [
+        "$\\dot{V}_{\\text{th}} = \\frac{1}{2}\\cdot\\frac{1-j\\omega CR}{1+j\\omega CR}\\dot{V}_{\\text{in}},\\quad \\dot{Z}_{\\text{th}} = \\frac{R_0}{2} + \\frac{R}{1 + j\\omega CR}$。数値例では $\\dot{Z}_{\\text{th}} = 1000 - j500\\ \\Omega$。$\\dot{Z}_{\\text{th}}$ が $R$ に依存するため、有限負荷 $R_L$ を直接繋ぐと $R$ の変更に伴い振幅 $|\\dot{V}_L|$ が変動してしまう（$R_L \\gg |\\dot{Z}_{\\text{th}}|$ またはバッファが必要）",
+        "$\\dot{Z}_{\\text{th}} = 2R_0 + R - j\\frac{1}{\\omega C}$。数値例では $\\dot{Z}_{\\text{th}} = 3000 - j1000\\ \\Omega$ となる",
+        "$\\dot{Z}_{\\text{th}} = \\frac{R_0}{2} // \\left(R + \\frac{1}{j\\omega C}\\right)$。左腕と右腕は並列になる",
+        "ブリッジが平衡に近いほど $\\dot{Z}_{\\text{th}} = 0$ となるため、どんな負荷 $R_L$ を繋いでも振幅は常に $\\frac{1}{2}V_{\\text{in}}$ 一定に保たれる"
+      ],
+      "answer": 0,
+      "noteLine": "テブナン出力：$\\dot{Z}_{\\text{th}} = \\frac{R_0}{2} + \\frac{R}{1 + j\\omega CR}$（数値例 $1000-j500\\ \\Omega$；$R$ 依存のため $R_L \\gg |\\dot{Z}_{\\text{th}}|$ が必須）",
+      "explanation": "【途中式】テブナン等価インピーダンス $\\dot{Z}_{\\text{th}}$ を求めるには独立電圧源 $\\dot{V}_{\\text{in}}$ を短絡します。すると上端 $A$ と下端 $B$ が同電位で結ばれるため、① 端子 $M$ から $A/B$ への経路には $R_0$ と $R_0$ が並列（合成 $R_0 // R_0 = \\frac{R_0}{2}$）、② 端子 $N$ から $A/B$ への経路には $R$ と $C$ が並列（合成 $R // \\frac{1}{j\\omega C} = \\frac{R}{1+j\\omega CR}$）となり、出力端子 $N$-$M$ から見るとこの 2 ブロックが**直列**に繋がります！よって $\\dot{Z}_{\\text{th}} = \\frac{R_0}{2} + \\frac{R}{1+j\\omega CR}$。数値例では $500 + \\frac{1000}{1+j} = 500 + (500 - j500) = 1000 - j500\\ \\Omega$ です。【極限検算】$R\\to 0$ で $\\dot{Z}_{\\text{th}} \\to \\frac{R_0}{2}$、$R\\to\\infty$ で $\\dot{Z}_{\\text{th}} \\to \\frac{R_0}{2} - j\\frac{1}{\\omega C}$ と $R$ に応じて変化するため、電圧フォロワ等で受けずに小さな $R_L$ を繋ぐと定振幅性が崩れます！"
+    },
+    {
+      "id": "ec-ps-01-q12",
+      "stepLabel": "Step 12 / 14：振幅 $1$ 倍化への発展（中間タップ変圧器ブリッジ・オペアンプ 1 次全域通過回路）",
+      "question": "4 素子パッシブブリッジは振幅が $\\frac{1}{2}$ 倍（$-6.02\\ \\text{dB}$）に減衰する。これを補って「振幅比 $|\\dot{V}_{\\text{out}}/\\dot{V}_{\\text{in}}| \\equiv 1$（$0\\ \\text{dB}$）」かつ同一位相 $-2\\arctan(\\omega CR)$ を実現する 2 つの代表回路：(a) 2次側が $+\\dot{V}_{\\text{in}}$ と $-\\dot{V}_{\\text{in}}$（全振幅 $2\\dot{V}_{\\text{in}}$）を出力する中間タップ $M$ 付き理想変圧器と $R$-$C$ 腕を組み合わせた移相回路、(b) 右腕の分圧点 $\\dot{V}_N = \\frac{1}{1+j\\omega CR}\\dot{V}_{\\text{in}}$ を非反転端子（$+$）に入れ、反転端子（$-$）を等しい抵抗 $R_0$-$R_0$ で入力 $\\dot{V}_{\\text{in}}$ と出力 $\\dot{V}_{\\text{out}}$ に繋いだ理想オペアンプ回路。両者の出力式として正しいものはどれ？",
+      "choices": [
+        "(a)(b) ともに $\\dot{V}_{\\text{out}} = 2(\\dot{V}_N - \\dot{V}_M) = 2\\dot{V}_N - \\dot{V}_{\\text{in}} = \\frac{1 - j\\omega CR}{1 + j\\omega CR}\\dot{V}_{\\text{in}}$ となり、全周波数・全 $R$ で $|\\dot{V}_{\\text{out}}/\\dot{V}_{\\text{in}}| \\equiv 1$ が得られる（特にオペアンプ版は出力インピーダンスもゼロ）",
+        "(a) は振幅 $1$ 倍になるが、(b) のオペアンプ回路は反転増幅器になるため $\\dot{V}_{\\text{out}} = -\\dot{V}_{\\text{in}}$ 固定となる",
+        "(a) では $2\\dot{V}_{\\text{in}}$ を印加するため振幅比が $2$ 倍になり、(b) のオペアンプ回路では $\\dot{V}_{\\text{out}} = \\frac{1}{2}\\frac{1-j\\omega CR}{1+j\\omega CR}\\dot{V}_{\\text{in}}$ のままである",
+        "オペアンプ回路で振幅 $1$ 倍にするには非反転側を接地し、反転側にコンデンサを入れる（1次反転積分器）必要がある"
+      ],
+      "answer": 0,
+      "noteLine": "振幅1倍化：$\\dot{V}_{\\text{out}} = 2(\\dot{V}_N-\\dot{V}_M) = \\frac{1-j\\omega CR}{1+j\\omega CR}\\dot{V}_{\\text{in}}$（中間タップ変圧器／オペアンプ全域通過回路）",
+      "explanation": "【途中式】(a) 中間タップ $M$ の電位を $0$ とすると、上端は $+\\dot{V}_{\\text{in}}$、下端は $-\\dot{V}_{\\text{in}}$（全電圧 $2\\dot{V}_{\\text{in}}$）なので、分圧点 $N$ の対 $M$ 電位は $\\dot{V}_N - \\dot{V}_M = -\\dot{V}_{\\text{in}} + \\frac{1}{1+j\\omega CR}(2\\dot{V}_{\\text{in}}) = \\frac{1 - j\\omega CR}{1 + j\\omega CR}\\dot{V}_{\\text{in}}$ となります！(b) オペアンプ回路では仮想短絡 $\\dot{V}_- = \\dot{V}_+ = \\dot{V}_N$ と抵抗 $R_0$-$R_0$ の中点式 $\\dot{V}_- = \\frac{\\dot{V}_{\\text{in}} + \\dot{V}_{\\text{out}}}{2}$ より直ちに $\\dot{V}_{\\text{out}} = 2\\dot{V}_N - \\dot{V}_{\\text{in}} = 2(\\dot{V}_N - \\frac{1}{2}\\dot{V}_{\\text{in}}) = \\frac{1-j\\omega CR}{1+j\\omega CR}\\dot{V}_{\\text{in}}$ が導かれます！すなわち「オペアンプ 1 次オールパスフィルタ」は、まさに 4 素子ブリッジ出力 $(\\dot{V}_N - \\dot{V}_M)$ を 2 倍して低インピーダンス出力化した回路に他なりません！"
+    },
+    {
+      "id": "ec-ps-01-q13",
+      "stepLabel": "Step 13 / 14：$s$ 平面の極零点対称性・群遅延 $\\tau_g(\\omega)$・瞬時値 $v_{\\text{out}}(t)$",
+      "question": "$R, C \\gt 0$ を固定して角周波数 $\\omega$ の関数として見るとき、4 素子ブリッジの伝達関数 $H(s) = \\frac{1}{2}\\cdot\\frac{1 - sCR}{1 + sCR}$ における $s$ 平面上の極・零点、群遅延 $\\tau_g(\\omega) = -\\frac{d\\theta(\\omega)}{d\\omega}$ [s]、および入力 $v_{\\text{in}}(t) = \\sqrt{2}V_{\\text{in}}\\sin(\\omega t)$ [V] に対する瞬時出力 $v_{\\text{out}}(t)$ [V] の正しい組はどれ？",
+      "choices": [
+        "極は左半平面 $s_p = -\\frac{1}{CR}$、零点は右半平面 $s_z = +\\frac{1}{CR}$（虚軸に関して鏡像対称）；群遅延は $\\tau_g(\\omega) = \\frac{2CR}{1 + (\\omega CR)^2} \\gt 0$；瞬時値は $v_{\\text{out}}(t) = \\frac{\\sqrt{2}}{2}V_{\\text{in}}\\sin\\big(\\omega t - 2\\arctan(\\omega CR)\\big)$（特に $\\omega CR = 1$ で $-\\frac{\\sqrt{2}}{2}V_{\\text{in}}\\cos(\\omega t)$）",
+        "極も零点も左半平面の $s = -\\frac{1}{CR}$ に重なり、群遅延は $\\tau_g(\\omega) = 0$ となる",
+        "極は右半平面 $s_p = +\\frac{1}{CR}$、零点は左半平面 $s_z = -\\frac{1}{CR}$ にあり、回路は不安定発振する",
+        "群遅延は $\\tau_g(\\omega) = \\frac{CR}{1 + (\\omega CR)^2}$ であり、$\\omega CR = 1$ の瞬時出力は $+\\frac{\\sqrt{2}}{2}V_{\\text{in}}\\cos(\\omega t)$ である"
+      ],
+      "answer": 0,
+      "noteLine": "$s$ 平面・時間式：極 $s_p=-\\frac{1}{CR}$・零点 $s_z=+\\frac{1}{CR}$ 対称、$\\tau_g=\\frac{2CR}{1+(\\omega CR)^2}$、$v_{\\text{out}}(t)=\\frac{V_{\\text{in}}}{\\sqrt{2}}\\sin(\\omega t - 2\\arctan\\omega CR)$",
+      "explanation": "【途中式】$H(s) = -\\frac{1}{2}\\cdot\\frac{s - 1/(CR)}{s + 1/(CR)}$ より、安定な左半平面の極 $s_p = -\\frac{1}{CR}$ と虚軸を挟んで反対側の右半平面の零点 $s_z = +\\frac{1}{CR}$ が対をなします（この鏡像対称性ゆえ、虚軸 $s=j\\omega$ 上で極と零点からの距離が常に等しく $|H(j\\omega)| \\equiv \\frac{1}{2}$ となる非最小位相系＝全域通過回路になります！）。また $\\theta(\\omega) = -2\\arctan(\\omega CR)$ を $\\omega$ で微分すると $\\frac{d\\theta}{d\\omega} = -\\frac{2CR}{1+(\\omega CR)^2}$ なので、群遅延は $\\tau_g(\\omega) = -\\frac{d\\theta}{d\\omega} = \\frac{2CR}{1+(\\omega CR)^2}$ [s]（$\\omega\\to 0$ で最大 $2CR$、$\\omega=\\frac{1}{CR}$ で $CR$）。瞬時値は $\\dot{V}_{\\text{out}} = \\frac{1}{2}V_{\\text{in}}e^{-j2\\arctan(\\omega CR)}$ より $v_{\\text{out}}(t) = \\frac{\\sqrt{2}}{2}V_{\\text{in}}\\sin(\\omega t - 2\\arctan(\\omega CR))$ となり、$\\omega CR = 1$（$-\\frac{\\pi}{2}$ 遅れ）では $\\sin(\\omega t - \\frac{\\pi}{2}) = -\\cos(\\omega t)$ より $-\\frac{\\sqrt{2}}{2}V_{\\text{in}}\\cos(\\omega t)$ となります！"
+    },
+    {
+      "id": "ec-ps-01-q14",
+      "stepLabel": "Step 14 / 14：単位・次元・感度および 4 つの極限条件の総検算（ゴール！）",
+      "question": "ブリッジ型移相回路 $\\frac{\\dot{V}_{\\text{out}}}{\\dot{V}_{\\text{in}}} = \\frac{1}{2}\\cdot\\frac{1 - j\\omega CR}{1 + j\\omega CR}$ について、単位・次元、素子値変化に対する感度、および 4 つの極限条件（$R\\to 0^+,\\; R\\to\\infty,\\; \\omega\\to 0^+,\\; \\omega\\to\\infty$）の総検算として正しいものはどれ？",
+      "choices": [
+        "次元は $[\\omega CR] = \\text{s}^{-1}\\cdot(\\text{s}/\\Omega)\\cdot\\Omega = 1$（無次元）、$[CR]=[\\tau_g]=\\text{s}$、$[\\dot{Z}_{\\text{th}}]=\\Omega$ で一致。$R, C, \\omega$ のいずれを増やしても $|\\dot{V}_{\\text{out}}/\\dot{V}_{\\text{in}}| = \\frac{1}{2}$ は不変のまま位相遅れ $2\\arctan(\\omega CR)$ のみが単調増加する。極限は ① $R\\to 0^+$（$N$ が $A$ に短絡）および ② $\\omega\\to 0^+$（$C$ 開放で右腕電流ゼロ $\\implies \\dot{V}_N=\\dot{V}_A$）でともに $\\dot{V}_{\\text{out}}\\to +\\frac{1}{2}\\dot{V}_{\\text{in}}$（位相 $0$）、③ $R\\to\\infty$（$R$ 開放で $\\dot{V}_N=\\dot{V}_B=0$）および ④ $\\omega\\to\\infty$（$C$ 短絡で $\\dot{V}_N=0$）でともに $\\dot{V}_{\\text{out}}\\to -\\frac{1}{2}\\dot{V}_{\\text{in}}$（位相 $-\\pi$）へ帰着する",
+        "$[\\omega CR]$ の次元は $\\text{rad}$ ではなく $\\Omega$ であり、$\\omega \\to 0^+$ ではコンデンサが短絡するため $\\dot{V}_{\\text{out}} \\to -\\frac{1}{2}\\dot{V}_{\\text{in}}$ へ帰着する",
+        "$R \\to 0^+$ のときは $\\dot{V}_N = 0$ となるため $\\dot{V}_{\\text{out}} \\to -\\frac{1}{2}\\dot{V}_{\\text{in}}$、$R \\to \\infty$ のときは $\\dot{V}_{\\text{out}} \\to +\\frac{1}{2}\\dot{V}_{\\text{in}}$ へ帰着する",
+        "$\\omega \\to \\infty$ では右腕が開放されるため、出力電圧は常にゼロ（$\\dot{V}_{\\text{out}} \\to 0$）となる"
+      ],
+      "answer": 0,
+      "noteLine": "総検算OK：$[\\omega CR]=1,\\ [CR]=\\text{s}$；$R\\to 0$・$\\omega\\to 0$ で $+\\frac{1}{2}\\dot{V}_{\\text{in}}$ ($0$)、$R\\to\\infty$・$\\omega\\to\\infty$ で $-\\frac{1}{2}\\dot{V}_{\\text{in}}$ ($-\\pi$)",
+      "explanation": "【単位・次元・極限総検算】時定数 $[CR] = \\frac{\\text{A}\\cdot\\text{s}}{\\text{V}}\\cdot\\frac{\\text{V}}{\\text{A}} = \\text{s}$ なので $[\\omega CR] = \\text{s}^{-1}\\cdot\\text{s} = 1$（無次元）となり、$\\arctan(\\omega CR)$ や $1 \\pm j\\omega CR$ が完全に無次元量として整合します。4 つの極限を物理回路と照合すると：① $R\\to 0^+$ では $A$-$N$ 間が導線になり $\\dot{V}_N = \\dot{V}_{\\text{in}}$、よって $\\dot{V}_{\\text{out}} = \\dot{V}_{\\text{in}} - \\frac{1}{2}\\dot{V}_{\\text{in}} = +\\frac{1}{2}\\dot{V}_{\\text{in}}$（$0^\\circ$）。② $\\omega\\to 0^+$（直流極限）では $C$ が開放されて右腕に電流が流れず $R$ での電圧降下もゼロになるため、やはり $\\dot{V}_N = \\dot{V}_A = \\dot{V}_{\\text{in}}$ となり $+\\frac{1}{2}\\dot{V}_{\\text{in}}$（$0^\\circ$）。③ $R\\to\\infty$ では $A$-$N$ が開放され $N$ は $C$ を介して $B$（$0\\ \\text{V}$）に落ちるため $\\dot{V}_{\\text{out}} = 0 - \\frac{1}{2}\\dot{V}_{\\text{in}} = -\\frac{1}{2}\\dot{V}_{\\text{in}}$（$-180^\\circ$）。④ $\\omega\\to\\infty$ では $C$ が短絡されて $\\dot{V}_N = \\dot{V}_B = 0$ となり、同じく $-\\frac{1}{2}\\dot{V}_{\\text{in}}$（$-180^\\circ$）へ一致します！EC-1-7 完全攻略です！"
+    }
+  ]
+}
