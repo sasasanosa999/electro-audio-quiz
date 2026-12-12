@@ -197,7 +197,9 @@
       "category": "circuits",
       "topic": "交流電力：複素電力と符号規約",
       "detail": "Z=(6-j8)Ω, V=100∠30°V に対する I、複素電力 S=VI*=P+jQ、S, P, Q、進み/遅れ力率",
-      "status": "pending"
+      "status": "done",
+      "setFile": "./data/sets/basic-circuits-complex-power.json",
+      "completedAt": "2026-12-12"
     },
     {
       "id": "em-2-3",

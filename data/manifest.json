@@ -1,13 +1,14 @@
 {
-  "generatedAt": "2026-12-12T06:05:38.274Z",
-  "setCount": 29,
-  "totalQuestions": 332,
+  "generatedAt": "2026-12-12T09:05:05.144Z",
+  "setCount": 30,
+  "totalQuestions": 346,
   "files": [
     "./data/sets/advanced-amp-01.json",
     "./data/sets/advanced-dac-01.json",
     "./data/sets/advanced-edrum-01.json",
     "./data/sets/advanced-game-01.json",
     "./data/sets/advanced-speaker-01.json",
+    "./data/sets/basic-circuits-complex-power.json",
     "./data/sets/basic-circuits-constant-resistance.json",
     "./data/sets/basic-circuits-element-impedance.json",
     "./data/sets/basic-circuits-euler-phasor.json",

@@ -1,0 +1,241 @@
+{
+  "id": "basic-circuits-complex-power-01",
+  "mode": "basic",
+  "category": "circuits",
+  "title": "EC-2-2：交流電力（複素電力と符号規約）",
+  "createdAt": "2026-12-12",
+  "diagram": "./assets/diagrams/basic-circuits-complex-power.svg",
+  "examPrompt": "定常正弦波交流状態（角周波数 $\\omega \\gt 0$ [rad/s]、虚数単位 $j$、$j^2 = -1$、複素共役 $*$）における線形 2 端子回路網を考える。実効値フェーザ表示 $x(t) = \\text{Im}[\\sqrt{2}\\,\\dot{X}e^{j\\omega t}]$（最大値フェーザ $\\dot{X}_m = \\sqrt{2}\\dot{X}$）および受動符号規約（負荷の正極端子へ電流 $\\dot{I}$ が流入する向きを正）を採用し、さらに遅れ無効電力を正とする標準規約に従って複素電力を $\\dot{S} = \\dot{V}\\dot{I}^* = P + jQ$ [VA] と定義する。(1) $\\dot{S} = \\dot{V}\\dot{I}^*$ に複素共役 $*$ が必須である理由、電力三角形（$P, Q, S$ と力率 $\\cos\\theta$）、符号規約（進み／遅れ力率、別流派 $\\dot{V}^*\\dot{I}$ との差異、電源符号規約と複素電力保存則）、および等価表現 $\\dot{S} = |\\dot{I}|^2\\dot{Z} = |\\dot{V}|^2\\dot{Y}^*$ を整理せよ。(2) 負荷インピーダンス $\\dot{Z} = (6 - j8)\\ \\Omega$ に端子電圧 $\\dot{V} = 100\\angle 30^\\circ\\ \\text{V}$ を印加したとき、電流フェーザ $\\dot{I}$ [A]（極形式・直交形式）、複素電力 $\\dot{S}$ [VA]、皮相電力 $S$ [VA]、有効電力 $P$ [W]、無効電力 $Q$ [var]、力率（進み／遅れの判定を含む）を求め、$\\dot{V}\\dot{I}^*,\\; |\\dot{I}|^2\\dot{Z},\\; |\\dot{V}|^2\\dot{Y}^*$ の $3$ 通りで検算せよ。(3) $\\dot{Z} = 6 - j8\\ \\Omega$ の内部直列素子（$R = 6\\ \\Omega,\\; jX_C = -j8\\ \\Omega$）に対する $\\dot{S}_R + \\dot{S}_C = \\dot{S}$、並列インダクタ $X_L$ による力率 $1$ 補償（皮相電力の非加算性）、ならびに $4$ 象限 $P$-$Q$ 平面と $\\dot{Z}' = 6 + j8\\ \\Omega$ との対比を確認せよ。(4) 単位・次元（VA, W, var）および全極限条件（$X \\to 0,\\; R \\to 0,\\; \\dot{Z} \\to 0,\\; \\dot{Z} \\to \\infty,\\; \\omega \\to 0$）で全式を検算せよ。",
+  "audioTip": "D 級・AB 級オーディオアンプが駆動するスピーカーは、ボイスコイルのインダクタンスやクロスオーバー回路のコンデンサにより複素インピーダンス $\\dot{Z} = R + jX$ を持ちます。同じ有効電力 $P$ を鳴らす場合でも、リアクタンス成分 $|Q|$ が大きいほど皮相電力 $S = \\sqrt{P^2 + Q^2}$ に比例した大電流 $I = S/V$ がアンプの出力段トランジスタに流れ、発熱や電源レール負荷が増大します。そのため複素電力 $\\dot{S} = \\dot{V}\\dot{I}^*$ と力率の評価は、ハイパワーアンプやゲーム機用スイッチング電源設計の必須ツールです！",
+  "lesson": {
+    "headline": "$\\dot{S} = \\dot{V}\\dot{I}^* = P + jQ$ で交流電力を複素数 $1$ 本に統合し、符号規約・電力三角形・$3$ 通り検算を完全制覇",
+    "summary": "複素電力 $\\dot{S} = \\dot{V}\\dot{I}^* = P + jQ$ は、有効電力 $P$（実仕事）と無効電力 $Q$（往復エネルギー振幅）を $1$ つの複素数にまとめ、インピーダンス $\\dot{Z} = R + jX$ やアドミタンス $\\dot{Y} = G + jB$ から直接電力を計算できるようにする強力な道具です。最大の急所は「なぜ $\\dot{I}$ に複素共役 $*$ を付けるのか」「なぜ $\\dot{S} = V^2\\dot{Y}^*$ で符号が反転するのか」「遅れを正とする $Q$ の符号規約と進み／遅れ力率の対応」の $3$ 点です。これらを押さえれば、基準位相角（例：$30^\\circ$）に惑わされず $3$ 通りの検算で確実に満点が取れます。",
+    "keyPoints": [
+      {
+        "title": "複素電力の定義と共役 $*$ が必須な理由",
+        "formula": "$\\dot{S} = \\dot{V}\\dot{I}^* = \\frac{1}{2}\\dot{V}_m\\dot{I}_m^* = VIe^{j(\\alpha - \\beta)} = VIe^{j\\theta} = P + jQ\\ \\text{[VA]}$",
+        "body": "フェーザ積 $\\dot{V}\\dot{I}^*$ は偏角の引き算 $\\theta = \\alpha - \\beta$ を作るため、時間基準（$t=0$ の取り方、本問の $30^\\circ$ など）をずらしても $\\dot{S}$ が不変になります。共役を忘れた $\\dot{V}\\dot{I}$ は位相が $\\alpha + \\beta$ となり物理量を失います。"
+      },
+      {
+        "title": "電力三角形と $3$ つの等価公式",
+        "formula": "$\\dot{S} = \\dot{V}\\dot{I}^* = |\\dot{I}|^2\\dot{Z} = I^2 R + jI^2 X = |\\dot{V}|^2\\dot{Y}^* = V^2 G - jV^2 B$",
+        "body": "実部 $P = VI\\cos\\theta$ [W]、虚部 $Q = VI\\sin\\theta$ [var]、大きさ $S = |\\dot{S}| = \\sqrt{P^2 + Q^2} = VI$ [VA] が直角三角形（電力三角形）を成し、インピーダンス三角形 $\\dot{Z} = R + jX$ と相似です。$\\dot{Y}$ を使う公式だけは $\\dot{Y}^* = G - jB$ と共役になる点に要注意！"
+      },
+      {
+        "title": "符号規約（遅れ $Q \\gt 0$・進み $Q \\lt 0$・別流派）",
+        "formula": "$\\text{誘導性}(X\\gt 0):\\ \\theta\\gt 0 \\Rightarrow Q\\gt 0\\ (\\text{遅れ力率}) \\quad / \\quad \\text{容量性}(X\\lt 0):\\ \\theta\\lt 0 \\Rightarrow Q\\lt 0\\ (\\text{進み力率})$",
+        "body": "標準規約 $\\dot{S} = \\dot{V}\\dot{I}^*$（受動符号規約）では、電流が遅れる誘導性負荷で $Q \\gt 0$、電流が進む容量性負荷（本問 $\\dot{Z}=6-j8\\ \\Omega$）で $Q \\lt 0$ となります。別流派の $\\dot{V}^*\\dot{I}$ は $Q$ の符号が反転するため、必ず定義式と「進み／遅れ」を明記します。"
+      },
+      {
+        "title": "複素電力保存則と 4 象限 $P$-$Q$ 平面",
+        "formula": "$\\sum_{k}\\dot{V}_k\\dot{I}_k^* = 0 \\implies \\sum P_{\\text{gen}} = \\sum P_{\\text{load}},\\quad \\sum Q_{\\text{gen}} = \\sum Q_{\\text{load}}\\quad (S \\text{は非保存})$",
+        "body": "テレゲンの定理より回路全体で $P$ と $Q$ はそれぞれ保存（和が等しい）されますが、皮相電力 $S = |\\dot{S}|$ はベクトル長のため単純なスカラー和になりません（$S_{\\text{total}} \\le \\sum S_k$）。また $P \\lt 0$ の第 2・第 3 象限は電源・回生領域を表します。"
+      }
+    ],
+    "roadmap": [
+      "Step 1〜5：【定義・規約・等価式】$\\dot{S}=\\dot{V}\\dot{I}^*$ と共役 $*$ の意味、電力三角形、遅れ／進み符号規約・電源保存則・$\\dot{V}^*\\dot{I}$ 比較、$I^2\\dot{Z}$ と $V^2\\dot{Y}^*$ を整理する",
+      "Step 6〜8：【具体計算】$\\dot{Z}=6-j8\\ \\Omega$ の極形式・アドミタンス $\\dot{Y}$ を求め、$\\dot{V}=100\\angle 30^\\circ\\ \\text{V}$ から $\\dot{I}$ と $\\dot{S}=\\dot{V}\\dot{I}^*$ を算出する",
+      "Step 9〜10：【$3$ 通り検算と諸元】$I^2\\dot{Z}$・$V^2\\dot{Y}^*$ で $\\dot{S}=600-j800\\ \\text{VA}$ を検算し、$S, P, Q$・進み力率 $0.6$・瞬時電力 $p(t)$ を確定する",
+      "Step 11〜12：【素子和と補償】直列要素和 $\\dot{S}_R + \\dot{S}_C = \\dot{S}$ と並列 $L$ による力率 $1$ 補償（$S_{\\text{total}} \\lt S_1 + S_L$）を確認する",
+      "Step 13〜14：【$4$ 象限と極限総検算】$\\dot{Z}'=6+j8\\ \\Omega$ との比較、$P$-$Q$ 平面の $4$ 象限、単位次元・全極限条件（$X\\to 0, R\\to 0, \\omega\\to 0$ 等）を総検証する"
+    ]
+  },
+  "questions": [
+    {
+      "id": "ec-cp-01-q1",
+      "stepLabel": "Step 1 / 14：複素電力 $\\dot{S} = \\dot{V}\\dot{I}^*$ の定義と複素共役 $*$ の必要性",
+      "question": "受動符号規約に従う 2 端子負荷の端子電圧実効値フェーザを $\\dot{V} = Ve^{j\\alpha}$ [V]、流入電流実効値フェーザを $\\dot{I} = Ie^{j\\beta}$ [A]（最大値フェーザ $\\dot{V}_m = \\sqrt{2}\\dot{V},\\; \\dot{I}_m = \\sqrt{2}\\dot{I}$、位相差 $\\theta = \\alpha - \\beta$）とする。複素電力 $\\dot{S}$ [VA] の標準定義式と、なぜ $\\dot{V}\\dot{I}$ ではなく $\\dot{I}$ に複素共役 $*$ を取るのかの正しい説明はどれ？",
+      "choices": [
+        "$\\dot{S} = \\dot{V}\\dot{I}^* = \\frac{1}{2}\\dot{V}_m\\dot{I}_m^* = VIe^{j(\\alpha - \\beta)} = VIe^{j\\theta}$ [VA]。複素共役 $\\dot{I}^* = Ie^{-j\\beta}$ を掛けることで偏角が引き算 $\\alpha - \\beta = \\theta$ となり、基準時刻の選び方（共通位相シフト）に依らず物理的に一意な複素電力が定まる（$\\dot{V}\\dot{I}$ では偏角が $\\alpha + \\beta$ となり基準角で値が変わってしまう）",
+        "$\\dot{S} = \\dot{V}\\dot{I} = VIe^{j(\\alpha + \\beta)}$ [VA] が基本定義であり、複素共役 $*$ は $\\dot{V}$ と $\\dot{I}$ の大きさを揃えるために形式的に付けるだけである",
+        "$\\dot{S} = \\dot{V}_m\\dot{I}_m^* = 2VIe^{j(\\alpha - \\beta)}$ [VA] であり、実効値フェーザを使うときは係数 $2$ を掛ける必要がある",
+        "$\\dot{S} = \\frac{\\dot{V}}{\\dot{I}^*}$ [VA] と定義され、単位は [W/A] である"
+      ],
+      "answer": 0,
+      "noteLine": "定義：$\\dot{S} = \\dot{V}\\dot{I}^* = \\frac{1}{2}\\dot{V}_m\\dot{I}_m^* = VIe^{j(\\alpha-\\beta)} = VIe^{j\\theta}$ [VA]（共役 $*$ で基準角相殺）",
+      "explanation": "【方針・途中式】フェーザは $x(t) = \\text{Im}[\\sqrt{2}\\dot{X}e^{j\\omega t}]$ という複素回転ベクトルの $t=0$ におけるスナップショットです。もし時刻の原点をずらして $\\dot{V} \\to \\dot{V}e^{j\\phi_0}$、$\\dot{I} \\to \\dot{I}e^{j\\phi_0}$ と回転させても、回路に流れる物理的な電力は変わってはなりません！ここで $\\dot{V}\\dot{I}^* = (Ve^{j(\\alpha+\\phi_0)})(Ie^{-j(\\beta+\\phi_0)}) = VIe^{j(\\alpha-\\beta)}$ なら共通位相 $\\phi_0$ が綺麗に打ち消えますが、共役を外した $\\dot{V}\\dot{I}$ では $VIe^{j(\\alpha+\\beta+2\\phi_0)}$ となり基準の取り方で実部・虚部がデタラメに変化してしまいます！また最大値表示 $\\dot{V}_m = \\sqrt{2}\\dot{V},\\; \\dot{I}_m = \\sqrt{2}\\dot{I}$ を用いる場合は $(\\sqrt{2})^2 = 2$ を打ち消すため $\\dot{S} = \\frac{1}{2}\\dot{V}_m\\dot{I}_m^*$ となります。【よくあるミス】実効値フェーザで余計な $\\frac{1}{2}$ を掛けたり、逆に最大値フェーザで $\\frac{1}{2}$ を落としたりするミスに注意しましょう。"
+    },
+    {
+      "id": "ec-cp-01-q2",
+      "stepLabel": "Step 2 / 14：電力三角形（$P, Q, S$）と有効電力・無効電力・皮相電力・力率の関係",
+      "question": "Step 1 の $\\dot{S} = VIe^{j\\theta}$ [VA]（$\\theta = \\alpha - \\beta$）にオイラーの公式 $e^{j\\theta} = \\cos\\theta + j\\sin\\theta$ を適用して $\\dot{S} = P + jQ$ と表すとき、有効電力 $P$ [W]・無効電力 $Q$ [var]・皮相電力 $S = |\\dot{S}|$ [VA]・力率 $\\text{PF}$ の関係（電力三角形）として正しいものはどれ？",
+      "choices": [
+        "$P = \\text{Re}(\\dot{S}) = VI\\cos\\theta$ [W]、$Q = \\text{Im}(\\dot{S}) = VI\\sin\\theta$ [var]、$S = |\\dot{S}| = \\sqrt{P^2 + Q^2} = VI$ [VA]、力率 $\\text{PF} = \\cos\\theta = \\frac{P}{S}$、無効率 $\\sin\\theta = \\frac{Q}{S}$（$\\tan\\theta = \\frac{Q}{P}$）",
+        "$P = \\text{Re}(\\dot{S}) = VI\\cos\\theta$ [W]、$Q = \\text{Im}(\\dot{S}) = VI\\sin\\theta$ [var]、$S = P + Q$ [VA]、力率 $\\text{PF} = \\frac{P}{Q}$",
+        "$P = VI\\sin\\theta$ [W]、$Q = VI\\cos\\theta$ [var]、$S = \\sqrt{P^2 - Q^2}$ [VA]、力率 $\\text{PF} = \\frac{Q}{S}$",
+        "$P = VI\\cos\\theta$ [W]、$Q = VI\\sin\\theta$ [var] であるが、$S = VI\\cos\\theta$ なので有効電力 $P$ と皮相電力 $S$ は常に等しい"
+      ],
+      "answer": 0,
+      "noteLine": "電力三角形：$\\dot{S}=P+jQ$（$P=VI\\cos\\theta,\\ Q=VI\\sin\\theta,\\ S=|\\dot{S}|=\\sqrt{P^2+Q^2}=VI,\\ \\cos\\theta=\\frac{P}{S}$）",
+      "explanation": "【途中式】$\\dot{S} = VI(\\cos\\theta + j\\sin\\theta) = (VI\\cos\\theta) + j(VI\\sin\\theta) = P + jQ$ となるため、実部が有効電力 $P = VI\\cos\\theta$ [W]、虚部が無効電力 $Q = VI\\sin\\theta$ [var] です。複素数 $P + jQ$ の絶対値（大きさ）が皮相電力 $S = |\\dot{S}| = \\sqrt{P^2 + Q^2} = VI\\sqrt{\\cos^2\\theta + \\sin^2\\theta} = VI$ [VA] となり、複素平面上で底辺 $P$・高さ $Q$・斜辺 $S$・底角 $\\theta$ の直角三角形（電力三角形）を描きます！したがって力率は $\\cos\\theta = \\frac{P}{S}$（皮相電力のうち実際に有効仕事になる割合）、無効率は $\\sin\\theta = \\frac{Q}{S}$ です。【よくあるミス】$S = P + Q$ と単純足し算したり、力率を $\\frac{P}{Q}$（それは $\\cot\\theta$！）と取り違えたりしないよう電力三角形の幾何で確認しましょう。"
+    },
+    {
+      "id": "ec-cp-01-q3",
+      "stepLabel": "Step 3 / 14：符号規約①：$\\dot{S} = \\dot{V}\\dot{I}^*$ における $Q$ の符号と進み／遅れ力率",
+      "question": "標準規約 $\\dot{S} = \\dot{V}\\dot{I}^* = P + jQ$（受動負荷、$P \\gt 0$）において、① 誘導性負荷（$X \\gt 0$、コイル成分優勢）および ② 容量性負荷（$X \\lt 0$、コンデンサ成分優勢）に対する電流の位相、位相差 $\\theta = \\alpha - \\beta$ の符号、無効電力 $Q$ の符号、および力率の呼称（進み／遅れ）の正しい組はどれ？",
+      "choices": [
+        "① 誘導性（$X \\gt 0$）：電流 $\\dot{I}$ は電圧 $\\dot{V}$ より遅れるため $\\theta = \\alpha - \\beta \\gt 0 \\implies Q = VI\\sin\\theta \\gt 0$（遅れ無効電力・遅れ力率）／ ② 容量性（$X \\lt 0$）：電流 $\\dot{I}$ は電圧 $\\dot{V}$ より進むため $\\theta = \\alpha - \\beta \\lt 0 \\implies Q = VI\\sin\\theta \\lt 0$（進み無効電力・進み力率）",
+        "① 誘導性（$X \\gt 0$）：電流が進むため $\\theta \\lt 0 \\implies Q \\lt 0$（進み力率）／ ② 容量性（$X \\lt 0$）：電流が遅れるため $\\theta \\gt 0 \\implies Q \\gt 0$（遅れ力率）",
+        "① 誘導性（$X \\gt 0$）：$\\theta \\gt 0$ だが $\\dot{S} = \\dot{V}\\dot{I}^*$ により虚部が反転するため $Q \\lt 0$（遅れ力率）／ ② 容量性（$X \\lt 0$）：$Q \\gt 0$（進み力率）",
+        "標準規約 $\\dot{S} = \\dot{V}\\dot{I}^*$ では、誘導性も容量性も無効電力 $Q$ は常に $Q \\ge 0$ として符号を区別しない"
+      ],
+      "answer": 0,
+      "noteLine": "標準符号：$L$（遅れ電流, $\\theta\\gt 0$）$\\Rightarrow Q\\gt 0$（遅れ力率）；$C$（進み電流, $\\theta\\lt 0$）$\\Rightarrow Q\\lt 0$（進み力率）",
+      "explanation": "【符号規約の核心】電気工学・IEEE・電験の標準である $\\dot{S} = \\dot{V}\\dot{I}^*$（「遅れ無効電力を正」とする規約）では、電圧を基準（$\\alpha = 0$）にしたとき：① 誘導性負荷（$L$）は電流が遅れる（$\\beta = -|\\theta| \\lt 0$）ため、$\\dot{I}^* = Ie^{+j|\\theta|}$ となって $\\dot{S} = VIe^{+j|\\theta|} = P + j|Q|$（「$Q \\gt 0$、遅れ力率」）になります。② 容量性負荷（$C$）は電流が進む（$\\beta = +|\\theta| \\gt 0$）ため、$\\dot{I}^* = Ie^{-j|\\theta|}$ となって $\\dot{S} = VIe^{-j|\\theta|} = P - j|Q|$（「$Q \\lt 0$、進み力率」）になります！「「遅れ（Lagging）が $+Q$、進み（Leading）が $-Q$」」かつ「インピーダンス $\\dot{Z} = R + jX$ の虚部 $X$ と $Q$ の符号が完全に一致する（$X \\gt 0 \\iff Q \\gt 0$、$X \\lt 0 \\iff Q \\lt 0$）」のが最大のメリットです！"
+    },
+    {
+      "id": "ec-cp-01-q4",
+      "stepLabel": "Step 4 / 14：符号規約②：別流派 $\\dot{S}_{\\text{alt}} = \\dot{V}^*\\dot{I}$・電源符号規約・複素電力保存則",
+      "question": "複素電力の符号規約と回路網保存則に関する次の記述 (a)〜(c) のうち、すべて正しい組はどれ？ (a) 物理学系教科書などで $\\dot{S}_{\\text{alt}} = \\dot{V}^*\\dot{I}$ を採用した場合の $P, Q$ の符号、(b) 電圧源 $\\dot{E}$ の $+$ 端子から電流 $\\dot{I}$ が「流出」する向き（電源符号規約）にとったときの供給複素電力 $\\dot{S}_{\\text{gen}}$、(c) 閉じた回路網全体での複素電力保存則（テレゲンの定理）。",
+      "choices": [
+        "(a) $\\dot{V}^*\\dot{I} = (\\dot{V}\\dot{I}^*)^* = P - jQ$ となり、有効電力 $P$ は不変だが無効電力の符号が反転する（容量性で $+j$、誘導性で $-j$）、(b) $+$ 端子から電流が流出する電源では $\\dot{S}_{\\text{gen}} = \\dot{E}\\dot{I}^* = P_{\\text{gen}} + jQ_{\\text{gen}}$ が電源の「供給」する複素電力（$P_{\\text{gen}}\\gt 0$ なら供給、$Q_{\\text{gen}}\\gt 0$ なら遅れ無効電力を負荷へ供給）、(c) 回路全体で $\\sum \\dot{S}_{\\text{gen}} = \\sum \\dot{S}_{\\text{load}}$ が成り立つため $\\sum P$ と $\\sum Q$ はそれぞれ厳密に保存されるが、皮相電力 $S = |\\dot{S}|$ は一般に $\\sum S_{\\text{load}} \\ge S_{\\text{total}}$ となり保存されない",
+        "(a) $\\dot{V}^*\\dot{I}$ では $P$ も $Q$ も両方符号が反転して $-P - jQ$ になる、(c) 皮相電力 $S$ も $\\sum S_{\\text{gen}} = \\sum S_{\\text{load}}$ として保存される",
+        "(b) 電源が容量性負荷（$Q_{\\text{load}} \\lt 0$）へ供給するとき、電源の供給無効電力は $Q_{\\text{gen}} = -Q_{\\text{load}} \\gt 0$ となる、(c) 有効電力 $P$ は保存されるが無効電力 $Q$ は素子ごとに消滅するため保存されない",
+        "(a) $\\dot{V}\\dot{I}^*$ と $\\dot{V}^*\\dot{I}$ はどちらもまったく同じ複素数 $P + jQ$ を与えるため区別する必要はない"
+      ],
+      "answer": 0,
+      "noteLine": "規約と保存：$\\dot{V}^*\\dot{I}=P-jQ$（$Q$反転）；回路全体で $\\sum\\dot{S}_{\\text{gen}}=\\sum\\dot{S}_{\\text{load}}$（$P,Q$保存、$S$非保存）",
+      "explanation": "【厳密検証】(a) $(\\dot{V}\\dot{I}^*)^* = \\dot{V}^*(\\dot{I}^*)^* = \\dot{V}^*\\dot{I} = P - jQ$ です。つまり $\\dot{V}^*\\dot{I}$ は「電流位相 $-$ 電圧位相」を基準角にとる別流派であり、実部 $P$ は同じでも $Q$ の正負が真逆になります（必ず答案でどちらの定義を使うか明言すること！）。(b) KVL・KCL によるテレゲンの定理 $\\sum_{\\text{all branches}} \\dot{V}_k\\dot{I}_k^* = 0$（受動符号規約統一）において、電源枝だけ電流の向きを「$+$ から流出（$\\dot{I}_{\\text{gen}} = -\\dot{I}_{\\text{passive}}$）」に定義し直すと $\\sum \\dot{S}_{\\text{gen}} = \\sum \\dot{S}_{\\text{load}}$ となります！よって複素数として実部同士 $\\sum P_{\\text{gen}} = \\sum P_{\\text{load}}$、虚部同士 $\\sum Q_{\\text{gen}} = \\sum Q_{\\text{load}}$ が「別々に保存」されます（たとえば本問の容量性負荷が $Q_{\\text{load}} = -800\\ \\text{var}$ なら電源の供給も $Q_{\\text{gen}} = -800\\ \\text{var}$、すなわち電源は $+800\\ \\text{var}$ の遅れ無効電力を負荷から受け取る／進み無効電力を供給します）。一方、$S = |\\dot{S}_1 + \\dot{S}_2|$ は三角不等式により一般に $|\\dot{S}_1| + |\\dot{S}_2|$ より小さくなるため単純保存しません！"
+    },
+    {
+      "id": "ec-cp-01-q5",
+      "stepLabel": "Step 5 / 14：インピーダンス $\\dot{Z}$・アドミタンス $\\dot{Y}$ による複素電力の $2$ つの等価公式",
+      "question": "線形受動負荷のインピーダンスを $\\dot{Z} = R + jX$ [$\\Omega$]、アドミタンスを $\\dot{Y} = \\frac{1}{\\dot{Z}} = G + jB$ [S] とする（$\\dot{V} = \\dot{Z}\\dot{I},\\; \\dot{I} = \\dot{Y}\\dot{V}$）。これらを $\\dot{S} = \\dot{V}\\dot{I}^*$ に代入して導かれる $\\dot{S}, P, Q$ の正しい等価表現はどれ？",
+      "choices": [
+        "$\\dot{S} = |\\dot{I}|^2\\dot{Z} = I^2 R + jI^2 X$、かつ $\\dot{I}^* = \\dot{Y}^*\\dot{V}^*$ より $\\dot{S} = \\dot{V}(\\dot{Y}^*\\dot{V}^*) = |\\dot{V}|^2\\dot{Y}^* = V^2 G - jV^2 B$（したがって $P = I^2 R = V^2 G$、$Q = I^2 X = -V^2 B$）",
+        "$\\dot{S} = |\\dot{I}|^2\\dot{Z} = I^2 R + jI^2 X$、かつ $\\dot{S} = |\\dot{V}|^2\\dot{Y} = V^2 G + jV^2 B$（$\\dot{Y}$ には共役 $*$ が付かない）",
+        "$\\dot{S} = |\\dot{I}|^2\\dot{Z}^* = I^2 R - jI^2 X$、かつ $\\dot{S} = |\\dot{V}|^2\\dot{Y} = V^2 G + jV^2 B$",
+        "$\\dot{S} = \\dot{I}^2\\dot{Z}$ であり、$|\\dot{I}|^2$ ではなく複素電流の $2$ 乗 $\\dot{I}^2$ をそのまま掛ける"
+      ],
+      "answer": 0,
+      "noteLine": "3等価式：$\\dot{S} = \\dot{V}\\dot{I}^* = |\\dot{I}|^2\\dot{Z} = I^2 R + jI^2 X = |\\dot{V}|^2\\dot{Y}^* = V^2 G - jV^2 B$",
+      "explanation": "【途中式と絶対的注意点】① $\\dot{V} = \\dot{Z}\\dot{I}$ を代入：$\\dot{S} = (\\dot{Z}\\dot{I})\\dot{I}^* = \\dot{Z}(\\dot{I}\\dot{I}^*) = |\\dot{I}|^2\\dot{Z} = I^2(R + jX) = I^2 R + jI^2 X$。ここで $\\dot{I}\\dot{I}^* = |\\dot{I}|^2 = I^2$（実数！）であって $\\dot{I}^2$ ではない点に注意！② $\\dot{I} = \\dot{Y}\\dot{V}$ を代入：まず共役をとると $\\dot{I}^* = \\dot{Y}^*\\dot{V}^*$ になるため、$\\dot{S} = \\dot{V}(\\dot{Y}^*\\dot{V}^*) = (\\dot{V}\\dot{V}^*)\\dot{Y}^* = |\\dot{V}|^2\\dot{Y}^* = V^2(G - jB) = V^2 G - jV^2 B$ となります！なぜマイナスが付くのか？容量性素子 $C$ では $\\dot{Y} = +j\\omega C$（$B = +\\omega C \\gt 0$）なので、$-V^2 B = -\\omega C V^2 \\lt 0$ となってちゃんと $Q = I^2 X = -I^2/(\\omega C) \\lt 0$ と符号が一致するからです！【よくあるミス】$|\\dot{V}|^2\\dot{Y}$ と共役 $*$ を忘れて $Q$ の符号を逆転させてしまうのが大学定期試験 No.1 の引っかけワナです！"
+    },
+    {
+      "id": "ec-cp-01-q6",
+      "stepLabel": "Step 6 / 14：具体計算①：$\\dot{Z} = (6 - j8)\\ \\Omega$ の極形式・アドミタンス $\\dot{Y}$・負荷種別",
+      "question": "ここからは具体的な試験問題に入る。負荷インピーダンス $\\dot{Z} = (6 - j8)\\ \\Omega$（$R = 6\\ \\Omega,\\; X = -8\\ \\Omega$）について、大きさ $|\\dot{Z}|$ [$\\Omega$]、偏角 $\\theta = \\arg(\\dot{Z})$ [deg]、アドミタンス $\\dot{Y} = \\frac{1}{\\dot{Z}} = G + jB$ [S]、および負荷の性質の正しい組はどれ？",
+      "choices": [
+        "$|\\dot{Z}| = 10\\ \\Omega$、$\\theta = -\\arctan\\frac{4}{3} \\approx -53.13^\\circ$（$\\cos\\theta = 0.6,\\; \\sin\\theta = -0.8$）、$\\dot{Y} = \\frac{6 + j8}{100} = 0.06 + j0.08\\ \\text{S} = 0.1\\angle(+53.13^\\circ)\\ \\text{S}$、$X \\lt 0\\ (B \\gt 0)$ より「容量性負荷」",
+        "$|\\dot{Z}| = 10\\ \\Omega$、$\\theta = +53.13^\\circ$、$\\dot{Y} = 0.06 - j0.08\\ \\text{S}$、「誘導性負荷」",
+        "$|\\dot{Z}| = 14\\ \\Omega$、$\\theta = -53.13^\\circ$、$\\dot{Y} = \\frac{1}{6} - j\\frac{1}{8}\\ \\text{S}$、「容量性負荷」",
+        "$|\\dot{Z}| = 10\\ \\Omega$、$\\theta = -36.87^\\circ$、$\\dot{Y} = 0.06 + j0.08\\ \\text{S}$、「容量性負荷」"
+      ],
+      "answer": 0,
+      "noteLine": "負荷：$\\dot{Z} = 6 - j8 = 10\\angle(-53.13^\\circ)\\ \\Omega$、$\\dot{Y} = 0.06 + j0.08\\ \\text{S}$（$X=-8\\lt 0 \\implies$ 容量性）",
+      "explanation": "【途中計算】3-4-5 直角三角形の $2$ 倍（6-8-10）なので、$|\\dot{Z}| = \\sqrt{6^2 + (-8)^2} = \\sqrt{36 + 64} = 10\\ \\Omega$。実部 $R = 6 \\gt 0$・虚部 $X = -8 \\lt 0$ より第 4 象限にあり、$\\theta = \\arctan\\left(\\frac{-8}{6}\\right) = -\\arctan\\left(\\frac{4}{3}\\right) \\approx -53.13^\\circ$（$\\cos\\theta = \\frac{6}{10} = 0.6$、$\\sin\\theta = \\frac{-8}{10} = -0.8$）。次にアドミタンスは $\\dot{Y} = \\frac{1}{6 - j8} = \\frac{6 + j8}{6^2 + 8^2} = \\frac{6 + j8}{100} = 0.06 + j0.08\\ \\text{S}$ となり、極形式では $\\frac{1}{10\\angle(-53.13^\\circ)} = 0.1\\angle(+53.13^\\circ)\\ \\text{S}$ です。リアクタンスが負（$X = -8\\ \\Omega \\lt 0$）、すなわちサセプタンスが正（$B = +0.08\\ \\text{S} \\gt 0$）なので「容量性負荷（C成分を含む負荷）」と即座に判定できます！"
+    },
+    {
+      "id": "ec-cp-01-q7",
+      "stepLabel": "Step 7 / 14：具体計算②：電流フェーザ $\\dot{I} = \\dot{V}/\\dot{Z}$ の極形式と直交形式",
+      "question": "Step 6 の負荷 $\\dot{Z} = (6 - j8)\\ \\Omega = 10\\angle(-53.13^\\circ)\\ \\Omega$ に、端子電圧 $\\dot{V} = 100\\angle 30^\\circ\\ \\text{V} = 50\\sqrt{3} + j50\\ \\text{V}$ を印加した。オームの法則 $\\dot{I} = \\frac{\\dot{V}}{\\dot{Z}} = \\dot{V}\\dot{Y}$ から求まる電流フェーザ $\\dot{I}$ [A] の極形式・厳密直交形式（および近似値）と位相関係の正しい組はどれ？",
+      "choices": [
+        "$\\dot{I} = \\frac{100\\angle 30^\\circ}{10\\angle(-53.13^\\circ)} = 10\\angle(30^\\circ + 53.13^\\circ) = 10\\angle 83.13^\\circ\\ \\text{A}$。直交形式は $\\dot{I} = (50\\sqrt{3} + j50)(0.06 + j0.08) = (3\\sqrt{3} - 4) + j(4\\sqrt{3} + 3) \\approx 1.20 + j9.93\\ \\text{A}$。電流 $\\dot{I}$ は電圧 $\\dot{V}$ より $53.13^\\circ$ 「進んでいる」",
+        "$\\dot{I} = 10\\angle(30^\\circ - 53.13^\\circ) = 10\\angle(-23.13^\\circ)\\ \\text{A} \\approx 9.20 - j3.93\\ \\text{A}$。電流 $\\dot{I}$ は電圧 $\\dot{V}$ より $53.13^\\circ$ 遅れている",
+        "$\\dot{I} = 10\\angle 83.13^\\circ\\ \\text{A}$ であるが、実部と虚部は $(3\\sqrt{3}+4) + j(4\\sqrt{3}-3) \\approx 9.20 + j3.93\\ \\text{A}$ となる",
+        "$\\dot{I} = 10\\angle 53.13^\\circ\\ \\text{A}$（電圧の基準角 $30^\\circ$ は電流計算では無視してよい）"
+      ],
+      "answer": 0,
+      "noteLine": "電流：$\\dot{I} = \\frac{100\\angle 30^\\circ}{10\\angle(-53.13^\\circ)} = 10\\angle 83.13^\\circ = (3\\sqrt{3}-4)+j(4\\sqrt{3}+3) \\approx 1.20+j9.93\\ \\text{A}$（$53.13^\\circ$進み）",
+      "explanation": "【途中計算】極形式の割り算は「大きさの比、偏角の「引き算」」なので、$|\\dot{I}| = \\frac{100}{10} = 10\\ \\text{A}$、偏角は $\\beta = 30^\\circ - (-53.13^\\circ) = +83.13^\\circ$ となります！$\\beta - \\alpha = 83.13^\\circ - 30^\\circ = +53.13^\\circ \\gt 0$ なので、電流 $\\dot{I}$ は電圧 $\\dot{V}$ より $53.13^\\circ$ 「進み」です（容量性負荷の物理と合致！）。直交形式でも検算しましょう：$\\dot{V} = 100(\\frac{\\sqrt{3}}{2} + j\\frac{1}{2}) = 50\\sqrt{3} + j50\\ \\text{V}$ に $\\dot{Y} = 0.06 + j0.08\\ \\text{S}$ を掛けると、実部は $50\\sqrt{3}\\times 0.06 - 50\\times 0.08 = 3\\sqrt{3} - 4 \\approx 1.196\\ \\text{A}$、虚部は $50\\sqrt{3}\\times 0.08 + 50\\times 0.06 = 4\\sqrt{3} + 3 \\approx 9.928\\ \\text{A}$ となります。【大きさ検算】$(3\\sqrt{3}-4)^2 + (4\\sqrt{3}+3)^2 = (27 - 24\\sqrt{3} + 16) + (48 + 24\\sqrt{3} + 9) = 100 \\implies |\\dot{I}| = 10\\ \\text{A}$ と完璧に一致します！"
+    },
+    {
+      "id": "ec-cp-01-q8",
+      "stepLabel": "Step 8 / 14：具体計算③：$\\dot{S} = \\dot{V}\\dot{I}^*$ の直接計算（基準角 $30^\\circ$ の相殺確認）",
+      "question": "Step 7 で求めた $\\dot{I} = 10\\angle 83.13^\\circ\\ \\text{A} = (3\\sqrt{3}-4) + j(4\\sqrt{3}+3)\\ \\text{A}$ と $\\dot{V} = 100\\angle 30^\\circ\\ \\text{V} = 50\\sqrt{3} + j50\\ \\text{V}$ から複素電力 $\\dot{S} = \\dot{V}\\dot{I}^*$ [VA] を計算した結果として正しいものはどれ？（また基準角 $30^\\circ$ はどうなるか？）",
+      "choices": [
+        "$\\dot{I}^* = 10\\angle(-83.13^\\circ)\\ \\text{A}$ より、$\\dot{S} = (100\\angle 30^\\circ)(10\\angle(-83.13^\\circ)) = 1000\\angle(-53.13^\\circ) = 1000(0.6 - j0.8) = 600 - j800\\ \\text{VA}$（電圧の基準角 $30^\\circ$ は $\\dot{V}\\dot{I}^*$ の中で完全に相殺され、$\\dot{V} = 100\\angle 0^\\circ$ のときと同じ値になる）",
+        "$\\dot{S} = (100\\angle 30^\\circ)(10\\angle 83.13^\\circ) = 1000\\angle 113.13^\\circ \\approx -393 + j920\\ \\text{VA}$（基準角 $30^\\circ$ の影響で第 2 象限になる）",
+        "$\\dot{S} = 1000\\angle(+53.13^\\circ) = 600 + j800\\ \\text{VA}$",
+        "$\\dot{S} = 1000\\angle(-83.13^\\circ) \\approx 120 - j993\\ \\text{VA}$"
+      ],
+      "answer": 0,
+      "noteLine": "複素電力：$\\dot{S} = (100\\angle 30^\\circ)(10\\angle -83.13^\\circ) = 1000\\angle(-53.13^\\circ) = 600 - j800\\ \\text{VA}$（$30^\\circ$相殺）",
+      "explanation": "【途中計算】まず $\\dot{I} = 10\\angle(+83.13^\\circ)$ の複素共役をとると偏角の符号が反転して $\\dot{I}^* = 10\\angle(-83.13^\\circ)\\ \\text{A}$ です。これを $\\dot{V} = 100\\angle(+30^\\circ)$ に掛けると、大きさ $100\\times 10 = 1000\\ \\text{VA}$、偏角 $30^\\circ + (-83.13^\\circ) = -53.13^\\circ$ となります！よって $\\dot{S} = 1000(\\cos(-53.13^\\circ) + j\\sin(-53.13^\\circ)) = 1000(0.6 - j0.8) = 600 - j800\\ \\text{VA}$ です！直交形式でも検算すると $(50\\sqrt{3} + j50)[(3\\sqrt{3}-4) - j(4\\sqrt{3}+3)] = [50\\sqrt{3}(3\\sqrt{3}-4) + 50(4\\sqrt{3}+3)] + j[50(3\\sqrt{3}-4) - 50\\sqrt{3}(4\\sqrt{3}+3)] = (450 - 200\\sqrt{3} + 200\\sqrt{3} + 150) + j(150\\sqrt{3} - 200 - 600 - 150\\sqrt{3}) = 600 - j800\\ \\text{VA}$ と $\\sqrt{3}$ の項がすべて見事に消えます！なおダミーの $-393 + j920\\ \\text{VA}$ は共役 $*$ を忘れた $\\dot{V}\\dot{I}$ の罠です。"
+    },
+    {
+      "id": "ec-cp-01-q9",
+      "stepLabel": "Step 9 / 14：具体計算④：$|\\dot{I}|^2\\dot{Z}$ と $|\\dot{V}|^2\\dot{Y}^*$ による $3$ 通り一致検算",
+      "question": "Step 8 で求めた $\\dot{S} = 600 - j800\\ \\text{VA}$ を、インピーダンス公式 $\\dot{S} = |\\dot{I}|^2\\dot{Z}$ およびアドミタンス公式 $\\dot{S} = |\\dot{V}|^2\\dot{Y}^*$ の $2$ つの独立した別式で検算する。計算過程と結果のすべてが正しいものはどれ？",
+      "choices": [
+        "$|\\dot{I}|^2\\dot{Z} = 10^2(6 - j8) = 600 - j800\\ \\text{VA}$、かつ $\\dot{Y}^* = (0.06 + j0.08)^* = 0.06 - j0.08\\ \\text{S}$ より $|\\dot{V}|^2\\dot{Y}^* = 100^2(0.06 - j0.08) = 600 - j800\\ \\text{VA}$ となり、$\\dot{V}\\dot{I}^*$ と $3$ 通りすべて一致する",
+        "$|\\dot{I}|^2\\dot{Z} = 10^2(6 - j8) = 600 - j800\\ \\text{VA}$ だが、$|\\dot{V}|^2\\dot{Y} = 100^2(0.06 + j0.08) = 600 + j800\\ \\text{VA}$ となるため符号が逆になる",
+        "$\\dot{I}^2\\dot{Z} = (10\\angle 83.13^\\circ)^2(6 - j8) = 1000\\angle 113.13^\\circ\\ \\text{VA}$ となるため一致しない",
+        "$|\\dot{V}|^2 / \\dot{Z} = 100^2 / (6 - j8) = 600 + j800\\ \\text{VA}$ となる"
+      ],
+      "answer": 0,
+      "noteLine": "3通り検算：$I^2\\dot{Z}=10^2(6-j8)=600-j800$、$V^2\\dot{Y}^*=100^2(0.06-j0.08)=600-j800\\ \\text{VA}$",
+      "explanation": "【3通り検算】① 定義式：$\\dot{S} = \\dot{V}\\dot{I}^* = (100\\angle 30^\\circ)(10\\angle -83.13^\\circ) = 600 - j800\\ \\text{VA}$。② インピーダンス式：$|\\dot{I}| = 10\\ \\text{A}$ より $|\\dot{I}|^2\\dot{Z} = 100(6 - j8) = 600 - j800\\ \\text{VA}$。③ アドミタンス式：$|\\dot{V}| = 100\\ \\text{V}$、$\\dot{Y} = 0.06 + j0.08\\ \\text{S}$ の共役 $\\dot{Y}^* = 0.06 - j0.08\\ \\text{S}$ を用いて $|\\dot{V}|^2\\dot{Y}^* = 10000(0.06 - j0.08) = 600 - j800\\ \\text{VA}$。もし試験中に「$\\dot{S}$ の符号が $+j800$ か $-j800$ か不安…」と思ったら、「$|\\dot{I}|^2\\dot{Z}$ で一発確認」できるのがプロの検算テクニックです（$\\dot{Z} = 6 - j8$ と虚部符号が同じ $-j800$ になるのは一目瞭然！）。"
+    },
+    {
+      "id": "ec-cp-01-q10",
+      "stepLabel": "Step 10 / 14：具体計算⑤：$S, P, Q$・進み力率の確定と瞬時電力 $p(t)$ との接続",
+      "question": "Step 8〜9 の結果 $\\dot{S} = 600 - j800\\ \\text{VA}$ に対する皮相電力 $S$・有効電力 $P$・無効電力 $Q$・力率（進み／遅れ）、および EC-2-1 で導出した瞬時電力 $p(t) = VI\\cos\\theta - VI\\cos(2\\omega t + \\alpha + \\beta)$ [W] の具体表式として正しい組はどれ？",
+      "choices": [
+        "$S = 1000\\ \\text{VA}$、$P = 600\\ \\text{W}$、$Q = -800\\ \\text{var}$（進み無効電力 $800\\ \\text{var}$）、力率 $\\cos\\theta = 0.6$（$60\\%$・「進み力率」）。また $\\alpha = 30^\\circ,\\; \\beta = 83.13^\\circ$ より $p(t) = 600 - 1000\\cos(2\\omega t + 113.13^\\circ) = 600\\{1 - \\cos 2(\\omega t + 30^\\circ)\\} + 800\\sin 2(\\omega t + 30^\\circ)$ [W]",
+        "$S = 1000\\ \\text{VA}$、$P = 600\\ \\text{W}$、$Q = +800\\ \\text{var}$、力率 $\\cos\\theta = 0.6$（「遅れ力率」）、$p(t) = 600 - 1000\\cos(2\\omega t + 113.13^\\circ)$ [W]",
+        "$S = 1400\\ \\text{VA}$、$P = 600\\ \\text{W}$、$Q = -800\\ \\text{var}$、力率 $\\cos\\theta = 0.8$（進み力率）",
+        "$S = 1000\\ \\text{VA}$、$P = 800\\ \\text{W}$、$Q = -600\\ \\text{var}$、力率 $\\cos\\theta = 0.8$（進み力率）"
+      ],
+      "answer": 0,
+      "noteLine": "諸元：$S=1000\\ \\text{VA},\\ P=600\\ \\text{W},\\ Q=-800\\ \\text{var}$、力率 $\\cos\\theta=0.6$（進み）；$p(t)=600-1000\\cos(2\\omega t+113.13^\\circ)$ W",
+      "explanation": "【諸元まとめと EC-2-1 との接続】複素電力 $\\dot{S} = 600 - j800\\ \\text{VA}$ より直ちに：皮相電力 $S = \\sqrt{600^2 + (-800)^2} = 1000\\ \\text{VA}$、有効電力 $P = 600\\ \\text{W}$、無効電力 $Q = -800\\ \\text{var}$（標準規約では負号が進み無効電力を意味するため「進み $800\\ \\text{var}$」とも呼びます）、力率は $\\cos\\theta = \\frac{P}{S} = \\frac{600}{1000} = 0.6$（電流が電圧より $53.13^\\circ$ 進むため「進み力率」）です！さらに瞬時電力 $p(t) = P - S\\cos(2\\omega t + \\alpha + \\beta)$ に $\\alpha + \\beta = 30^\\circ + 83.13^\\circ = 113.13^\\circ$ を入れると $p(t) = 600 - 1000\\cos(2\\omega t + 113.13^\\circ)$ [W] となり、電圧位相 $u = \\omega t + 30^\\circ$ 基準では $p(t) = P(1 - \\cos 2u) - Q\\sin 2u = 600(1 - \\cos 2u) + 800\\sin 2u$ [W]（$Q = -800$ ゆえ $-Q = +800$）となって EC-2-1 の時間領域表現と完全につながります！"
+    },
+    {
+      "id": "ec-cp-01-q11",
+      "stepLabel": "Step 11 / 14：直列素子（$R = 6\\ \\Omega,\\; jX_C = -j8\\ \\Omega$）への分解と複素電力の加算検算",
+      "question": "負荷 $\\dot{Z} = 6 - j8\\ \\Omega$ を抵抗 $R = 6\\ \\Omega$ と容量性リアクタンス $\\dot{Z}_C = -j8\\ \\Omega$ の直列接続とみなす。電流 $\\dot{I} = 10\\angle 83.13^\\circ\\ \\text{A}$ が共通に流れるときの各素子電圧 $\\dot{V}_R, \\dot{V}_C$ [V] および各素子の複素電力 $\\dot{S}_R = \\dot{V}_R\\dot{I}^*,\\; \\dot{S}_C = \\dot{V}_C\\dot{I}^*$ [VA] の正しい関係はどれ？",
+      "choices": [
+        "$\\dot{V}_R = 60\\angle 83.13^\\circ\\ \\text{V}$、$\\dot{V}_C = 80\\angle(-6.87^\\circ)\\ \\text{V}$（直交関係より $\\dot{V}_R + \\dot{V}_C = 100\\angle 30^\\circ = \\dot{V}$ が KVL 成立）。各素子の複素電力は $\\dot{S}_R = 600 + j0\\ \\text{VA}$、$\\dot{S}_C = 0 - j800\\ \\text{VA}$ となり、和が $\\dot{S}_R + \\dot{S}_C = 600 - j800\\ \\text{VA} = \\dot{S}$ に厳密一致する",
+        "$\\dot{V}_R = 60\\angle 30^\\circ\\ \\text{V}$、$\\dot{V}_C = 80\\angle(-60^\\circ)\\ \\text{V}$ となり、実効値の和は $60 + 80 = 140\\ \\text{V}$ で KVL が成り立たない",
+        "$\\dot{S}_R = 600\\ \\text{VA}$、$\\dot{S}_C = +j800\\ \\text{VA}$ となり、$\\dot{S}_R + \\dot{S}_C = 600 + j800\\ \\text{VA}$ である",
+        "直列接続では複素電力は加算できないため、$\\dot{S}_R + \\dot{S}_C \\neq \\dot{S}$ となる"
+      ],
+      "answer": 0,
+      "noteLine": "素子和：$\\dot{V}_R=60\\angle 83.13^\\circ,\\ \\dot{V}_C=80\\angle(-6.87^\\circ)\\ \\text{V}$（KVL一致）、$\\dot{S}_R+\\dot{S}_C = 600 + (-j800) = \\dot{S}$",
+      "explanation": "【途中計算】直列では電流 $\\dot{I} = 10\\angle 83.13^\\circ\\ \\text{A}$ が共通です。① 抵抗電圧：$\\dot{V}_R = R\\dot{I} = 60\\angle 83.13^\\circ\\ \\text{V}$（$\\dot{I}$ と同相）、よって $\\dot{S}_R = \\dot{V}_R\\dot{I}^* = 60\\times 10\\angle 0^\\circ = 600 + j0\\ \\text{VA}$（有効電力のみ！）。② 容量電圧：$\\dot{Z}_C = -j8 = 8\\angle(-90^\\circ)\\ \\Omega$ より $\\dot{V}_C = \\dot{Z}_C\\dot{I} = 80\\angle(83.13^\\circ - 90^\\circ) = 80\\angle(-6.87^\\circ)\\ \\text{V}$（$\\dot{I}$ より $90^\\circ$ 遅れ）、よって $\\dot{S}_C = \\dot{V}_C\\dot{I}^* = 800\\angle(-90^\\circ) = 0 - j800\\ \\text{VA}$（進み無効電力のみ！）。KVL 検算すると $|\\dot{V}_R + \\dot{V}_C| = \\sqrt{60^2 + 80^2} = 100\\ \\text{V}$、偏角は $83.13^\\circ - \\arctan(80/60) = 30^\\circ$ となって $\\dot{V}_R + \\dot{V}_C = \\dot{V}$ が成立し、複素電力も線形性 $\\dot{S} = (\\dot{V}_R + \\dot{V}_C)\\dot{I}^* = \\dot{S}_R + \\dot{S}_C$ により直列・並列を問わず必ず要素和に一致します！"
+    },
+    {
+      "id": "ec-cp-01-q12",
+      "stepLabel": "Step 12 / 14：並列インダクタ $X_L$ による無効電力補償（力率 $1$ 改善）と $S$ の非加算性",
+      "question": "本問の容量性負荷 $\\dot{Z}_1 = 6 - j8\\ \\Omega$（$\\dot{S}_1 = 600 - j800\\ \\text{VA}$、$I_1 = 10\\ \\text{A}$）に対し、電源電圧 $\\dot{V} = 100\\angle 30^\\circ\\ \\text{V}$ と「並列」に理想インダクタ $\\dot{Z}_L = +jX_L$ [$\\Omega$]（$X_L = \\omega L \\gt 0$）を接続して、電源から見た総合力率を $1$（$Q_{\\text{total}} = 0$）に補償したい。必要なリアクタンス $X_L$、補償後の電源電流 $\\dot{I}'$、および総合皮相電力 $S_{\\text{total}}$ と $S_1 + S_L$ の関係の正しい組はどれ？",
+      "choices": [
+        "$Q_L = \\frac{V^2}{X_L} = +800\\ \\text{var}$ より $X_L = \\frac{100^2}{800} = 12.5\\ \\Omega$（$B_L = -0.08\\ \\text{S}$）。このとき $\\dot{S}_{\\text{total}} = (600 - j800) + (0 + j800) = 600 + j0\\ \\text{VA}$ となり、電源電流は $\\dot{I}' = 6.0\\angle 30^\\circ\\ \\text{A}$（$10\\ \\text{A} \\to 6\\ \\text{A}$ へ $40\\%$ 減少）。皮相電力は $S_{\\text{total}} = 600\\ \\text{VA} \\lt S_1 + S_L = 1000 + 800 = 1800\\ \\text{VA}$ でスカラー和にならない",
+        "$X_L = 8\\ \\Omega$ のコイルを並列に接続すると $Q_L = +800\\ \\text{var}$ となって打ち消し合い、電源電流は $I' = 10\\ \\text{A}$ のまま変化しない",
+        "$X_L = 12.5\\ \\Omega$ で力率 $1$ になるが、コイルが追加されたため総合皮相電力は $S_{\\text{total}} = S_1 + S_L = 1800\\ \\text{VA}$ に増加する",
+        "進み無効電力 $Q_1 = -800\\ \\text{var}$ を打ち消すには、並列にさらにコンデンサを追加して $Q_C \\lt 0$ を増やす必要がある"
+      ],
+      "answer": 0,
+      "noteLine": "力率1補償：$X_L=12.5\\ \\Omega$（$\\dot{S}_L=+j800\\ \\text{var}$）並列で $\\dot{S}_{\\text{total}}=600\\ \\text{VA},\\ I'=6\\ \\text{A}$（$S_{\\text{total}}\\lt S_1+S_L$）",
+      "explanation": "【途中計算と実務上の重要性】容量性負荷の $\\dot{Y}_1 = 0.06 + j0.08\\ \\text{S}$ に対し、並列に接続する理想インダクタのアドミタンスは $\\dot{Y}_L = \\frac{1}{jX_L} = -j\\frac{1}{X_L}$ です。並列なのでアドミタンスを足し算すると $\\dot{Y}_{\\text{total}} = 0.06 + j(0.08 - \\frac{1}{X_L})$ となり、虚部をゼロにするには $\\frac{1}{X_L} = 0.08 \\implies X_L = 12.5\\ \\Omega$ が必要です！電力で見ても $\\dot{S}_L = V^2\\dot{Y}_L^* = 100^2(+j0.08) = +j800\\ \\text{var}$ が負荷の $-j800\\ \\text{var}$ をちょうど相殺し、$\\dot{S}_{\\text{total}} = 600 + j0\\ \\text{VA}$ となります。その結果、電源から流れ出る電流は $\\dot{I}' = \\dot{V}(0.06) = 6.0\\angle 30^\\circ\\ \\text{A}$（$\\dot{V}$ と同相！）まで減少し、$S_{\\text{total}} = 600\\ \\text{VA} \\lt S_1 + S_L = 1800\\ \\text{VA}$ と皮相電力の非加算性（反共振による循環電流のローカル閉じ込め）が鮮やかに現れます！【よくあるミス】直列の $X_C = -8\\ \\Omega$ と混同して並列に $X_L = 8\\ \\Omega$ を選んでしまうミスに要注意（直列 $6 - j8\\ \\Omega$ の並列等価サセプタンスは $1/12.5 = 0.08\\ \\text{S}$ です！）。"
+    },
+    {
+      "id": "ec-cp-01-q13",
+      "stepLabel": "Step 13 / 14：負荷反転（$\\dot{Z}' = 6 + j8\\ \\Omega$）および $4$ 象限 $P$-$Q$ 領域の対比",
+      "question": "本問の負荷 $\\dot{Z} = 6 - j8\\ \\Omega$ を虚部反転した誘導性負荷 $\\dot{Z}' = 6 + j8\\ \\Omega$ に同じ $\\dot{V} = 100\\angle 30^\\circ\\ \\text{V}$ を繋いだ場合と比べ、標準規約 $\\dot{S} = \\dot{V}\\dot{I}^*$（受動符号規約）の $P$-$Q$ 平面 $4$ 象限での対応として正しいものはどれ？",
+      "choices": [
+        "$\\dot{Z}' = 6 + j8\\ \\Omega$ では $\\dot{I}' = 10\\angle(-23.13^\\circ)\\ \\text{A}$（$53.13^\\circ$ 遅れ）、$\\dot{S}' = 600 + j800\\ \\text{VA}$（遅れ力率 $0.6$）となり第 1 象限（$P\\gt 0, Q\\gt 0$：誘導性負荷）に位置する。一方、本問 $\\dot{Z} = 6 - j8\\ \\Omega$ は第 4 象限（$P\\gt 0, Q\\lt 0$：容量性負荷）、また電源・発電・回生運転は $P \\lt 0$ の第 2 象限（$Q\\gt 0$：遅れ無効電力吸収／進み供給）および第 3 象限（$Q\\lt 0$：遅れ無効電力供給）に対応する",
+        "$\\dot{Z}' = 6 + j8\\ \\Omega$ でも複素電力は $\\dot{S}' = 600 - j800\\ \\text{VA}$ と同じ値になる",
+        "受動符号規約における電源・発電領域は $P \\gt 0, Q \\lt 0$ の第 4 象限である",
+        "第 1 象限が容量性負荷（進み力率）、第 4 象限が誘導性負荷（遅れ力率）である"
+      ],
+      "answer": 0,
+      "noteLine": "4象限比較：$\\dot{Z}'=6+j8\\Omega \\Rightarrow \\dot{S}'=600+j800\\ \\text{VA}$（遅れ0.6）；I/IVは負荷($P\\gt 0$)、II/IIIは電源($P\\lt 0$)",
+      "explanation": "【4象限 $P$-$Q$ マップの完全整理】図解パネル③と連動させて覚えましょう！受動符号規約（電流流入を正）の複素電力 $\\dot{S} = \\dot{V}\\dot{I}^* = P + jQ$ 平面では：① 「第 1 象限（$P \\gt 0, Q \\gt 0$）」：誘導性負荷（$\\dot{Z}' = 6 + j8\\ \\Omega$、$\\dot{S}' = 600 + j800\\ \\text{VA}$、遅れ力率 $0.6$）。② 「第 4 象限（$P \\gt 0, Q \\lt 0$）」：容量性負荷（本問 $\\dot{Z} = 6 - j8\\ \\Omega$、$\\dot{S} = 600 - j800\\ \\text{VA}$、進み力率 $0.6$）。③ 「第 2・第 3 象限（$P \\lt 0$、$|\\theta| \\gt 90^\\circ$）」：有効電力を外部へ送り出す電源・発電機・回生ブレーキ動作領域！特に現代の系統連系インバータ（太陽光発電や V2H・EV 充電器）は 4 象限すべてで $P, Q$ を独立制御します。"
+    },
+    {
+      "id": "ec-cp-01-q14",
+      "stepLabel": "Step 14 / 14：単位・次元（VA, W, var）および全極限条件の総検算（ゴール！）",
+      "question": "複素電力 $\\dot{S} = P + jQ$ の単位・次元、および線形負荷 $\\dot{Z} = R + jX$ に一定実効値電圧 $\\dot{V}$ を印加したときの極限条件（① 純抵抗極限 $X \\to 0$、② 純リアクタンス極限 $R \\to 0$、③ 短絡・開放極限 $\\dot{Z} \\to 0,\\; \\dot{Z} \\to \\infty$、④ 直流極限 $\\omega \\to 0$ における RC 直列と RL 直列の比較）の総検算として正しいものはどれ？",
+      "choices": [
+        "単位 $\\text{VA},\\; \\text{W},\\; \\text{var}$ は物理次元としてはすべて $\\text{V}\\cdot\\text{A} = \\text{J/s} = \\text{kg}\\cdot\\text{m}^2\\cdot\\text{s}^{-3}$ で同一（実仕事・振動電力・装置容量を区別するため名称のみ分ける）。極限は ① $X\\to 0$：$\\dot{S}\\to P = \\frac{V^2}{R},\\; Q=0,\\; \\cos\\theta=1$、② $R\\to 0$：$P\\to 0,\\; \\dot{S}\\to j\\frac{V^2}{X_L}\\ (L)$ または $-j\\omega C V^2\\ (C),\\; \\cos\\theta=0$、③ $\\dot{Z}\\to 0$ で $I,S\\to\\infty$、$\\dot{Z}\\to\\infty$ で $I,\\dot{S}\\to 0$、④ $\\omega\\to 0$：RC 直列は $X_C = -\\frac{1}{\\omega C}\\to -\\infty$ より $\\dot{I},\\dot{S}\\to 0$（直流遮断）、RL 直列は $X_L = \\omega L\\to 0$ より $\\dot{S}\\to P = \\frac{V^2}{R}$ へ帰着する",
+        "$\\text{VA}$ の次元は $\\text{J/s}$ だが、無効電力の単位 $\\text{var}$ の次元は $\\text{J}$ であり異なる",
+        "直流極限 $\\omega \\to 0$ では RC 直列も RL 直列もともに $X \\to 0$ となるため $\\dot{S} \\to \\frac{V^2}{R}$ になる",
+        "純リアクタンス極限 $R \\to 0$ では、$L$ も $C$ も複素電力は $\\dot{S} \\to 0$ となる"
+      ],
+      "answer": 0,
+      "noteLine": "総検算OK：$[\\dot{S}]=\\text{VA}=\\text{W}=\\text{var}=\\text{J/s}$；$X\\to 0\\Rightarrow Q=0$, $R\\to 0\\Rightarrow P=0$, $\\omega\\to 0$ で RC遮断($\\dot{S}\\to 0$)・RL直流($\\dot{S}\\to V^2/R$)",
+      "explanation": "【単位・次元・極限総検算】① 「次元」：$[\\dot{V}\\dot{I}^*] = [I^2\\dot{Z}] = \\text{A}^2\\cdot\\Omega = \\text{W}$、$[V^2\\dot{Y}^*] = \\text{V}^2\\cdot\\text{S} = \\text{W} = \\text{J/s}$。$P, Q, S$ は物理次元が完全に等しく、ただ物理的意味（有効仕事 [W]／往復振幅 [var]／変圧器やアンプの定格容量 [VA]）を明示するために単位名を使い分けます。② 「境界極限」：$X\\to 0$ で $Q\\to 0$（力率 $1$）、$R\\to 0$ で $P\\to 0$（ただし $I = V/|X| \\neq 0$ なので $S = |Q| = V^2/|X| \\neq 0$！）。③ 「直流極限 $\\omega\\to 0$」：RL 直列は $j\\omega L\\to 0$（コイルが短絡）となるため $\\dot{Z}\\to R$ で通常の直流電力 $V^2/R$ に帰着します。一方、本問と同じ形の RC 直列（$R - j\\frac{1}{\\omega C}$）では $\\omega\\to 0$ で $|X_C| = \\frac{1}{\\omega C} \\to \\infty$（コンデンサが開放！）となり、$|\\dot{Z}| \\to \\infty$ となるため電流 $\\dot{I}\\to 0$・$\\dot{S}\\to 0$（直流定常状態ではコンデンサが電流を遮断して電力ゼロ）になる点まで完璧に確認できました！これで EC-2-2 完全制覇です！"
+    }
+  ]
+}
