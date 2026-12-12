@@ -1,0 +1,242 @@
+{
+  "id": "basic-circuits-boucherot-power-01",
+  "mode": "basic",
+  "category": "circuits",
+  "title": "EC-2-3：交流電力（複数負荷の合成電力：ブシュローの定理）",
+  "createdAt": "2026-12-13",
+  "diagram": "./assets/diagrams/basic-circuits-boucherot-power.svg",
+  "examPrompt": "定常正弦波単相交流電源（端子電圧実効値 $V = 200\\ \\text{V}$、周波数 $f = 50\\ \\text{Hz}$、角周波数 $\\omega = 2\\pi f = 100\\pi\\ \\text{rad/s}$、虚数単位 $j$、$j^2 = -1$、複素共役 $*$）を考える。電圧フェーザを位相基準 $\\dot{V} = 200\\angle 0^\\circ\\ \\text{V}$ にとり、受動符号規約および遅れ無効電力を正とする標準複素電力 $\\dot{S} = \\dot{V}\\dot{I}^* = P + jQ$ [VA] を採用する。電源端子に、負荷 A（有効電力 $P_A = 3.0\\ \\text{kW}$、遅れ力率 $\\cos\\theta_A = 0.6$）と負荷 B（皮相電力 $S_B = 5.0\\ \\text{kVA}$、進み力率 $\\cos\\theta_B = 0.8$）の $2$ つの線形負荷が並列に接続されている。(1) KCL（またはテレゲンの定理 $\\sum \\dot{V}_k\\dot{I}_k^* = 0$）からブシュローの定理（$P = \\sum P_k,\\; Q = \\sum Q_k$ と皮相電力の非加算性 $S \\le \\sum S_k$）を導出せよ。(2) 負荷 A・B それぞれの $S_k, P_k, Q_k, \\dot{S}_k$ および枝電流フェーザ $\\dot{I}_A, \\dot{I}_B$ [A] を求め、並列回路全体の合成有効電力 $P$ [kW]、合成無効電力 $Q$ [kvar]、合成複素電力 $\\dot{S}$ [kVA]、合成皮相電力 $S$ [kVA]、総合力率 $\\cos\\theta$（遅れ／進み判定と力率角 $\\theta$）、ならびに電源電流フェーザ $\\dot{I}$・実効値 $I$ [A] を求めよ。さらに電力和 $\\dot{S}_A + \\dot{S}_B$、KCL $\\dot{V}(\\dot{I}_A + \\dot{I}_B)^*$、合成アドミタンス $V^2\\dot{Y}_{\\text{total}}^*$ の $3$ 通りで検算せよ。(3) 負荷 B が遅れ力率 $0.8$ であった場合との比較、総合力率を $1.0$ に改善する並列コンデンサ $C$ [$\\mu\\text{F}$]（$50\\ \\text{Hz}$ 使用）と最小電源電流 $I_{\\min}$、同インピーダンス $\\dot{Z}_A, \\dot{Z}_B$ を直列接続したときの合成電力 $\\dot{S}_{\\text{ser}}$、および異周波・高調波を含む場合の適用限界を述べよ。(4) 単位・次元および全極限条件（$S_B \\to 0$、同相力率極限、完全無効補償 $Q_B = -Q_A$、補償後の周波数変化）で結果を検算せよ。",
+  "audioTip": "大出力オーディオ用パワーアンプの電源部（PFC 回路）やライブ PA・ゲーム機・電子楽器を同じ AC コンセント系統から駆動するとき、誘導性機器（アンプ用大型電源トランスや冷却ファン）と容量性機器（スイッチング電源入力フィルタ）が並列接続されます。ブシュローの定理により有効電力 $P_k$ と無効電力 $Q_k$ を符号付きで合算して初めて全体の皮相電力 $S = \\sqrt{P^2 + Q^2}$ と総電流 $I = S/V$ が正しく算出でき、ブレーカ遮断や電源ケーブル発熱の防止に直結します！",
+  "lesson": {
+    "headline": "ブシュローの定理 $P=\\sum P_k,\\ Q=\\sum Q_k$ で複数負荷を合算し、皮相電力の罠と $3$ 通り検算を攻略",
+    "summary": "複数の交流負荷をまとめたときの合計電力を求めるとき、最大の落とし穴は「皮相電力 $S$ や電流の大きさ $I$ をそのまま足してしまうこと」です。ブシュローの定理によれば、同一周波数の正弦波回路では「有効電力 $P$」と「符号付きの無効電力 $Q$（遅れ $+$, 進み $-$）」だけが単純加算でき、合成皮相電力 $S = \\sqrt{P^2 + Q^2}$ と電源電流 $I = S/V$ はその後に直角三角形から求めます。特に負荷ごとに「$P$ が与えられているか（負荷 A）」「$S$ が与えられているか（負荷 B）」を見分けることが定期試験で満点を取る絶対条件です。",
+    "keyPoints": [
+      {
+        "title": "ブシュローの定理（有効・無効電力の代数和則）",
+        "formula": "$\\dot{S} = \\sum_k \\dot{S}_k \\implies P = \\sum_k P_k,\\quad Q = \\sum_k Q_k\\qquad (S = \\sqrt{P^2+Q^2} \\le \\sum_k S_k)$",
+        "body": "KCL（並列）や KVL（直列）、一般にはテレゲンの定理より、同一周波数の回路網では各負荷の複素電力 $\\dot{S}_k$ を足すだけで合成電力が決まります。ただし皮相電力 $S$ と電流 $I$ は一般に三角不等式で単純和より小さくなります。"
+      },
+      {
+        "title": "「kW 指定」と「kVA 指定」の換算と $Q$ の符号",
+        "formula": "$S_k = \\frac{P_k}{\\cos\\theta_k},\\quad Q_k = \\pm P_k\\tan\\theta_k \\quad / \\quad P_k = S_k\\cos\\theta_k,\\quad Q_k = \\pm S_k\\sin\\theta_k$",
+        "body": "本問では負荷 A が有効電力 $P_A=3\\ \\text{kW}$ 指定、負荷 B が皮相電力 $S_B=5\\ \\text{kVA}$ 指定と与え方が異なります！さらに標準規約 $\\dot{S}=\\dot{V}\\dot{I}^*$ では「遅れが $+Q$」「進みが $-Q$」であることに細心の注意を払います。"
+      },
+      {
+        "title": "電流フェーザと $3$ 通りの独立検算ルート",
+        "formula": "$\\dot{I}_k = \\left(\\frac{\\dot{S}_k}{\\dot{V}}\\right)^* = \\frac{P_k - jQ_k}{V}\\ (\\dot{V}=V\\angle 0^\\circ),\\qquad \\dot{S} = \\dot{V}(\\dot{I}_A+\\dot{I}_B)^* = V^2\\dot{Y}_{\\text{total}}^*$",
+        "body": "① 電力和 $\\dot{S}_A + \\dot{S}_B$、② KCL 電流和 $\\dot{I}_A + \\dot{I}_B$ からの $\\dot{V}\\dot{I}^*$、③ 並列アドミタンス和 $\\dot{Y}_{\\text{total}} = \\dot{Y}_A + \\dot{Y}_B$ からの $V^2\\dot{Y}_{\\text{total}}^*$ の 3 通りが必ず完全一致します。"
+      },
+      {
+        "title": "50 Hz 条件の役割と直列繋ぎ替えの注意点",
+        "formula": "$C = \\frac{|Q|}{\\omega V^2} = \\frac{|Q|}{2\\pi f V^2},\\qquad \\dot{S}_{\\text{ser}} = \\dot{S}_{A,\\text{ser}} + \\dot{S}_{B,\\text{ser}}\\ (\\neq \\dot{S}_{A,\\text{par}} + \\dot{S}_{B,\\text{par}})$",
+        "body": "定格の $P, Q, S$ の合成計算自体には周波数 $f=50\\ \\text{Hz}$ は不要ですが、力率改善コンデンサ $C$ の設計には $\\omega = 2\\pi f$ が必須です。また直列に繋ぎ替えると各負荷の分担電圧が変わるため、新しい運転条件での $\\dot{S}_k$ を足し直します。"
+      }
+    ],
+    "roadmap": [
+      "Step 1：【定理の根拠】電圧基準 $\\dot{V}=200\\angle 0^\\circ\\ \\text{V}$ と標準規約 $\\dot{S}=\\dot{V}\\dot{I}^*$ のもと、KCL・テレゲンの定理からブシュローの定理を導く",
+      "Step 2〜4：【個別負荷の解析】負荷 A（$P_A$ 指定・遅れ）と負荷 B（$S_B$ 指定・進み）の $P_k, Q_k, S_k, \\dot{S}_k$ と枝電流 $\\dot{I}_A, \\dot{I}_B$ を確定する",
+      "Step 5〜7：【合成電力と力率】$P=P_A+P_B,\\; Q=Q_A+Q_B$ から $\\dot{S}$・合成皮相電力 $S$（$S\\lt S_A+S_B$）・総合力率 $\\cos\\theta$ を求める",
+      "Step 8〜9：【電流算出と 3 通り検算】電源電流 $\\dot{I}, I$ を電力法と KCL 法で一致確認し、合成アドミタンス $V^2\\dot{Y}_{\\text{total}}^*$ で第 3 検算を行う",
+      "Step 10〜12：【比較・50Hz補償・直列検証】B が遅れの場合と比較し、50 Hz での力率 $1$ 補償容量 $C$ を設計し、直列接続時のブシュロー適用を確認する",
+      "Step 13〜14：【適用範囲と総検算】異周波・高調波歪みでの適用限界、単位・次元、および全極限条件で最終検算を完了する"
+    ]
+  },
+  "questions": [
+    {
+      "id": "ec-bt-01-q1",
+      "stepLabel": "Step 1 / 14：ブシュローの定理（Boucherot's Theorem）の導出と主張",
+      "question": "同一角周波数 $\\omega \\gt 0$ の正弦波電源 $\\dot{V}$ に複数の線形負荷（枝電流 $\\dot{I}_1, \\dot{I}_2, \\dots, \\dot{I}_N$）が並列接続されている。標準複素電力 $\\dot{S}_k = \\dot{V}\\dot{I}_k^* = P_k + jQ_k$ とキルヒホッフの電流則（KCL：$\\dot{I} = \\sum_{k=1}^N \\dot{I}_k$）から導かれるブシュローの定理（および一般回路網での成り立ち）の正しい表現はどれ？",
+      "choices": [
+        "$\\dot{S} = \\dot{V}\\dot{I}^* = \\dot{V}\\left(\\sum_{k=1}^N \\dot{I}_k\\right)^* = \\sum_{k=1}^N \\dot{V}\\dot{I}_k^* = \\sum_{k=1}^N \\dot{S}_k$ となるため、有効電力 $P = \\sum_{k=1}^N P_k$ と符号付き無効電力 $Q = \\sum_{k=1}^N Q_k$ は代数和として保存されるが、皮相電力は一般に $S = \\sqrt{P^2+Q^2} \\le \\sum_{k=1}^N S_k$ となり単純加算できない（一般の直並列回路網でもテレゲンの定理 $\\sum \\dot{V}_k\\dot{I}_k^* = 0$ より成立）",
+        "皮相電力 $S = \\sum_{k=1}^N S_k$ と有効電力 $P = \\sum_{k=1}^N P_k$ は単純加算できるが、無効電力 $Q$ は負荷間で相殺されないため必ず $Q = \\sum_{k=1}^N |Q_k|$ となる",
+        "有効電力は $P = \\sum_{k=1}^N P_k$ となるが、複素電力の定義 $\\dot{S} = \\dot{V}\\dot{I}^*$ に共役 $*$ が入っているため $\\dot{S} = \\sum_{k=1}^N \\dot{S}_k^*$ と複素共役をとって足さねばならない",
+        "ブシュローの定理は並列回路専用の定理であり、直列接続やブリッジ回路ではテレゲンの定理が破れるため成り立たない"
+      ],
+      "answer": 0,
+      "noteLine": "ブシュローの定理：$\\dot{S}=\\dot{V}(\\dot{I}_A+\\dot{I}_B)^*=\\dot{S}_A+\\dot{S}_B \\implies P=\\sum P_k,\\ Q=\\sum Q_k$（$S$は非加算）",
+      "explanation": "【方針・途中式】複素共役の線形性 $(z_1 + z_2)^* = z_1^* + z_2^*$ を用いると、並列回路では $\\dot{S} = \\dot{V}\\dot{I}^* = \\dot{V}\\left(\\sum \\dot{I}_k\\right)^* = \\sum (\\dot{V}\\dot{I}_k^*) = \\sum \\dot{S}_k$ が直ちに導かれます！この複素数の等式を実部と虚部に分ければ、$P = \\sum P_k$（有効電力の保存）および $Q = \\sum Q_k$（遅れを正・進みを負とした無効電力の代数和）となります。さらに一般の任意の線形・非線形回路網でも、同一周波数 $\\omega$ で KVL・KCL を満たす限りテレゲンの定理 $\\sum_{\\text{all}} \\dot{V}_k\\dot{I}_k^* = 0$ が成り立つため、直列回路でもメッシュ回路でも各枝の実際の $\\dot{S}_k$ の和は電源の供給複素電力に厳密一致します！一方、$S = |\\dot{S}| = |\\sum \\dot{S}_k| \\le \\sum |\\dot{S}_k| = \\sum S_k$（三角不等式）なので皮相電力は単純和になりません。【よくあるミス】$S = S_A + S_B$ や $I = I_A + I_B$ とスカラー足し算をしてしまうのが試験で最も多い減点パターンです。"
+    },
+    {
+      "id": "ec-bt-01-q2",
+      "stepLabel": "Step 2 / 14：負荷 A（$P_A = 3.0\\ \\text{kW}$, 遅れ力率 $0.6$）の $S_A, Q_A, \\dot{S}_A$",
+      "question": "負荷 A は有効電力 $P_A = 3.0\\ \\text{kW}$、力率 $\\cos\\theta_A = 0.6$（**遅れ**）で動作している。電力三角形と標準規約（遅れ $Q \\gt 0$）を用いて求める負荷 A の皮相電力 $S_A$ [kVA]、無効電力 $Q_A$ [kvar]、および複素電力 $\\dot{S}_A$ [kVA] の正しい組はどれ？",
+      "choices": [
+        "$S_A = \\frac{P_A}{\\cos\\theta_A} = \\frac{3.0}{0.6} = 5.0\\ \\text{kVA}$、$\\sin\\theta_A = +\\sqrt{1-0.6^2} = +0.8$ より $Q_A = S_A\\sin\\theta_A = P_A\\tan\\theta_A = +4.0\\ \\text{kvar}$（遅れ）、$\\dot{S}_A = 3.0 + j4.0\\ \\text{kVA}$",
+        "$S_A = P_A\\cos\\theta_A = 3.0\\times 0.6 = 1.8\\ \\text{kVA}$、$Q_A = +2.4\\ \\text{kvar}$、$\\dot{S}_A = 3.0 + j2.4\\ \\text{kVA}$",
+        "$S_A = 5.0\\ \\text{kVA}$、遅れ力率なので無効電力は負になり $Q_A = -4.0\\ \\text{kvar}$、$\\dot{S}_A = 3.0 - j4.0\\ \\text{kVA}$",
+        "$S_A = 5.0\\ \\text{kVA}$、$Q_A = P_A\\sin\\theta_A = 3.0\\times 0.8 = +2.4\\ \\text{kvar}$、$\\dot{S}_A = 3.0 + j2.4\\ \\text{kVA}$"
+      ],
+      "answer": 0,
+      "noteLine": "負荷A：$S_A=\\frac{3.0}{0.6}=5.0\\ \\text{kVA}$、$Q_A=+4.0\\ \\text{kvar}$（遅れ）、$\\dot{S}_A=3.0+j4.0\\ \\text{kVA}$",
+      "explanation": "【途中式】与えられたのは皮相電力ではなく「有効電力 $P_A = 3.0\\ \\text{kW}$」です！電力三角形 $P_A = S_A\\cos\\theta_A$ を逆算して $S_A = \\frac{P_A}{\\cos\\theta_A} = \\frac{3.0}{0.6} = 5.0\\ \\text{kVA}$（必ず $S_A \\ge P_A$！）。次に $\\cos\\theta_A = 0.6$（3-4-5 三角形）かつ「遅れ力率（$\\theta_A \\gt 0$）」なので無効率は $\\sin\\theta_A = +\\sqrt{1 - 0.6^2} = +0.8$ です。よって $Q_A = S_A\\sin\\theta_A = 5.0\\times 0.8 = +4.0\\ \\text{kvar}$（または $Q_A = P_A\\tan\\theta_A = 3.0\\times \\frac{0.8}{0.6} = +4.0\\ \\text{kvar}$）。したがって $\\dot{S}_A = 3.0 + j4.0\\ \\text{kVA} = 3000 + j4000\\ \\text{VA}$ です。【検算】$\\sqrt{3^2 + 4^2} = 5.0\\ \\text{kVA}$、$\\frac{3}{5} = 0.6$ で整合！【よくあるミス】$P_A$ なのに $S_A$ と勘違いして $S_A\\sin\\theta_A$ のつもりで $3.0\\times 0.8 = 2.4$ としてしまう計算ミスが頻発します。"
+    },
+    {
+      "id": "ec-bt-01-q3",
+      "stepLabel": "Step 3 / 14：負荷 B（$S_B = 5.0\\ \\text{kVA}$, 進み力率 $0.8$）の $P_B, Q_B, \\dot{S}_B$",
+      "question": "負荷 B は皮相電力 $S_B = 5.0\\ \\text{kVA}$、力率 $\\cos\\theta_B = 0.8$（**進み**）で動作している。負荷 A とは指定量（kW vs kVA）が異なる点と符号規約（進み $Q \\lt 0$）に注意して求める $P_B$ [kW]、$Q_B$ [kvar]、および $\\dot{S}_B$ [kVA] の正しい組はどれ？",
+      "choices": [
+        "$P_B = S_B\\cos\\theta_B = 5.0\\times 0.8 = 4.0\\ \\text{kW}$、進み力率より $\\sin\\theta_B = -\\sqrt{1-0.8^2} = -0.6$ ゆえ $Q_B = S_B\\sin\\theta_B = -3.0\\ \\text{kvar}$（進み）、$\\dot{S}_B = 4.0 - j3.0\\ \\text{kVA}$",
+        "$P_B = \\frac{S_B}{\\cos\\theta_B} = \\frac{5.0}{0.8} = 6.25\\ \\text{kW}$、$Q_B = -3.75\\ \\text{kvar}$、$\\dot{S}_B = 6.25 - j3.75\\ \\text{kVA}$",
+        "$P_B = 4.0\\ \\text{kW}$、進み力率なので正の値になり $Q_B = +3.0\\ \\text{kvar}$、$\\dot{S}_B = 4.0 + j3.0\\ \\text{kVA}$",
+        "$P_B = 3.0\\ \\text{kW}$、$Q_B = -4.0\\ \\text{kvar}$、$\\dot{S}_B = 3.0 - j4.0\\ \\text{kVA}$"
+      ],
+      "answer": 0,
+      "noteLine": "負荷B：$P_B=5.0\\times 0.8=4.0\\ \\text{kW}$、$Q_B=-3.0\\ \\text{kvar}$（進み）、$\\dot{S}_B=4.0-j3.0\\ \\text{kVA}$",
+      "explanation": "【途中式】負荷 B は「皮相電力 $S_B = 5.0\\ \\text{kVA}$」が直接与えられています！したがって有効電力は割り算ではなく掛け算で $P_B = S_B\\cos\\theta_B = 5.0\\times 0.8 = 4.0\\ \\text{kW}$ となります。次に「進み力率（容量性、電流が電圧より進む $\\theta_B = \\alpha - \\beta \\lt 0$）」であるため $\\sin\\theta_B = -\\sqrt{1 - 0.8^2} = -0.6$ となり、無効電力は $Q_B = S_B\\sin\\theta_B = 5.0\\times (-0.6) = -3.0\\ \\text{kvar}$（進み $3.0\\ \\text{kvar}$）です。よって $\\dot{S}_B = 4.0 - j3.0\\ \\text{kVA} = 4000 - j3000\\ \\text{VA}$ となります。【検算】$\\sqrt{4^2 + (-3)^2} = 5.0\\ \\text{kVA}$、$\\frac{4}{5} = 0.8$、かつ「遅れ（A）が $+j$、進み（B）が $-j$」で符号が正しく逆向きになっています！"
+    },
+    {
+      "id": "ec-bt-01-q4",
+      "stepLabel": "Step 4 / 14：各枝電流フェーザ $\\dot{I}_A, \\dot{I}_B$ の複素電力からの導出",
+      "question": "端子電圧を位相基準 $\\dot{V} = 200\\angle 0^\\circ\\ \\text{V}$ と定めるとき、関係 $\\dot{S}_k = \\dot{V}\\dot{I}_k^*$ の両辺の共役をとると $\\dot{I}_k = \\left(\\frac{\\dot{S}_k}{\\dot{V}}\\right)^* = \\frac{P_k - jQ_k}{V}$ となる。これより求めた枝電流フェーザ $\\dot{I}_A, \\dot{I}_B$ [A]（直交形式・極形式）の正しい組はどれ？",
+      "choices": [
+        "$\\dot{I}_A = \\frac{3000 - j4000}{200} = 15 - j20\\ \\text{A} = 25\\angle(-53.13^\\circ)\\ \\text{A}$（遅れ）、$\\dot{I}_B = \\frac{4000 + j3000}{200} = 20 + j15\\ \\text{A} = 25\\angle(+36.87^\\circ)\\ \\text{A}$（進み）",
+        "$\\dot{I}_A = \\frac{3000 + j4000}{200} = 15 + j20\\ \\text{A} = 25\\angle(+53.13^\\circ)\\ \\text{A}$、$\\dot{I}_B = \\frac{4000 - j3000}{200} = 20 - j15\\ \\text{A} = 25\\angle(-36.87^\\circ)\\ \\text{A}$",
+        "$\\dot{I}_A = 15 - j20\\ \\text{A}$（大きさ $35\\ \\text{A}$）、$\\dot{I}_B = 20 + j15\\ \\text{A}$（大きさ $35\\ \\text{A}$）",
+        "$\\dot{I}_A = 25\\angle(-36.87^\\circ)\\ \\text{A}$、$\\dot{I}_B = 25\\angle(+53.13^\\circ)\\ \\text{A}$"
+      ],
+      "answer": 0,
+      "noteLine": "枝電流：$\\dot{I}_A=15-j20=25\\angle(-53.13^\\circ)\\ \\text{A}$、$\\dot{I}_B=20+j15=25\\angle(+36.87^\\circ)\\ \\text{A}$",
+      "explanation": "【途中式と物理チェック】$\\dot{S}_k = \\dot{V}\\dot{I}_k^*$ より $\\dot{I}_k^* = \\frac{\\dot{S}_k}{\\dot{V}} = \\frac{P_k + jQ_k}{200}$ となるので、共役を外して $\\dot{I}_k = \\frac{P_k - jQ_k}{200}$ です！① 負荷 A（遅れ）：$\\dot{I}_A = \\frac{3000 - j4000}{200} = 15 - j20\\ \\text{A}$。大きさは $\\sqrt{15^2 + (-20)^2} = 25\\ \\text{A} = \\frac{S_A}{V}$、偏角は $-\\arctan(4/3) \\approx -53.13^\\circ$（電圧 $\\dot{V}=200\\angle 0^\\circ$ より遅れて第 4 象限 $\\to$ 遅れ力率と整合！）。② 負荷 B（進み）：$\\dot{I}_B = \\frac{4000 + j3000}{200} = 20 + j15\\ \\text{A}$。大きさは $\\sqrt{20^2 + 15^2} = 25\\ \\text{A} = \\frac{S_B}{V}$、偏角は $+\\arctan(3/4) \\approx +36.87^\\circ$（電圧より進んで第 1 象限 $\\to$ 進み力率と整合！）。【よくあるミス】$\\dot{I}_k = \\dot{S}_k/\\dot{V}$ と共役を忘れると、遅れ電流と進み電流の象限が真逆になります。"
+    },
+    {
+      "id": "ec-bt-01-q5",
+      "stepLabel": "Step 5 / 14：ブシュローの定理の適用：合成 $P$・合成 $Q$・合成複素電力 $\\dot{S}$",
+      "question": "Step 2〜3 で求めた $\\dot{S}_A = 3.0 + j4.0\\ \\text{kVA}$ と $\\dot{S}_B = 4.0 - j3.0\\ \\text{kVA}$ にブシュローの定理を適用する。並列負荷全体の合成有効電力 $P$ [kW]、合成無効電力 $Q$ [kvar]（遅れ／進みの判定を含む）、および合成複素電力 $\\dot{S}$ [kVA] として正しい組はどれ？",
+      "choices": [
+        "$P = P_A + P_B = 3.0 + 4.0 = 7.0\\ \\text{kW}$、$Q = Q_A + Q_B = +4.0 + (-3.0) = +1.0\\ \\text{kvar}$（遅れ無効電力が $1.0\\ \\text{kvar}$ 残る）、$\\dot{S} = 7.0 + j1.0\\ \\text{kVA} = 7000 + j1000\\ \\text{VA}$",
+        "$P = 3.0 + 4.0 = 7.0\\ \\text{kW}$、無効電力は大きさを足すため $Q = 4.0 + 3.0 = 7.0\\ \\text{kvar}$、$\\dot{S} = 7.0 + j7.0\\ \\text{kVA}$",
+        "$P = 3.0 + 5.0 = 8.0\\ \\text{kW}$、$Q = +1.0\\ \\text{kvar}$、$\\dot{S} = 8.0 + j1.0\\ \\text{kVA}$",
+        "$P = 7.0\\ \\text{kW}$、$Q = -1.0\\ \\text{kvar}$（進み無効電力）、$\\dot{S} = 7.0 - j1.0\\ \\text{kVA}$"
+      ],
+      "answer": 0,
+      "noteLine": "合成複素電力：$P=3.0+4.0=7.0\\ \\text{kW}$、$Q=+4.0-3.0=+1.0\\ \\text{kvar}$（遅れ）、$\\dot{S}=7.0+j1.0\\ \\text{kVA}$",
+      "explanation": "【途中式】ブシュローの定理 $\\dot{S} = \\dot{S}_A + \\dot{S}_B$ より、実部同士と虚部同士をそれぞれ符号付きで加算します。① 合成有効電力：$P = P_A + P_B = 3.0 + 4.0 = 7.0\\ \\text{kW} = 7000\\ \\text{W}$。② 合成無効電力：$Q = Q_A + Q_B = (+4.0) + (-3.0) = +1.0\\ \\text{kvar} = +1000\\ \\text{var}$。負荷 A の遅れ無効電力（$+4.0\\ \\text{kvar}$）のうち $3.0\\ \\text{kvar}$ 分が負荷 B の進み無効電力（$-3.0\\ \\text{kvar}$）によって相殺（A と B の間でエネルギーがやり取りされて電源側に出ない！）され、差分の $+1.0\\ \\text{kvar}$（遅れ）だけが電源の負担になります。したがって $\\dot{S} = 7.0 + j1.0\\ \\text{kVA}$ です！"
+    },
+    {
+      "id": "ec-bt-01-q6",
+      "stepLabel": "Step 6 / 14：合成皮相電力 $S$ と三角不等式 $S \\lt S_A + S_B$ の確認",
+      "question": "Step 5 の合成複素電力 $\\dot{S} = 7.0 + j1.0\\ \\text{kVA}$ から求める合成皮相電力 $S$ [kVA] の厳密値および近似値と、個別皮相電力の単純和 $S_A + S_B = 10.0\\ \\text{kVA}$ との大小関係の正しい組はどれ？",
+      "choices": [
+        "$S = \\sqrt{P^2 + Q^2} = \\sqrt{7.0^2 + 1.0^2} = \\sqrt{50} = 5\\sqrt{2} \\approx 7.071\\ \\text{kVA}$（$7071\\ \\text{VA}$）。$Q_A$ と $Q_B$ の異符号相殺により $S \\approx 7.07\\ \\text{kVA} \\lt S_A + S_B = 10.0\\ \\text{kVA}$（約 $29.3\\%$ 減少）となる",
+        "$S = S_A + S_B = 5.0 + 5.0 = 10.0\\ \\text{kVA}$ であり、無効電力が打ち消し合っても変圧器容量である皮相電力は減少しない",
+        "$S = \\sqrt{7.0^2 - 1.0^2} = \\sqrt{48} = 4\\sqrt{3} \\approx 6.93\\ \\text{kVA}$",
+        "$S = P + |Q| = 7.0 + 1.0 = 8.0\\ \\text{kVA}$"
+      ],
+      "answer": 0,
+      "noteLine": "合成皮相電力：$S=\\sqrt{7^2+1^2}=5\\sqrt{2}\\approx 7.071\\ \\text{kVA} \\lt S_A+S_B=10.0\\ \\text{kVA}$（$Q$ 相殺効果）",
+      "explanation": "【途中式と物理像】合成皮相電力は $\\dot{S} = P + jQ$ の絶対値なので $S = |\\dot{S}| = \\sqrt{P^2 + Q^2} = \\sqrt{7.0^2 + 1.0^2} = \\sqrt{49 + 1} = \\sqrt{50} = 5\\sqrt{2} \\approx 7.071\\ \\text{kVA}$ です！各負荷単体の皮相電力は $S_A = 5.0\\ \\text{kVA},\\; S_B = 5.0\\ \\text{kVA}$ で合計 $10.0\\ \\text{kVA}$ なのに、並列接続すると電源側の皮相電力は $7.07\\ \\text{kVA}$ まで大幅に減少しました！これが「遅れ負荷と進み負荷が互いに無効電力を融通し合うことで電源の負荷容量が軽くなる」現象です。【検算】$P = 7.0\\ \\text{kVA} \\le S = 7.071\\ \\text{kVA} \\le S_A + S_B = 10.0\\ \\text{kVA}$ と下限・上限の不等式が完璧に満たされています。"
+    },
+    {
+      "id": "ec-bt-01-q7",
+      "stepLabel": "Step 7 / 14：総合力率 $\\cos\\theta$（遅れ／進み判定）と力率角 $\\theta$",
+      "question": "Step 5〜6 で求めた $P = 7.0\\ \\text{kW}$、$Q = +1.0\\ \\text{kvar}$、$S = 5\\sqrt{2}\\ \\text{kVA}$ から、電源から見た回路全体の総合力率 $\\cos\\theta$（遅れ／進みの判定を含む）と力率角 $\\theta$ [deg] を求めよ。正しい組はどれ？",
+      "choices": [
+        "$\\cos\\theta = \\frac{P}{S} = \\frac{7.0}{5\\sqrt{2}} = \\frac{7\\sqrt{2}}{10} \\approx 0.9899$（約 $99.0\\%$）。$Q = +1.0\\ \\text{kvar} \\gt 0$ より「**遅れ**力率」、力率角は $\\theta = \\arctan\\left(\\frac{Q}{P}\\right) = \\arctan\\left(\\frac{1}{7}\\right) \\approx +8.13^\\circ$",
+        "$\\cos\\theta = \\frac{\\cos\\theta_A + \\cos\\theta_B}{2} = \\frac{0.6 + 0.8}{2} = 0.70$（遅れ力率）",
+        "$\\cos\\theta = \\frac{7\\sqrt{2}}{10} \\approx 0.990$ だが、負荷 B の力率 $0.8$ の方が負荷 A の $0.6$ より大きいため「進み力率」になる",
+        "$\\cos\\theta = \\frac{Q}{S} = \\frac{1}{5\\sqrt{2}} \\approx 0.141$（遅れ）、$\\theta \\approx 81.87^\\circ$"
+      ],
+      "answer": 0,
+      "noteLine": "総合力率：$\\cos\\theta=\\frac{7}{5\\sqrt{2}}=\\frac{7\\sqrt{2}}{10}\\approx 0.990$（遅れ）、$\\theta=\\arctan\\frac{1}{7}\\approx +8.13^\\circ$",
+      "explanation": "【途中式】総合力率は必ず合成電力三角形から $\\cos\\theta = \\frac{P}{S}$ として計算します（各負荷の力率の平均 $0.70$ には絶対になりません！）。数値を代入すると $\\cos\\theta = \\frac{7}{5\\sqrt{2}} = \\frac{7\\sqrt{2}}{10} \\approx 0.98995 \\approx 0.990$（$99.0\\%$ という極めて高い力率！）。次に遅れか進みかは「合成無効電力 $Q$ の符号」で即決します：$Q = +1.0\\ \\text{kvar} \\gt 0$ なので誘導性（遅れ成分）が少し残っており「**遅れ力率**」です！角度は $\\theta = \\arctan(Q/P) = \\arctan(1/7) \\approx +8.13^\\circ$。【検算】$\\theta_A = 53.13^\\circ$、$\\theta_B = -36.87^\\circ$ に対して $\\theta = +8.13^\\circ$。また $\\cos(8.1301^\\circ) = 0.98995$、$\\sin(8.1301^\\circ) = 0.14142 = \\frac{1}{5\\sqrt{2}} = \\frac{Q}{S}$ と完璧に一致します！"
+    },
+    {
+      "id": "ec-bt-01-q8",
+      "stepLabel": "Step 8 / 14：電源電流 $\\dot{I}, I$ の算出と「電力法 vs KCL法」2通り一致検算",
+      "question": "電源電流フェーザ $\\dot{I}$ [A] と実効値 $I$ [A] を、① 合成電力からの式 $\\dot{I} = (\\dot{S}/\\dot{V})^*,\\; I = \\frac{S}{V}$、および ② KCL による直接加算 $\\dot{I} = \\dot{I}_A + \\dot{I}_B$（Step 4）の $2$ 通りで求め一致を確かめよ。正しい組はどれ？",
+      "choices": [
+        "① $\\dot{I} = \\frac{7000 - j1000}{200} = 35 - j5\\ \\text{A}$、$I = \\frac{5000\\sqrt{2}}{200} = 25\\sqrt{2} \\approx 35.36\\ \\text{A}$、② KCL：$(15 - j20) + (20 + j15) = 35 - j5\\ \\text{A} = 25\\sqrt{2}\\angle(-8.13^\\circ)\\ \\text{A}$ となり完全一致（有効電流 $35\\ \\text{A}$・遅れ無効電流 $5\\ \\text{A}$、単純和 $I_A + I_B = 50\\ \\text{A}$ より約 $29.3\\%$ 減少）",
+        "$\\dot{I} = 35 + j5\\ \\text{A}$、$I = 25\\sqrt{2} \\approx 35.36\\ \\text{A}$（電流が電圧より $8.13^\\circ$ 進む）",
+        "$I = I_A + I_B = 25 + 25 = 50.0\\ \\text{A}$（並列接続では枝電流の実効値をそのまま足す）",
+        "$I = \\frac{P}{V} = \\frac{7000}{200} = 35.0\\ \\text{A}$（電源電流は無効電力 $Q$ に依存せず $P/V$ で決まる）"
+      ],
+      "answer": 0,
+      "noteLine": "電源電流：$\\dot{I}=\\dot{I}_A+\\dot{I}_B=35-j5\\ \\text{A}$、$I=25\\sqrt{2}\\approx 35.36\\ \\text{A}$（$=S/V$ と一致、$I_A+I_B=50\\ \\text{A}$ より小）",
+      "explanation": "【2通り検算】① 電力法：$\\dot{S} = 7000 + j1000\\ \\text{VA}$ と $\\dot{V} = 200\\angle 0^\\circ\\ \\text{V}$ から $\\dot{I} = (\\dot{S}/\\dot{V})^* = \\frac{7000 - j1000}{200} = 35 - j5\\ \\text{A}$、実効値 $I = \\frac{S}{V} = \\frac{5000\\sqrt{2}}{200} = 25\\sqrt{2} \\approx 35.355\\ \\text{A}$。② KCL 法（Step 4 の加算）：$\\dot{I} = \\dot{I}_A + \\dot{I}_B = (15 - j20) + (20 + j15) = 35 - j5\\ \\text{A}$、大きさ $|\\dot{I}| = \\sqrt{35^2 + (-5)^2} = \\sqrt{1225 + 25} = \\sqrt{1250} = 25\\sqrt{2} \\approx 35.355\\ \\text{A}$、偏角 $-\\arctan(5/35) = -8.13^\\circ$（遅れ）！ここで物理的意味に注目：負荷 A に $20\\ \\text{A}$ の遅れ無効電流が流れ、負荷 B に $15\\ \\text{A}$ の進み無効電流が流れているため、そのうち $15\\ \\text{A}$ 分は A と B の間を行き来するだけで電源側には見えず、電源は有効電流 $35\\ \\text{A}$ と差分の遅れ無効電流 $5\\ \\text{A}$ の合成 $35.36\\ \\text{A}$ だけを流せば済むのです！【よくあるミス】$I = P/V = 35.0\\ \\text{A}$ として力率 $\\cos\\theta$ で割り忘れるミス（正しくは $I = \\frac{P}{V\\cos\\theta} = \\frac{S}{V}$！）に注意しましょう。"
+    },
+    {
+      "id": "ec-bt-01-q9",
+      "stepLabel": "Step 9 / 14：合成アドミタンス $\\dot{Y}_{\\text{total}} = \\dot{Y}_A + \\dot{Y}_B$ による第 3 の独立検算",
+      "question": "負荷 A・B の並列アドミタンス $\\dot{Y}_A = \\frac{\\dot{I}_A}{\\dot{V}},\\; \\dot{Y}_B = \\frac{\\dot{I}_B}{\\dot{V}}$ を足し合わせて合成アドミタンス $\\dot{Y}_{\\text{total}}$ [S] と合成インピーダンス $\\dot{Z}_{\\text{eq}} = \\frac{1}{\\dot{Y}_{\\text{total}}}$ [$\\Omega$] を求め、公式 $\\dot{S} = V^2\\dot{Y}_{\\text{total}}^*$（EC-2-2）で複素電力 $\\dot{S}$ を第 3 検算せよ。正しい組はどれ？",
+      "choices": [
+        "$\\dot{Y}_A = 0.075 - j0.10\\ \\text{S}$、$\\dot{Y}_B = 0.10 + j0.075\\ \\text{S}$ より $\\dot{Y}_{\\text{total}} = 0.175 - j0.025\\ \\text{S}$（$\\dot{Z}_{\\text{eq}} = \\frac{200}{35 - j5} = 5.6 + j0.8\\ \\Omega$）。よって $\\dot{S} = V^2\\dot{Y}_{\\text{total}}^* = 200^2(0.175 + j0.025) = 7000 + j1000\\ \\text{VA}$ となり完全一致",
+        "$\\dot{Y}_{\\text{total}} = 0.175 - j0.025\\ \\text{S}$ なので $\\dot{S} = V^2\\dot{Y}_{\\text{total}} = 200^2(0.175 - j0.025) = 7000 - j1000\\ \\text{VA}$",
+        "$\\dot{Y}_A = 0.075 + j0.10\\ \\text{S}$、$\\dot{Y}_B = 0.10 - j0.075\\ \\text{S}$ より $\\dot{Y}_{\\text{total}} = 0.175 + j0.025\\ \\text{S}$",
+        "$\\dot{Z}_A = 4.8 + j6.4\\ \\Omega,\\; \\dot{Z}_B = 6.4 - j4.8\\ \\Omega$ の並列合成なので $\\dot{Z}_{\\text{eq}} = \\dot{Z}_A + \\dot{Z}_B = 11.2 + j1.6\\ \\Omega$"
+      ],
+      "answer": 0,
+      "noteLine": "Y検算：$\\dot{Y}_{\\text{total}}=0.175-j0.025\\ \\text{S} \\implies V^2\\dot{Y}_{\\text{total}}^*=7000+j1000\\ \\text{VA}$（$\\dot{Z}_{\\text{eq}}=5.6+j0.8\\ \\Omega$）",
+      "explanation": "【第3ルート検算】① 各枝アドミタンス：$\\dot{Y}_A = \\frac{15 - j20}{200} = 0.075 - j0.10\\ \\text{S}$（$B_A \\lt 0$ で誘導性！）、$\\dot{Y}_B = \\frac{20 + j15}{200} = 0.10 + j0.075\\ \\text{S}$（$B_B \\gt 0$ で容量性！）。② 並列なので単純加算：$\\dot{Y}_{\\text{total}} = (0.075 + 0.10) + j(-0.10 + 0.075) = 0.175 - j0.025\\ \\text{S}$。③ 等価インピーダンス：$\\dot{Z}_{\\text{eq}} = \\frac{1}{\\dot{Y}_{\\text{total}}} = \\frac{200}{35 - j5} = \\frac{40(7 + j1)}{50} = 5.6 + j0.8\\ \\Omega$（正の実部と正の虚部 $\\to$ 全体はわずかに誘導性！）。④ 複素電力の検算：EC-2-2 で学んだ通り $\\dot{S} = V^2\\dot{Y}_{\\text{total}}^*$（**必ず共役 $*$ をとる！**）を計算すると $40000\\times (0.175 + j0.025) = 7000 + j1000\\ \\text{VA}$！さらに $|\\dot{I}|^2\\dot{Z}_{\\text{eq}} = 1250\\times (5.6 + j0.8) = 7000 + j1000\\ \\text{VA}$ とも一致します。"
+    },
+    {
+      "id": "ec-bt-01-q10",
+      "stepLabel": "Step 10 / 14：比較実験：もし負荷 B が「遅れ力率 $0.8$」であったら？",
+      "question": "進み・遅れの符号効果がどれほど大きいか確かめるため、もし負荷 B が同じ $5.0\\ \\text{kVA}$ でも「**遅れ**力率 $0.8$」であったと仮定する（$P_B' = 4.0\\ \\text{kW},\\; Q_B' = +3.0\\ \\text{kvar}$）。この場合の合成複素電力 $\\dot{S}'$・合成皮相電力 $S'$・総合力率 $\\cos\\theta'$・電源電流 $I'$ として正しい組はどれ？",
+      "choices": [
+        "$\\dot{S}' = 7.0 + j7.0\\ \\text{kVA}$、$S' = \\sqrt{7^2 + 7^2} = 7\\sqrt{2} \\approx 9.90\\ \\text{kVA}$（$\\theta_A \\neq \\theta_B'$ ゆえ $9.90 \\lt 10.0\\ \\text{kVA}$）、総合力率 $\\cos\\theta' = \\frac{1}{\\sqrt{2}} \\approx 0.707$（遅れ $45^\\circ$）、電源電流 $I' = \\frac{7000\\sqrt{2}}{200} = 35\\sqrt{2} \\approx 49.5\\ \\text{A}$（本問 $35.36\\ \\text{A}$ の約 $1.4$ 倍！）",
+        "$\\dot{S}' = 7.0 + j7.0\\ \\text{kVA}$、$S' = 10.0\\ \\text{kVA}$、$\\cos\\theta' = 0.70$（遅れ）、$I' = 50.0\\ \\text{A}$",
+        "$\\dot{S}' = 7.0 + j1.0\\ \\text{kVA}$、$S' = 5\\sqrt{2} \\approx 7.07\\ \\text{kVA}$（負荷の大きさが同じなので合成皮相電力は変わらない）",
+        "$\\dot{S}' = 7.0 + j7.0\\ \\text{kVA}$、$S' = 14.0\\ \\text{kVA}$、$\\cos\\theta' = 0.50$（遅れ）、$I' = 70.0\\ \\text{A}$"
+      ],
+      "answer": 0,
+      "noteLine": "比較（B遅れ）：$\\dot{S}'=7+j7\\ \\text{kVA}$、$S'=7\\sqrt{2}\\approx 9.90\\ \\text{kVA}$、$\\cos\\theta'=\\frac{1}{\\sqrt{2}}\\approx 0.707$、$I'=35\\sqrt{2}\\approx 49.5\\ \\text{A}$",
+      "explanation": "【対比で理解する符号の威力】負荷 B が遅れ力率 $0.8$ なら $\\dot{S}_B' = 4.0 + j3.0\\ \\text{kVA}$ となり、ブシュローの定理より $\\dot{S}' = (3+4) + j(4+3) = 7.0 + j7.0\\ \\text{kVA}$ となります。すると $S' = 7\\sqrt{2} \\approx 9.899\\ \\text{kVA}$、力率は $\\cos\\theta' = \\frac{7}{7\\sqrt{2}} = \\frac{1}{\\sqrt{2}} \\approx 0.707$（遅れ $45^\\circ$）、電源電流は $I' = 35\\sqrt{2} \\approx 49.50\\ \\text{A}$ まで跳ね上がります！なお同じ遅れ同士でも $\\theta_A \\approx 53.13^\\circ$ と $\\theta_B' \\approx 36.87^\\circ$ で $16.26^\\circ$ ずれているため、$S' = 9.90\\ \\text{kVA} \\lt S_A + S_B = 10.0\\ \\text{kVA}$ となる点も幾何学的に見事です。同じ有効電力 $7\\ \\text{kW}$ を届けているのに、B が進み力率だと電流が $49.5\\ \\text{A} \\to 35.4\\ \\text{A}$（銅損 $I^2 r$ は約半減！）になることが一目でわかります。"
+    },
+    {
+      "id": "ec-bt-01-q11",
+      "stepLabel": "Step 11 / 14：50 Hz 条件の活用：並列コンデンサ $C$ による力率 $1$ 補償と最小電流",
+      "question": "元の問題（$V = 200\\ \\text{V},\\; f = 50\\ \\text{Hz},\\; \\omega = 100\\pi\\ \\text{rad/s}$、並列合成 $\\dot{S} = 7.0 + j1.0\\ \\text{kVA}$）に対し、さらに第 3 の並列負荷として進相コンデンサ $C$ [$\\mu\\text{F}$] を追加し、電源から見た総合力率をちょうど $1.0$（$Q_{\\text{new}} = 0$）にしたい。必要な静電容量 $C$ [$\\mu\\text{F}$] と補償後の最小電源電流 $I_{\\min}$ [A] の正しい組はどれ？",
+      "choices": [
+        "$Q_C = -1000\\ \\text{var}$ ゆえ $\\omega C V^2 = 1000 \\implies C = \\frac{1000}{100\\pi \\times 200^2} = \\frac{1}{4000\\pi}\\ \\text{F} = \\frac{250}{\\pi} \\approx 79.58\\ \\mu\\text{F}$。補償後は $\\dot{S}_{\\text{new}} = 7000 + j0\\ \\text{VA}$ となり、最小電源電流は $I_{\\min} = \\frac{7000}{200} = 35.0\\ \\text{A}$",
+        "無効電力 $Q = 1000\\ \\text{var}$ を相殺するため $C = \\frac{1000}{50 \\times 200^2} = 500\\ \\mu\\text{F}$（$2\\pi$ を落とす）が必要で、$I_{\\min} = 35.0\\ \\text{A}$",
+        "$C = \\frac{4000}{100\\pi \\times 200^2} = \\frac{1000}{\\pi} \\approx 318.3\\ \\mu\\text{F}$（負荷 B の進み分を忘れ負荷 A だけを補償する）",
+        "進相コンデンサを追加すると総合有効電力も増加して $P_{\\text{new}} = 8.0\\ \\text{kW}$ となり、$I_{\\min} = 40.0\\ \\text{A}$"
+      ],
+      "answer": 0,
+      "noteLine": "50Hz補償：$C=\\frac{1000}{100\\pi\\cdot 200^2}=\\frac{250}{\\pi}\\approx 79.58\\ \\mu\\text{F}$ 並列で $\\dot{S}_{\\text{new}}=7.0\\ \\text{kVA}$、$I_{\\min}=35.0\\ \\text{A}$",
+      "explanation": "【ここで初めて 50 Hz が活躍！】Step 2〜8 の定格計算そのものは電源周波数に依りませんが、補償用コンデンサの素子値 $C$ [F] を設計するときに $\\omega = 2\\pi f = 100\\pi\\ \\text{rad/s}$ が必要になります！ブシュローの定理にコンデンサの複素電力 $\\dot{S}_C = 0 - j\\omega C V^2$ を追加すると $Q_{\\text{new}} = Q_A + Q_B + Q_C = +1000 - \\omega C V^2 = 0$ より $\\omega C V^2 = 1000\\ \\text{var}$。よって $C = \\frac{1000}{(2\\pi\\times 50)\\times 200^2} = \\frac{1000}{4\\times 10^6\\pi} = \\frac{1}{4000\\pi}\\ \\text{F} = \\frac{250}{\\pi}\\ \\mu\\text{F} \\approx 79.58\\ \\mu\\text{F}$ です！補償後は $\\dot{S}_{\\text{new}} = 7000\\ \\text{VA}$ となり、電流は有効成分のみの $I_{\\min} = 35.0\\ \\text{A}$（補償前 $35.36\\ \\text{A}$ から極限まで最小化）となります。【検算】進み電流 $I_C = \\omega C V = \\frac{1000}{200} = 5.0\\ \\text{A}$ が流れ、Step 8 の $\\dot{I} = 35 - j5\\ \\text{A}$ に $+j5\\ \\text{A}$ が足されてちょうど $\\dot{I}_{\\text{new}} = 35 + j0\\ \\text{A}$ になります！"
+    },
+    {
+      "id": "ec-bt-01-q12",
+      "stepLabel": "Step 12 / 14：重要注意：同じ $\\dot{Z}_A, \\dot{Z}_B$ を「直列」に繋ぎ替えた場合のブシュローの定理",
+      "question": "負荷 A・B の定格 $200\\ \\text{V}$ 時における等価インピーダンス $\\dot{Z}_A = 4.8 + j6.4\\ \\Omega$ と $\\dot{Z}_B = 6.4 - j4.8\\ \\Omega$ を、並列ではなく**直列**に繋ぎ替えて $200\\ \\text{V}$ 電源に接続した。この直列回路に対するブシュローの定理の適用と、実際の合成複素電力 $\\dot{S}_{\\text{ser}}$ [VA] の正しい説明はどれ？",
+      "choices": [
+        "分圧により各負荷の電圧が変わるため並列定格値（$3+j4,\\; 4-j3\\ \\text{kVA}$）は使えないが、**実際の運転状態の**複素電力に対してはブシュローの定理が厳密に成立する。$\\dot{Z}_{\\text{ser}} = 11.2 + j1.6\\ \\Omega$（$|\\dot{Z}_{\\text{ser}}| = 8\\sqrt{2}\\ \\Omega$）より $I_{\\text{ser}} = 12.5\\sqrt{2}\\ \\text{A}$（$I_{\\text{ser}}^2 = 312.5\\ \\text{A}^2$）となり、$\\dot{S}_{A,\\text{ser}} = I_{\\text{ser}}^2\\dot{Z}_A = 1500 + j2000\\ \\text{VA}$、$\\dot{S}_{B,\\text{ser}} = I_{\\text{ser}}^2\\dot{Z}_B = 2000 - j1500\\ \\text{VA}$ の和 $\\dot{S}_{\\text{ser}} = 3500 + j500\\ \\text{VA}$ が電源供給電力に一致する",
+        "ブシュローの定理により、直列に繋ぎ替えても各負荷の定格電力は不変なので $\\dot{S}_{\\text{ser}} = (3+j4)+(4-j3) = 7.0 + j1.0\\ \\text{kVA}$ になる",
+        "直列回路では電流が共通で電圧が異なるためブシュローの定理は成り立たず、$\\dot{S}_{\\text{ser}} \\neq \\dot{S}_{A,\\text{ser}} + \\dot{S}_{B,\\text{ser}}$ となる",
+        "$\\dot{S}_{A,\\text{ser}} = 1500 + j2000\\ \\text{VA}$ だが、$\\dot{S}_{B,\\text{ser}}$ は容量性のため減算され $\\dot{S}_{\\text{ser}} = 3500 + j3500\\ \\text{VA}$ となる"
+      ],
+      "answer": 0,
+      "noteLine": "直列検証：$\\dot{Z}_{\\text{ser}}=11.2+j1.6\\ \\Omega$ で $\\dot{S}_{A,\\text{ser}}=1500+j2000$、$\\dot{S}_{B,\\text{ser}}=2000-j1500 \\implies \\dot{S}_{\\text{ser}}=3500+j500\\ \\text{VA}$",
+      "explanation": "【試験で差がつく核心】学生が陥りやすい最大の誤解は「直列接続しても定格 $3+j4\\ \\text{kVA}$ と $4-j3\\ \\text{kVA}$ をそのまま足してしまう」こと、あるいは逆に「直列にはブシュローの定理が使えない」と思ってしまうことです。両方とも誤り！直列では $\\dot{Z}_{\\text{ser}} = (4.8+6.4) + j(6.4-4.8) = 11.2 + j1.6\\ \\Omega = 1.6(7+j1)\\ \\Omega$、$|\\dot{Z}_{\\text{ser}}| = 1.6\\times 5\\sqrt{2} = 8\\sqrt{2}\\ \\Omega$ となり、共通電流は $I_{\\text{ser}} = \\frac{200}{8\\sqrt{2}} = 12.5\\sqrt{2}\\ \\text{A}$、$I_{\\text{ser}}^2 = 312.5\\ \\text{A}^2$。この「実際の電流」を使って各素子の実際の複素電力を求めると $\\dot{S}_{A,\\text{ser}} = 312.5(4.8+j6.4) = 1500 + j2000\\ \\text{VA}$、$\\dot{S}_{B,\\text{ser}} = 312.5(6.4-j4.8) = 2000 - j1500\\ \\text{VA}$ となり、ブシュローの定理で足せば $\\dot{S}_{\\text{ser}} = 3500 + j500\\ \\text{VA} = \\dot{V}\\dot{I}_{\\text{ser}}^*$ と完璧に一致します！（なお $|\\dot{Z}_A|=|\\dot{Z}_B|=8\\ \\Omega$ の対称性から、たまたま力率は並列時と同じ $\\frac{7\\sqrt{2}}{10}$ 遅れになります。）"
+    },
+    {
+      "id": "ec-bt-01-q13",
+      "stepLabel": "Step 13 / 14：ブシュローの定理の適用限界（同一周波数 vs 高調波・異周波電源）",
+      "question": "ブシュローの定理（$P = \\sum P_k,\\; Q = \\sum Q_k$）の厳密な成立条件および非正弦波・異周波数が混在する場合の扱いに関する次の記述のうち、正しいものはどれ？",
+      "choices": [
+        "電源と回路が**同一角周波数 $\\omega$** の正弦波定常状態であれば、直列・並列・Y/Δ・変圧器結合を含む任意トポロジーで $P = \\sum P_k,\\; Q = \\sum Q_k$ が成立する。一方、スイッチング電源などの非線形負荷による**高調波や異周波数（$\\omega_1 \\neq \\omega_2$）**が混在する場合は、周波数成分 $n$ ごとに個別に $P^{(n)} = \\sum P_k^{(n)},\\; Q^{(n)} = \\sum Q_k^{(n)}$ が保存され、総合有効電力は $P = \\sum_n P^{(n)}$ となるが、異なる周波数の無効電力や歪み電力 $D$ が現れるため単一の $\\dot{S} = P + jQ$（$S = \\sqrt{P^2+Q^2}$）としては加算できない",
+        "異なる周波数（$50\\ \\text{Hz}$ と $150\\ \\text{Hz}$）の電力を $1$ つの複素電力平面で直接足し算でき、常に $S = \\sqrt{P^2 + Q^2}$ が成り立つ",
+        "変圧器（相互誘導）を含む回路網では、磁束を介した電力伝達があるためブシュローの定理 $P = \\sum P_k,\\; Q = \\sum Q_k$ は成立しない",
+        "非線形負荷で高調波電流が流れても、有効電力 $P$ すら周波数成分ごとの和 $P = \\sum_n P^{(n)}$ にはならない"
+      ],
+      "answer": 0,
+      "noteLine": "適用範囲：同一 $\\omega$ なら任意回路網で $\\sum P_k, \\sum Q_k$ 成立；異周波・高調波は周波数別に保存（歪み電力 $D$ 要注意）",
+      "explanation": "【実務・オーディオ電源直結の重要知識】テレゲンの定理自体は KVL と KCL だけから導かれるため、同一周波数 $\\omega$ のフェーザ領域なら線形素子・理想変圧器・相互インダクタンス・Y/Δ 結線のどれが入っていても無条件に $\\sum \\dot{S}_k = 0$（ブシュローの定理）が成り立ちます！しかし正弦波電源に整流回路やスイッチング電源（オーディオ機器・PC 電源）を繋ぐと高調波電流が流れます。このとき異なる周波数同士は $1$ 周期積分で直交するため有効電力は $P = \\sum_n P^{(n)}$ と足せますが、無効電力 $Q^{(n)}$ は周波数ごとに定義が別（エネルギー往復の角速度が違う）であり、さらに電圧と異なる周波数の電流積から平均ゼロだが実効電流を増やす「歪み電力 $D$」が発生して $S = V_{\\text{rms}} I_{\\text{rms}} = \\sqrt{P^2 + Q_1^2 + D^2}$ となります。これが高調波電流規制や PFC（力率改善）回路が必要な理由です！"
+    },
+    {
+      "id": "ec-bt-01-q14",
+      "stepLabel": "Step 14 / 14：単位・次元と全極限条件（$S_B\\to 0$・同相極限・完全補償・周波数変化）の総検算",
+      "question": "本問の全結果（$P=7.0\\ \\text{kW},\\; Q=+1.0\\ \\text{kvar},\\; S=5\\sqrt{2}\\ \\text{kVA},\\; \\cos\\theta = \\frac{7\\sqrt{2}}{10},\\; I=25\\sqrt{2}\\ \\text{A},\\; C=\\frac{1}{4000\\pi}\\ \\text{F}$）に対する単位・次元および境界極限条件の総検算としてすべて正しいものはどれ？",
+      "choices": [
+        "① 次元：$[P]=\\text{W},\\; [Q]=\\text{var},\\; [S]=\\text{VA}$ はすべて $\\text{J/s} = \\text{kg}\\cdot\\text{m}^2\\cdot\\text{s}^{-3}$ で一致、$[I]=[\\text{VA}/\\text{V}]=\\text{A}$、$[C]=[\\text{var}/(\\text{rad}\\cdot\\text{s}^{-1}\\cdot\\text{V}^2)]=\\text{F}$、$\\cos\\theta$ 無次元。② 片側開放極限 $S_B \\to 0$：$\\dot{S} \\to 3+j4\\ \\text{kVA},\\; I\\to 25\\ \\text{A},\\; \\cos\\theta\\to 0.6$（遅れ）へ帰着。③ 同相力率極限 $\\theta_A = \\theta_B$：$S = S_A + S_B,\\; I = I_A + I_B$（三角不等式の等号成立）。④ 完全無効補償極限 $Q_B \\to -Q_A$：$Q\\to 0,\\; \\cos\\theta\\to 1,\\; I\\to P/V$ 最小、追加補償容量 $C\\to 0$。⑤ 補償後の周波数変動：定格表記と異なり受動 $L, C$ のリアクタンスは $\\omega$ 依存のため、$f$ を $50\\ \\text{Hz}$ から変えると $Q_C = -\\omega C V^2$ 等が変化して力率 $1$ が崩れる",
+        "同相極限 $\\theta_A = \\theta_B$ のときでも、合成皮相電力は必ず $S \\lt S_A + S_B$ となり等号は成り立たない",
+        "完全無効補償極限 $Q_B \\to -Q_A$ のとき、有効電力も相殺されて $P \\to 0$ となる",
+        "補償容量 $C$ の単位検算では $\\frac{\\text{var}}{\\text{s}^{-1}\\cdot\\text{V}^2} = \\frac{\\text{A}}{\\text{V}\\cdot\\text{s}^{-1}} = \\text{H}$（ヘンリー）となる"
+      ],
+      "answer": 0,
+      "noteLine": "総検算OK：次元一致；$S_B\\to 0\\Rightarrow$ A単体；同相で $S=S_A+S_B$；$Q_B=-Q_A$ で $\\text{PF}=1, C=0$",
+      "explanation": "【単位・次元・極限総検算】① 「次元」：$[\\omega C V^2] = \\text{s}^{-1}\\cdot(\\text{A}\\cdot\\text{s}/\\text{V})\\cdot\\text{V}^2 = \\text{V}\\cdot\\text{A} = \\text{var}$ ゆえ $[C] = \\text{F}$（ファラド）で厳密一致（ヘンリーは $\\frac{\\text{V}\\cdot\\text{s}}{\\text{A}}$ で逆！）。② 「$S_B \\to 0$（B 開放）」：$P=3\\ \\text{kW}, Q=4\\ \\text{kvar}, S=5\\ \\text{kVA}, I=25\\ \\text{A}$ と負荷 A 単体に完全帰着。③ 「同相極限 $\\theta_A = \\theta_B = \\theta_0$」：複素平面上で $\\dot{S}_A$ と $\\dot{S}_B$ が完全に一直線上に並ぶため、$S = \\sqrt{(P_A+P_B)^2+(Q_A+Q_B)^2} = S_A + S_B$、$I = I_A + I_B$ と三角不等式の等号が成立します。④ 「完全補償 $Q_B = -Q_A = -4\\ \\text{kvar}$」：$Q = 0,\\; S = P = 7\\ \\text{kW},\\; \\cos\\theta = 1,\\; I = 35\\ \\text{A}$、補償 $C = 0$。⑤ 「周波数極限」：もし負荷 A・B が実際の $R, L, C$ 素子で構成されていれば、$f \\neq 50\\ \\text{Hz}$ で $Q_L \\propto 1/\\omega$（並列）または $\\omega/(\\dots)$ と $Q_C \\propto \\omega$ がずれるため、$C = 79.58\\ \\mu\\text{F}$ での完全力率 $1$ は設計周波数 $50\\ \\text{Hz}$ 特有の共振点であると確認できます！これで EC-2-3 完全制覇です！"
+    }
+  ]
+}

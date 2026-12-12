@@ -219,7 +219,9 @@
       "category": "circuits",
       "topic": "交流電力：複数負荷の合成電力（ブシュローの定理）",
       "detail": "200V・50Hz 並列負荷A(3kW, 遅れ0.6)と負荷B(5kVA, 進み0.8)の合成P, Q, S、総合力率、電源電流",
-      "status": "pending"
+      "status": "done",
+      "setFile": "./data/sets/basic-circuits-boucherot-power.json",
+      "completedAt": "2026-12-13"
     },
     {
       "id": "em-2-4",
