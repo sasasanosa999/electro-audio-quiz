@@ -186,7 +186,9 @@
       "category": "electromagnetism",
       "topic": "静電界：電気双極子による電位・電界とトルク",
       "detail": "遠方 r>>d の電位 V=(p cosθ)/(4πε0 r^2)、球座標電界(E_r,E_θ)、一様電界中のトルク N=p×E0 と位置エネルギー U=-p·E0",
-      "status": "pending"
+      "status": "done",
+      "setFile": "./data/sets/basic-em-electric-dipole.json",
+      "completedAt": "2026-12-12"
     },
     {
       "id": "ec-2-2",

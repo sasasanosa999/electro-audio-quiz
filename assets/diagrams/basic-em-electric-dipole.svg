@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 246" width="100%" height="auto">
+  <defs>
+    <marker id="arr-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#22c55e"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#c084fc"/>
+    </marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fb7185"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="640" height="246" rx="14" fill="#0f172a"/>
+  <text x="16" y="21" fill="#38bdf8" font-family="sans-serif" font-size="11.6" font-weight="bold">静電界：電気双極子（遠方電位 V・球座標電界 (E<tspan dy="1.6" font-size="8.2">r</tspan><tspan dy="-1.6">, E</tspan><tspan dy="1.6" font-size="8.2">θ</tspan><tspan dy="-1.6">)・一様電界中のトルク N と位置エネルギー U）</tspan></text>
+
+  <!-- ==================== Panel 1: Dipole Moment & Far-field Potential ==================== -->
+  <rect x="14" y="30" width="196" height="160" rx="10" fill="#111b2e" stroke="#334155"/>
+  <text x="112" y="44" text-anchor="middle" fill="#38bdf8" font-family="sans-serif" font-size="9.1" font-weight="bold">① 双極子 p と遠方電位 V (r ≫ d)</text>
+
+  <!-- Axes -->
+  <line x1="64" y1="138" x2="64" y2="52" stroke="#64748b" stroke-width="1.0" stroke-dasharray="2,2" marker-end="url(#arr-slate)"/>
+  <text x="58" y="57" text-anchor="end" fill="#94a3b8" font-family="serif" font-size="7.6" font-style="italic">z</text>
+  <line x1="28" y1="102" x2="96" y2="102" stroke="#475569" stroke-width="0.9" stroke-dasharray="2,2"/>
+  <text x="58" y="109" text-anchor="end" fill="#94a3b8" font-family="serif" font-size="7.0">O</text>
+
+  <!-- Dipole moment vector p from -q to +q -->
+  <line x1="44" y1="121" x2="44" y2="83" stroke="#22c55e" stroke-width="2.0" marker-end="url(#arr-green)"/>
+  <text x="39" y="101" text-anchor="end" fill="#22c55e" font-family="serif" font-size="8.4" font-weight="bold">p</text>
+  <text x="39" y="111" text-anchor="end" fill="#22c55e" font-family="serif" font-size="6.8">=qd</text>
+
+  <!-- +q and -q charges -->
+  <circle cx="64" cy="82" r="4.0" fill="#fb7185" stroke="#0f172a" stroke-width="0.8"/>
+  <text x="58" y="80" text-anchor="end" fill="#fda4af" font-family="sans-serif" font-size="7.2" font-weight="bold">+q</text>
+  <circle cx="64" cy="122" r="4.0" fill="#38bdf8" stroke="#0f172a" stroke-width="0.8"/>
+  <text x="58" y="128" text-anchor="end" fill="#7dd3fc" font-family="sans-serif" font-size="7.2" font-weight="bold">−q</text>
+  <text x="61" y="94" text-anchor="end" fill="#cbd5e1" font-family="serif" font-size="6.6">d/2</text>
+
+  <!-- Rays to P(146, 56) -->
+  <line x1="64" y1="82" x2="146" y2="56" stroke="#fb7185" stroke-width="1.0" stroke-dasharray="2.5,2"/>
+  <line x1="64" y1="102" x2="146" y2="56" stroke="#fbbf24" stroke-width="1.4"/>
+  <line x1="64" y1="122" x2="146" y2="56" stroke="#38bdf8" stroke-width="1.0" stroke-dasharray="2.5,2"/>
+  <!-- Angle theta arc -->
+  <path d="M 64 87 A 15 15 0 0 1 77.1 94.7" fill="none" stroke="#fbbf24" stroke-width="1.1"/>
+  <text x="73" y="83" fill="#fbbf24" font-family="serif" font-size="7.5" font-style="italic">θ</text>
+
+  <!-- Path labels & P -->
+  <text x="106" y="64" fill="#fda4af" font-family="serif" font-size="7.3" font-style="italic">r<tspan dy="1.4" font-size="5.2">+</tspan></text>
+  <text x="103" y="86" fill="#fbbf24" font-family="serif" font-size="7.5" font-style="italic" font-weight="bold">r</text>
+  <text x="116" y="102" fill="#7dd3fc" font-family="serif" font-size="7.3" font-style="italic">r<tspan dy="1.4" font-size="5.2">−</tspan></text>
+  <circle cx="146" cy="56" r="2.7" fill="#fbbf24" stroke="#0f172a" stroke-width="0.8"/>
+  <text x="150" y="57" fill="#fbbf24" font-family="serif" font-size="7.8" font-weight="bold">P(r,θ)</text>
+
+  <!-- Path difference note -->
+  <rect x="118" y="110" width="84" height="27" rx="5" fill="rgba(30,41,59,0.55)" stroke="#334155" stroke-width="0.8"/>
+  <text x="160" y="121" text-anchor="middle" fill="#cbd5e1" font-family="sans-serif" font-size="6.7">光路差近似 (r ≫ d)</text>
+  <text x="160" y="132" text-anchor="middle" fill="#fbbf24" font-family="serif" font-size="7.2" font-weight="bold">r<tspan dy="1.2" font-size="5">−</tspan><tspan dy="-1.2"> − r</tspan><tspan dy="1.2" font-size="5">+</tspan><tspan dy="-1.2"> ≈ d cosθ</tspan></text>
+
+  <!-- Panel 1 formula box -->
+  <rect x="20" y="144" width="184" height="39" rx="6" fill="#0f172a" stroke="#1e293b"/>
+  <text x="112" y="159" text-anchor="middle" fill="#22c55e" font-family="sans-serif" font-size="7.6" font-weight="bold">p = qd (-q から +q 向き), [C·m]</text>
+  <text x="112" y="175" text-anchor="middle" fill="#fbbf24" font-family="serif" font-size="8.0" font-weight="bold">V(r,θ) = p cosθ / (4πε<tspan dy="1.4" font-size="5.4">0</tspan><tspan dy="-1.4"> r</tspan><tspan dy="-2.2" font-size="5.2">2</tspan><tspan dy="2.2">) = p·r/(4πε</tspan><tspan dy="1.4" font-size="5.4">0</tspan><tspan dy="-1.4">r</tspan><tspan dy="-2.2" font-size="5.2">3</tspan><tspan dy="2.2">)</tspan></text>
+
+  <!-- ==================== Panel 2: Spherical Field & Field Lines ==================== -->
+  <rect x="220" y="30" width="200" height="160" rx="10" fill="#111b2e" stroke="#334155"/>
+  <text x="320" y="44" text-anchor="middle" fill="#c084fc" font-family="sans-serif" font-size="9.1" font-weight="bold">② 球座標電界 (E<tspan dy="1.3" font-size="6.4">r</tspan><tspan dy="-1.3">, E</tspan><tspan dy="1.3" font-size="6.4">θ</tspan><tspan dy="-1.3">) と電気力線</tspan></text>
+
+  <!-- Axes & Equipotential V=0 -->
+  <line x1="320" y1="138" x2="320" y2="50" stroke="#64748b" stroke-width="0.9" stroke-dasharray="2,2" marker-end="url(#arr-slate)"/>
+  <text x="325" y="55" fill="#94a3b8" font-family="serif" font-size="7.5" font-style="italic">z</text>
+  <line x1="230" y1="96" x2="410" y2="96" stroke="#475569" stroke-width="1.0" stroke-dasharray="3,2"/>
+  <text x="230" y="133" fill="#94a3b8" font-family="sans-serif" font-size="6.6">V=0 (θ=90°)</text>
+  <line x1="242" y1="125" x2="246" y2="98" stroke="#64748b" stroke-width="0.7" stroke-dasharray="1.5,1.5"/>
+
+  <!-- Dipole field lines r = rmax sin^2(theta) for rmax=68 and 42 -->
+  <path d="M 320.4,94.0 L 321.2,91.6 L 322.7,88.5 L 325.1,85.0 L 328.5,81.3 L 332.8,77.7 L 338.1,74.5 L 344.0,72.0 L 350.6,70.4 L 357.4,69.8 L 364.2,70.5 L 370.6,72.4 L 376.4,75.5 L 381.3,79.6 L 384.9,84.5 L 387.2,90.1 L 388.0,96.0 L 387.2,101.9 L 384.9,107.5 L 381.3,112.4 L 376.4,116.5 L 370.6,119.6 L 364.2,121.5 L 357.4,122.2 L 350.6,121.6 L 344.0,120.0 L 338.1,117.5 L 332.8,114.3 L 328.5,110.7 L 325.1,107.0 L 322.7,103.5 L 321.2,100.4 L 320.4,98.0" fill="none" stroke="#38bdf8" stroke-width="1.2" opacity="0.65"/>
+  <path d="M 319.6,94.0 L 318.8,91.6 L 317.3,88.5 L 314.9,85.0 L 311.5,81.3 L 307.2,77.7 L 301.9,74.5 L 296.0,72.0 L 289.4,70.4 L 282.6,69.8 L 275.8,70.5 L 269.4,72.4 L 263.6,75.5 L 258.7,79.6 L 255.1,84.5 L 252.8,90.1 L 252.0,96.0 L 252.8,101.9 L 255.1,107.5 L 258.7,112.4 L 263.6,116.5 L 269.4,119.6 L 275.8,121.5 L 282.6,122.2 L 289.4,121.6 L 296.0,120.0 L 301.9,117.5 L 307.2,114.3 L 311.5,110.7 L 314.9,107.0 L 317.3,103.5 L 318.8,100.4 L 319.6,98.0" fill="none" stroke="#38bdf8" stroke-width="1.2" opacity="0.65"/>
+  <path d="M 320.2,94.8 L 320.7,93.3 L 321.7,91.4 L 323.2,89.2 L 325.2,86.9 L 327.9,84.7 L 331.2,82.7 L 334.8,81.2 L 338.9,80.2 L 343.1,79.8 L 347.3,80.2 L 351.3,81.4 L 354.9,83.3 L 357.9,85.9 L 360.1,88.9 L 361.5,92.4 L 362.0,96.0 L 361.5,99.6 L 360.1,103.1 L 357.9,106.1 L 354.9,108.7 L 351.3,110.6 L 347.3,111.8 L 343.1,112.2 L 338.9,111.8 L 334.8,110.8 L 331.2,109.3 L 327.9,107.3 L 325.2,105.1 L 323.2,102.8 L 321.7,100.6 L 320.7,98.7 L 320.2,97.2" fill="none" stroke="#38bdf8" stroke-width="1.0" opacity="0.45"/>
+  <path d="M 319.8,94.8 L 319.3,93.3 L 318.3,91.4 L 316.8,89.2 L 314.8,86.9 L 312.1,84.7 L 308.8,82.7 L 305.2,81.2 L 301.1,80.2 L 296.9,79.8 L 292.7,80.2 L 288.7,81.4 L 285.1,83.3 L 282.1,85.9 L 279.9,88.9 L 278.5,92.4 L 278.0,96.0 L 278.5,99.6 L 279.9,103.1 L 282.1,106.1 L 285.1,108.7 L 288.7,110.6 L 292.7,111.8 L 296.9,112.2 L 301.1,111.8 L 305.2,110.8 L 308.8,109.3 L 312.1,107.3 L 314.8,105.1 L 316.8,102.8 L 318.3,100.6 L 319.3,98.7 L 319.8,97.2" fill="none" stroke="#38bdf8" stroke-width="1.0" opacity="0.45"/>
+
+  <!-- Downward field arrow indicators at equatorial crossing -->
+  <path d="M 388.0 91 L 388.0 100" stroke="#38bdf8" stroke-width="1.4" marker-end="url(#arr-cyan)"/>
+  <path d="M 252.0 91 L 252.0 100" stroke="#38bdf8" stroke-width="1.4" marker-end="url(#arr-cyan)"/>
+  <text x="389" y="114" fill="#7dd3fc" font-family="sans-serif" font-size="6.4">赤道(1×)</text>
+
+  <!-- Central dipole p -->
+  <line x1="320" y1="107" x2="320" y2="85" stroke="#fbbf24" stroke-width="2.2" marker-end="url(#arr-amber)"/>
+  <circle cx="320" cy="84" r="2.2" fill="#fb7185"/>
+  <circle cx="320" cy="108" r="2.2" fill="#38bdf8"/>
+  <text x="313" y="106" text-anchor="end" fill="#fbbf24" font-family="serif" font-size="7.8" font-weight="bold">p</text>
+
+  <!-- On-axis upward field indicator -->
+  <line x1="320" y1="76" x2="320" y2="62" stroke="#22c55e" stroke-width="1.6" marker-end="url(#arr-green)"/>
+  <text x="315" y="64" text-anchor="end" fill="#22c55e" font-family="sans-serif" font-size="6.4">軸上(2×)</text>
+
+  <!-- Ray to P(340.4, 73.4) at theta=42 deg -->
+  <line x1="320" y1="96" x2="340.4" y2="73.4" stroke="#94a3b8" stroke-width="0.9" stroke-dasharray="2,2"/>
+  <path d="M 320 82 A 14 14 0 0 1 329.4 85.6" fill="none" stroke="#fbbf24" stroke-width="1.0"/>
+  <text x="328" y="80" fill="#fbbf24" font-family="serif" font-size="7.0" font-style="italic">θ</text>
+
+  <!-- E_r, E_theta, E vectors at P(340.4, 73.4) -->
+  <line x1="353.1" y1="59.3" x2="359.4" y2="65.0" stroke="#64748b" stroke-width="0.8" stroke-dasharray="1.5,1.5"/>
+  <line x1="346.7" y1="79.1" x2="359.4" y2="65.0" stroke="#64748b" stroke-width="0.8" stroke-dasharray="1.5,1.5"/>
+  <line x1="340.4" y1="73.4" x2="353.1" y2="59.3" stroke="#38bdf8" stroke-width="1.4" marker-end="url(#arr-cyan)"/>
+  <line x1="340.4" y1="73.4" x2="346.7" y2="79.1" stroke="#c084fc" stroke-width="1.4" marker-end="url(#arr-purple)"/>
+  <line x1="340.4" y1="73.4" x2="359.4" y2="65.0" stroke="#22c55e" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <circle cx="340.4" cy="73.4" r="2.4" fill="#fbbf24" stroke="#0f172a" stroke-width="0.7"/>
+
+  <text x="357" y="58" fill="#38bdf8" font-family="serif" font-size="7.2" font-weight="bold">E<tspan dy="1.2" font-size="5">r</tspan></text>
+  <text x="348" y="88" fill="#c084fc" font-family="serif" font-size="7.2" font-weight="bold">E<tspan dy="1.2" font-size="5">θ</tspan></text>
+  <text x="364" y="65" fill="#22c55e" font-family="serif" font-size="7.6" font-weight="bold">E</text>
+
+  <!-- Panel 2 formula box -->
+  <rect x="226" y="144" width="188" height="39" rx="6" fill="#0f172a" stroke="#1e293b"/>
+  <text x="320" y="159" text-anchor="middle" fill="#38bdf8" font-family="serif" font-size="7.8" font-weight="bold">E<tspan dy="1.3" font-size="5.3">r</tspan><tspan dy="-1.3"> = 2p cosθ / (4πε</tspan><tspan dy="1.3" font-size="5.3">0</tspan><tspan dy="-1.3"> r</tspan><tspan dy="-2.2" font-size="5.1">3</tspan><tspan dy="2.2">)</tspan></text>
+  <text x="320" y="175" text-anchor="middle" fill="#c084fc" font-family="serif" font-size="7.8" font-weight="bold">E<tspan dy="1.3" font-size="5.3">θ</tspan><tspan dy="-1.3"> = p sinθ / (4πε</tspan><tspan dy="1.3" font-size="5.3">0</tspan><tspan dy="-1.3"> r</tspan><tspan dy="-2.2" font-size="5.1">3</tspan><tspan dy="2.2">)  (E</tspan><tspan dy="1.3" font-size="5.3">φ</tspan><tspan dy="-1.3">=0)</tspan></text>
+
+  <!-- ==================== Panel 3: Torque & Potential Energy in E0 ==================== -->
+  <rect x="430" y="30" width="196" height="160" rx="10" fill="#111b2e" stroke="#334155"/>
+  <text x="528" y="44" text-anchor="middle" fill="#fbbf24" font-family="sans-serif" font-size="9.1" font-weight="bold">③ 一様電界 E₀ 中のトルクとエネルギー</text>
+
+  <!-- Uniform external field lines E0 -->
+  <line x1="444" y1="64" x2="612" y2="64" stroke="#38bdf8" stroke-width="1.0" opacity="0.45" marker-end="url(#arr-cyan)"/>
+  <line x1="444" y1="93" x2="612" y2="93" stroke="#38bdf8" stroke-width="1.0" opacity="0.45" marker-end="url(#arr-cyan)"/>
+  <line x1="444" y1="122" x2="612" y2="122" stroke="#38bdf8" stroke-width="1.0" opacity="0.45" marker-end="url(#arr-cyan)"/>
+  <text x="610" y="59" text-anchor="end" fill="#38bdf8" font-family="serif" font-size="8.0" font-weight="bold">E<tspan dy="1.3" font-size="5.5">0</tspan></text>
+
+  <!-- Tilted dipole at angle psi = 38 deg centered at (518, 93) -->
+  <line x1="496" y1="110" x2="540" y2="76" stroke="#cbd5e1" stroke-width="2.2"/>
+  <line x1="496" y1="110" x2="538" y2="77.5" stroke="#22c55e" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <text x="514" y="85" fill="#22c55e" font-family="serif" font-size="8.2" font-weight="bold">p</text>
+
+  <!-- Angle psi arc -->
+  <path d="M 535 93 A 17 17 0 0 0 531.4 82.5" fill="none" stroke="#fbbf24" stroke-width="1.1"/>
+  <text x="540" y="89" fill="#fbbf24" font-family="serif" font-size="7.5" font-style="italic">ψ</text>
+
+  <!-- Charges -->
+  <circle cx="540" cy="76" r="4.0" fill="#fb7185" stroke="#0f172a" stroke-width="0.8"/>
+  <text x="538" y="69" text-anchor="end" fill="#fda4af" font-family="sans-serif" font-size="7.0" font-weight="bold">+q</text>
+  <circle cx="496" cy="110" r="4.0" fill="#38bdf8" stroke="#0f172a" stroke-width="0.8"/>
+  <text x="498" y="120" fill="#7dd3fc" font-family="sans-serif" font-size="7.0" font-weight="bold">−q</text>
+
+  <!-- Couple forces +qE0 and -qE0 -->
+  <line x1="544" y1="76" x2="578" y2="76" stroke="#fb7185" stroke-width="1.6" marker-end="url(#arr-rose)"/>
+  <text x="581" y="79" fill="#fda4af" font-family="sans-serif" font-size="7.0" font-weight="bold">+qE₀</text>
+  <line x1="492" y1="110" x2="458" y2="110" stroke="#38bdf8" stroke-width="1.6" marker-end="url(#arr-cyan)"/>
+  <text x="455" y="113" text-anchor="end" fill="#7dd3fc" font-family="sans-serif" font-size="7.0" font-weight="bold">−qE₀</text>
+
+  <!-- Clockwise torque rotation arc -->
+  <path d="M 550 80 A 26 26 0 0 1 555 99" fill="none" stroke="#fbbf24" stroke-width="1.4" marker-end="url(#arr-amber)"/>
+  <text x="560" y="103" fill="#fbbf24" font-family="sans-serif" font-size="6.8" font-weight="bold">回転トルク N</text>
+
+  <!-- Stability summary line -->
+  <text x="528" y="137" text-anchor="middle" fill="#22c55e" font-family="sans-serif" font-size="6.9" font-weight="bold">ψ=0: 安定平衡(−pE₀) ｜ ψ=π: 不安定(+pE₀)</text>
+
+  <!-- Panel 3 formula box -->
+  <rect x="436" y="144" width="184" height="39" rx="6" fill="#0f172a" stroke="#1e293b"/>
+  <text x="528" y="159" text-anchor="middle" fill="#fbbf24" font-family="serif" font-size="7.8" font-weight="bold">F<tspan dy="1.3" font-size="5.2">net</tspan><tspan dy="-1.3"> = 0,  N = p × E</tspan><tspan dy="1.3" font-size="5.2">0</tspan><tspan dy="-1.3"> (pE</tspan><tspan dy="1.3" font-size="5.2">0</tspan><tspan dy="-1.3"> sinψ)</tspan></text>
+  <text x="528" y="175" text-anchor="middle" fill="#e2e8f0" font-family="serif" font-size="8.0" font-weight="bold">U = −p · E<tspan dy="1.3" font-size="5.3">0</tspan><tspan dy="-1.3"> = −pE</tspan><tspan dy="1.3" font-size="5.3">0</tspan><tspan dy="-1.3"> cosψ</tspan></text>
+
+  <!-- ==================== Bottom Verification Strip ==================== -->
+  <rect x="14" y="196" width="612" height="42" rx="8" fill="#111b2e" stroke="#334155"/>
+  <text x="320" y="212" text-anchor="middle" fill="#fbbf24" font-family="sans-serif" font-size="8.3" font-weight="bold">統一チェック：遠方減衰 V∝1/r²・E∝1/r³ ／ E=−∇V・∇·E=0(r&gt;0) ／ 軸上(θ=0,π)は赤道面(θ=π/2)の2倍</text>
+  <text x="320" y="229" text-anchor="middle" fill="#22c55e" font-family="sans-serif" font-size="8.0" font-weight="bold">検算：[p]=C·m, [V]=V, [E]=V/m, [N]=N·m, [U]=J ／ 不均一電界の並進力 F=(p·∇)E=∇(p·E)=−∇U</text>
+</svg>

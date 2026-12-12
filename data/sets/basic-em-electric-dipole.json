@@ -1,0 +1,241 @@
+{
+  "id": "basic-em-electric-dipole-01",
+  "mode": "basic",
+  "category": "electromagnetism",
+  "title": "EM-2-2：静電界（電気双極子による電位・電界とトルク）",
+  "createdAt": "2026-12-12",
+  "diagram": "./assets/diagrams/basic-em-electric-dipole.svg",
+  "examPrompt": "3次元右手系直交座標系 $(x, y, z)$ [m]（正規直交基底 $(\\mathbf{e}_x, \\mathbf{e}_y, \\mathbf{e}_z)$）および球座標系 $(r, \\theta, \\varphi)$（$r \\gt 0$ [m]、$z$ 軸からの極角 $\\theta \\in [0, \\pi]$ [rad]、方位角 $\\varphi \\in [0, 2\\pi)$ [rad]、局所正規直交基底 $(\\mathbf{e}_r, \\mathbf{e}_\\theta, \\mathbf{e}_\\varphi)$）の真空中において、真空の誘電率を $\\varepsilon_0$ [F/m]、クーロン定数を $k_e = \\frac{1}{4\\pi\\varepsilon_0}$ [$\\text{N}\\cdot\\text{m}^2/\\text{C}^2$] とし、無限遠を電位の基準 $V(\\infty) = 0$ [V] とする。原点中心の $z$ 軸上に正電荷 $+q$（位置 $\\mathbf{r}_+ = (0, 0, +\\frac{d}{2})$）と負電荷 $-q$（位置 $\\mathbf{r}_- = (0, 0, -\\frac{d}{2})$）（$q \\gt 0$ [C], $d \\gt 0$ [m]）を配置し、分離ベクトル $\\mathbf{d} = \\mathbf{r}_+ - \\mathbf{r}_- = d\\mathbf{e}_z$ から電気双極子モーメントを $\\mathbf{p} = q\\mathbf{d} = p\\mathbf{e}_z$（$p = qd$ [C$\\cdot$m]、$-q \\to +q$ 向き）と定義する。(1) 遠方領域 $r \\gg d$ において $1/r_\\pm$ を $d/r$ でテイラー展開し、遠方電位 $V(r, \\theta) = \\frac{p\\cos\\theta}{4\\pi\\varepsilon_0 r^2} = \\frac{\\mathbf{p}\\cdot\\mathbf{r}}{4\\pi\\varepsilon_0 r^3}$ [V] を導出せよ。(2) 球座標の勾配 $\\mathbf{E} = -\\nabla V$ から電界成分 $(E_r, E_\\theta, E_\\varphi)$ [V/m]・大きさ $|\\mathbf{E}|$・座標系無依存ベクトル形 $\\mathbf{E}(\\mathbf{r})$ を導出し、軸上（$\\theta = 0, \\pi$）と赤道面（$\\theta = \\frac{\\pi}{2}$）の比較および電気力線の方程式 $r = r_{\\max}\\sin^2\\theta$ を示せ。(3) この剛体電気双極子 $\\mathbf{p}$ を一様な外部静電界 $\\mathbf{E}_0$ [V/m] 中に角 $\\psi \\in [0, \\pi]$ [rad]（$\\mathbf{E}_0$ から $\\mathbf{p}$ への角）をなして置いたときの合力 $\\mathbf{F}_{\\text{net}}$・偶力トルク $\\mathbf{N} = \\mathbf{p}\\times\\mathbf{E}_0$・静電位置エネルギー $U = -\\mathbf{p}\\cdot\\mathbf{E}_0$（基準 $U(\\frac{\\pi}{2})=0$）を導き、平衡の安定性と微小振動角周波数 $\\omega_{\\text{osc}}$、さらに不均一電界中の並進力 $\\mathbf{F} = (\\mathbf{p}\\cdot\\nabla)\\mathbf{E}$ と同軸2双極子間力を求めよ。(4) $k_e = 9.0\\times 10^9\\ \\text{N}\\cdot\\text{m}^2/\\text{C}^2$、$q = 2.0\\ \\text{nC}$、$d = 5.0\\ \\text{mm}$、$r = 0.10\\ \\text{m}$、$E_0 = 2.0\\times 10^5\\ \\text{V/m}$ における数値検算と、単位・次元・対称性・全極限条件の検証を行え。",
+  "audioTip": "エレクトレット・コンデンサマイク（ECM）の薄膜や、ゲーム機コントローラ（HD振動・ハプティクス）や電子ドラムのピエゾ（圧電）センサ内部では、材料中に永久双極子モーメント $\\mathbf{p}$ が整列・分極しています。外力や音圧で双極子間距離 $d$ や向きが変わると表面電位 $V$ が変化し、逆に外部電界 $\\mathbf{E}_0$ を印加すると双極子トルク・変位が生じる仕組みは、本問の電気双極子モデルそのものです！",
+  "lesson": {
+    "headline": "双極子電位 $V = \\frac{p\\cos\\theta}{4\\pi\\varepsilon_0 r^2}$ から球座標電界 $(E_r, E_\\theta)$ とトルク $\\mathbf{N}=\\mathbf{p}\\times\\mathbf{E}_0$・エネルギー $U=-\\mathbf{p}\\cdot\\mathbf{E}_0$ を一気通貫で導く",
+    "summary": "電気双極子（$+q$ と $-q$ のペア）は、全体の総電荷がゼロであるため、遠くから見ると単極子の $1/r$ 電位が打ち消し合い、1 段階速く減衰する $1/r^2$ の電位と $1/r^3$ の電界を作ります。ベクトル計算で直接 $\\mathbf{E}$ を足し合わせるより、スカラー電位 $V(r,\\theta)$ を先に遠方展開してから球座標の勾配 $\\mathbf{E} = -\\nabla V$ をとる方が圧倒的に正確でエレガントです。また、一様外部電界 $\\mathbf{E}_0$ 中に置かれた双極子は並進力を受けない（$\\mathbf{F}_{\\text{net}}=\\mathbf{0}$）代わりに、$\\mathbf{p}$ を $\\mathbf{E}_0$ に揃えようとする偶力トルク $\\mathbf{N}=\\mathbf{p}\\times\\mathbf{E}_0$ を受け、位置エネルギー $U=-\\mathbf{p}\\cdot\\mathbf{E}_0$ が最小となる $\\mathbf{p}\\parallel\\mathbf{E}_0$ で安定平衡になります。",
+    "keyPoints": [
+      {
+        "title": "電気双極子モーメント $\\mathbf{p}$ と遠方電位 $V$",
+        "formula": "$\\mathbf{p} = q\\mathbf{d}\\ (-q \\to +q),\\quad V(r,\\theta) = \\frac{p\\cos\\theta}{4\\pi\\varepsilon_0 r^2} = \\frac{\\mathbf{p}\\cdot\\mathbf{e}_r}{4\\pi\\varepsilon_0 r^2} = \\frac{\\mathbf{p}\\cdot\\mathbf{r}}{4\\pi\\varepsilon_0 r^3}\\quad (r \\gg d)$",
+        "body": "電気工学・物理学では $\\mathbf{p}$ の向きは必ず「負電荷 $-q$ から正電荷 $+q$ へ」向かいます（化学の逆矢印と混同しないこと！）。$r \\gg d$ で $1/r_+ - 1/r_- \\approx (d\\cos\\theta)/r^2$ となり、赤道面 $\\theta = \\frac{\\pi}{2}$ では常に $V = 0$ です。"
+      },
+      {
+        "title": "球座標電界 $(E_r, E_\\theta)$ と座標無依存ベクトル形",
+        "formula": "$E_r = \\frac{2p\\cos\\theta}{4\\pi\\varepsilon_0 r^3},\\quad E_\\theta = \\frac{p\\sin\\theta}{4\\pi\\varepsilon_0 r^3},\\quad E_\\varphi = 0 \\iff \\mathbf{E}(\\mathbf{r}) = \\frac{1}{4\\pi\\varepsilon_0 r^3}\\left[3(\\mathbf{p}\\cdot\\mathbf{e}_r)\\mathbf{e}_r - \\mathbf{p}\\right]$",
+        "body": "勾配 $\\mathbf{E} = -\\nabla V$ の $\\theta$ 成分には必ず $1/r$ が掛かる（$E_\\theta = -\\frac{1}{r}\\frac{\\partial V}{\\partial\\theta}$）ため、$E_r$ と同じ $1/r^3$ 依存性になります。軸上（$\\theta=0,\\pi$）は $\\mathbf{p}$ と同じ向きで強さが赤道面（$\\theta=\\frac{\\pi}{2}$、$\\mathbf{p}$ と逆向き）のちょうど $2$ 倍です。"
+      },
+      {
+        "title": "一様電界中のトルク $\\mathbf{N}$ と位置エネルギー $U$",
+        "formula": "$\\mathbf{F}_{\\text{net}} = \\mathbf{0},\\quad \\mathbf{N} = \\mathbf{p}\\times\\mathbf{E}_0\\ (|\\mathbf{N}|=pE_0\\sin\\psi),\\quad U = -\\mathbf{p}\\cdot\\mathbf{E}_0 = -pE_0\\cos\\psi$",
+        "body": "一様電界では $+q\\mathbf{E}_0$ と $-q\\mathbf{E}_0$ が大きさが等しく逆向きの「偶力」を作るため、合力はゼロ・トルクは支点によらず $\\mathbf{p}\\times\\mathbf{E}_0$ です。$\\psi=0$（$\\mathbf{p}\\parallel\\mathbf{E}_0$）がエネルギー最小の安定平衡、$\\psi=\\pi$ が不安定平衡になります。"
+      },
+      {
+        "title": "不均一電界の並進力と 4 つの重要検算",
+        "formula": "$\\mathbf{F} = (\\mathbf{p}\\cdot\\nabla)\\mathbf{E} = \\nabla(\\mathbf{p}\\cdot\\mathbf{E}) = -\\nabla U,\\qquad \\nabla\\cdot\\mathbf{E}=0\\ (r\\gt 0)$",
+        "body": "電界に勾配があると正負の電荷位置で電界強さが異なるため並進力が生じます（誘起双極子なら強電界側へ吸引）。また次元 $[p]=\\text{C}\\cdot\\text{m}, [N]=\\text{N}\\cdot\\text{m}=\\text{J}, [U]=\\text{J}$ と反転対称性 $V(r,\\pi-\\theta)=-V(r,\\theta)$ で検算を完璧にします。"
+      }
+    ],
+    "roadmap": [
+      "Step 1〜3：【遠方電位】双極子モーメント $\\mathbf{p}$ の定義、$1/r_\\pm$ のテイラー展開、遠方電位 $V(r,\\theta)$ とベクトル表現を導く",
+      "Step 4〜6：【電界・力線】球座標の $\\mathbf{E}=-\\nabla V$ から $(E_r, E_\\theta, E_\\varphi)$・$|\\mathbf{E}|$・ベクトル形 $\\mathbf{E}(\\mathbf{r})$ を導き、軸上/赤道面と電気力線 $r=r_{\\max}\\sin^2\\theta$ を確認する",
+      "Step 7〜9：【トルク・エネルギー】一様電界 $\\mathbf{E}_0$ 中の合力・偶力トルク $\\mathbf{N}=\\mathbf{p}\\times\\mathbf{E}_0$、仕事と電位差の2通りの方法で $U=-\\mathbf{p}\\cdot\\mathbf{E}_0$、平衡安定性と微小振動を求める",
+      "Step 10〜11：【発展・検証】不均一電界の並進力 $\\mathbf{F}=(\\mathbf{p}\\cdot\\nabla)\\mathbf{E}$、球座標 $\\nabla\\cdot\\mathbf{E}=0$ 検算、同軸2双極子間の引力 $1/z^4$ を導く",
+      "Step 12〜14：【数値・総検算】具体数値（$q=2\\,\\text{nC}, d=5\\,\\text{mm}, r=0.1\\,\\text{m}, E_0=2\\times 10^5\\,\\text{V/m}$）の計算と単位・次元・対称性・全極限を総検証する"
+    ]
+  },
+  "questions": [
+    {
+      "id": "em-ed-01-q1",
+      "stepLabel": "Step 1 / 14：電気双極子モーメント $\\mathbf{p}$ の定義と厳密電位 $V$",
+      "question": "$z$ 軸上の $\\mathbf{r}_+ = (0, 0, +\\frac{d}{2})$ に $+q$、$\\mathbf{r}_- = (0, 0, -\\frac{d}{2})$ に $-q$（$q \\gt 0$ [C], $d \\gt 0$ [m]）がある。電気双極子モーメント $\\mathbf{p}$ の定義（向き・大きさ・単位）と、観測点 $P(r, \\theta, \\varphi)$（$r \\gt \\frac{d}{2}$）における厳密な静電位 $V(r, \\theta)$ [V] の正しい組はどれ？",
+      "choices": [
+        "$\\mathbf{p} = q(\\mathbf{r}_+ - \\mathbf{r}_-) = qd\\,\\mathbf{e}_z$（$-q \\to +q$ 向き、単位 [C$\\cdot$m]）、$V(r,\\theta) = \\frac{q}{4\\pi\\varepsilon_0}\\left(\\frac{1}{r_+} - \\frac{1}{r_-}\\right)$、ここで $r_\\pm = \\sqrt{r^2 + \\frac{d^2}{4} \\mp rd\\cos\\theta}$",
+        "$\\mathbf{p} = q(\\mathbf{r}_- - \\mathbf{r}_+) = -qd\\,\\mathbf{e}_z$（$+q \\to -q$ 向き、単位 [C/m]）、$V(r,\\theta) = \\frac{q}{4\\pi\\varepsilon_0}\\left(\\frac{1}{r_+} - \\frac{1}{r_-}\\right)$",
+        "$\\mathbf{p} = qd\\,\\mathbf{e}_z$（単位 [C$\\cdot$m]）、$V(r,\\theta) = \\frac{q}{4\\pi\\varepsilon_0}\\left(\\frac{1}{r_+} + \\frac{1}{r_-}\\right)$、ここで $r_\\pm = \\sqrt{r^2 + \\frac{d^2}{4} \\mp rd\\cos\\theta}$",
+        "$\\mathbf{p} = q\\frac{d}{2}\\,\\mathbf{e}_z$（単位 [C$\\cdot$m]）、$r_\\pm = \\sqrt{r^2 + \\frac{d^2}{4} \\pm rd\\cos\\theta}$"
+      ],
+      "answer": 0,
+      "noteLine": "双極子モーメント：$\\mathbf{p}=q\\mathbf{d}=qd\\,\\mathbf{e}_z$（$-q\\to +q$ 向き, [C$\\cdot$m]）、厳密電位 $V=\\frac{q}{4\\pi\\varepsilon_0}(\\frac{1}{r_+}-\\frac{1}{r_-})$",
+      "explanation": "【方針・途中式】物理学・電気電子工学では、電気双極子モーメント $\\mathbf{p}$ は負電荷 $-q$ の位置 $\\mathbf{r}_-$ から正電荷 $+q$ の位置 $\\mathbf{r}_+$ へ向かう変位ベクトル $\\mathbf{d} = \\mathbf{r}_+ - \\mathbf{r}_-$ に $q$ を掛けた $\\mathbf{p} = q\\mathbf{d} = qd\\,\\mathbf{e}_z$ [C$\\cdot$m] と定義されます。観測点 $\\mathbf{r} = r\\mathbf{e}_r$（$z$ 成分は $r\\cos\\theta$）から $\\mathbf{r}_\\pm = \\pm\\frac{d}{2}\\mathbf{e}_z$ までの距離 $r_\\pm = |\\mathbf{r} - \\mathbf{r}_\\pm|$ は余弦定理（または $\\mathbf{e}_r\\cdot\\mathbf{e}_z = \\cos\\theta$）より $r_\\pm = \\sqrt{r^2 + (d/2)^2 \\mp rd\\cos\\theta}$ となり、重ね合わせの原理から $V = \\frac{q}{4\\pi\\varepsilon_0}(\\frac{1}{r_+}-\\frac{1}{r_-})$ です。【よくあるミス】$\\theta \\lt \\frac{\\pi}{2}$ では観測点が $+q$ 側にあるため $r_+ \\lt r_-$（$r_+$ の根号内が $-rd\\cos\\theta$）になる符号を逆にしないこと、および化学の「極性矢印（$+\\to -$）」と逆向き（$-q\\to +q$）である点に注意しましょう。"
+    },
+    {
+      "id": "em-ed-01-q2",
+      "stepLabel": "Step 2 / 14：遠方近似（$r \\gg d$）における $1/r_\\pm$ のテイラー展開",
+      "question": "遠方 $r \\gg d$ において $\\frac{1}{r_\\pm} = \\frac{1}{r}\\left(1 \\mp \\frac{d}{r}\\cos\\theta + \\frac{d^2}{4r^2}\\right)^{-1/2}$ を微小量 $\\frac{d}{r} \\ll 1$ について $(1+u)^{-1/2} = 1 - \\frac{1}{2}u + \\frac{3}{8}u^2 - \\cdots$ を用いて $O\\left(\\frac{d^2}{r^2}\\right)$ まで正しく展開した式はどれ？",
+      "choices": [
+        "$\\frac{1}{r_\\pm} = \\frac{1}{r}\\left[1 \\pm \\frac{d}{2r}\\cos\\theta + \\frac{d^2}{8r^2}(3\\cos^2\\theta - 1) + O\\left(\\frac{d^3}{r^3}\\right)\\right]$",
+        "$\\frac{1}{r_\\pm} = \\frac{1}{r}\\left[1 \\mp \\frac{d}{2r}\\cos\\theta + \\frac{d^2}{8r^2}(3\\cos^2\\theta - 1) + O\\left(\\frac{d^3}{r^3}\\right)\\right]$",
+        "$\\frac{1}{r_\\pm} = \\frac{1}{r}\\left[1 \\pm \\frac{d}{r}\\cos\\theta + \\frac{d^2}{4r^2}(3\\cos^2\\theta - 1) + O\\left(\\frac{d^3}{r^3}\\right)\\right]$",
+        "$\\frac{1}{r_\\pm} = \\frac{1}{r}\\left[1 \\pm \\frac{d}{2r}\\cos\\theta - \\frac{d^2}{8r^2}\\sin^2\\theta + O\\left(\\frac{d^3}{r^3}\\right)\\right]$"
+      ],
+      "answer": 0,
+      "noteLine": "遠方展開：$\\frac{1}{r_\\pm}=\\frac{1}{r}\\left[1\\pm\\frac{d}{2r}\\cos\\theta+\\frac{d^2}{8r^2}(3\\cos^2\\theta-1)+O((d/r)^3)\\right]$",
+      "explanation": "【途中式】$\\delta = \\frac{d}{r}$ とおき、$u_\\pm = \\mp \\delta\\cos\\theta + \\frac{1}{4}\\delta^2$ を $(1+u)^{-1/2} = 1 - \\frac{1}{2}u + \\frac{3}{8}u^2 + O(u^3)$ に代入します。$-\\frac{1}{2}u_\\pm = \\pm\\frac{1}{2}\\delta\\cos\\theta - \\frac{1}{8}\\delta^2$、また $\\frac{3}{8}u_\\pm^2 = \\frac{3}{8}\\delta^2\\cos^2\\theta + O(\\delta^3)$ なので、両者を足すと $\\delta^2$ の係数は $\\frac{3}{8}\\cos^2\\theta - \\frac{1}{8} = \\frac{1}{8}(3\\cos^2\\theta - 1)$ となります！よって $\\frac{1}{r_\\pm} = \\frac{1}{r}\\left[1 \\pm \\frac{d}{2r}\\cos\\theta + \\frac{d^2}{8r^2}(3\\cos^2\\theta - 1) + O((d/r)^3)\\right]$ です（ルジャンドル多項式 $P_0=1,\\; P_1=\\cos\\theta,\\; P_2=\\frac{1}{2}(3\\cos^2\\theta-1)$ がそのまま現れています！）。【検算】$\\theta = 0$ のとき $1/(r \\mp d/2) = \\frac{1}{r}(1 \\pm \\frac{d}{2r} + \\frac{d^2}{4r^2} + \\cdots)$ となり、上式の $\\frac{3(1)^2-1}{8} = \\frac{1}{4}$ と完全一致します！"
+    },
+    {
+      "id": "em-ed-01-q3",
+      "stepLabel": "Step 3 / 14：遠方電位 $V(r, \\theta)$ の導出とベクトル表現",
+      "question": "Step 2 の展開を $V(r,\\theta) = \\frac{q}{4\\pi\\varepsilon_0}\\left(\\frac{1}{r_+} - \\frac{1}{r_-}\\right)$ に代入して整理したとき、単極子項や四重極子項の振る舞いも含めて遠方電位 $V(r,\\theta)$ [V] の正しい表現はどれ？（ただし $p = qd,\\; \\mathbf{p}=p\\mathbf{e}_z,\\; \\mathbf{r}=r\\mathbf{e}_r$）",
+      "choices": [
+        "$1/r$ 項（単極子）と $(d/r)^2$ 項（四重極子）がともに厳密に相殺して $O((d/r)^3)$ のみが残り、主要項は $V(r,\\theta) = \\frac{p\\cos\\theta}{4\\pi\\varepsilon_0 r^2} = \\frac{\\mathbf{p}\\cdot\\mathbf{e}_r}{4\\pi\\varepsilon_0 r^2} = \\frac{\\mathbf{p}\\cdot\\mathbf{r}}{4\\pi\\varepsilon_0 r^3}$ となる",
+        "$V(r,\\theta) = \\frac{p\\cos\\theta}{2\\pi\\varepsilon_0 r^2} = \\frac{\\mathbf{p}\\cdot\\mathbf{r}}{2\\pi\\varepsilon_0 r^3}$（$+q$ と $-q$ の両方が同符号で足されるため係数 $2$ が付く）",
+        "$V(r,\\theta) = \\frac{p\\cos\\theta}{4\\pi\\varepsilon_0 r^2} + \\frac{qd^2(3\\cos^2\\theta-1)}{16\\pi\\varepsilon_0 r^3}$（四重極子項 $1/r^3$ も非ゼロで残る）",
+        "$V(r,\\theta) = \\frac{p\\sin\\theta}{4\\pi\\varepsilon_0 r^2}$（赤道面 $\\theta = \\frac{\\pi}{2}$ で最大となる）"
+      ],
+      "answer": 0,
+      "noteLine": "双極子電位：$V(r,\\theta)=\\frac{p\\cos\\theta}{4\\pi\\varepsilon_0 r^2}=\\frac{\\mathbf{p}\\cdot\\mathbf{r}}{4\\pi\\varepsilon_0 r^3}$（$1/r^2$ 減衰・$\\theta=\\frac{\\pi}{2}$ で $V=0$）",
+      "explanation": "【途中式】$\\frac{1}{r_+} - \\frac{1}{r_-}$ をとると、$1$ と $\\frac{d^2}{8r^2}(3\\cos^2\\theta-1)$ は $+q$ と $-q$ で同符号のため綺麗に引き算で消え（総電荷 $0$ かつ中心対称な $\\pm q$ 配置は四重極子モーメントもゼロ！）、$\\pm\\frac{d}{2r}\\cos\\theta$ の差が $\\frac{d}{2r}\\cos\\theta - (-\\frac{d}{2r}\\cos\\theta) = \\frac{d\\cos\\theta}{r}$ となります！したがって $V(r,\\theta) = \\frac{q}{4\\pi\\varepsilon_0}\\frac{d\\cos\\theta}{r^2} + O\\left(\\frac{qd^3}{\\varepsilon_0 r^4}\\right) \\approx \\frac{p\\cos\\theta}{4\\pi\\varepsilon_0 r^2}$ となります。さらに $\\mathbf{p}\\cdot\\mathbf{e}_r = p\\cos\\theta$、$\\mathbf{e}_r = \\mathbf{r}/r$ を用いれば座標無依存の形 $\\frac{\\mathbf{p}\\cdot\\mathbf{r}}{4\\pi\\varepsilon_0 r^3}$ が得られます（$\\mathbf{p}\\cdot\\mathbf{r}$ に $r$ が $1$ 乗入っているため分母が $r^3$ になる点に注意！）。【幾何確認】光路差 $r_- - r_+ \\approx d\\cos\\theta$、$r_+ r_- \\approx r^2$ より $\\frac{1}{r_+}-\\frac{1}{r_-}=\\frac{r_--r_+}{r_+r_-}\\approx\\frac{d\\cos\\theta}{r^2}$ からも一発で検算できます。"
+    },
+    {
+      "id": "em-ed-01-q4",
+      "stepLabel": "Step 4 / 14：球座標の勾配 $\\mathbf{E} = -\\nabla V$ による電界成分 $(E_r, E_\\theta, E_\\varphi)$ の導出",
+      "question": "球座標における勾配の公式 $\\nabla V = \\frac{\\partial V}{\\partial r}\\mathbf{e}_r + \\frac{1}{r}\\frac{\\partial V}{\\partial\\theta}\\mathbf{e}_\\theta + \\frac{1}{r\\sin\\theta}\\frac{\\partial V}{\\partial\\varphi}\\mathbf{e}_\\varphi$ を用いて、Step 3 の遠方電位 $V(r,\\theta) = \\frac{p\\cos\\theta}{4\\pi\\varepsilon_0 r^2}$ から求まる静電界の球座標成分 $(E_r, E_\\theta, E_\\varphi)$ [V/m] はどれ？",
+      "choices": [
+        "$E_r = \\frac{2p\\cos\\theta}{4\\pi\\varepsilon_0 r^3} = \\frac{p\\cos\\theta}{2\\pi\\varepsilon_0 r^3},\\quad E_\\theta = \\frac{p\\sin\\theta}{4\\pi\\varepsilon_0 r^3},\\quad E_\\varphi = 0$",
+        "$E_r = \\frac{2p\\cos\\theta}{4\\pi\\varepsilon_0 r^3},\\quad E_\\theta = -\\frac{p\\sin\\theta}{4\\pi\\varepsilon_0 r^3},\\quad E_\\varphi = 0$",
+        "$E_r = \\frac{2p\\cos\\theta}{4\\pi\\varepsilon_0 r^3},\\quad E_\\theta = \\frac{p\\sin\\theta}{4\\pi\\varepsilon_0 r^2},\\quad E_\\varphi = 0$（$\\theta$ 微分に $1/r$ が掛からない）",
+        "$E_r = \\frac{p\\cos\\theta}{4\\pi\\varepsilon_0 r^3},\\quad E_\\theta = \\frac{2p\\sin\\theta}{4\\pi\\varepsilon_0 r^3},\\quad E_\\varphi = 0$"
+      ],
+      "answer": 0,
+      "noteLine": "球座標電界：$E_r=\\frac{2p\\cos\\theta}{4\\pi\\varepsilon_0 r^3},\\ E_\\theta=\\frac{p\\sin\\theta}{4\\pi\\varepsilon_0 r^3},\\ E_\\varphi=0$",
+      "explanation": "【途中式】$\\mathbf{E} = -\\nabla V$ より各成分を丁寧に偏微分します。① 動径成分：$E_r = -\\frac{\\partial V}{\\partial r} = -\\frac{p\\cos\\theta}{4\\pi\\varepsilon_0}\\frac{\\partial}{\\partial r}(r^{-2}) = -\\frac{p\\cos\\theta}{4\\pi\\varepsilon_0}(-2r^{-3}) = \\frac{2p\\cos\\theta}{4\\pi\\varepsilon_0 r^3}$。② 極角成分：$E_\\theta = -\\frac{1}{r}\\frac{\\partial V}{\\partial\\theta} = -\\frac{1}{r}\\frac{p}{4\\pi\\varepsilon_0 r^2}(-\\sin\\theta) = +\\frac{p\\sin\\theta}{4\\pi\\varepsilon_0 r^3}$（マイナスの勾配と $\\cos\\theta$ 微分のマイナスが打ち消し合って正！）。③ 方位角成分：$V$ が $\\varphi$ に依存しない（$z$ 軸対称）ため $E_\\varphi = 0$ です。【物理的符号チェック】$0 \\lt \\theta \\lt \\pi$ で $\\sin\\theta \\gt 0$ なので $E_\\theta \\gt 0$（$\\theta$ が増える向き＝北極 $+q$ 側から南極 $-q$ 側へ向かう向き）となり、正電荷から負電荷へ電気力線が向かう直感と完璧に一致します！【よくあるミス】$E_\\theta$ で $-\\frac{1}{r}$ の $1/r$ を忘れて次元が狂ったり、符号をマイナスにしてしまうミスに注意。"
+    },
+    {
+      "id": "em-ed-01-q5",
+      "stepLabel": "Step 5 / 14：電界の大きさ $|\\mathbf{E}|$ と座標系に依らないベクトル表現 $\\mathbf{E}(\\mathbf{r})$",
+      "question": "Step 4 の $(E_r, E_\\theta, 0)$ から、電界の大きさ $|\\mathbf{E}(r,\\theta)|$ および $\\mathbf{p} = p\\cos\\theta\\,\\mathbf{e}_r - p\\sin\\theta\\,\\mathbf{e}_\\theta$（$\\because \\mathbf{e}_z = \\cos\\theta\\,\\mathbf{e}_r - \\sin\\theta\\,\\mathbf{e}_\\theta$）を用いて導出される座標系無依存のベクトル式 $\\mathbf{E}(\\mathbf{r})$ の正しい組はどれ？",
+      "choices": [
+        "$|\\mathbf{E}| = \\frac{p\\sqrt{3\\cos^2\\theta + 1}}{4\\pi\\varepsilon_0 r^3},\\qquad \\mathbf{E}(\\mathbf{r}) = \\frac{1}{4\\pi\\varepsilon_0 r^3}\\left[3(\\mathbf{p}\\cdot\\mathbf{e}_r)\\mathbf{e}_r - \\mathbf{p}\\right] = \\frac{1}{4\\pi\\varepsilon_0}\\left[\\frac{3(\\mathbf{p}\\cdot\\mathbf{r})\\mathbf{r}}{r^5} - \\frac{\\mathbf{p}}{r^3}\\right]$",
+        "$|\\mathbf{E}| = \\frac{p\\sqrt{4\\cos^2\\theta + 1}}{4\\pi\\varepsilon_0 r^3},\\qquad \\mathbf{E}(\\mathbf{r}) = \\frac{1}{4\\pi\\varepsilon_0 r^3}\\left[2(\\mathbf{p}\\cdot\\mathbf{e}_r)\\mathbf{e}_r - \\mathbf{p}\\right]$",
+        "$|\\mathbf{E}| = \\frac{p\\sqrt{3\\cos^2\\theta + 1}}{4\\pi\\varepsilon_0 r^3},\\qquad \\mathbf{E}(\\mathbf{r}) = \\frac{1}{4\\pi\\varepsilon_0 r^3}\\left[(\\mathbf{p}\\cdot\\mathbf{e}_r)\\mathbf{e}_r + \\mathbf{p}\\right]$",
+        "$|\\mathbf{E}| = \\frac{p\\sqrt{3\\sin^2\\theta + 1}}{4\\pi\\varepsilon_0 r^3},\\qquad \\mathbf{E}(\\mathbf{r}) = \\frac{1}{4\\pi\\varepsilon_0 r^3}\\left[3(\\mathbf{p}\\cdot\\mathbf{e}_r)\\mathbf{e}_r + \\mathbf{p}\\right]$"
+      ],
+      "answer": 0,
+      "noteLine": "ベクトル形＆大きさ：$\\mathbf{E}=\\frac{1}{4\\pi\\varepsilon_0 r^3}[3(\\mathbf{p}\\cdot\\mathbf{e}_r)\\mathbf{e}_r-\\mathbf{p}],\\ |\\mathbf{E}|=\\frac{p\\sqrt{3\\cos^2\\theta+1}}{4\\pi\\varepsilon_0 r^3}$",
+      "explanation": "【途中式】$(\\mathbf{e}_r, \\mathbf{e}_\\theta, \\mathbf{e}_\\varphi)$ は正規直交基底なので $|\\mathbf{E}| = \\sqrt{E_r^2 + E_\\theta^2} = \\frac{p}{4\\pi\\varepsilon_0 r^3}\\sqrt{(2\\cos\\theta)^2 + \\sin^2\\theta}$。ここで $4\\cos^2\\theta + (1 - \\cos^2\\theta) = 3\\cos^2\\theta + 1$ となり、$|\\mathbf{E}| = \\frac{p\\sqrt{3\\cos^2\\theta+1}}{4\\pi\\varepsilon_0 r^3}$ を得ます！次に $\\mathbf{p} = p\\mathbf{e}_z = p\\cos\\theta\\,\\mathbf{e}_r - p\\sin\\theta\\,\\mathbf{e}_\\theta$ を変形すると $p\\sin\\theta\\,\\mathbf{e}_\\theta = p\\cos\\theta\\,\\mathbf{e}_r - \\mathbf{p} = (\\mathbf{p}\\cdot\\mathbf{e}_r)\\mathbf{e}_r - \\mathbf{p}$ です。これを $\\mathbf{E} = \\frac{1}{4\\pi\\varepsilon_0 r^3}(2p\\cos\\theta\\,\\mathbf{e}_r + p\\sin\\theta\\,\\mathbf{e}_\\theta)$ に代入すると、係数 $2+1 = 3$ となって $\\mathbf{E}(\\mathbf{r}) = \\frac{1}{4\\pi\\varepsilon_0 r^3}[3(\\mathbf{p}\\cdot\\mathbf{e}_r)\\mathbf{e}_r - \\mathbf{p}]$ が導かれます！なお $\\mathbf{e}_r = \\mathbf{r}/r$ を代入すれば $\\frac{3(\\mathbf{p}\\cdot\\mathbf{r})\\mathbf{r}}{r^5}$ となります（$-\\nabla(\\frac{\\mathbf{p}\\cdot\\mathbf{r}}{4\\pi\\varepsilon_0 r^3})$ を直接直交座標で微分しても同じ式になります！）。"
+    },
+    {
+      "id": "em-ed-01-q6",
+      "stepLabel": "Step 6 / 14：軸上と赤道面の比較・電気力線の方程式 $r = r_{\\max}\\sin^2\\theta$",
+      "question": "電気双極子電界の特徴について、① 同じ距離 $r$ における軸上（$\\theta = 0$ および $\\theta = \\pi$）と赤道面（$\\theta = \\frac{\\pi}{2}$）での電界ベクトル $\\mathbf{E}$ の比較、ならびに ② 電気力線の微分方程式 $\\frac{dr}{r\\,d\\theta} = \\frac{E_r}{E_\\theta}$ を解いて得られる曲線の方程式として正しいものはどれ？",
+      "choices": [
+        "① 軸上 $\\theta=0, \\pi$ ではいずれも $\\mathbf{E} = +\\frac{p}{2\\pi\\varepsilon_0 r^3}\\mathbf{e}_z$（$\\mathbf{p}$ と同方向）、赤道面 $\\theta=\\frac{\\pi}{2}$ では $\\mathbf{E} = -\\frac{p}{4\\pi\\varepsilon_0 r^3}\\mathbf{e}_z$（$\\mathbf{p}$ と逆方向で大きさは軸上の半分）。② $\\frac{dr}{r\\,d\\theta} = \\frac{2\\cos\\theta}{\\sin\\theta}$ より $r = r_{\\max}\\sin^2\\theta$",
+        "① 軸上 $\\theta=0$ では $+\\mathbf{e}_z$ 向きだが、$\\theta=\\pi$ では $-\\mathbf{e}_z$ 向きになる。② $r = r_{\\max}\\cos^2\\theta$",
+        "① 赤道面 $\\theta=\\frac{\\pi}{2}$ での電界の大きさは軸上の $2$ 倍であり、向きは $\\mathbf{p}$ と同じ $+\\mathbf{e}_z$ である。② $r = r_{\\max}\\sin\\theta$",
+        "① $\\theta=\\frac{\\pi}{2}$ の赤道面では $V=0$ なので電界も $\\mathbf{E}=\\mathbf{0}$ になる。② $r = r_{\\max}\\sin^2\\theta$"
+      ],
+      "answer": 0,
+      "noteLine": "軸上・赤道面＆力線：$\\mathbf{E}(\\theta=0,\\pi)=+\\frac{p}{2\\pi\\varepsilon_0 r^3}\\mathbf{e}_z$（赤道面の2倍・逆向き $-\\frac{p}{4\\pi\\varepsilon_0 r^3}\\mathbf{e}_z$）、力線 $r=r_{\\max}\\sin^2\\theta$",
+      "explanation": "【途中式と物理的洞察】① 座標無依存式 $\\frac{1}{4\\pi\\varepsilon_0 r^3}[3(\\mathbf{p}\\cdot\\mathbf{e}_r)\\mathbf{e}_r - \\mathbf{p}]$ を使うと一目瞭然です！軸上 $\\theta=0$（$\\mathbf{e}_r=+\\mathbf{e}_z$）でも $\\theta=\\pi$（$\\mathbf{e}_r=-\\mathbf{e}_z$）でも $(\\mathbf{p}\\cdot\\mathbf{e}_r)\\mathbf{e}_r = (\\pm p)(\\pm\\mathbf{e}_z) = +p\\mathbf{e}_z$ となるため、両方とも $\\mathbf{E} = \\frac{3p\\mathbf{e}_z - p\\mathbf{e}_z}{4\\pi\\varepsilon_0 r^3} = +\\frac{p}{2\\pi\\varepsilon_0 r^3}\\mathbf{e}_z$（$+q$ の上は押し上げられ、$-q$ の下も $-q$ に引き上げられるため同じ $+z$ 向き！）です。一方、赤道面 $\\theta=\\frac{\\pi}{2}$ では $\\mathbf{p}\\cdot\\mathbf{e}_r = 0$（$\\mathbf{e}_\\theta = -\\mathbf{e}_z$）より $\\mathbf{E} = -\\frac{p}{4\\pi\\varepsilon_0 r^3}\\mathbf{e}_z$ となり、電位 $V=0$ でも電界はゼロになりません（$V=0$ 面は等電位面であり $\\mathbf{E}$ は面に垂直に貫く！）。② 電気力線の方程式 $\\frac{dr}{r\\,d\\theta} = \\frac{E_r}{E_\\theta} = \\frac{2\\cos\\theta}{\\sin\\theta}$ を変数分離積分すると $\\ln r = 2\\ln\\sin\\theta + C \\implies r = r_{\\max}\\sin^2\\theta$（図解パネル②の閉ループ曲線）が得られます！"
+    },
+    {
+      "id": "em-ed-01-q7",
+      "stepLabel": "Step 7 / 14：一様外部電界 $\\mathbf{E}_0$ 中の合力 $\\mathbf{F}_{\\text{net}}$ と偶力トルク $\\mathbf{N}$",
+      "question": "ここからは Part (3) に移る。剛体電気双極子 $\\mathbf{p} = q\\mathbf{d}$（中心 $\\mathbf{r}_0$、$\\mathbf{r}_\\pm = \\mathbf{r}_0 \\pm \\frac{\\mathbf{d}}{2}$）を、一様な外部静電界 $\\mathbf{E}_0$ [V/m] 中に $\\mathbf{E}_0$ から角 $\\psi \\in [0, \\pi]$ [rad] だけ傾けて置いた。双極子に働く合力 $\\mathbf{F}_{\\text{net}}$ [N] と、任意の基準点 $\\mathbf{r}_{\\text{ref}}$ 周りのトルク $\\mathbf{N}$ [N$\\cdot$m] として正しいものはどれ？",
+      "choices": [
+        "$\\mathbf{F}_{\\text{net}} = (+q)\\mathbf{E}_0 + (-q)\\mathbf{E}_0 = \\mathbf{0}$。また $\\mathbf{N} = (\\mathbf{r}_+ - \\mathbf{r}_{\\text{ref}})\\times q\\mathbf{E}_0 + (\\mathbf{r}_- - \\mathbf{r}_{\\text{ref}})\\times(-q\\mathbf{E}_0) = (\\mathbf{r}_+ - \\mathbf{r}_-)\\times q\\mathbf{E}_0 = \\mathbf{p}\\times\\mathbf{E}_0$（大きさ $N = pE_0\\sin\\psi$、基準点 $\\mathbf{r}_{\\text{ref}}$ に依らない偶力）",
+        "$\\mathbf{F}_{\\text{net}} = \\mathbf{0}$、$\\mathbf{N} = \\mathbf{E}_0\\times\\mathbf{p}$（$\\mathbf{p}$ を $\\mathbf{E}_0$ と逆向き $\\psi = \\pi$ へ回転させようとする）",
+        "$\\mathbf{F}_{\\text{net}} = q\\mathbf{E}_0$（正電荷の方向に並進する）、$\\mathbf{N} = \\frac{1}{2}(\\mathbf{p}\\times\\mathbf{E}_0)$（腕の長さが $\\frac{d}{2}$ のみ寄与する）",
+        "$\\mathbf{F}_{\\text{net}} = \\mathbf{0}$、$\\mathbf{N} = \\mathbf{p}\\cdot\\mathbf{E}_0$（大きさ $pE_0\\cos\\psi$ でスカラー量である）"
+      ],
+      "answer": 0,
+      "noteLine": "一様電界中の力とトルク：$\\mathbf{F}_{\\text{net}}=\\mathbf{0}$、偶力トルク $\\mathbf{N}=\\mathbf{p}\\times\\mathbf{E}_0$（$N=pE_0\\sin\\psi$・支点無依存）",
+      "explanation": "【方針・途中式】一様電界では $+q$ にも $-q$ にも同じ電界ベクトル $\\mathbf{E}_0$ が作用するため、$\\mathbf{F}_+ = +q\\mathbf{E}_0$、$\\mathbf{F}_- = -q\\mathbf{E}_0$ より合力 $\\mathbf{F}_{\\text{net}} = \\mathbf{0}$ となり重心の並進運動は起きません。一方、任意の基準点 $\\mathbf{r}_{\\text{ref}}$ 周りのトルクを計算すると $\\mathbf{N} = (\\mathbf{r}_+ - \\mathbf{r}_{\\text{ref}})\\times(q\\mathbf{E}_0) + (\\mathbf{r}_- - \\mathbf{r}_{\\text{ref}})\\times(-q\\mathbf{E}_0) = (\\mathbf{r}_+ - \\mathbf{r}_-)\\times q\\mathbf{E}_0 = \\mathbf{p}\\times\\mathbf{E}_0$ となり、$\\mathbf{r}_{\\text{ref}}$ が完全に消えます（偶力の性質！）。大きさは $|\\mathbf{N}| = pE_0\\sin\\psi$ で、右ねじの法則より $\\mathbf{p}$ を $\\mathbf{E}_0$ の向き（$\\psi \\to 0$）へ回転させて整列させる方向に働きます。【よくあるミス】腕の長さが $\\frac{d}{2}$ だからと係数 $\\frac{1}{2}$ を掛けてしまうミス（正負 2 個の力が同じ回転向きに $\\frac{d}{2}\\sin\\psi$ ずつ寄与するため合計で $d\\sin\\psi$ になります！）と、外積順序 $\\mathbf{p}\\times\\mathbf{E}_0$ を逆の $\\mathbf{E}_0\\times\\mathbf{p}$ にする符号ミスに要注意。"
+    },
+    {
+      "id": "em-ed-01-q8",
+      "stepLabel": "Step 8 / 14：位置エネルギー $U = -\\mathbf{p}\\cdot\\mathbf{E}_0$ の 2 通りの導出",
+      "question": "一様電界 $\\mathbf{E}_0$ 中にある電気双極子の静電位置エネルギー $U(\\psi)$ [J]（基準 $U(\\frac{\\pi}{2}) = 0$）を、① トルクに逆らって $\\frac{\\pi}{2} \\to \\psi$ まで準静的に回転させる外力の仕事、および ② $\\mathbf{E}_0 = -\\nabla V_0$ の電位 $V_0(\\mathbf{r}) = -\\mathbf{E}_0\\cdot\\mathbf{r} + C$ から $U = q[V_0(\\mathbf{r}_+) - V_0(\\mathbf{r}_-)]$ で求める 2 通りの方法で導出した正しい結果はどれ？",
+      "choices": [
+        "① 外力トルク $+pE_0\\sin\\psi'$ の仕事 $\\int_{\\pi/2}^{\\psi} pE_0\\sin\\psi'\\,d\\psi' = -pE_0\\cos\\psi$。② $q[-\\mathbf{E}_0\\cdot(\\mathbf{r}_+ - \\mathbf{r}_-)] = -\\mathbf{p}\\cdot\\mathbf{E}_0 = -pE_0\\cos\\psi$ で両者一致。復元トルクは $\\tau_\\psi = -\\frac{dU}{d\\psi} = -pE_0\\sin\\psi$",
+        "$U(\\psi) = +\\mathbf{p}\\cdot\\mathbf{E}_0 = +pE_0\\cos\\psi$（$\\psi = 0$ でエネルギー最大、$\\psi = \\pi$ でエネルギー最小）",
+        "$U(\\psi) = -\\frac{1}{2}\\mathbf{p}\\cdot\\mathbf{E}_0 = -\\frac{1}{2}pE_0\\cos\\psi$（永久双極子でも自己エネルギー係数 $\\frac{1}{2}$ が常に付く）",
+        "$U(\\psi) = -pE_0\\sin\\psi$（基準 $\\psi = 0$ のとき $U(0) = 0$ となる）"
+      ],
+      "answer": 0,
+      "noteLine": "位置エネルギー：$U=-\\mathbf{p}\\cdot\\mathbf{E}_0=-pE_0\\cos\\psi$（基準 $U(\\frac{\\pi}{2})=0$；$\\tau_\\psi=-\\frac{dU}{d\\psi}=-pE_0\\sin\\psi$）",
+      "explanation": "【途中式（2通り）】方法①（仕事の積分）：角度 $\\psi$ が増える向き（$\\mathbf{E}_0$ から遠ざかる向き）に対して電界のトルクは復元向き $-pE_0\\sin\\psi$ に働くため、釣り合いながら準静的に $\\frac{\\pi}{2}\\to\\psi$ へ回す外力トルクは $+pE_0\\sin\\psi'$ です。よって $U(\\psi) = \\int_{\\pi/2}^{\\psi} pE_0\\sin\\psi'\\,d\\psi' = [-pE_0\\cos\\psi']_{\\pi/2}^{\\psi} = -pE_0\\cos\\psi = -\\mathbf{p}\\cdot\\mathbf{E}_0$！方法②（電位差）：一様電界 $\\mathbf{E}_0$ の静電位は $-\\nabla(-\\mathbf{E}_0\\cdot\\mathbf{r}) = \\mathbf{E}_0$ より $V_0(\\mathbf{r}) = -\\mathbf{E}_0\\cdot\\mathbf{r} + C$。よって $U = (+q)V_0(\\mathbf{r}_+) + (-q)V_0(\\mathbf{r}_-) = -\\mathbf{E}_0\\cdot q(\\mathbf{r}_+ - \\mathbf{r}_-) = -\\mathbf{p}\\cdot\\mathbf{E}_0$ となり定数 $C$ も相殺して厳密に一致します（なお $\\frac{1}{2}$ が付くのは永久双極子ではなく外部電界に比例して生じる線形誘起双極子 $\\mathbf{p}=\\alpha\\mathbf{E}_0$ の分極エネルギーのときのみ！）。"
+    },
+    {
+      "id": "em-ed-01-q9",
+      "stepLabel": "Step 9 / 14：平衡状態の安定性と微小振動角周波数 $\\omega_{\\text{osc}}$",
+      "question": "一様電界 $\\mathbf{E}_0$ 中の剛体電気双極子（重心周りの慣性モーメント $I$ [kg$\\cdot$m$^2$]）の角 $\\psi \\in [0, \\pi]$ に対する平衡条件（$N=0$）の安定性、トルク最大の角度、および安定平衡点周りの微小角振動（$\\psi \\ll 1$）の角周波数 $\\omega_{\\text{osc}}$ [rad/s] の正しい組はどれ？",
+      "choices": [
+        "$\\psi = 0$（$\\mathbf{p}\\parallel\\mathbf{E}_0$）は安定平衡（$U_{\\min}=-pE_0$）、$\\psi = \\pi$（反平行）は不安定平衡（$U_{\\max}=+pE_0$）、$\\psi = \\frac{\\pi}{2}$ でトルク最大 $pE_0$。微小振動は $I\\ddot{\\psi} = -pE_0\\sin\\psi \\approx -pE_0\\psi$ より $\\omega_{\\text{osc}} = \\sqrt{\\frac{pE_0}{I}}$",
+        "$\\psi = 0$ と $\\psi = \\pi$ の両方が安定平衡であり、$\\psi = \\frac{\\pi}{2}$ が不安定平衡である。$\\omega_{\\text{osc}} = \\sqrt{\\frac{2pE_0}{I}}$",
+        "$\\psi = \\pi$（反平行）が安定平衡であり、微小振動の角周波数は $\\omega_{\\text{osc}} = \\sqrt{\\frac{I}{pE_0}}$",
+        "$\\psi = 0$ が安定平衡、$\\psi = \\pi$ が不安定平衡だが、一様電界中では合力がゼロなので微小振動は起きない"
+      ],
+      "answer": 0,
+      "noteLine": "平衡と微小振動：$\\psi=0$ 安定（$U=-pE_0$）、$\\psi=\\pi$ 不安定（$U=+pE_0$）、微小振動 $\\omega_{\\text{osc}}=\\sqrt{pE_0/I}$",
+      "explanation": "【途中式と物理】トルクがゼロになるのは $\\sin\\psi = 0$ すなわち $\\psi = 0$ と $\\psi = \\pi$ です。エネルギー $U(\\psi) = -pE_0\\cos\\psi$ の 2 階微分 $U''(\\psi) = +pE_0\\cos\\psi$ を調べると、$\\psi = 0$ では $U''(0) = +pE_0 \\gt 0$（極小・谷底 $\\Rightarrow$ 「安定平衡」）、$\\psi = \\pi$ では $U''(\\pi) = -pE_0 \\lt 0$（極大・山頂 $\\Rightarrow$ 「不安定平衡」、わずかに傾くと一気に $180^\\circ$ 反転する！）となります。安定点 $\\psi = 0$ の近傍（$\\sin\\psi \\approx \\psi$）では回転運動方程式が $I\\frac{d^2\\psi}{dt^2} = -pE_0\\psi$ となるため単振動し、角周波数 $\\omega_{\\text{osc}} = \\sqrt{\\frac{pE_0}{I}}$ [rad/s] が得られます。【次元検算】$[\\frac{pE_0}{I}] = \\frac{\\text{N}\\cdot\\text{m}}{\\text{kg}\\cdot\\text{m}^2} = \\frac{\\text{kg}\\cdot\\text{m}^2/\\text{s}^2}{\\text{kg}\\cdot\\text{m}^2} = \\text{s}^{-2}$ ゆえ平方根は $[\\text{rad/s}]$ で完璧に一致！"
+    },
+    {
+      "id": "em-ed-01-q10",
+      "stepLabel": "Step 10 / 14：【発展・比較】不均一電界 $\\mathbf{E}(\\mathbf{r})$ 中で双極子が受ける並進力",
+      "question": "外部静電界 $\\mathbf{E}(\\mathbf{r})$ が場所によって変化する「不均一電界」のとき、微小な電気双極子 $\\mathbf{p} = q\\mathbf{d}$ に働く正味の並進力 $\\mathbf{F}$ [N] の公式として正しいものはどれ？（静電界の条件 $\\nabla\\times\\mathbf{E} = \\mathbf{0}$ および誘起双極子 $\\mathbf{p}=\\alpha\\mathbf{E}$ の場合も含む）",
+      "choices": [
+        "$\\mathbf{F} = q[\\mathbf{E}(\\mathbf{r}_+)-\\mathbf{E}(\\mathbf{r}_-)] \\approx q(\\mathbf{d}\\cdot\\nabla)\\mathbf{E} = (\\mathbf{p}\\cdot\\nabla)\\mathbf{E}$。さらに静電界 $\\nabla\\times\\mathbf{E}=\\mathbf{0}$ より $(\\mathbf{p}\\cdot\\nabla)\\mathbf{E} = \\nabla(\\mathbf{p}\\cdot\\mathbf{E}) = -\\nabla U$ が成り立つ（線形誘起双極子 $\\mathbf{p}=\\alpha\\mathbf{E}$ なら $\\mathbf{F}=\\frac{1}{2}\\alpha\\nabla|\\mathbf{E}|^2$ となり常に電界が強い側へ引かれる）",
+        "$\\mathbf{F} = (\\mathbf{p}\\times\\nabla)\\cdot\\mathbf{E}$（常に電界ベクトル $\\mathbf{E}$ と垂直な向きに力を受け、強電界側には引き寄せられない）",
+        "双極子は正味電荷がゼロ（$+q - q = 0$）なので、不均一電界であっても並進力は必ず $\\mathbf{F} = \\mathbf{0}$ である",
+        "$\\mathbf{F} = -(\\mathbf{p}\\cdot\\nabla)\\mathbf{E}$ であり、誘起双極子も電界が弱い側へ弾き出される"
+      ],
+      "answer": 0,
+      "noteLine": "不均一電界の力：$\\mathbf{F}=(\\mathbf{p}\\cdot\\nabla)\\mathbf{E}=\\nabla(\\mathbf{p}\\cdot\\mathbf{E})=-\\nabla U$（誘起双極子なら $\\mathbf{F}=\\frac{1}{2}\\alpha\\nabla|\\mathbf{E}|^2$ で強電界側へ吸引）",
+      "explanation": "【途中式】$\\mathbf{r}_\\pm = \\mathbf{r}_0 \\pm \\frac{\\mathbf{d}}{2}$ で 1 次テイラー展開すると $\\mathbf{E}(\\mathbf{r}_\\pm) \\approx \\mathbf{E}(\\mathbf{r}_0) \\pm (\\frac{\\mathbf{d}}{2}\\cdot\\nabla)\\mathbf{E}$ となるため、$\\mathbf{F} = q[\\mathbf{E}(\\mathbf{r}_+)-\\mathbf{E}(\\mathbf{r}_-)] \\approx (q\\mathbf{d}\\cdot\\nabla)\\mathbf{E} = (\\mathbf{p}\\cdot\\nabla)\\mathbf{E}$ が導かれます！さらにベクトル恒等式 $\\nabla(\\mathbf{p}\\cdot\\mathbf{E}) = (\\mathbf{p}\\cdot\\nabla)\\mathbf{E} + \\mathbf{p}\\times(\\nabla\\times\\mathbf{E})$（定ベクトル $\\mathbf{p}$ の空間微分ゼロ）において、静電界は渦なし $\\nabla\\times\\mathbf{E}=\\mathbf{0}$ なので $(\\mathbf{p}\\cdot\\nabla)\\mathbf{E} = \\nabla(\\mathbf{p}\\cdot\\mathbf{E}) = -\\nabla U$ と一致します！帯電していない紙片やホコリが下敷きやスピーカー振動板に吸い寄せられる（誘電泳動）のは、$\\mathbf{p}=\\alpha\\mathbf{E}$ が誘起されて $\\mathbf{F}=\\alpha(\\mathbf{E}\\cdot\\nabla)\\mathbf{E} = \\frac{1}{2}\\alpha\\nabla|\\mathbf{E}|^2$ が電界の強い方へ向くためです。"
+    },
+    {
+      "id": "em-ed-01-q11",
+      "stepLabel": "Step 11 / 14：球座標での $\\nabla\\cdot\\mathbf{E}=0$ 検算と同軸2双極子間の相互作用力",
+      "question": "① $r \\gt 0$ において Step 4 の電界 $(E_r, E_\\theta, 0)$ の球座標発散 $\\nabla\\cdot\\mathbf{E} = \\frac{1}{r^2}\\frac{\\partial(r^2 E_r)}{\\partial r} + \\frac{1}{r\\sin\\theta}\\frac{\\partial(\\sin\\theta\\,E_\\theta)}{\\partial\\theta}$ を計算した結果、および ② 原点の双極子 $\\mathbf{p}_1 = p_1\\mathbf{e}_z$ と位置 $(0,0,z)$（$z \\gt 0$）の同軸双極子 $\\mathbf{p}_2 = p_2\\mathbf{e}_z$（$p_1,p_2 \\gt 0$）間の相互作用エネルギー $U_{12}$ と $z$ 方向力 $F_z = -\\frac{\\partial U_{12}}{\\partial z}$ の正しい組はどれ？",
+      "choices": [
+        "① $\\nabla\\cdot\\mathbf{E} = -\\frac{2p\\cos\\theta}{4\\pi\\varepsilon_0 r^4} + \\frac{2p\\cos\\theta}{4\\pi\\varepsilon_0 r^4} = 0$（ガウスの法則と一致）。② $U_{12}(z) = -\\mathbf{p}_2\\cdot\\mathbf{E}_1(0,0,z) = -\\frac{p_1 p_2}{2\\pi\\varepsilon_0 z^3}$ より $F_z = -\\frac{3 p_1 p_2}{2\\pi\\varepsilon_0 z^4} \\lt 0$（$1/z^4$ で減衰する引力）",
+        "① $\\nabla\\cdot\\mathbf{E} = \\frac{4p\\cos\\theta}{4\\pi\\varepsilon_0 r^4} \\neq 0$。② $F_z = +\\frac{3 p_1 p_2}{2\\pi\\varepsilon_0 z^4} \\gt 0$（斥力）",
+        "① $\\nabla\\cdot\\mathbf{E} = 0$。② $U_{12}(z) = -\\frac{p_1 p_2}{4\\pi\\varepsilon_0 z^2}$ より $F_z = -\\frac{p_1 p_2}{2\\pi\\varepsilon_0 z^3}$（$1/z^3$ で減衰する引力）",
+        "① $\\nabla\\cdot\\mathbf{E} = 0$。② 2つの双極子も電荷ゼロゆえ $F_z = 0$（トルクのみ働く）"
+      ],
+      "answer": 0,
+      "noteLine": "検証＆双極子間力：$\\nabla\\cdot\\mathbf{E}=0\\ (r\\gt 0)$；同軸平行2双極子間は $U=-\\frac{p_1 p_2}{2\\pi\\varepsilon_0 z^3}\\Rightarrow$ 引力 $F_z=-\\frac{3p_1 p_2}{2\\pi\\varepsilon_0 z^4}$",
+      "explanation": "【途中式と検証】① 第 1 項は $r^2 E_r = \\frac{2p\\cos\\theta}{4\\pi\\varepsilon_0 r}$ を $r$ で偏微分して $r^2$ で割ると $-\\frac{2p\\cos\\theta}{4\\pi\\varepsilon_0 r^4}$。第 2 項は $\\sin\\theta\\, E_\\theta = \\frac{p\\sin^2\\theta}{4\\pi\\varepsilon_0 r^3}$ を $\\theta$ で偏微分（$2\\sin\\theta\\cos\\theta$）して $r\\sin\\theta$ で割ると $+\\frac{2p\\cos\\theta}{4\\pi\\varepsilon_0 r^4}$ となり、合計は厳密に $0$（$r\\gt 0$ に電荷なし！）と検算できます！もし係数の $2$ や符号が違えば $0$ になりません。② 原点の双極子 $\\mathbf{p}_1$ が $(0,0,z)$（$\\theta=0$）に作る電界は $\\mathbf{E}_1 = \\frac{p_1}{2\\pi\\varepsilon_0 z^3}\\mathbf{e}_z$（不均一電界！）。ここに $\\mathbf{p}_2 = p_2\\mathbf{e}_z$ を置くと $U_{12} = -\\mathbf{p}_2\\cdot\\mathbf{E}_1 = -\\frac{p_1 p_2}{2\\pi\\varepsilon_0 z^3}$、よって $F_z = -\\frac{\\partial U_{12}}{\\partial z} = -\\frac{3p_1 p_2}{2\\pi\\varepsilon_0 z^4} \\lt 0$（原点向きの引力、$(\\mathbf{p}_2\\cdot\\nabla)\\mathbf{E}_1 = p_2\\partial_z E_{1z}\\mathbf{e}_z$ とも一致！）となります。"
+    },
+    {
+      "id": "em-ed-01-q12",
+      "stepLabel": "Step 12 / 14：【数値検算 1】具体値での双極子電位 $V$ と電界 $(E_r, E_\\theta, |\\mathbf{E}|)$",
+      "question": "クーロン定数 $k_e = \\frac{1}{4\\pi\\varepsilon_0} = 9.0\\times 10^9\\ \\text{N}\\cdot\\text{m}^2/\\text{C}^2$ とする。電荷 $q = 2.0\\ \\text{nC}$、間隔 $d = 5.0\\ \\text{mm}$ の電気双極子について、距離 $r = 0.10\\ \\text{m}$（$r = 20d \\gg d$）における ① $p$ の値、および ② $\\theta = 0^\\circ,\\; 60^\\circ,\\; 90^\\circ$ での遠方電位 $V$ と電界成分 $(E_r, E_\\theta)$・$|\\mathbf{E}|$ の正しい組はどれ？",
+      "choices": [
+        "① $p = 1.0\\times 10^{-11}\\ \\text{C}\\cdot\\text{m}$（$k_e p/r^2 = 9.0\\ \\text{V},\\; k_e p/r^3 = 90\\ \\text{V/m}$）。② $\\theta=0^\\circ: V=9.0\\ \\text{V},\\; (E_r,E_\\theta)=(180,0)\\ \\text{V/m}$；$\\theta=60^\\circ: V=4.5\\ \\text{V},\\; (E_r,E_\\theta)=(90,\\; 45\\sqrt{3})\\ \\text{V/m},\\; |\\mathbf{E}|=45\\sqrt{7}\\approx 119\\ \\text{V/m}$；$\\theta=90^\\circ: V=0\\ \\text{V},\\; (E_r,E_\\theta)=(0,90)\\ \\text{V/m}$",
+        "① $p = 1.0\\times 10^{-11}\\ \\text{C}\\cdot\\text{m}$。② $\\theta=0^\\circ: V=9.0\\ \\text{V},\\; E_r=90\\ \\text{V/m}$；$\\theta=60^\\circ: V=4.5\\sqrt{3}\\ \\text{V},\\; (E_r,E_\\theta)=(45\\sqrt{3},45)\\ \\text{V/m}$；$\\theta=90^\\circ: V=0\\ \\text{V},\\; E_\\theta=0\\ \\text{V/m}$",
+        "① $p = 2.0\\times 10^{-11}\\ \\text{C}\\cdot\\text{m}$。② $\\theta=0^\\circ: V=18.0\\ \\text{V},\\; E_r=360\\ \\text{V/m}$；$\\theta=90^\\circ: V=0\\ \\text{V},\\; E_\\theta=180\\ \\text{V/m}$",
+        "① $p = 1.0\\times 10^{-11}\\ \\text{C}\\cdot\\text{m}$。② $\\theta=60^\\circ: V=4.5\\ \\text{V},\\; (E_r,E_\\theta)=(90, 90\\sqrt{3})\\ \\text{V/m},\\; |\\mathbf{E}|=180\\ \\text{V/m}$"
+      ],
+      "answer": 0,
+      "noteLine": "数値1 ($r=0.10\\text{m}$)：$p=10\\text{pC}\\cdot\\text{m}$；$0^\\circ: V=9.0\\text{V}, E=180\\text{V/m}$；$60^\\circ: 4.5\\text{V}, (90, 45\\sqrt{3})\\text{V/m}$；$90^\\circ: 0\\text{V}, E_\\theta=90\\text{V/m}$",
+      "explanation": "【途中計算】① $p = qd = (2.0\\times 10^{-9})(5.0\\times 10^{-3}) = 1.0\\times 10^{-11}\\ \\text{C}\\cdot\\text{m}$。すると $k_e p = (9.0\\times 10^9)(1.0\\times 10^{-11}) = 0.090\\ \\text{V}\\cdot\\text{m}^2$。距離 $r = 0.10\\ \\text{m}$ より $r^2 = 0.010\\ \\text{m}^2,\\; r^3 = 0.0010\\ \\text{m}^3$ なので基準値が $\\frac{k_e p}{r^2} = 9.0\\ \\text{V}$、$\\frac{k_e p}{r^3} = 90\\ \\text{V/m}$ と綺麗に求まります！② $\\theta=0^\\circ$: $V=9.0\\ \\text{V},\\; E_r=2\\times 90=180\\ \\text{V/m},\\; E_\\theta=0$。$\\theta=60^\\circ$（$\\cos 60^\\circ=\\frac{1}{2},\\; \\sin 60^\\circ=\\frac{\\sqrt{3}}{2}$）: $V=9.0\\times\\frac{1}{2}=4.5\\ \\text{V},\\; E_r=2\\times 90\\times\\frac{1}{2}=90\\ \\text{V/m},\\; E_\\theta=90\\times\\frac{\\sqrt{3}}{2}=45\\sqrt{3}\\approx 77.9\\ \\text{V/m}$、$|\\mathbf{E}|=\\sqrt{90^2+(45\\sqrt{3})^2}=90\\sqrt{\\frac{7}{4}}=45\\sqrt{7}\\approx 119.1\\ \\text{V/m}$。$\\theta=90^\\circ$: $V=0,\\; E_r=0,\\; E_\\theta=90\\ \\text{V/m}$（向きは $-\\mathbf{e}_z$）。なお厳密値 $k_e q(\\frac{1}{r_+}-\\frac{1}{r_-})$ は $\\theta=0^\\circ$ で $9.0056\\ \\text{V}$ であり、$r=20d$ で近似誤差はわずか $0.06\\%$ です！"
+    },
+    {
+      "id": "em-ed-01-q13",
+      "stepLabel": "Step 13 / 14：【数値検算 2】一様外部電界中のトルク $N$・位置エネルギー $U$・反転仕事",
+      "question": "Step 12 の同じ電気双極子（$p = 1.0\\times 10^{-11}\\ \\text{C}\\cdot\\text{m}$）を、一様な外部電界 $E_0 = 2.0\\times 10^5\\ \\text{V/m}$ 中に角 $\\psi = 30^\\circ$ をなして置いた。このときのトルクの大きさ $N$ [N$\\cdot$m]、位置エネルギー $U(30^\\circ)$ [J]、および安定平衡（$\\psi=0^\\circ$）から不安定平衡（$\\psi=180^\\circ$）まで準静的に反転させるのに必要な外力の仕事 $\\Delta U = U(\\pi) - U(0)$ [J] の正しい組はどれ？",
+      "choices": [
+        "$N = 1.0\\times 10^{-6}\\ \\text{N}\\cdot\\text{m}\\ (1.0\\ \\mu\\text{N}\\cdot\\text{m}),\\quad U(30^\\circ) = -\\sqrt{3}\\times 10^{-6}\\ \\text{J}\\ (\\approx -1.73\\ \\mu\\text{J}),\\quad \\Delta U = 4.0\\times 10^{-6}\\ \\text{J}\\ (4.0\\ \\mu\\text{J})$",
+        "$N = \\sqrt{3}\\times 10^{-6}\\ \\text{N}\\cdot\\text{m},\\quad U(30^\\circ) = -1.0\\times 10^{-6}\\ \\text{J},\\quad \\Delta U = 2.0\\times 10^{-6}\\ \\text{J}$",
+        "$N = 1.0\\times 10^{-6}\\ \\text{N}\\cdot\\text{m},\\quad U(30^\\circ) = +\\sqrt{3}\\times 10^{-6}\\ \\text{J},\\quad \\Delta U = 0\\ \\text{J}$（半周期後は対称なので仕事ゼロ）",
+        "$N = 5.0\\times 10^{-7}\\ \\text{N}\\cdot\\text{m},\\quad U(30^\\circ) = -0.87\\ \\mu\\text{J},\\quad \\Delta U = 2.0\\ \\mu\\text{J}$"
+      ],
+      "answer": 0,
+      "noteLine": "数値2 ($E_0=2\\times 10^5\\text{V/m}, \\psi=30^\\circ$)：$N=1.0\\,\\mu\\text{N}\\cdot\\text{m},\\ U=-\\sqrt{3}\\,\\mu\\text{J},\\ \\Delta U(0\\to\\pi)=4.0\\,\\mu\\text{J}$",
+      "explanation": "【途中計算】まず基準エネルギー積を計算すると $pE_0 = (1.0\\times 10^{-11}\\ \\text{C}\\cdot\\text{m})(2.0\\times 10^5\\ \\text{V/m}) = 2.0\\times 10^{-6}\\ \\text{J} = 2.0\\ \\mu\\text{J}$（$\\text{C}\\cdot\\text{V} = \\text{J} = \\text{N}\\cdot\\text{m}$）。① トルク：$N = pE_0\\sin 30^\\circ = 2.0\\ \\mu\\text{N}\\cdot\\text{m} \\times \\frac{1}{2} = 1.0\\ \\mu\\text{N}\\cdot\\text{m}$。② 位置エネルギー：$U(30^\\circ) = -pE_0\\cos 30^\\circ = -2.0\\ \\mu\\text{J} \\times \\frac{\\sqrt{3}}{2} = -\\sqrt{3}\\ \\mu\\text{J} \\approx -1.73\\ \\mu\\text{J}$。③ 反転仕事：安定点 $U(0) = -pE_0 = -2.0\\ \\mu\\text{J}$ から不安定点 $U(\\pi) = +pE_0 = +2.0\\ \\mu\\text{J}$ まで持ち上げるため、$\\Delta U = U(\\pi) - U(0) = 2pE_0 = 4.0\\ \\mu\\text{J}$ です！【よくあるミス】$U(\\pi)-U(0)$ を $pE_0$ の 1 倍（$2.0\\ \\mu\\text{J}$）と誤算するミスや、$N$ と $U$ の $\\sin/\\cos$ を取り違えるミスに要注意。"
+    },
+    {
+      "id": "em-ed-01-q14",
+      "stepLabel": "Step 14 / 14：【総検算】単位・次元・対称性・極限条件の最終チェック",
+      "question": "本問で導出した電気双極子の公式群について、単位・次元、対称性、および各種極限条件の総検算としてすべて正しい記述はどれ？",
+      "choices": [
+        "① 次元：$[p]=\\text{C}\\cdot\\text{m},\\ [\\varepsilon_0]=\\text{C}/(\\text{V}\\cdot\\text{m})$ より $[\\frac{p}{\\varepsilon_0 r^2}]=\\text{V},\\ [\\frac{p}{\\varepsilon_0 r^3}]=\\text{V/m}$、$[N]=[pE_0]=\\text{C}\\cdot\\text{V}=\\text{N}\\cdot\\text{m}=\\text{J},\\ [U]=\\text{J}$ で全式一致。② 反転対称性：$z\\to -z$（$\\theta\\to\\pi-\\theta$）で電位は奇関数 $V(r,\\pi-\\theta)=-V(r,\\theta)$ となり赤道面で必ず $0$、$E_r$ は符号反転・$E_\\theta$ は同符号を保つ。③ 極限：$r\\to\\infty$ で単極子（$1/r,\\;1/r^2$）より速い $1/r^2,\\;1/r^3$ 減衰を示し、$q$ 固定で $d\\to 0$ なら $V,\\mathbf{E},\\mathbf{N},U\\to 0$、$p=qd$ 固定の $d\\to 0$（点双極子極限）なら全 $r\\gt 0$ で遠方公式が厳密成立する",
+        "① $[\\frac{p}{\\varepsilon_0 r^2}] = \\text{V/m}$ であり、電界の次元を持つ。② $V(r,\\pi-\\theta) = +V(r,\\theta)$（偶関数）である",
+        "③ $r \\to \\infty$ における電気双極子の電位減衰は点電荷と同じ $1/r$ であり、係数だけが小さくなる",
+        "① トルクの単位 $[\\text{N}\\cdot\\text{m}]$ と位置エネルギーの単位 $[\\text{J}]$ は次元が異なるため、$pE_0\\sin\\psi$ と $-pE_0\\cos\\psi$ では係数の次元が異なる"
+      ],
+      "answer": 0,
+      "noteLine": "総検算OK：$[p]=\\text{C}\\cdot\\text{m}, [V]=\\text{V}, [E]=\\text{V/m}, [N]=\\text{N}\\cdot\\text{m}, [U]=\\text{J}$；$z\\to -z$ 反転対称・$r\\to\\infty$ 減衰則・平衡極限整合",
+      "explanation": "【総検算完了】① 単位・次元：$[\\varepsilon_0]=\\text{C}/(\\text{V}\\cdot\\text{m})$ を用いると $[p/(\\varepsilon_0 r^2)] = \\frac{\\text{C}\\cdot\\text{m}}{(\\text{C}/(\\text{V}\\cdot\\text{m}))\\cdot\\text{m}^2} = \\text{V}$、$r$ をもう 1 乗割れば $[E] = \\text{V/m}$。さらに $[pE_0] = (\\text{C}\\cdot\\text{m})(\\text{V/m}) = \\text{C}\\cdot\\text{V} = \\text{J} = \\text{N}\\cdot\\text{m}$ となり、トルク（角度 [rad] あたりのエネルギー微分 $\\tau = -dU/d\\psi$）もエネルギーも共に $\\text{ML}^2\\text{T}^{-2}$ の次元を持ちます！② 奇偶対称性：正負電荷を入れ替える鏡映 $z\\to -z$（$\\theta\\to\\pi-\\theta$）で $\\cos(\\pi-\\theta) = -\\cos\\theta$ ゆえ $V$ は奇関数（$V(\\theta=\\frac{\\pi}{2})=0$）、$\\sin(\\pi-\\theta) = +\\sin\\theta$ ゆえ $E_\\theta$ は対称性を保ち、図解パネル②の電気力線ループと完全整合します。③ 極限条件：$q$ 一定で $d\\to 0$ なら正負電荷が重なって相殺ゼロ、$p=qd$ 一定の点双極子極限なら $O(d/r)^3$ の高次項が消えて遠方公式が $r\\gt 0$ 全域で厳密式になります。これで EM-2-2 完全攻略です！"
+    }
+  ]
+}
