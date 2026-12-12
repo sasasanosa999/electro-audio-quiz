@@ -1,0 +1,240 @@
+{
+  "id": "basic-circuits-instantaneous-active-power-01",
+  "mode": "basic",
+  "category": "circuits",
+  "title": "EC-2-1：交流電力（瞬時電力と有効電力の導出）",
+  "createdAt": "2026-12-12",
+  "diagram": "./assets/diagrams/basic-circuits-instantaneous-active-power.svg",
+  "examPrompt": "定常正弦波交流状態（角周波数 $\\omega = 2\\pi f = \\frac{2\\pi}{T} \\gt 0$ [rad/s]、周期 $T = \\frac{2\\pi}{\\omega}$ [s]、時刻 $t$ [s]、虚数単位 $j$、$j^2 = -1$、複素共役 $*$）における線形 2 端子負荷回路網を考える。正弦基準の実効値フェーザを $x(t) = \\text{Im}\\left[\\sqrt{2}\\,\\dot{X}e^{j\\omega t}\\right]$ と定め、受動符号規約（負荷の正極端子に電流 $i(t)$ が流入する向きを正）のもとで、端子電圧 $v(t) = \\sqrt{2}V\\sin(\\omega t + \\alpha)$ [V]（$V \\gt 0$ は実効値 [V]、$\\dot{V} = Ve^{j\\alpha}$）と流入電流 $i(t) = \\sqrt{2}I\\sin(\\omega t + \\beta)$ [A]（$I \\gt 0$ は実効値 [A]、$\\dot{I} = Ie^{j\\beta}$）が与えられている。電流に対する電圧の進み位相差（＝電圧に対する電流の遅れ角）を $\\theta = \\alpha - \\beta \\in [-\\pi, \\pi]$ [rad] とおく。(1) 瞬時電力 $p(t) = v(t)i(t)$ [W] に積和公式を適用して直流成分と $2\\omega$ 振動成分に分解し、その振幅・最大値 $p_{\\max}$・最小値 $p_{\\min}$・電力周期 $T_p$ を求めよ。さらに電圧位相基準（$\\alpha = 0,\\; \\beta = -\\theta$）において電流を同相成分 $i_p(t)$ と直交成分 $i_q(t)$ に直交分解し、$p(t) = p_P(t) + p_Q(t)$ の形に導出せよ。(2) $1$ 周期平均による有効電力 $P = \\frac{1}{T}\\int_0^T p(t)\\,dt$ [W] を時間積分から導出し、フェーザ内積表現 $P = \\text{Re}(\\dot{V}\\dot{I}^*) = VI\\cos\\theta$（および受動負荷での $I^2 R,\\; V^2 G$）との一致を示せ。また純抵抗 $R$・純インダクタ $L$・純コンデンサ $C$ の $p(t)$ と $P$ を比較せよ。(3) $p(t) \\lt 0$ が生じる条件・時間帯（時間割合 $|\\theta|/\\pi$）とエネルギー保存則（RL 直列回路の $p(t) = Ri^2 + \\frac{d}{dt}(\\frac{1}{2}Li^2)$ 等）に基づく物理的意味を説明し、$1$ 電力周期 $T_p = T/2$ あたりの電源への回生エネルギー $W_{\\text{back}}$ [J] を導出せよ。(4) $v(t) = 100\\sqrt{2}\\sin(100\\pi t)$ [V]（$f = 50\\ \\text{Hz}$）を $R = 30\\ \\Omega$ と $X_L = \\omega L = 40\\ \\Omega$ の RL 直列負荷に印加した具体数値例で $I,\\; \\cos\\theta,\\; P,\\; p(t),\\; p_{\\max},\\; p_{\\min},\\; \\Delta t_-,\\; W_{\\text{back}}$ を検算し、力率 $1$ 改善時の波形変化、$\\cos$ 基準／異周波数直交性／電源回生領域（$|\\theta| \\gt \\frac{\\pi}{2}$）、ならびに単位・次元・全極限条件（$\\theta = 0,\\; \\pm\\frac{\\pi}{2},\\; \\pi$、直流極限 $\\omega\\to 0$）を確認せよ。",
+  "audioTip": "オーディオの AB 級・D 級スピーカーアンプでは、スピーカーが純抵抗ではなくボイスコイルのインダクタンスや逆起電力による位相差 $\\theta$ を持つため、電源コンデンサとスピーカーの間で $p(t) \\lt 0$ となるエネルギーの往復（回生電流／D 級アンプのバス・ポンピング現象）が絶えず発生します。この回生エネルギーを電源レールや出力段で安全に受け止め、有効電力 $P = VI\\cos\\theta$ だけを歪みなく供給する設計は、大出力オーディオアンプやゲーム機用電源回路（VRM）開発に直結します！",
+  "lesson": {
+    "headline": "積和公式で $p(t)$ を『直流 $P=VI\\cos\\theta$ ＋ $2\\omega$ 脈動』へ分解し、$p(t)\\lt 0$ の回生現象まで完全制覇",
+    "summary": "交流電力の出発点は、瞬間の電圧と電流の積 $p(t) = v(t)i(t)$ を三角関数の積和公式で展開することです。すると「$2$ 倍の周波数 $2\\omega$ で振動する波」と「時間平均として残る一定の高さ $P = VI\\cos\\theta$」が鮮やかに分離します。さらに電圧と電流に位相差 $\\theta \\neq 0$ があると、両者の符号が逆になる時間帯（割合 $|\\theta|/\\pi$）で $p(t) \\lt 0$ となり、コイルやコンデンサに蓄えたエネルギーが電源へ押し戻される「エネルギーの往復運動」が目に見えるようになります。",
+    "keyPoints": [
+      {
+        "title": "積和公式による瞬時電力の分解",
+        "formula": "$p(t) = v(t)i(t) = VI\\cos\\theta - VI\\cos(2\\omega t + \\alpha + \\beta) \\quad (\\theta = \\alpha - \\beta)$",
+        "body": "実効値表示の $\\sqrt{2}\\times\\sqrt{2}=2$ と積和公式 $\\sin A\\sin B = \\frac{1}{2}\\{\\cos(A-B)-\\cos(A+B)\\}$ の $\\frac{1}{2}$ が打ち消し合うため、振動振幅は $VI$（最大値表示なら $\\frac{1}{2}V_m I_m$）、周波数は電源の $2$ 倍の $2f$（周期 $T_p = T/2$）になります。"
+      },
+      {
+        "title": "同相・直交成分への分解と有効電力 $P$",
+        "formula": "$p(t) = \\underbrace{VI\\cos\\theta(1-\\cos 2\\omega t)}_{p_P(t)\\ge 0} - \\underbrace{VI\\sin\\theta\\sin 2\\omega t}_{p_Q(t)\\ (\\text{平均}0)} \\implies P = \\frac{1}{T}\\int_0^T p(t)\\,dt = VI\\cos\\theta = \\text{Re}(\\dot{V}\\dot{I}^*)$",
+        "body": "電圧基準（$\\alpha=0$）で電流を同相成分 $i_p$ と直交成分 $i_q$ に分けると、$p_P(t)$ は平均 $P=VI\\cos\\theta$ を運ぶ片方向脈動電力、$p_Q(t)$ は平均ゼロの純粋な往復電力になります。フェーザ計算では必ず共役複素数 $\\dot{I}^*$ を掛けて位相の引き算 $\\alpha - \\beta$ を作ります。"
+      },
+      {
+        "title": "$p(t) \\lt 0$ の物理的意味と回生エネルギー",
+        "formula": "$p(t) = Ri^2(t) + \\frac{d}{dt}\\left(\\frac{1}{2}Li^2(t)\\right) \\lt 0 \\quad (\\text{時間割合 } \\frac{|\\theta|}{\\pi}), \\qquad W_{\\text{back}} = \\frac{VI(\\sin|\\theta| - |\\theta|\\cos\\theta)}{\\omega}$",
+        "body": "$v(t)$ と $i(t)$ が異符号のとき $p(t) \\lt 0$ となり、リアクタンス素子（$L$ や $C$）の蓄積エネルギー放出が抵抗の消費 $Ri^2$ を上回って負荷から電源へエネルギーが返還されます。純 $L$・純 $C$（$|\\theta|=\\pi/2$）では半周期ごとに最大蓄積エネルギー $\\frac{VI}{\\omega} = LI^2 = CV^2$ 全量が往復し $P=0$ になります。"
+      },
+      {
+        "title": "極限条件と単相 vs 三相の重要特徴",
+        "formula": "$\\theta=0\\ (R):\\ p(t)\\ge 0,\\ P=VI \\quad / \\quad \\theta=\\pm\\frac{\\pi}{2}\\ (L,C):\\ P=0 \\quad / \\quad |\\theta|\\gt\\frac{\\pi}{2}:\\ P\\lt 0\\ (\\text{電源})$",
+        "body": "単相交流では力率 $\\cos\\theta = 1$ にしても $p(t) = P(1 - \\cos 2\\omega t)$ の $2\\omega$ 脈動自体は消えません（$p\\lt 0$ が消えるだけ）。負荷への供給電力が瞬時値レベルで完全に一定（$p_{3\\phi}(t) \\equiv P$）になるのは対称三相交流の特権です。"
+      }
+    ],
+    "roadmap": [
+      "Step 1〜3：受動符号規約のもとで $p(t)=v(t)i(t)$ を定義し、積和公式で直流成分と $2\\omega$ 振動成分に分解して振幅・最大最小値・周期 $T/2$ を把握する",
+      "Step 4〜7：電圧基準での電流直交分解 $p_P(t)+p_Q(t)$、$1$ 周期積分から有効電力 $P=VI\\cos\\theta$ とフェーザ式 $\\text{Re}(\\dot{V}\\dot{I}^*)$ を導き、$R, L, C$ 単素子を比較する",
+      "Step 8〜9：$p(t)\\lt 0$ の発生条件・時間割合 $|\\theta|/\\pi$・エネルギー保存則を解明し、$1$ 電力周期 $T_p=T/2$ の回生エネルギー $W_{\\text{back}}$ を定量導出する",
+      "Step 10〜14：具体数値例（$100\\ \\text{V}, 50\\ \\text{Hz}, R=30\\ \\Omega, X_L=40\\ \\Omega$）と力率 $1$ 改善、$\\cos$ 基準・異周波数直交性・回生領域、単位次元・全極限を総検算する"
+    ]
+  },
+  "questions": [
+    {
+      "id": "ec-ip-01-q1",
+      "stepLabel": "Step 1 / 14：受動符号規約と瞬時電力 $p(t)=v(t)i(t)$ の定義・符号の意味",
+      "question": "受動符号規約に従う 2 端子負荷の端子電圧（正極対負極）を $v(t) = \\sqrt{2}V\\sin(\\omega t + \\alpha)$ [V]、正極端子へ流入する電流を $i(t) = \\sqrt{2}I\\sin(\\omega t + \\beta)$ [A]（$V, I \\gt 0$ は実効値）とする。瞬時電力 $p(t)$ [W] の定義式、次元、および $p(t) \\gt 0$ と $p(t) \\lt 0$ が表すエネルギーの流れの正しい組はどれ？",
+      "choices": [
+        "$p(t) = v(t)i(t) = 2VI\\sin(\\omega t + \\alpha)\\sin(\\omega t + \\beta)$ [W]（$[\\text{V}\\cdot\\text{A}] = \\text{J/s} = \\text{W}$）。$p(t) \\gt 0$ は電源から負荷へ瞬時エネルギーが吸収（消費または蓄積）されている状態、$p(t) \\lt 0$ は負荷から電源へエネルギーが返還（回生）されている状態を表す",
+        "$p(t) = \\frac{1}{2}v(t)i(t) = VI\\sin(\\omega t + \\alpha)\\sin(\\omega t + \\beta)$ [W]。$p(t) \\lt 0$ は電流が負方向に流れるだけの状態であり、エネルギーの向きは常に電源から負荷向きである",
+        "$p(t) = v(t)i(t) = VI\\sin(\\omega t + \\alpha)\\sin(\\omega t + \\beta)$ [W]（$\\sqrt{2}$ は実効値定義のため掛け算すると $1$ になる）。$p(t) \\lt 0$ は負荷が負の抵抗値になったことを示す",
+        "$p(t) = v(t)i(t)$ は単位時間あたりの電力ではなく $1$ 周期分のエネルギー [J] を表し、負の値は取らない"
+      ],
+      "answer": 0,
+      "noteLine": "定義：$p(t)=v(t)i(t)=2VI\\sin(\\omega t+\\alpha)\\sin(\\omega t+\\beta)$ [W]（$p\\gt 0$ 吸収・$p\\lt 0$ 返還）",
+      "explanation": "【方針・物理的意味】電気回路で任意の時刻 $t$ に端子を通過する仕事率（瞬時電力）は、電圧と電流の瞬時値の積 $p(t) = v(t)i(t)$ で定義されます。$\\sqrt{2}V$ と $\\sqrt{2}I$ を掛け合わせるため係数は $(\\sqrt{2})^2 = 2$ となり、$p(t) = 2VI\\sin(\\omega t+\\alpha)\\sin(\\omega t+\\beta)$ [W] です。受動符号規約（正電位端子に電流 $i\\gt 0$ が流入する向きを正）では、$v$ と $i$ が同符号（$p\\gt 0$）なら単位時間あたり $+p(t)$ のエネルギーが電源$\\to$負荷へ入り、異符号（$p\\lt 0$）なら負荷$\\to$電源へ逆流します。【次元検算】$[v\\cdot i] = \\text{V}\\cdot\\text{A} = (\\text{J/C})\\cdot(\\text{C/s}) = \\text{J/s} = \\text{W}$。【よくあるミス】実効値と最大値 $V_m = \\sqrt{2}V$ を取り違えて係数 $2$ を落とすミス、および「$i\\lt 0$ なら電力も負」と誤解するミス（$v\\lt 0$ かつ $i\\lt 0$ なら $p=vi \\gt 0$ の吸収です！）に注意しましょう。"
+    },
+    {
+      "id": "ec-ip-01-q2",
+      "stepLabel": "Step 2 / 14：積和公式による $p(t)$ の直流成分と $2\\omega$ 振動成分への分解",
+      "question": "Step 1 の $p(t) = 2VI\\sin(\\omega t + \\alpha)\\sin(\\omega t + \\beta)$ に対し、三角関数の積和公式 $\\sin A\\sin B = \\frac{1}{2}\\{\\cos(A-B) - \\cos(A+B)\\}$ を適用し、位相差 $\\theta = \\alpha - \\beta$ を用いて直流成分と振動成分に分解した正しい式はどれ？",
+      "choices": [
+        "$p(t) = VI\\cos\\theta - VI\\cos(2\\omega t + \\alpha + \\beta)$ [W]（実効値表現の $2$ と積和の $\\frac{1}{2}$ が約分され、振動角周波数は $2\\omega$・振動振幅は $VI$ となる）",
+        "$p(t) = \\frac{1}{2}VI\\cos\\theta - \\frac{1}{2}VI\\cos(2\\omega t + \\alpha + \\beta)$ [W]",
+        "$p(t) = VI\\cos\\theta + VI\\sin(2\\omega t + \\alpha + \\beta)$ [W]",
+        "$p(t) = VI\\sin\\theta - VI\\sin(2\\omega t + \\alpha + \\beta)$ [W]"
+      ],
+      "answer": 0,
+      "noteLine": "積和分解：$p(t)=VI\\cos\\theta - VI\\cos(2\\omega t+\\alpha+\\beta)$（$\\theta=\\alpha-\\beta$、振動角周波数 $2\\omega$）",
+      "explanation": "【途中式】$A = \\omega t + \\alpha$、$B = \\omega t + \\beta$ とおくと、$A - B = \\alpha - \\beta = \\theta$、$A + B = 2\\omega t + \\alpha + \\beta$ です。積和公式に代入すると $p(t) = 2VI\\cdot\\frac{1}{2}\\big\\{\\cos(\\alpha-\\beta) - \\cos(2\\omega t + \\alpha + \\beta)\\big\\} = VI\\cos\\theta - VI\\cos(2\\omega t + \\alpha + \\beta)$ [W] が直ちに得られます！第 1 項 $VI\\cos\\theta$ は時刻 $t$ を含まない一定値（直流成分）、第 2 項 $-VI\\cos(2\\omega t + \\alpha + \\beta)$ は電源の $2$ 倍の角周波数 $2\\omega$（周波数 $2f$）で振動する成分です。【検算】$\\alpha = \\beta$（同相 $\\theta = 0$）で $p(t) = VI\\{1 - \\cos 2(\\omega t + \\alpha)\\} = 2VI\\sin^2(\\omega t + \\alpha) \\ge 0$ となり $2\\sin^2 x = 1 - \\cos 2x$ と完全一致します！【よくあるミス】最大値表示の公式 $\\frac{1}{2}V_m I_m\\cos\\theta$ と実効値表示の $VI\\cos\\theta$ を混同して余分な $\\frac{1}{2}$ を残さないよう要注意。"
+    },
+    {
+      "id": "ec-ip-01-q3",
+      "stepLabel": "Step 3 / 14：瞬時電力波形の中心・振幅・最大最小値・電力周期 $T_p$",
+      "question": "Step 2 で得た $p(t) = VI\\cos\\theta - VI\\cos(2\\omega t + \\alpha + \\beta)$ [W]（$V, I \\gt 0$、$\\theta \\in [-\\pi, \\pi]$）が時間 $t$ とともに変化するとき、その波形パラメータ（中心値・振動振幅・最大値 $p_{\\max}$・最小値 $p_{\\min}$・電力周期 $T_p$）の正しい組はどれ？",
+      "choices": [
+        "中心値（直流分）：$VI\\cos\\theta$、振動振幅：$VI$（peak-to-peak 幅 $2VI$）、最大値：$p_{\\max} = VI(\\cos\\theta + 1) = P + VI$、最小値：$p_{\\min} = VI(\\cos\\theta - 1) = P - VI$、周期：$T_p = \\frac{T}{2} = \\frac{\\pi}{\\omega}$（周波数 $2f$）",
+        "中心値：$VI\\cos\\theta$、振動振幅：$VI\\sin\\theta$、最大値：$p_{\\max} = VI(\\cos\\theta + \\sin\\theta)$、最小値：$p_{\\min} = VI(\\cos\\theta - \\sin\\theta)$、周期：$T_p = T$",
+        "中心値：$VI$、振動振幅：$VI\\cos\\theta$、最大値：$p_{\\max} = 2VI\\cos\\theta$、最小値：$p_{\\min} = 0$、周期：$T_p = \\frac{T}{2}$",
+        "中心値：$VI\\cos\\theta$、振動振幅：$2VI$、最大値：$p_{\\max} = VI(\\cos\\theta + 2)$、最小値：$p_{\\min} = VI(\\cos\\theta - 2)$、周期：$T_p = 2T$"
+      ],
+      "answer": 0,
+      "noteLine": "波形特性：中心 $P=VI\\cos\\theta$、振幅 $VI$、$p_{\\max}=VI(1+\\cos\\theta)$、$p_{\\min}=VI(\\cos\\theta-1)$、周期 $T_p=T/2$",
+      "explanation": "【途中式】$\\cos(2\\omega t + \\alpha + \\beta)$ は時刻 $t$ に伴って $[-1, +1]$ のすべての値をとるため、$-VI\\cos(2\\omega t + \\alpha + \\beta)$ は中心 $0$・振幅 $VI$ で上下に振れます。したがって $p(t)$ は平均高さ $P = VI\\cos\\theta$ を中心として、最大値 $p_{\\max} = VI\\cos\\theta + VI = VI(1 + \\cos\\theta)$、最小値 $p_{\\min} = VI\\cos\\theta - VI = VI(\\cos\\theta - 1)$ の間を往復します！また角周波数が $2\\omega$ なので、$1$ サイクルの電力周期は $T_p = \\frac{2\\pi}{2\\omega} = \\frac{\\pi}{\\omega} = \\frac{T}{2}$（交流 $1$ 周期 $T$ の間に電力は $2$ 回山と谷を描く！）となります。【検算】$|\\cos\\theta| \\le 1$ より必ず $p_{\\max} \\ge 0$ かつ $p_{\\min} \\le 0$ になり、等号 $p_{\\min} = 0$ は $\\theta = 0$（純抵抗）のときのみ成り立ちます。"
+    },
+    {
+      "id": "ec-ip-01-q4",
+      "stepLabel": "Step 4 / 14：電圧基準における電流の直交分解と $p(t) = p_P(t) + p_Q(t)$",
+      "question": "電圧位相を時間基準（$\\alpha = 0,\\; \\beta = -\\theta$）にとり、$v(t) = \\sqrt{2}V\\sin(\\omega t)$、$i(t) = \\sqrt{2}I\\sin(\\omega t - \\theta)$ とおく。加法定理で電流を電圧と同相の有効電流 $i_p(t)$ と $90^\\circ$ 遅れの無効電流 $i_q(t)$ に直交分解し、$p(t) = v(t)i_p(t) + v(t)i_q(t) = p_P(t) + p_Q(t)$ を導出した正しい式はどれ？",
+      "choices": [
+        "$i(t) = \\underbrace{\\sqrt{2}I\\cos\\theta\\sin(\\omega t)}_{i_p(t)} - \\underbrace{\\sqrt{2}I\\sin\\theta\\cos(\\omega t)}_{i_q(t)}$ より、$p(t) = \\underbrace{VI\\cos\\theta(1 - \\cos 2\\omega t)}_{p_P(t)\\ (\\text{直流}+\\text{片方向脈動})} - \\underbrace{VI\\sin\\theta\\sin 2\\omega t}_{p_Q(t)\\ (\\text{平均}0\\text{の往復成分})}$",
+        "$p(t) = VI\\cos\\theta(1 + \\cos 2\\omega t) + VI\\sin\\theta\\sin 2\\omega t$",
+        "$i(t) = \\sqrt{2}I\\cos\\theta\\sin(\\omega t) + \\sqrt{2}I\\sin\\theta\\cos(\\omega t)$ より、$p(t) = VI\\cos\\theta(1 - \\cos 2\\omega t) + VI\\sin\\theta\\sin 2\\omega t$",
+        "$p(t) = VI\\cos\\theta - VI\\sin\\theta\\sin 2\\omega t$（第 1 項には $\\cos 2\\omega t$ の脈動成分は現れない）"
+      ],
+      "answer": 0,
+      "noteLine": "直交分解：$p(t)=p_P(t)+p_Q(t)=VI\\cos\\theta(1-\\cos 2\\omega t)-VI\\sin\\theta\\sin 2\\omega t$",
+      "explanation": "【途中式】$\\sin(\\omega t - \\theta) = \\cos\\theta\\sin(\\omega t) - \\sin\\theta\\cos(\\omega t)$ より、電流は同相成分 $i_p(t) = \\sqrt{2}(I\\cos\\theta)\\sin\\omega t$ と直交成分 $i_q(t) = -\\sqrt{2}(I\\sin\\theta)\\cos\\omega t$ に分かれます。電圧 $v(t) = \\sqrt{2}V\\sin\\omega t$ を掛けると：① $p_P(t) = v(t)i_p(t) = 2VI\\cos\\theta\\sin^2(\\omega t) = VI\\cos\\theta(1 - \\cos 2\\omega t)$、② $p_Q(t) = v(t)i_q(t) = -2VI\\sin\\theta\\sin\\omega t\\cos\\omega t = -VI\\sin\\theta\\sin 2\\omega t$ となります！さらに Step 2 の式 $VI\\cos\\theta - VI\\cos(2\\omega t - \\theta)$ からも $-\\cos(2\\omega t - \\theta) = -\\cos\\theta\\cos 2\\omega t - \\sin\\theta\\sin 2\\omega t$ により寸分違わず一致します！この分解により「有効成分 $p_P(t)$ は平均 $VI\\cos\\theta$ を運ぶ（$\\cos\\theta \\ge 0$ なら常に $\\ge 0$ の）片方向脈動」「無効成分 $p_Q(t)$ は平均ゼロで電源と負荷の間を往復するだけの成分（振幅 $Q = VI\\sin\\theta$）」という物理構造が一目で分かります。"
+    },
+    {
+      "id": "ec-ip-01-q5",
+      "stepLabel": "Step 5 / 14：$1$ 周期平均による有効電力 $P = VI\\cos\\theta$ の積分導出",
+      "question": "一般式 $p(t) = VI\\cos\\theta - VI\\cos(2\\omega t + \\alpha + \\beta)$ [W] に対し、時間平均の定義式 $P = \\frac{1}{T}\\int_0^T p(t)\\,dt$（$T = \\frac{2\\pi}{\\omega}$）から有効電力（平均電力）$P$ [W] を導出し、また積分区間を $T_p = T/2$ や無限時間平均 $\\lim_{\\tau\\to\\infty}\\frac{1}{\\tau}\\int_0^\\tau p(t)\\,dt$ に変えた場合について述べた正しい記述はどれ？",
+      "choices": [
+        "$\\int_0^T \\cos(2\\omega t + \\alpha + \\beta)\\,dt = \\left[\\frac{\\sin(2\\omega t + \\alpha + \\beta)}{2\\omega}\\right]_0^{2\\pi/\\omega} = \\frac{\\sin(4\\pi + \\alpha + \\beta) - \\sin(\\alpha + \\beta)}{2\\omega} = 0$ より、$P = \\frac{1}{T}\\int_0^T VI\\cos\\theta\\,dt = VI\\cos\\theta$ [W]。$2\\omega t$ は半周期 $T/2$ でもちょうど $1$ 周するため $\\frac{1}{T/2}\\int_0^{T/2} p(t)\\,dt = VI\\cos\\theta$、さらに長時間平均 $\\lim_{\\tau\\to\\infty}\\frac{1}{\\tau}\\int_0^\\tau p(t)\\,dt$ も同様に $VI\\cos\\theta$ に収束する",
+        "$\\int_0^T \\cos(2\\omega t + \\alpha + \\beta)\\,dt = 0$ より $P = VI\\cos\\theta$ となるが、半周期 $\\frac{1}{T/2}\\int_0^{T/2} p(t)\\,dt$ で平均すると $\\cos$ 項が残るため一致しない",
+        "直流成分は常に $VI$、振動成分の平均が $VI\\cos\\theta$ になるため、合計の平均電力は $P = VI(1 + \\cos\\theta)$ である",
+        "$\\int_0^T \\sin^2(\\omega t)\\,dt = \\frac{T}{4}$ であるため、有効電力は $P = \\frac{1}{2}VI\\cos\\theta$ となる"
+      ],
+      "answer": 0,
+      "noteLine": "有効電力：$P = \\frac{1}{T}\\int_0^T p(t)\\,dt = VI\\cos\\theta$ [W]（$2\\omega$ 振動項の $1$ 周期積分 $= 0$）",
+      "explanation": "【途中式】有効電力 $P$ は $1$ 周期 $T = \\frac{2\\pi}{\\omega}$ にわたる瞬時電力の平均値 $P = \\frac{1}{T}\\int_0^T p(t)\\,dt$ です。定数項の積分は $\\frac{1}{T}\\int_0^T VI\\cos\\theta\\,dt = VI\\cos\\theta$ となり、第 2 項は $2\\omega T = 4\\pi$（$2$ 周期分）にわたる余弦積分なので厳密に $0$ になります！同様に $2\\omega(T/2) = 2\\pi$ なので、実は任意の $T/2 = T_p$ 区間で平均しても、また無限時間平均 $\\frac{1}{\\tau}\\int_0^\\tau p(t)\\,dt = VI\\cos\\theta + O\\left(\\frac{1}{\\omega\\tau}\\right) \\to VI\\cos\\theta$ をとっても完全に同じ値になります。【よくあるミス】$\\int_0^T \\sin^2(\\omega t)\\,dt = \\frac{T}{2}$ なのに $\\frac{T}{4}$ や $\\frac{T}{2\\pi}$ と勘違いしたり、最大値式の $\\frac{1}{2}V_m I_m\\cos\\theta$ と混ぜて $\\frac{1}{2}VI\\cos\\theta$ としてしまうミスに要注意！"
+    },
+    {
+      "id": "ec-ip-01-q6",
+      "stepLabel": "Step 6 / 14：フェーザ内積表現 $P = \\text{Re}(\\dot{V}\\dot{I}^*)$・力率・$I^2 R$ との整合",
+      "question": "実効値フェーザ $\\dot{V} = Ve^{j\\alpha}$ [V]、$\\dot{I} = Ie^{j\\beta}$ [A]（$\\theta = \\alpha - \\beta$）から有効電力 $P = VI\\cos\\theta$ [W] を求めるフェーザ演算式、なぜ複素共役 $*$ が必須なのかの理由、および線形受動負荷 $\\dot{Z} = R + jX = \\frac{1}{\\dot{Y}} = \\frac{1}{G + jB}$（$R, G \\ge 0$）における等価表現の正しい組はどれ？",
+      "choices": [
+        "$\\dot{V}\\dot{I}^* = (Ve^{j\\alpha})(Ie^{-j\\beta}) = VIe^{j(\\alpha - \\beta)} = VI\\cos\\theta + jVI\\sin\\theta$ より $P = \\text{Re}(\\dot{V}\\dot{I}^*) = \\text{Re}(\\dot{V}^*\\dot{I}) = VI\\cos\\theta$（共役がない $\\dot{V}\\dot{I}$ だと偏角が $\\alpha+\\beta$ になり位相基準に依存して誤り）。力率は $\\cos\\theta = \\frac{P}{VI}$、線形受動負荷では $P = I^2 R = V^2 G$ に一致する",
+        "$\\dot{V}\\dot{I} = VIe^{j(\\alpha+\\beta)}$ の実部をとれば常に $P = \\text{Re}(\\dot{V}\\dot{I}) = VI\\cos\\theta$ に一致し、複素共役 $*$ は符号反転を避けるための慣習にすぎない",
+        "$P = \\text{Im}(\\dot{V}\\dot{I}^*) = VI\\cos\\theta$ であり、線形受動負荷では $P = I^2 X$ に等しい",
+        "$P = \\frac{|\\dot{V}|^2}{R}$ が任意の RL 直列負荷（$X_L \\neq 0$）でも常にそのまま成り立つ"
+      ],
+      "answer": 0,
+      "noteLine": "フェーザ式：$P=\\text{Re}(\\dot{V}\\dot{I}^*)=VI\\cos\\theta=I^2 R=V^2 G$（共役 $*$ 必須、力率 $\\cos\\theta=\\frac{P}{VI}$）",
+      "explanation": "【方針・途中式】フェーザ $\\dot{V} = Ve^{j\\alpha}$ と $\\dot{I} = Ie^{j\\beta}$ から位相差 $\\theta = \\alpha - \\beta$ を取り出すには、偏角の**引き算**を作るために一方の複素共役 $\\dot{I}^* = Ie^{-j\\beta}$ を掛ける必要があります。すると $\\dot{V}\\dot{I}^* = VIe^{j(\\alpha-\\beta)} = VI\\cos\\theta + jVI\\sin\\theta$ となり、その実部 $\\text{Re}(\\dot{V}\\dot{I}^*)$ がまさに $P = VI\\cos\\theta$ に一致します！さらに線形負荷では $\\dot{V} = \\dot{Z}\\dot{I} = (R+jX)\\dot{I}$ を代入すれば $\\text{Re}\\{(R+jX)|\\dot{I}|^2\\} = I^2 R$、双対に $\\dot{I} = (G+jB)\\dot{V}$ から $\\text{Re}\\{(G-jB)|\\dot{V}|^2\\} = V^2 G$ と完璧に整合します。【よくあるミス】共役を忘れて $\\text{Re}(\\dot{V}\\dot{I})$ を計算するミス、および直列回路なのに $P = V^2/R$ を使ってしまうミス（$V$ は $R$ 単体の電圧ではなく $R+jX$ 全体にかかる電圧なので、$P = V_R^2/R = V^2\\frac{R}{R^2+X^2} = V^2 G$ が正解！）に要注意。"
+    },
+    {
+      "id": "ec-ip-01-q7",
+      "stepLabel": "Step 7 / 14：基本 $3$ 素子（純抵抗 $R$・純インダクタ $L$・純コンデンサ $C$）の $p(t)$ と $P$",
+      "question": "電圧基準 $v(t) = \\sqrt{2}V\\sin(\\omega t)$ [V] のもとで、負荷が ① 純抵抗 $R \\gt 0$（$\\theta = 0$）、② 純インダクタ $L \\gt 0$（$\\theta = +\\frac{\\pi}{2}$）、③ 純コンデンサ $C \\gt 0$（$\\theta = -\\frac{\\pi}{2}$）のそれぞれ単一素子であるときの瞬時電力 $p(t)$ と有効電力 $P$ の正しい組はどれ？",
+      "choices": [
+        "① 純抵抗 $R$：$p_R(t) = VI(1 - \\cos 2\\omega t) = 2VI\\sin^2\\omega t \\ge 0,\\; P_R = VI = \\frac{V^2}{R} = I^2 R$ ／ ② 純 $L$：$p_L(t) = -VI\\sin 2\\omega t,\\; P_L = 0$ ／ ③ 純 $C$：$p_C(t) = +VI\\sin 2\\omega t,\\; P_C = 0$",
+        "① 純抵抗 $R$：$p_R(t) = VI$（時刻によらず厳密に一定値） ／ ② 純 $L$：$p_L(t) = +VI\\sin 2\\omega t,\\; P_L = 0$ ／ ③ 純 $C$：$p_C(t) = -VI\\sin 2\\omega t,\\; P_C = 0$",
+        "① 純抵抗 $R$：$p_R(t) \\ge 0,\\; P_R = VI$ ／ ② 純 $L$・③ 純 $C$：電圧と電流が $90^\\circ$ ずれるため瞬時電力も全時刻で $p_L(t) \\equiv 0,\\; p_C(t) \\equiv 0$ である",
+        "② 純 $L$ では $P_L = +\\omega L I^2 \\gt 0$、③ 純 $C$ では $P_C = -\\frac{I^2}{\\omega C} \\lt 0$ となる"
+      ],
+      "answer": 0,
+      "noteLine": "単素子：$R(\\theta=0)\\Rightarrow p_R=VI(1-\\cos 2\\omega t)\\ge 0, P=VI$；$L(\\theta=+\\frac{\\pi}{2}), C(\\theta=-\\frac{\\pi}{2})\\Rightarrow p=\\mp VI\\sin 2\\omega t, P=0$",
+      "explanation": "【途中式】Step 4 の式 $p(t) = VI\\cos\\theta(1 - \\cos 2\\omega t) - VI\\sin\\theta\\sin 2\\omega t$ に 3 つの特殊角を代入します：① $\\theta=0$（純 $R$）では $p_R(t) = VI(1 - \\cos 2\\omega t) \\ge 0$、$P_R = VI$（常に電源$\\to$抵抗へ一方向に流れ、瞬時値も負になりません）。② $\\theta = +\\frac{\\pi}{2}$（純 $L$、電流 $90^\\circ$ 遅れ $i_L = -\\sqrt{2}I\\cos\\omega t$）では $\\cos\\frac{\\pi}{2}=0,\\; \\sin\\frac{\\pi}{2}=+1$ より $p_L(t) = -VI\\sin 2\\omega t$、$P_L = 0$。③ $\\theta = -\\frac{\\pi}{2}$（純 $C$、電流 $90^\\circ$ 進み $i_C = +\\sqrt{2}I\\cos\\omega t$）では $\\sin(-\\frac{\\pi}{2})=-1$ より $p_C(t) = +VI\\sin 2\\omega t$、$P_C = 0$。【注意】電流基準（$i = \\sqrt{2}I\\sin\\omega t$）で描くと $p_L$ と $p_C$ は位相が $\\pi$ ずれて $+VI\\sin 2\\omega t$ と $-VI\\sin 2\\omega t$ に入れ替わりますが、どちらも「平均 $P=0$ で互いに逆符号（同じ瞬間に一方が吸収なら他方は放出）」という本質は完全に同一です！"
+    },
+    {
+      "id": "ec-ip-01-q8",
+      "stepLabel": "Step 8 / 14：$p(t) \\lt 0$ が生じる条件・時間帯（時間割合）と物理的意味",
+      "question": "電圧基準の RL 受動負荷（$0 \\lt \\theta \\lt \\frac{\\pi}{2}$、$v(t)=\\sqrt{2}V\\sin\\omega t,\\; i(t)=\\sqrt{2}I\\sin(\\omega t - \\theta)$）において、$p(t) \\lt 0$ となる $1$ 周期 $\\omega t \\in [0, 2\\pi)$ 内の区間・時間割合、および KVL のエネルギー式 $p(t) = Ri^2(t) + \\frac{d}{dt}\\left(\\frac{1}{2}Li^2(t)\\right)$ に基づく物理的説明として正しいものはどれ？",
+      "choices": [
+        "$v(t)$ と $i(t)$ が異符号になる区間 $0 \\lt \\omega t \\lt \\theta$（$v\\gt 0, i\\lt 0$）および $\\pi \\lt \\omega t \\lt \\pi + \\theta$（$v\\lt 0, i\\gt 0$）で $p(t) \\lt 0$ となり、$1$ 周期あたりの時間割合は $\\frac{2\\theta}{2\\pi} = \\frac{\\theta}{\\pi}$（一般には $\\frac{|\\theta|}{\\pi}$）。この区間では電流の大きさ $|i(t)|$ が減少してコイルの磁気エネルギー放出率 $-\\frac{d}{dt}(\\frac{1}{2}Li^2)$ が抵抗損 $Ri^2$ を上回るため、余剰エネルギーが負荷から電源へ戻る（回生する）",
+        "$p(t) \\lt 0$ は抵抗 $R$ が周囲の熱を吸収して電気エネルギーに変換する区間であり、時間割合は力率 $\\cos\\theta$ に等しい",
+        "$p(t) \\lt 0$ となるのは $\\theta \\lt \\omega t \\lt \\pi$ の区間（時間割合 $\\frac{\\pi - \\theta}{\\pi}$）であり、$v(t)$ と $i(t)$ が同符号のときである",
+        "抵抗 $R \\gt 0$ が存在する回路では $p(t)$ は常に正に保たれ、$p(t) \\lt 0$ となるのは $R = 0$ の純インダクタ・純コンデンサのときに限られる"
+      ],
+      "answer": 0,
+      "noteLine": "$p(t)\\lt 0$ の意味：$v$ と $i$ が異符号（時間割合 $\\frac{|\\theta|}{\\pi}$）で $L/C$ の蓄積エネルギー放出が $Ri^2$ を上回り電源へ回生",
+      "explanation": "【物理的解説】RL 直列回路の KVL $v(t) = Ri(t) + L\\frac{di}{dt}$ の両辺に $i(t)$ を掛けると、瞬時エネルギー収支 $p(t) = Ri^2(t) + \\frac{d}{dt}\\left(\\frac{1}{2}Li^2(t)\\right)$ が得られます！第 1 項 $Ri^2(t) \\ge 0$ は絶対に負にならないため、$p(t) \\lt 0$ を生み出せるのは**第 2 項（磁界エネルギーの時間減少）**だけです。実際、$0 \\lt \\omega t \\lt \\theta$ では電圧がすでに正に転じたのに遅れ電流 $i(t) \\lt 0$ がまだ $0$ に向かって戻っている最中（$|i|$ が減少中）であり、特に $i\\approx 0$ 付近では $Ri^2 \\to 0$ でゼロに落ちる一方、コイル起電力 $-L\\frac{di}{dt}$ が電流を押し出して電源へ磁気エネルギーを返還します！同様の現象は RC 回路でも電界エネルギー $\\frac{1}{2}Cv_C^2$ の放出（進み電流の $\\theta \\lt \\omega t \\lt 0$ 区間）で起こり、負電力時間の割合はどちらでも $\\frac{|\\theta|}{\\pi}$ です！"
+    },
+    {
+      "id": "ec-ip-01-q9",
+      "stepLabel": "Step 9 / 14：$1$ 電力周期 $T_p = T/2$ あたりの回生エネルギー $W_{\\text{back}}$ の導出",
+      "question": "$1$ 電力周期 $T_p = \\frac{T}{2} = \\frac{\\pi}{\\omega}$ あたりに、$p(t) \\lt 0$ の区間から電源へ押し戻される回生エネルギー $W_{\\text{back}} = \\int_{p\\lt 0} (-p(t))\\,dt$ [J] と、$p(t) \\gt 0$ の区間に電源から受け取る吸収エネルギー $W_{\\text{in}} = \\int_{p\\gt 0} p(t)\\,dt$ [J] を解析積分した正しい組はどれ？（$|\\theta| \\in [0, \\frac{\\pi}{2}]$ とする）",
+      "choices": [
+        "$u = 2\\omega t - \\theta$ の負区間 $(-|\\theta|, +|\\theta|)$ を積分すると、$W_{\\text{back}} = \\frac{VI(\\sin|\\theta| - |\\theta|\\cos\\theta)}{\\omega}$ [J]、$W_{\\text{in}} = \\frac{VI\\{\\sin|\\theta| + (\\pi - |\\theta|)\\cos\\theta\\}}{\\omega}$ [J] となり、差し引きの正味供給エネルギーは $W_{\\text{in}} - W_{\\text{back}} = \\frac{\\pi VI\\cos\\theta}{\\omega} = P T_p$ [J] に厳密一致する（$|\\theta|=\\frac{\\pi}{2}$ で $W_{\\text{back}} = \\frac{VI}{\\omega} = LI^2 = CV^2$）",
+        "$W_{\\text{back}} = \\frac{VI\\sin|\\theta|}{\\omega}$ [J] であり、$1$ 電力周期あたりの正味エネルギーは $W_{\\text{in}} - W_{\\text{back}} = \\frac{VI\\cos\\theta}{\\omega}$ である",
+        "$W_{\\text{back}} = \\frac{2VI|\\theta|\\cos\\theta}{\\omega}$ [J] となり、$\\theta = \\frac{\\pi}{2}$ では $W_{\\text{back}} = 0$ になる",
+        "$W_{\\text{back}} = \\frac{VI(\\sin|\\theta| - |\\theta|\\cos\\theta)}{2\\omega}$ [J]（$1$ 電力周期 $T_p$ に積分変換係数 $\\frac{1}{2\\omega}$ が残るため $\\theta=\\frac{\\pi}{2}$ では $\\frac{VI}{2\\omega}$ となる）"
+      ],
+      "answer": 0,
+      "noteLine": "回生量($T_p$あたり)：$W_{\\text{back}}=\\frac{VI(\\sin|\\theta|-|\\theta|\\cos\\theta)}{\\omega}$ [J]、$W_{\\text{in}}-W_{\\text{back}}=P T_p$",
+      "explanation": "【途中式】$p(t) = VI\\cos\\theta - VI\\cos(2\\omega t - \\theta)$ において、$u = 2\\omega t - \\theta$（$dt = \\frac{du}{2\\omega}$）とおくと、$p \\lt 0 \\iff \\cos u \\gt \\cos|\\theta| \\iff u \\in (-|\\theta|, +|\\theta|)$ です！よって $W_{\\text{back}} = \\frac{VI}{2\\omega}\\int_{-|\\theta|}^{+|\\theta|} (\\cos u - \\cos\\theta)\\,du = \\frac{VI}{2\\omega}\\big[\\sin u - u\\cos\\theta\\big]_{-|\\theta|}^{+|\\theta|} = \\frac{VI(\\sin|\\theta| - |\\theta|\\cos\\theta)}{\\omega}$ [J]（偶関数なので $2$ 倍されて分母の $2$ が消えます！）。同様に残りの区間 $u \\in [|\\theta|, 2\\pi - |\\theta|]$（幅 $2\\pi - 2|\\theta|$）で積分すれば $W_{\\text{in}} = \\frac{VI\\{\\sin|\\theta| + (\\pi - |\\theta|)\\cos\\theta\\}}{\\omega}$ [J] となり、差は $W_{\\text{in}} - W_{\\text{back}} = \\frac{\\pi VI\\cos\\theta}{\\omega} = P\\cdot\\frac{T}{2} = P T_p$ とピタリ一致します！【極限検算】純抵抗 $\\theta=0$ で $W_{\\text{back}}=0$；純 $L$（$V=\\omega LI$）や純 $C$（$I=\\omega CV$）で $|\\theta|=\\frac{\\pi}{2}$ なら $W_{\\text{back}} = \\frac{VI}{\\omega} = LI^2 = \\frac{1}{2}L(\\sqrt{2}I)^2$（最大蓄積エネルギー全量が半周期ごとに完全往復！）。なお $1$ 交流周期 $T = 2T_p$ あたりでは $2$ 回発生するため $2 W_{\\text{back}}$ になります。"
+    },
+    {
+      "id": "ec-ip-01-q10",
+      "stepLabel": "Step 10 / 14：具体数値検証①（$100\\ \\text{V}, 50\\ \\text{Hz}, R=30\\ \\Omega, X_L=40\\ \\Omega$ のフェーザと有効電力 $P$）",
+      "question": "具体的な数値例として、電源電圧 $v(t) = 100\\sqrt{2}\\sin(100\\pi t)$ [V]（実効値 $V = 100$ [V]、$f = 50$ [Hz]、$\\omega = 100\\pi$ [rad/s]、$T = 20$ [ms]）を、抵抗 $R = 30\\ \\Omega$ と誘導性リアクタンス $X_L = \\omega L = 40\\ \\Omega$ の直列負荷に接続する。負荷インピーダンス $\\dot{Z}$ [$\\Omega$]、電流実効値 $I$ [A]、電流フェーザ $\\dot{I}$ [A]、力率 $\\cos\\theta$、および有効電力 $P$ [W]（2通り検算）の正しい組はどれ？",
+      "choices": [
+        "$\\dot{Z} = 30 + j40 = 50\\angle\\theta\\ \\Omega$（$\\theta = \\arctan\\frac{4}{3} \\approx 53.13^\\circ$）、$I = 2.0\\ \\text{A}$、$\\dot{I} = 1.2 - j1.6\\ \\text{A}$、$\\cos\\theta = 0.6$（遅れ）、$P = VI\\cos\\theta = 100\\times 2.0\\times 0.6 = 120\\ \\text{W}$（検算：$I^2 R = 2^2\\times 30 = 120\\ \\text{W}$、$V^2 G = 100^2\\times\\frac{30}{2500} = 120\\ \\text{W}$）",
+        "$\\dot{Z} = 30 + j40 = 50\\angle 53.13^\\circ\\ \\Omega$、$I = 2.0\\ \\text{A}$、$\\cos\\theta = 0.8$（遅れ）、$P = 160\\ \\text{W}$",
+        "$\\dot{Z} = 50\\angle 53.13^\\circ\\ \\Omega$、$I = 2.0\\sqrt{2}\\ \\text{A}$、$\\cos\\theta = 0.6$、$P = 120\\sqrt{2}\\ \\text{W}$",
+        "$\\dot{Z} = 30 + j40\\ \\Omega$、$I = 2.0\\ \\text{A}$、$\\cos\\theta = 0.6$、$P = \\frac{V^2}{R} = \\frac{10000}{30} \\approx 333\\ \\text{W}$"
+      ],
+      "answer": 0,
+      "noteLine": "数値例($100\\text{V}, 50\\text{Hz}, 30+j40\\Omega$)：$I=2.0\\text{A},\\ \\cos\\theta=0.6\\ (\\theta\\approx 53.13^\\circ),\\ P=120\\text{W}\\ (=I^2 R)$",
+      "explanation": "【途中計算】3-4-5 直角三角形よりインピーダンスの大きさは $|\\dot{Z}| = \\sqrt{30^2 + 40^2} = 50\\ \\Omega$ です。よって電流実効値は $I = \\frac{V}{|\\dot{Z}|} = \\frac{100}{50} = 2.0\\ \\text{A}$。電圧基準 $\\dot{V} = 100\\angle 0^\\circ$ より $\\dot{I} = \\frac{100}{30 + j40} = \\frac{100(30 - j40)}{2500} = 1.2 - j1.6\\ \\text{A}$ となります。力率は $\\cos\\theta = \\frac{R}{|\\dot{Z}|} = \\frac{30}{50} = 0.6$（$\\sin\\theta = \\frac{40}{50} = 0.8$、遅れ角 $\\theta = \\arctan\\frac{4}{3} \\approx 53.13^\\circ \\approx 0.9273\\ \\text{rad}$）。したがって有効電力は $P = VI\\cos\\theta = 100\\times 2.0\\times 0.6 = 120\\ \\text{W}$！検算として、複素電力 $\\dot{V}\\dot{I}^* = 100(1.2 + j1.6) = 120 + j160$ の実部も $120\\ \\text{W}$、抵抗消費 $I^2 R = 4\\times 30 = 120\\ \\text{W}$、コンダクタンス $G = \\frac{R}{|\\dot{Z}|^2} = \\frac{30}{2500} = 0.012\\ \\text{S}$ を用いた $V^2 G = 10^4\\times 0.012 = 120\\ \\text{W}$ まで 4 通りすべて完璧に一致します！"
+    },
+    {
+      "id": "ec-ip-01-q11",
+      "stepLabel": "Step 11 / 14：具体数値検証②（瞬時電力 $p(t)$・$p_{\\max}, p_{\\min}$・負電力幅・回生量）",
+      "question": "Step 10 の数値例（$V=100\\ \\text{V},\\; I=2.0\\ \\text{A},\\; \\omega=100\\pi\\ \\text{rad/s},\\; \\cos\\theta=0.6,\\; \\sin\\theta=0.8,\\; \\theta \\approx 0.9273\\ \\text{rad}$）における瞬時電力 $p(t)$ [W]、最大値 $p_{\\max}$・最小値 $p_{\\min}$ [W]、および $1$ 電力周期 $T_p = 10\\ \\text{ms}$ あたりの負電力時間幅 $\\Delta t_-$ [ms] と回生エネルギー $W_{\\text{back}}$ [J] の正しい組はどれ？",
+      "choices": [
+        "$p(t) = 120 - 200\\cos(200\\pi t - \\theta) = 120(1 - \\cos 200\\pi t) - 160\\sin 200\\pi t$ [W]（振動周波数 $100\\ \\text{Hz}$）。$p_{\\max} = +320\\ \\text{W},\\; p_{\\min} = -80\\ \\text{W}$。$T_p = 10\\ \\text{ms}$ 中の負電力時間は $\\Delta t_- = \\frac{\\theta}{\\omega} \\approx 2.95\\ \\text{ms}$（約 $29.5\\%$）、$W_{\\text{net}} = 1.20\\ \\text{J}$、$W_{\\text{back}} = \\frac{200(0.8 - 0.9273\\times 0.6)}{100\\pi} \\approx 0.155\\ \\text{J}$",
+        "$p(t) = 120 - 200\\cos(100\\pi t - \\theta)$ [W]、$p_{\\max} = +320\\ \\text{W},\\; p_{\\min} = -80\\ \\text{W}$、負電力時間 $\\Delta t_- \\approx 5.90\\ \\text{ms}$、$W_{\\text{back}} \\approx 0.310\\ \\text{J}$",
+        "$p(t) = 120 - 160\\cos(200\\pi t - \\theta)$ [W]、$p_{\\max} = +280\\ \\text{W},\\; p_{\\min} = -40\\ \\text{W}$、$W_{\\text{back}} = 0\\ \\text{J}$",
+        "$p(t) = 200 - 120\\cos(200\\pi t - \\theta)$ [W]、$p_{\\max} = +320\\ \\text{W},\\; p_{\\min} = +80\\ \\text{W} \\gt 0$ となり $p(t) \\lt 0$ は発生しない"
+      ],
+      "answer": 0,
+      "noteLine": "数値波形：$p(t)=120-200\\cos(200\\pi t-\\theta)$ W、$p_{\\max}=+320\\text{W},\\ p_{\\min}=-80\\text{W}$、$\\Delta t_-\\approx 2.95\\text{ms},\\ W_{\\text{back}}\\approx 0.155\\text{J}/T_p$",
+      "explanation": "【途中計算】皮相振幅は $VI = 100\\times 2.0 = 200\\ \\text{W}$（VA）、有効電力は $P = 120\\ \\text{W}$、直交振幅は $Q = VI\\sin\\theta = 160\\ \\text{W}$（var）です。したがって $p(t) = 120 - 200\\cos(200\\pi t - \\theta) = 120(1 - \\cos 200\\pi t) - 160\\sin 200\\pi t$ [W]（角周波数 $2\\omega = 200\\pi\\ \\text{rad/s} \\implies 100\\ \\text{Hz}$、$T_p = 10\\ \\text{ms}$）。最大・最小値は $p_{\\max} = 120 + 200 = +320\\ \\text{W}$、$p_{\\min} = 120 - 200 = -80\\ \\text{W}$ となります。$T_p = 10\\ \\text{ms}$ 中の負電力割合は $\\frac{\\theta}{\\pi} = \\frac{53.13^\\circ}{180^\\circ} \\approx 29.52\\%$ なので $\\Delta t_- = \\frac{0.9273}{100\\pi} \\approx 2.95\\ \\text{ms}$。正味エネルギーは $W_{\\text{net}} = 120\\times 0.01 = 1.20\\ \\text{J}$、回生エネルギーは $W_{\\text{back}} = \\frac{200(0.8 - 0.9273\\times 0.6)}{100\\pi} = \\frac{2\\times 0.2436}{\\pi} \\approx 0.155\\ \\text{J}$ となります（つまり電源は $10\\ \\text{ms}$ ごとに $1.355\\ \\text{J}$ を送り出し、$0.155\\ \\text{J}$ をコイルから受け戻して、差引 $1.20\\ \\text{J}$ を抵抗で熱にしています！）。"
+    },
+    {
+      "id": "ec-ip-01-q12",
+      "stepLabel": "Step 12 / 14：力率 $1$ 改善（$\\theta' \\to 0$）による瞬時電力波形の変化と単相脈動の限界",
+      "question": "Step 10〜11 の RL 負荷（$P = 120\\ \\text{W}$）に適切な進相コンデンサ $C$ を並列接続し、有効電力 $P = 120\\ \\text{W}$ を保ったまま電源から見た位相差を $\\theta' = 0$（力率 $\\cos\\theta' = 1$）へ改善した。このとき電源電流実効値 $I'$ [A] と電源側の瞬時電力 $p'(t)$ [W] はどのように変化するか？（また平衡三相交流との決定的な違いは何か？）",
+      "choices": [
+        "電流が $I' = \\frac{P}{V} = 1.2\\ \\text{A}$ に減少し、$p'(t) = 120(1 - \\cos 200\\pi t) = 240\\sin^2(100\\pi t) \\in [0, +240]\\ \\text{W}$ となる。負荷と電源間の $p\\lt 0$（回生）は完全に消滅し、振動振幅も $200\\ \\text{W} \\to 120\\ \\text{W}$ へ縮むが、単相交流であるため $2\\omega$ 脈動自体は消えない（$p(t)\\equiv P$ 一定になるのは平衡三相交流のみ）",
+        "力率 $1$ に改善すると単相回路でも $2\\omega$ 振動成分が完全に消え、すべての時刻で $p'(t) \\equiv 120\\ \\text{W}$ の直流電力になる",
+        "並列コンデンサ $C$ が電力を消費するため有効電力が $P' = 200\\ \\text{W}$ に増加し、$p'(t) \\in [0, +400]\\ \\text{W}$ になる",
+        "無効電力が消えても $p'(t)$ の最小値は依然として $p_{\\min} = -80\\ \\text{W}$ のままで変わらない"
+      ],
+      "answer": 0,
+      "noteLine": "力率1改善($P=120\\text{W}$固定)：$p'(t)=120(1-\\cos 200\\pi t)\\in[0,240]\\text{W}$（$p\\lt 0$ 消滅・単相ゆえ $2\\omega$ 脈動は残る）",
+      "explanation": "【物理的洞察】並列コンデンサ $C$ を繋ぐと（具体的には $Q_C = -160\\ \\text{var} \\implies C = \\frac{160}{100\\pi\\times 100^2} \\approx 50.9\\ \\mu\\text{F}$）、コイルが求める往復エネルギー $p_Q(t)$ を電源ではなくすぐ隣のコンデンサが肩代わりして融通し合うようになります！その結果、電源電流は $2.0\\ \\text{A} \\to 1.2\\ \\text{A}$（有効分だけ！）に減り、電源端の瞬時電力は $p'(t) = 120(1 - \\cos 200\\pi t) \\in [0, 240]\\ \\text{W}$ となって $p'(t) \\lt 0$ が完全にゼロになります。ただし単相正弦波は $1$ 周期に必ず $2$ 回 $v(t)=0$ を通るため、どんな単相受動負荷でも $v(t)=0$ の瞬間は $p(t)=0$ となり、$2\\omega$ の脈動（$0 \\leftrightarrow 2P$）自体は原理的に残ります（これを完全に平坦化できるのが位相差 $120^\\circ$ の対称三相交流 $\\sum_{k=0}^2 \\cos(2\\omega t - \\frac{4\\pi k}{3}) \\equiv 0$ です！）。"
+    },
+    {
+      "id": "ec-ip-01-q13",
+      "stepLabel": "Step 13 / 14：一般化検算（$\\cos$ 基準・異周波数直交性・電源／回生領域 $|\\theta|\\gt\\frac{\\pi}{2}$）",
+      "question": "大学定期試験で頻出する次の 3 つの拡張・一般化に関する記述のうち、すべて正しいものはどれ？ (a) 瞬時式を $\\cos$ 基準 $v(t)=\\sqrt{2}V\\cos(\\omega t+\\alpha),\\; i(t)=\\sqrt{2}I\\cos(\\omega t+\\beta)$ としたときの $p(t)$、(b) 異なる角周波数 $\\omega_1 \\neq \\omega_2$（例えば $m\\omega$ と $n\\omega,\\; m\\neq n$）をもつ電圧と電流の積の平均電力、(c) 位相差が $\\frac{\\pi}{2} \\lt |\\theta| \\le \\pi$ のときの $P$ の符号と意味。",
+      "choices": [
+        "(a) $\\cos A\\cos B = \\frac{1}{2}\\{\\cos(A-B)+\\cos(A+B)\\}$ より $p(t) = VI\\cos\\theta + VI\\cos(2\\omega t + \\alpha + \\beta)$（$2\\omega$ 項の符号が $+$ に変わるが $P=VI\\cos\\theta$ と振幅 $VI$ は不変）、(b) 異周波数正弦波は $1$ 周期積分で直交するため平均電力は厳密に $0$（同周波数成分同士のみが有効電力を生む）、(c) $\\frac{\\pi}{2} \\lt |\\theta| \\le \\pi$ では $\\cos\\theta \\lt 0 \\implies P = VI\\cos\\theta \\lt 0$ となり、平均しても対象素子から外部回路へエネルギーを供給（発電／回生）する能動素子として働く",
+        "(a) $\\cos$ 基準にすると有効電力自体も符号反転して $P = -VI\\cos\\theta$ になる",
+        "(b) 基本波電圧 $v_1(\\omega)$ と第 2 高調波電流 $i_2(2\\omega)$ の積も位相が揃えば有効電力 $\\frac{1}{2}V_1 I_2$ を生む",
+        "(c) 位相差は物理的に $-\\frac{\\pi}{2} \\le \\theta \\le \\frac{\\pi}{2}$ しか取り得ないため、$P \\lt 0$ となる状態は存在しない"
+      ],
+      "answer": 0,
+      "noteLine": "拡張：$\\cos$基準は $+VI\\cos(2\\omega t+\\alpha+\\beta)$（$P$不変）、異周波平均電力 $=0$、$|\\theta|\\gt\\frac{\\pi}{2}$ は電源・回生($P\\lt 0$)",
+      "explanation": "【一般化検証】(a) $\\sin x = \\cos(x - \\frac{\\pi}{2})$ なので $\\sin\\to\\cos$ は $2\\omega t$ の位相を $\\pi$ だけ進めること（符号反転）に相当し、$p(t) = VI\\cos\\theta + VI\\cos(2\\omega t + \\alpha + \\beta)$ となりますが、時間平均 $P = VI\\cos\\theta$ は基準関数の取り方に一切依りません！(b) $\\sin(m\\omega t+\\alpha)\\sin(n\\omega t+\\beta)$ を積和分解すると差周波数 $(m-n)\\omega$ と和周波数 $(m+n)\\omega$ の余弦になり、$m \\neq n$ ならどちらも整数周期 $T$ の積分でゼロに消えます（歪み波交流で高調波ごとの有効電力和 $P = \\sum_n V_n I_n\\cos\\theta_n$ が成り立つ数学的根拠！）。(c) 発電機や回生ブレーキ中のモータ・太陽電池連系インバータなどは受動符号規約に対して電流を逆向き（$|\\theta| \\gt 90^\\circ$）に送り出すため $\\cos\\theta \\lt 0 \\implies P \\lt 0$ となります（特に $\\theta=\\pi$ で $p(t) = -VI(1+\\cos 2\\omega t) \\le 0,\\; P = -VI$）。"
+    },
+    {
+      "id": "ec-ip-01-q14",
+      "stepLabel": "Step 14 / 14：単位・次元および全極限条件の総検算（ゴール！）",
+      "question": "本問で導出した瞬時電力 $p(t)$、有効電力 $P$、および回生エネルギー $W_{\\text{back}}$ について、単位・次元および極限条件（① $\\theta \\to 0$、② $\\theta \\to \\pm\\frac{\\pi}{2}$、③ $\\theta \\to \\pm\\pi$、④ 直流極限 $\\omega \\to 0$［$v(t)\\equiv V_{\\text{DC}}=\\sqrt{2}V,\\; i(t)\\equiv I_{\\text{DC}}=\\sqrt{2}I$、すなわち $\\alpha=\\beta=\\frac{\\pi}{2}$ で $\\omega\\to 0$］）の総検算として正しいものはどれ？",
+      "choices": [
+        "次元は $[p(t)] = [VI\\cos\\theta] = \\text{V}\\cdot\\text{A} = \\text{W} = \\text{J/s}$、$[\\omega t] = 1$（無次元）、$[W_{\\text{back}}] = \\frac{\\text{W}}{\\text{s}^{-1}} = \\text{J}$ で全式整合。極限は ① $\\theta\\to 0$：$p(t)\\to VI(1-\\cos 2\\omega t)\\ge 0,\\; P=VI,\\; W_{\\text{back}}=0$、② $\\theta\\to\\pm\\frac{\\pi}{2}$：$p(t)\\to \\mp VI\\sin(2\\omega t + 2\\alpha),\\; P=0,\\; W_{\\text{back}}=\\frac{VI}{\\omega}$、③ $\\theta\\to\\pm\\pi$：$p(t)\\to -VI\\{1+\\cos 2(\\omega t+\\alpha)\\}\\le 0,\\; P=-VI$、④ $\\omega\\to 0\\ (\\alpha=\\beta=\\frac{\\pi}{2})$：$p(t) = VI\\cos 0 - VI\\cos\\pi = 2VI = (\\sqrt{2}V)(\\sqrt{2}I) = V_{\\text{DC}} I_{\\text{DC}}$（定常直流電力！）へ滑らかに帰着する",
+        "$[W_{\\text{back}}] = \\frac{\\text{V}\\cdot\\text{A}}{\\text{rad/s}} = \\text{W/s}$ であり、直流極限（$\\alpha=\\beta=\\frac{\\pi}{2},\\; \\omega\\to 0$）では $p(t) \\to VI = \\frac{1}{2}V_{\\text{DC}} I_{\\text{DC}}$ となって $2$ 倍の不一致が生じる",
+        "$\\theta \\to \\pm\\frac{\\pi}{2}$ では $p(t) \\to 0$ に恒等的に収束し、$W_{\\text{back}} \\to 0$ となる",
+        "$\\theta \\to \\pm\\pi$ のとき $p(t) = VI\\cos\\pi - VI\\cos(2\\omega t) = -VI(1+\\cos 2\\omega t)$ となるため、平均電力は $P = 0$ である"
+      ],
+      "answer": 0,
+      "noteLine": "総検算OK：$[VI]=\\text{W},\\ [W_{\\text{back}}]=\\text{J}$；$\\theta=0,\\pm\\frac{\\pi}{2},\\pm\\pi$・$\\omega\\to 0$ 定常直流極限まで完全一致",
+      "explanation": "【単位・次元・極限総検算】① 次元：$[VI] = \\text{V}\\cdot\\text{A} = \\text{W}$、角周波数 $[\\omega] = \\text{rad/s} = \\text{s}^{-1}$（角度 $\\text{rad}$ は無次元）より $[W_{\\text{back}}] = \\frac{\\text{W}}{\\text{s}^{-1}} = \\text{W}\\cdot\\text{s} = \\text{J}$ で完全に一致します。② $\\theta\\to 0, \\pm\\frac{\\pi}{2}, \\pm\\pi$ の各境界でも $p_{\\max}, p_{\\min}, P, W_{\\text{back}}, \\frac{|\\theta|}{\\pi}$ のすべてが物理現象（純抵抗・純リアクタンス・純電源）と整合します。③ とくに美しいのが直流極限の検算です！$v(t)=\\sqrt{2}V\\sin(\\omega t + \\frac{\\pi}{2})$、$i(t)=\\sqrt{2}I\\sin(\\omega t + \\frac{\\pi}{2})$ として $\\omega \\to 0$ をとると、$v(t) \\to \\sqrt{2}V = V_{\\text{DC}}$、$i(t) \\to \\sqrt{2}I = I_{\\text{DC}}$ の定常直流になり、導出した一般式 $p(t) = VI\\cos 0 - VI\\cos(0 + \\frac{\\pi}{2} + \\frac{\\pi}{2}) = VI(1 - (-1)) = 2VI = V_{\\text{DC}} I_{\\text{DC}}$ がなんと直流の電力公式 $P_{\\text{DC}} = V_{\\text{DC}} I_{\\text{DC}}$ まで一発で再現します！これで EC-2-1 完全攻略です！"
+    }
+  ]
+}

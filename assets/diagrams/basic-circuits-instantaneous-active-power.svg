@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" width="100%" height="auto">
+  <defs>
+    <marker id="arr-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#c084fc"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#22c55e"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="640" height="250" rx="14" fill="#0f172a"/>
+  <text x="16" y="21" fill="#38bdf8" font-family="sans-serif" font-size="11.8" font-weight="bold">交流の瞬時電力 p(t) と有効電力 P（積和分解・2ω振動・p(t)&lt;0 の物理的意味）</text>
+
+  <!-- ==================== Panel 1: Circuit & Current Decomposition ==================== -->
+  <rect x="14" y="30" width="192" height="168" rx="10" fill="#111b2e" stroke="#334155"/>
+  <text x="110" y="43" text-anchor="middle" fill="#38bdf8" font-family="sans-serif" font-size="9.2" font-weight="bold">① 受動符号規約と直交分解</text>
+
+  <!-- AC source on left (x=42, y=61..101) -->
+  <line x1="42" y1="61" x2="42" y2="72" stroke="#cbd5e1" stroke-width="1.6"/>
+  <circle cx="42" cy="81" r="9.0" fill="#0f172a" stroke="#38bdf8" stroke-width="1.8"/>
+  <path d="M 36.5 81 Q 39.2 76.2, 42 81 T 47.5 81" fill="none" stroke="#38bdf8" stroke-width="1.4"/>
+  <line x1="42" y1="90" x2="42" y2="101" stroke="#cbd5e1" stroke-width="1.6"/>
+  <text x="30" y="79" text-anchor="end" fill="#38bdf8" font-family="serif" font-size="8.0" font-weight="bold" font-style="italic">v(t)</text>
+  <text x="30" y="89" text-anchor="end" fill="#94a3b8" font-family="sans-serif" font-size="6.4">100V</text>
+
+  <!-- Top & bottom bus wires -->
+  <line x1="42" y1="61" x2="146" y2="61" stroke="#cbd5e1" stroke-width="1.6"/>
+  <line x1="42" y1="101" x2="146" y2="101" stroke="#cbd5e1" stroke-width="1.6"/>
+
+  <!-- Current i(t) entering + terminal of load -->
+  <line x1="57" y1="55" x2="88" y2="55" stroke="#fbbf24" stroke-width="1.6" marker-end="url(#arr-amber)"/>
+  <text x="72" y="51.5" text-anchor="middle" fill="#fbbf24" font-family="serif" font-size="7.6" font-weight="bold" font-style="italic">i(t)</text>
+  <text x="108" y="69" text-anchor="middle" fill="#38bdf8" font-family="sans-serif" font-size="8.0" font-weight="bold">+</text>
+  <text x="108" y="98" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="8.5" font-weight="bold">−</text>
+  <text x="78" y="80" text-anchor="middle" fill="#22c55e" font-family="sans-serif" font-size="6.8" font-weight="bold">p=vi&gt;0</text>
+  <text x="78" y="89" text-anchor="middle" fill="#22c55e" font-family="sans-serif" font-size="6.2">(吸収)</text>
+
+  <!-- Load branch (R + L) inside dashed load box -->
+  <rect x="116" y="56" width="80" height="49" rx="5" fill="rgba(30,41,59,0.45)" stroke="#475569" stroke-dasharray="3,2"/>
+  <line x1="144" y1="61" x2="144" y2="65" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="139" y="65" width="10" height="13" rx="1.5" fill="#1e293b" stroke="#f8fafc" stroke-width="1.4"/>
+  <line x1="144" y1="78" x2="144" y2="82" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M 144 82 C 151 83.5, 151 86.5, 144 87.5 C 151 88.5, 151 91.5, 144 93 C 151 94, 151 96.5, 144 97.5" fill="none" stroke="#c084fc" stroke-width="1.6"/>
+  <line x1="144" y1="97.5" x2="144" y2="101" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="154" y="74" fill="#f8fafc" font-family="sans-serif" font-size="6.8" font-weight="bold">R=30Ω</text>
+  <text x="154" y="92" fill="#c084fc" font-family="sans-serif" font-size="6.6" font-weight="bold">XL=40Ω</text>
+
+  <!-- Mini Phasor Decomposition (origin at 34, 118) -->
+  <line x1="34" y1="118" x2="114" y2="118" stroke="#38bdf8" stroke-width="2.0" marker-end="url(#arr-cyan)"/>
+  <text x="118" y="120.5" fill="#38bdf8" font-family="sans-serif" font-size="7.3" font-weight="bold">V (0°)</text>
+  <!-- Ip = I cos theta -->
+  <line x1="34" y1="118" x2="84" y2="118" stroke="#22c55e" stroke-width="2.0" marker-end="url(#arr-green)"/>
+  <!-- I lagging by theta -->
+  <line x1="34" y1="118" x2="84" y2="146" stroke="#fbbf24" stroke-width="2.0" marker-end="url(#arr-amber)"/>
+  <!-- Iq vertical dashed -->
+  <line x1="84" y1="118" x2="84" y2="145" stroke="#c084fc" stroke-width="1.4" stroke-dasharray="2,2" marker-end="url(#arr-purple)"/>
+  <!-- Angle arc theta -->
+  <path d="M 52 118 A 18 18 0 0 1 49.8 126.5" fill="none" stroke="#fbbf24" stroke-width="1.1"/>
+  <text x="55" y="128" fill="#fbbf24" font-family="serif" font-size="7.3" font-style="italic">θ</text>
+  <text x="34" y="148" fill="#fbbf24" font-family="sans-serif" font-size="6.9" font-weight="bold">I (遅れθ)</text>
+  <text x="90" y="132" fill="#22c55e" font-family="sans-serif" font-size="6.8" font-weight="bold">Ip=Icosθ (→P)</text>
+  <text x="90" y="144" fill="#c084fc" font-family="sans-serif" font-size="6.8" font-weight="bold">Iq=Isinθ (→pQ)</text>
+
+  <!-- Panel 1 formula box -->
+  <rect x="21" y="157" width="178" height="35" rx="6" fill="#0f172a" stroke="#1e293b"/>
+  <text x="110" y="170" text-anchor="middle" fill="#fbbf24" font-family="serif" font-size="7.8" font-weight="bold">p(t) = VIcosθ − VIcos(2ωt+α+β)</text>
+  <text x="110" y="184" text-anchor="middle" fill="#e2e8f0" font-family="sans-serif" font-size="7.2">= pP(t) [直流+脈動≥0] + pQ(t) [平均0]</text>
+
+  <!-- ==================== Panel 2: Aligned v(t), i(t), p(t) & p(t)<0 ==================== -->
+  <rect x="212" y="30" width="236" height="168" rx="10" fill="#111b2e" stroke="#334155"/>
+  <text x="330" y="43" text-anchor="middle" fill="#22c55e" font-family="sans-serif" font-size="9.2" font-weight="bold">② 波形分解と p(t) &lt; 0 の物理的意味</text>
+
+  <!-- Vertical opposite-sign highlight bands connecting top & bottom subplots: (0..theta)=[238..267.5], (pi..pi+theta)=[338..367.5] -->
+  <rect x="238" y="54" width="29.5" height="94" fill="rgba(244,63,94,0.10)"/>
+  <rect x="338" y="54" width="29.5" height="94" fill="rgba(244,63,94,0.10)"/>
+
+  <!-- Top subplot: v(t) & i(t) -->
+  <line x1="234" y1="73" x2="442" y2="73" stroke="#475569" stroke-width="0.9" marker-end="url(#arr-slate)"/>
+  <line x1="238" y1="92" x2="238" y2="51" stroke="#475569" stroke-width="0.9" marker-end="url(#arr-slate)"/>
+  <text x="234" y="57" text-anchor="end" fill="#94a3b8" font-family="serif" font-size="7.0" font-style="italic">v, i</text>
+  <text x="234" y="75" text-anchor="end" fill="#94a3b8" font-family="sans-serif" font-size="6.4">0</text>
+  <!-- Legend -->
+  <line x1="340" y1="53" x2="352" y2="53" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="355" y="55.5" fill="#38bdf8" font-family="sans-serif" font-size="6.6" font-weight="bold">v(t)</text>
+  <line x1="376" y1="53" x2="388" y2="53" stroke="#fbbf24" stroke-width="1.8"/>
+  <text x="391" y="55.5" fill="#fbbf24" font-family="sans-serif" font-size="6.6" font-weight="bold">i(t) (遅れθ)</text>
+
+  <!-- v(t) and i(t) curves -->
+  <path d="M 238.0,73.0 L 240.5,71.7 L 243.0,70.5 L 245.5,69.3 L 248.0,68.1 L 250.5,66.9 L 253.0,65.7 L 255.5,64.6 L 258.0,63.6 L 260.5,62.6 L 263.0,61.7 L 265.5,60.8 L 268.0,60.1 L 270.5,59.4 L 273.0,58.7 L 275.5,58.2 L 278.0,57.8 L 280.5,57.4 L 283.0,57.2 L 285.5,57.0 L 288.0,57.0 L 290.5,57.0 L 293.0,57.2 L 295.5,57.4 L 298.0,57.8 L 300.5,58.2 L 303.0,58.7 L 305.5,59.4 L 308.0,60.1 L 310.5,60.8 L 313.0,61.7 L 315.5,62.6 L 318.0,63.6 L 320.5,64.6 L 323.0,65.7 L 325.5,66.9 L 328.0,68.1 L 330.5,69.3 L 333.0,70.5 L 335.5,71.7 L 338.0,73.0 L 340.5,74.3 L 343.0,75.5 L 345.5,76.7 L 348.0,77.9 L 350.5,79.1 L 353.0,80.3 L 355.5,81.4 L 358.0,82.4 L 360.5,83.4 L 363.0,84.3 L 365.5,85.2 L 368.0,85.9 L 370.5,86.6 L 373.0,87.3 L 375.5,87.8 L 378.0,88.2 L 380.5,88.6 L 383.0,88.8 L 385.5,89.0 L 388.0,89.0 L 390.5,89.0 L 393.0,88.8 L 395.5,88.6 L 398.0,88.2 L 400.5,87.8 L 403.0,87.3 L 405.5,86.6 L 408.0,85.9 L 410.5,85.2 L 413.0,84.3 L 415.5,83.4 L 418.0,82.4 L 420.5,81.4 L 423.0,80.3 L 425.5,79.1 L 428.0,77.9 L 430.5,76.7 L 433.0,75.5 L 435.5,74.3 L 438.0,73.0" fill="none" stroke="#38bdf8" stroke-width="1.8"/>
+  <path d="M 238.0,82.6 L 240.5,82.0 L 243.0,81.4 L 245.5,80.7 L 248.0,79.9 L 250.5,79.1 L 253.0,78.3 L 255.5,77.4 L 258.0,76.5 L 260.5,75.6 L 263.0,74.7 L 265.5,73.8 L 268.0,72.8 L 270.5,71.9 L 273.0,70.9 L 275.5,70.0 L 278.0,69.1 L 280.5,68.2 L 283.0,67.4 L 285.5,66.6 L 288.0,65.8 L 290.5,65.1 L 293.0,64.4 L 295.5,63.8 L 298.0,63.2 L 300.5,62.7 L 303.0,62.2 L 305.5,61.8 L 308.0,61.5 L 310.5,61.3 L 313.0,61.1 L 315.5,61.0 L 318.0,61.0 L 320.5,61.1 L 323.0,61.2 L 325.5,61.4 L 328.0,61.6 L 330.5,62.0 L 333.0,62.4 L 335.5,62.9 L 338.0,63.4 L 340.5,64.0 L 343.0,64.6 L 345.5,65.3 L 348.0,66.1 L 350.5,66.9 L 353.0,67.7 L 355.5,68.6 L 358.0,69.5 L 360.5,70.4 L 363.0,71.3 L 365.5,72.2 L 368.0,73.2 L 370.5,74.1 L 373.0,75.1 L 375.5,76.0 L 378.0,76.9 L 380.5,77.8 L 383.0,78.6 L 385.5,79.4 L 388.0,80.2 L 390.5,80.9 L 393.0,81.6 L 395.5,82.2 L 398.0,82.8 L 400.5,83.3 L 403.0,83.8 L 405.5,84.2 L 408.0,84.5 L 410.5,84.7 L 413.0,84.9 L 415.5,85.0 L 418.0,85.0 L 420.5,84.9 L 423.0,84.8 L 425.5,84.6 L 428.0,84.4 L 430.5,84.0 L 433.0,83.6 L 435.5,83.1 L 438.0,82.6" fill="none" stroke="#fbbf24" stroke-width="1.8"/>
+
+  <!-- Bottom subplot: p(t) = v(t)i(t) -->
+  <!-- Zero line y=136, P=120W at y=123.4, pmax=+320W at y=102.4, pmin=-80W at y=144.4 -->
+  <line x1="234" y1="136" x2="442" y2="136" stroke="#64748b" stroke-width="1.0" marker-end="url(#arr-slate)"/>
+  <line x1="238" y1="150" x2="238" y2="96" stroke="#475569" stroke-width="0.9" marker-end="url(#arr-slate)"/>
+  <text x="235" y="103" text-anchor="end" fill="#e2e8f0" font-family="sans-serif" font-size="6.1">+320</text>
+  <text x="235" y="125" text-anchor="end" fill="#22c55e" font-family="sans-serif" font-size="6.2" font-weight="bold">120</text>
+  <text x="235" y="137.5" text-anchor="end" fill="#94a3b8" font-family="sans-serif" font-size="6.2">0</text>
+  <text x="235" y="147" text-anchor="end" fill="#f43f5e" font-family="sans-serif" font-size="6.1">−80</text>
+
+  <!-- Positive & Negative fills -->
+  <path d="M 267.5,136.0 L 269.9,133.4 L 272.2,130.6 L 274.6,127.6 L 276.9,124.5 L 279.3,121.4 L 281.6,118.4 L 284.0,115.4 L 286.3,112.6 L 288.7,110.1 L 291.0,107.9 L 293.4,106.0 L 295.7,104.4 L 298.1,103.3 L 300.4,102.6 L 302.8,102.4 L 305.1,102.6 L 307.5,103.3 L 309.8,104.4 L 312.2,106.0 L 314.5,107.9 L 316.9,110.1 L 319.2,112.6 L 321.6,115.4 L 323.9,118.4 L 326.3,121.4 L 328.6,124.5 L 331.0,127.6 L 333.3,130.6 L 335.7,133.4 L 338.0,136.0 Z" fill="rgba(34,197,94,0.22)"/>
+  <path d="M 367.5,136.0 L 369.9,133.4 L 372.2,130.6 L 374.6,127.6 L 376.9,124.5 L 379.3,121.4 L 381.6,118.4 L 384.0,115.4 L 386.3,112.6 L 388.7,110.1 L 391.0,107.9 L 393.4,106.0 L 395.7,104.4 L 398.1,103.3 L 400.4,102.6 L 402.8,102.4 L 405.1,102.6 L 407.5,103.3 L 409.8,104.4 L 412.2,106.0 L 414.5,107.9 L 416.9,110.1 L 419.2,112.6 L 421.6,115.4 L 423.9,118.4 L 426.3,121.4 L 428.6,124.5 L 431.0,127.6 L 433.3,130.6 L 435.7,133.4 L 438.0,136.0 Z" fill="rgba(34,197,94,0.22)"/>
+  <path d="M 238.0,136.0 L 239.5,137.5 L 241.0,138.9 L 242.4,140.1 L 243.9,141.2 L 245.4,142.2 L 246.9,143.0 L 248.3,143.6 L 249.8,144.0 L 251.3,144.3 L 252.8,144.4 L 254.2,144.3 L 255.7,144.0 L 257.2,143.6 L 258.7,143.0 L 260.1,142.2 L 261.6,141.2 L 263.1,140.1 L 264.6,138.9 L 266.0,137.5 L 267.5,136.0 Z" fill="rgba(244,63,94,0.40)"/>
+  <path d="M 338.0,136.0 L 339.5,137.5 L 341.0,138.9 L 342.4,140.1 L 343.9,141.2 L 345.4,142.2 L 346.9,143.0 L 348.3,143.6 L 349.8,144.0 L 351.3,144.3 L 352.8,144.4 L 354.2,144.3 L 355.7,144.0 L 357.2,143.6 L 358.7,143.0 L 360.1,142.2 L 361.6,141.2 L 363.1,140.1 L 364.6,138.9 L 366.0,137.5 L 367.5,136.0 Z" fill="rgba(244,63,94,0.40)"/>
+
+  <!-- DC Average Power line P = 120W -->
+  <line x1="238" y1="123.4" x2="438" y2="123.4" stroke="#22c55e" stroke-width="1.3" stroke-dasharray="3,2"/>
+  <!-- Instantaneous Power p(t) curve -->
+  <path d="M 238.0,136.0 L 239.7,137.7 L 241.3,139.2 L 243.0,140.6 L 244.7,141.7 L 246.3,142.7 L 248.0,143.5 L 249.7,144.0 L 251.3,144.3 L 253.0,144.4 L 254.7,144.2 L 256.3,143.9 L 258.0,143.3 L 259.7,142.5 L 261.3,141.4 L 263.0,140.2 L 264.7,138.8 L 266.3,137.2 L 268.0,135.5 L 269.7,133.6 L 271.3,131.6 L 273.0,129.6 L 274.7,127.5 L 276.3,125.3 L 278.0,123.1 L 279.7,120.9 L 281.3,118.7 L 283.0,116.6 L 284.7,114.6 L 286.3,112.6 L 288.0,110.8 L 289.7,109.1 L 291.3,107.6 L 293.0,106.2 L 294.7,105.1 L 296.3,104.1 L 298.0,103.3 L 299.7,102.8 L 301.3,102.5 L 303.0,102.4 L 304.7,102.6 L 306.3,102.9 L 308.0,103.5 L 309.7,104.3 L 311.3,105.4 L 313.0,106.6 L 314.7,108.0 L 316.3,109.6 L 318.0,111.3 L 319.7,113.2 L 321.3,115.2 L 323.0,117.2 L 324.7,119.3 L 326.3,121.5 L 328.0,123.7 L 329.7,125.9 L 331.3,128.1 L 333.0,130.2 L 334.7,132.2 L 336.3,134.2 L 338.0,136.0 L 339.7,137.7 L 341.3,139.2 L 343.0,140.6 L 344.7,141.7 L 346.3,142.7 L 348.0,143.5 L 349.7,144.0 L 351.3,144.3 L 353.0,144.4 L 354.7,144.2 L 356.3,143.9 L 358.0,143.3 L 359.7,142.5 L 361.3,141.4 L 363.0,140.2 L 364.7,138.8 L 366.3,137.2 L 368.0,135.5 L 369.7,133.6 L 371.3,131.6 L 373.0,129.6 L 374.7,127.5 L 376.3,125.3 L 378.0,123.1 L 379.7,120.9 L 381.3,118.7 L 383.0,116.6 L 384.7,114.6 L 386.3,112.6 L 388.0,110.8 L 389.7,109.1 L 391.3,107.6 L 393.0,106.2 L 394.7,105.1 L 396.3,104.1 L 398.0,103.3 L 399.7,102.8 L 401.3,102.5 L 403.0,102.4 L 404.7,102.6 L 406.3,102.9 L 408.0,103.5 L 409.7,104.3 L 411.3,105.4 L 413.0,106.6 L 414.7,108.0 L 416.3,109.6 L 418.0,111.3 L 419.7,113.2 L 421.3,115.2 L 423.0,117.2 L 424.7,119.3 L 426.3,121.5 L 428.0,123.7 L 429.7,125.9 L 431.3,128.1 L 433.0,130.2 L 434.7,132.2 L 436.3,134.2 L 438.0,136.0" fill="none" stroke="#f8fafc" stroke-width="1.8"/>
+
+  <!-- Annotations on p(t) (all placed in open areas!) -->
+  <text x="303" y="98" text-anchor="middle" fill="#e2e8f0" font-family="sans-serif" font-size="6.7" font-weight="bold">pmax=P+VI</text>
+  <text x="353" y="118" text-anchor="middle" fill="#22c55e" font-family="sans-serif" font-size="6.8" font-weight="bold">P = VIcosθ</text>
+  <text x="256" y="153" text-anchor="middle" fill="#f43f5e" font-family="sans-serif" font-size="6.7" font-weight="bold">p&lt;0 (回生)</text>
+  <text x="338" y="153" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="6.5">T/2</text>
+  <text x="403" y="153" text-anchor="middle" fill="#22c55e" font-family="sans-serif" font-size="6.5">p&gt;0 吸収</text>
+  <text x="437" y="153" text-anchor="end" fill="#94a3b8" font-family="sans-serif" font-size="6.5">T</text>
+
+  <!-- Panel 2 formula box -->
+  <rect x="220" y="157" width="220" height="35" rx="6" fill="#0f172a" stroke="#1e293b"/>
+  <text x="330" y="170" text-anchor="middle" fill="#f43f5e" font-family="sans-serif" font-size="7.3" font-weight="bold">vとiが異符号(時間割合 |θ|/π)の間 p(t)&lt;0</text>
+  <text x="330" y="184" text-anchor="middle" fill="#e2e8f0" font-family="sans-serif" font-size="7.1">L・Cの蓄積エネルギー放出が Ri² を上回り電源へ戻る</text>
+
+  <!-- ==================== Panel 3: Comparison by Phase Angle theta ==================== -->
+  <rect x="454" y="30" width="172" height="168" rx="10" fill="#111b2e" stroke="#334155"/>
+  <text x="540" y="43" text-anchor="middle" fill="#fbbf24" font-family="sans-serif" font-size="9.2" font-weight="bold">③ 位相差 θ と波形比較</text>
+
+  <!-- Subplot A: Pure R (theta = 0) -->
+  <text x="466" y="59" fill="#22c55e" font-family="sans-serif" font-size="7.1" font-weight="bold">純抵抗 R (θ=0°): p≥0 一定向き</text>
+  <line x1="470" y1="83" x2="594" y2="83" stroke="#64748b" stroke-width="0.9" marker-end="url(#arr-slate)"/>
+  <line x1="474" y1="85" x2="474" y2="62" stroke="#475569" stroke-width="0.9"/>
+  <text x="471" y="85" text-anchor="end" fill="#94a3b8" font-family="sans-serif" font-size="6.2">0</text>
+  <path d="M 474.0,83.0 L 474.0,83.0 L 475.9,82.8 L 477.8,82.3 L 479.7,81.4 L 481.6,80.2 L 483.5,78.8 L 485.4,77.1 L 487.3,75.4 L 489.2,73.6 L 491.1,71.9 L 493.0,70.2 L 494.9,68.8 L 496.8,67.6 L 498.7,66.7 L 500.6,66.2 L 502.5,66.0 L 504.4,66.2 L 506.3,66.7 L 508.2,67.6 L 510.1,68.8 L 512.0,70.2 L 513.9,71.9 L 515.8,73.6 L 517.7,75.4 L 519.6,77.1 L 521.5,78.8 L 523.4,80.2 L 525.3,81.4 L 527.2,82.3 L 529.1,82.8 L 531.0,83.0 L 532.9,82.8 L 534.8,82.3 L 536.7,81.4 L 538.6,80.2 L 540.5,78.8 L 542.4,77.1 L 544.3,75.4 L 546.2,73.6 L 548.1,71.9 L 550.0,70.2 L 551.9,68.8 L 553.8,67.6 L 555.7,66.7 L 557.6,66.2 L 559.5,66.0 L 561.4,66.2 L 563.3,66.7 L 565.2,67.6 L 567.1,68.8 L 569.0,70.2 L 570.9,71.9 L 572.8,73.6 L 574.7,75.4 L 576.6,77.1 L 578.5,78.8 L 580.4,80.2 L 582.3,81.4 L 584.2,82.3 L 586.1,82.8 L 588.0,83.0 L 588.0,83.0 Z" fill="rgba(34,197,94,0.22)"/>
+  <path d="M 474.0,83.0 L 475.9,82.8 L 477.8,82.3 L 479.7,81.4 L 481.6,80.2 L 483.5,78.8 L 485.4,77.1 L 487.3,75.4 L 489.2,73.6 L 491.1,71.9 L 493.0,70.2 L 494.9,68.8 L 496.8,67.6 L 498.7,66.7 L 500.6,66.2 L 502.5,66.0 L 504.4,66.2 L 506.3,66.7 L 508.2,67.6 L 510.1,68.8 L 512.0,70.2 L 513.9,71.9 L 515.8,73.6 L 517.7,75.4 L 519.6,77.1 L 521.5,78.8 L 523.4,80.2 L 525.3,81.4 L 527.2,82.3 L 529.1,82.8 L 531.0,83.0 L 532.9,82.8 L 534.8,82.3 L 536.7,81.4 L 538.6,80.2 L 540.5,78.8 L 542.4,77.1 L 544.3,75.4 L 546.2,73.6 L 548.1,71.9 L 550.0,70.2 L 551.9,68.8 L 553.8,67.6 L 555.7,66.7 L 557.6,66.2 L 559.5,66.0 L 561.4,66.2 L 563.3,66.7 L 565.2,67.6 L 567.1,68.8 L 569.0,70.2 L 570.9,71.9 L 572.8,73.6 L 574.7,75.4 L 576.6,77.1 L 578.5,78.8 L 580.4,80.2 L 582.3,81.4 L 584.2,82.3 L 586.1,82.8 L 588.0,83.0" fill="none" stroke="#22c55e" stroke-width="1.6"/>
+  <line x1="474" y1="74.5" x2="588" y2="74.5" stroke="#fbbf24" stroke-width="1.1" stroke-dasharray="3,2"/>
+  <text x="596" y="76.5" fill="#fbbf24" font-family="sans-serif" font-size="6.6" font-weight="bold">P=VI</text>
+
+  <!-- Subplot B: Pure L / C (theta = +-90 deg) -->
+  <text x="466" y="104" fill="#c084fc" font-family="sans-serif" font-size="7.1" font-weight="bold">純L・C (θ=±90°): 対称往復 P=0</text>
+  <line x1="470" y1="124" x2="594" y2="124" stroke="#64748b" stroke-width="0.9" marker-end="url(#arr-slate)"/>
+  <line x1="474" y1="138" x2="474" y2="109" stroke="#475569" stroke-width="0.9"/>
+  <text x="471" y="126" text-anchor="end" fill="#94a3b8" font-family="sans-serif" font-size="6.2">0</text>
+  <path d="M 474.0,124.0 L 474.0,124.0 L 475.9,126.2 L 477.8,128.3 L 479.7,130.2 L 481.6,131.8 L 483.5,133.1 L 485.4,134.0 L 487.3,134.4 L 489.2,134.4 L 491.1,134.0 L 493.0,133.1 L 494.9,131.8 L 496.8,130.2 L 498.7,128.3 L 500.6,126.2 L 502.5,124.0 L 502.5,124.0 Z" fill="rgba(244,63,94,0.36)"/>
+  <path d="M 531.0,124.0 L 531.0,124.0 L 532.9,126.2 L 534.8,128.3 L 536.7,130.2 L 538.6,131.8 L 540.5,133.1 L 542.4,134.0 L 544.3,134.4 L 546.2,134.4 L 548.1,134.0 L 550.0,133.1 L 551.9,131.8 L 553.8,130.2 L 555.7,128.3 L 557.6,126.2 L 559.5,124.0 L 559.5,124.0 Z" fill="rgba(244,63,94,0.36)"/>
+  <path d="M 502.5,124.0 L 502.5,124.0 L 504.4,121.8 L 506.3,119.7 L 508.2,117.8 L 510.1,116.2 L 512.0,114.9 L 513.9,114.0 L 515.8,113.6 L 517.7,113.6 L 519.6,114.0 L 521.5,114.9 L 523.4,116.2 L 525.3,117.8 L 527.2,119.7 L 529.1,121.8 L 531.0,124.0 L 531.0,124.0 Z" fill="rgba(34,197,94,0.22)"/>
+  <path d="M 559.5,124.0 L 559.5,124.0 L 561.4,121.8 L 563.3,119.7 L 565.2,117.8 L 567.1,116.2 L 569.0,114.9 L 570.9,114.0 L 572.8,113.6 L 574.7,113.6 L 576.6,114.0 L 578.5,114.9 L 580.4,116.2 L 582.3,117.8 L 584.2,119.7 L 586.1,121.8 L 588.0,124.0 L 588.0,124.0 Z" fill="rgba(34,197,94,0.22)"/>
+  <path d="M 474.0,124.0 L 475.9,126.2 L 477.8,128.3 L 479.7,130.2 L 481.6,131.8 L 483.5,133.1 L 485.4,134.0 L 487.3,134.4 L 489.2,134.4 L 491.1,134.0 L 493.0,133.1 L 494.9,131.8 L 496.8,130.2 L 498.7,128.3 L 500.6,126.2 L 502.5,124.0 L 504.4,121.8 L 506.3,119.7 L 508.2,117.8 L 510.1,116.2 L 512.0,114.9 L 513.9,114.0 L 515.8,113.6 L 517.7,113.6 L 519.6,114.0 L 521.5,114.9 L 523.4,116.2 L 525.3,117.8 L 527.2,119.7 L 529.1,121.8 L 531.0,124.0 L 532.9,126.2 L 534.8,128.3 L 536.7,130.2 L 538.6,131.8 L 540.5,133.1 L 542.4,134.0 L 544.3,134.4 L 546.2,134.4 L 548.1,134.0 L 550.0,133.1 L 551.9,131.8 L 553.8,130.2 L 555.7,128.3 L 557.6,126.2 L 559.5,124.0 L 561.4,121.8 L 563.3,119.7 L 565.2,117.8 L 567.1,116.2 L 569.0,114.9 L 570.9,114.0 L 572.8,113.6 L 574.7,113.6 L 576.6,114.0 L 578.5,114.9 L 580.4,116.2 L 582.3,117.8 L 584.2,119.7 L 586.1,121.8 L 588.0,124.0" fill="none" stroke="#c084fc" stroke-width="1.6"/>
+  <text x="596" y="121" fill="#22c55e" font-family="sans-serif" font-size="6.4" font-weight="bold">P=0</text>
+  <text x="596" y="132" fill="#c084fc" font-family="sans-serif" font-size="5.8">W=VI/ω</text>
+
+  <!-- Panel 3 formula box -->
+  <rect x="462" y="147" width="156" height="45" rx="6" fill="#0f172a" stroke="#1e293b"/>
+  <text x="540" y="160" text-anchor="middle" fill="#22c55e" font-family="serif" font-size="7.7" font-weight="bold">P = (1/T)∫₀ᵀ p(t)dt = VIcosθ</text>
+  <text x="540" y="173" text-anchor="middle" fill="#e2e8f0" font-family="serif" font-size="7.6">= Re(VI*) = I²R = V²G</text>
+  <text x="540" y="186" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="6.8">単相は2ω脈動残る｜平衡三相はp一定</text>
+
+  <!-- ==================== Bottom Verification Strip ==================== -->
+  <rect x="14" y="205" width="612" height="37" rx="8" fill="#111b2e" stroke="#334155"/>
+  <text x="320" y="219" text-anchor="middle" fill="#fbbf24" font-family="sans-serif" font-size="7.9" font-weight="bold">積和公式: p(t) = VIcosθ − VIcos(2ωt+α+β) ｜ 電圧基準: VIcosθ(1−cos2ωt) − VIsinθ·sin2ωt ｜ 周期 Tp = T/2</text>
+  <text x="320" y="234" text-anchor="middle" fill="#22c55e" font-family="sans-serif" font-size="7.8" font-weight="bold">検算(100V, 50Hz, R=30Ω, XL=40Ω): I=2A, cosθ=0.6 ⇒ P=120W (=I²R), pmax=+320W, pmin=−80W, Wback≈0.155J/Tp</text>
+</svg>

@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-12T00:05:33.752Z",
-  "setCount": 27,
-  "totalQuestions": 304,
+  "generatedAt": "2026-12-12T03:06:15.979Z",
+  "setCount": 28,
+  "totalQuestions": 318,
   "files": [
     "./data/sets/advanced-amp-01.json",
     "./data/sets/advanced-dac-01.json",
@@ -11,6 +11,7 @@
     "./data/sets/basic-circuits-constant-resistance.json",
     "./data/sets/basic-circuits-element-impedance.json",
     "./data/sets/basic-circuits-euler-phasor.json",
+    "./data/sets/basic-circuits-instantaneous-active-power.json",
     "./data/sets/basic-circuits-parallel-rlc-phasor.json",
     "./data/sets/basic-circuits-phase-shifter.json",
     "./data/sets/basic-circuits-rc-hpf.json",

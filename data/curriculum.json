@@ -175,7 +175,9 @@
       "category": "circuits",
       "topic": "交流電力：瞬時電力と有効電力の導出",
       "detail": "積和公式で p(t)=v(t)i(t) を直流成分(P=VIcosθ)と2ω振動成分に分解し、p(t)<0 の物理的意味を解説",
-      "status": "pending"
+      "status": "done",
+      "setFile": "./data/sets/basic-circuits-instantaneous-active-power.json",
+      "completedAt": "2026-12-12"
     },
     {
       "id": "em-2-2",
