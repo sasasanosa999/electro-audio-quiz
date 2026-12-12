@@ -1,0 +1,242 @@
+{
+  "id": "basic-em-gauss-spherical-01",
+  "mode": "basic",
+  "category": "electromagnetism",
+  "title": "EM-2-3：静電界（ガウスの法則：球対称・非一様分布）",
+  "createdAt": "2026-12-12",
+  "diagram": "./assets/diagrams/basic-em-gauss-spherical.svg",
+  "examPrompt": "3次元右手系球座標系 $(r, \\theta, \\varphi)$（動径距離 $r \\ge 0$ [m]、動径方向単位ベクトル $\\mathbf{e}_r$）の真空中において、真空の誘電率を $\\varepsilon_0$ [F/m]、クーロン定数を $k_e = \\frac{1}{4\\pi\\varepsilon_0}$ [$\\text{N}\\cdot\\text{m}^2/\\text{C}^2$] とし、無限遠を電位の基準 $V(\\infty) = 0$ [V] と定める。原点 $O$ を中心とする半径 $a \\gt 0$ [m] の絶縁球の内部（$0 \\le r \\le a$）に球対称な体積電荷密度 $\\rho(r)$ [C/m$^3$] が分布し、球外（$r \\gt a$）は真空（$\\rho(r) = 0$）であるとする。(1) Case A（一様密度）：$\\rho_A(r) = \\rho_0 \\gt 0$（$0 \\le r \\le a$）に対し、ガウスの法則から総電荷 $Q_A$、内外の電界 $\\mathbf{E}_A(r) = E_A(r)\\mathbf{e}_r$ [V/m]、および無限遠基準電位 $V_A(r)$ [V]（$V_A(0)$ と $V_A(a)$ の比を含む）を導出せよ。(2) Case B（非一様密度）：$\\rho_B(r) = \\alpha r$（$0 \\le r \\le a$、$\\alpha \\gt 0$ [C/m$^4$]）に対し、総電荷 $Q_B$、内外の電界 $E_B(r)$、および電位 $V_B(r)$ を導出し、微分形 $\\nabla\\cdot\\mathbf{E} = \\frac{\\rho}{\\varepsilon_0}$、ポアソン方程式 $\\nabla^2 V = -\\frac{\\rho}{\\varepsilon_0}$、ならびに境界 $r = a$ での連続性と傾き跳躍を検算せよ。(3) 同じ半径 $a$・同じ総電荷 $Q$ を持つ Case A・Case B・導体球および一般べき分布 $\\rho(r) = \\beta r^n$（$n \\gt -3$）の比較、重ね合わせ分布 $\\rho_C(r) = \\rho_0\\left(1 - \\frac{r}{a}\\right)$ の電界・極大位置・電位、一定電界 $E_r = E_0$ からの逆算、さらに一様球内の負粒子 $-q_0$ の単振動角周波数 $\\omega_{\\text{osc}}$ を求めよ。(4) $k_e = 9.0\\times 10^9\\ \\text{N}\\cdot\\text{m}^2/\\text{C}^2$、$a = 0.10\\ \\text{m}$、$Q = 8.0\\ \\text{nC}$ における数値計算（$r = 0, \\frac{a}{2}, a, 2a$ と $\\rho_C$ の数値）および単位・次元・全極限条件の検証を行え。",
+  "audioTip": "コンデンサマイク（ECM/MEMS）のエレクトレット帯電膜や、半導体オーディオアンプ用トランジスタの空乏層、さらにはギターアンプ用真空管内のカソード周囲に広がる空間電荷（スペースチャージ）では、電荷密度 $\\rho$ が一様ではなく空間座標に依存して分布します。ガウスの法則で空間電荷 $\\rho(r)$ を積分して内部電界 $E(r)$ と電位障壁 $V(r)$ を求める本問の手法は、センサ感度・バイアス電圧・耐圧設計の出発点そのものです！",
+  "lesson": {
+    "headline": "球対称ガウスの法則 $4\\pi r^2 E_r(r) = \\frac{Q_{\\text{in}}(r)}{\\varepsilon_0}$ で「一様 $\\rho_0$」と「非一様 $\\rho(r)=\\alpha r$」の内外 $E(r)$・$V(r)$ を統一攻略",
+    "summary": "球対称な電荷分布 $\\rho(r)$ の電界・電位は、直接ベクトル積分をする必要がなく、同心球ガウス面で内部電荷 $Q_{\\text{in}}(r) = \\int_0^r \\rho(r')\\,4\\pi r'^2\\,dr'$ を求めるだけで一撃で解けます。電位 $V(r)$ は無限遠基準 $V(\\infty)=0$ から中心へ向かって $\\int_r^\\infty E_r(r')\\,dr'$ を区間分割して積分するのが鉄則です。仕上げに $E_r = -\\frac{dV}{dr}$ と球座標発散 $\\frac{1}{r^2}\\frac{d}{dr}(r^2 E_r) = \\frac{\\rho}{\\varepsilon_0}$ で検算すれば、係数ミスを完全に防げます。",
+    "keyPoints": [
+      {
+        "title": "球対称性とガウスの法則の黄金公式",
+        "formula": "$\\mathbf{E}(\\mathbf{r}) = E_r(r)\\mathbf{e}_r,\\qquad E_r(r) = \\frac{Q_{\\text{in}}(r)}{4\\pi\\varepsilon_0 r^2} = \\frac{1}{\\varepsilon_0 r^2}\\int_0^r \\rho(r')r'^2\\,dr'$",
+        "body": "電荷が $\\theta, \\varphi$ に依らないため、電界も動径向きで大きさは $r$ のみの関数になります。半径 $r$ の同心球面上で $E_r$ が一定ゆえ面積分が $4\\pi r^2 E_r$ になり、体積積分では必ず薄い球殻体積 $4\\pi r'^2\\,dr'$ を掛けます。"
+      },
+      {
+        "title": "Case A（一様密度 $\\rho_0$）：線形電界と放物線電位",
+        "formula": "$E_A(r) = \\frac{\\rho_0 r}{3\\varepsilon_0}\\ (r\\le a),\\quad V_A(r) = \\frac{\\rho_0}{6\\varepsilon_0}(3a^2 - r^2)\\ (r\\le a),\\quad V_A(0) = \\frac{3}{2}V_A(a)$",
+        "body": "内部電荷が $r^3$ に比例するため電界は $r$ に比例して直線増加し、電位は中心を頂点とする上に凸の放物線を描きます。外部（$r \\ge a$）では総電荷 $Q_A = \\frac{4}{3}\\pi a^3\\rho_0$ の点電荷と完全に一致します。"
+      },
+      {
+        "title": "Case B（非一様密度 $\\rho(r)=\\alpha r$）：2次曲線電界と3次電位",
+        "formula": "$Q_{\\text{in},B}(r) = \\pi\\alpha r^4,\\quad E_B(r) = \\frac{\\alpha r^2}{4\\varepsilon_0}\\ (r\\le a),\\quad V_B(r) = \\frac{\\alpha}{12\\varepsilon_0}(4a^3 - r^3),\\quad V_B(0) = \\frac{4}{3}V_B(a)$",
+        "body": "密度 $\\alpha r'$ に球殻面積の $r'^2$ が掛かるため被積分関数は $r'^3$ となり、積分すると $r^4/4$ が出ます！同じ総電荷 $Q$ なら外側ほど電荷が濃いぶん内部電界が抑えられ、中心電位は $\\frac{4}{3}V(a) \\lt \\frac{3}{2}V(a)$ になります。"
+      },
+      {
+        "title": "区間分割積分と 3 つの微分検算",
+        "formula": "$V(r) = \\int_r^a E_{\\text{in}}(r')\\,dr' + V(a),\\qquad -\\frac{dV}{dr}=E_r,\\qquad \\frac{1}{r^2}\\frac{d}{dr}(r^2 E_r) = \\frac{\\rho(r)}{\\varepsilon_0}$",
+        "body": "内部の電位を求めるときに外部の電界（$r \\ge a$）の積分 $V(a) = \\frac{Q}{4\\pi\\varepsilon_0 a}$ を足し忘れるのが最大の罠です。求めた後は微分形ガウスの法則と境界 $r = a$ での $E_r, V$ の連続性（傾き差 $\\rho(a^-)/\\varepsilon_0$）で必ず検算します。"
+      }
+    ],
+    "roadmap": [
+      "Step 1：【基盤】球対称性から $\\mathbf{E}=E_r(r)\\mathbf{e}_r$ を示し、同心球ガウス面で一般式 $E_r(r) = \\frac{Q_{\\text{in}}(r)}{4\\pi\\varepsilon_0 r^2}$ を立てる",
+      "Step 2〜3：【Case A：一様 $\\rho_0$】内部電荷 $Q_{\\text{in},A}$・内外の電界 $E_A(r)$・無限遠基準電位 $V_A(r)$ と中心電位 $V_A(0)=\\frac{3}{2}V_A(a)$ を導く",
+      "Step 4〜6：【Case B：非一様 $\\alpha r$】$\\alpha$ の次元・$Q_{\\text{in},B}=\\pi\\alpha r^4$・内外の電界 $E_B(r)$・無限遠基準電位 $V_B(r)$ と $V_B(0)=\\frac{4}{3}V_B(a)$ を導く",
+      "Step 7〜8：【微分検算＆一般比較】球座標発散 $\\nabla\\cdot\\mathbf{E}$・ポアソン方程式・境界傾き跳躍を検算し、同一 $Q$ 比較と一般べき則 $\\rho=\\beta r^n$ を整理する",
+      "Step 9〜11：【応用と力学接続】重ね合わせ $\\rho_C=\\rho_0(1-r/a)$ の内部極大電界 $r=\\frac{2}{3}a$ と電位 $V_C$、一定電界の逆算、調和振動 $\\omega_{\\text{osc}}$ を攻略する",
+      "Step 12〜14：【数値・総検算】$a=0.10\\,\\text{m}, Q=8.0\\,\\text{nC}$ で Case A/B/C の数値を厳密検証し、単位・次元・全極限を最終チェックする"
+    ]
+  },
+  "questions": [
+    {
+      "id": "em-gs-01-q1",
+      "stepLabel": "Step 1 / 14：球対称性とガウスの法則の積分形・一般公式",
+      "question": "原点 $O$ を中心とする球対称な体積電荷密度 $\\rho(r)$ [C/m$^3$] が作る静電界 $\\mathbf{E}(\\mathbf{r})$ について、対称性から導かれる電界ベクトルの形、ガウス面の選び方、および任意の半径 $r \\gt 0$ [m] における電界と内部電荷 $Q_{\\text{in}}(r)$ [C] の関係式としてすべて正しい組はどれ？",
+      "choices": [
+        "回転対称性より $\\mathbf{E}(\\mathbf{r}) = E_r(r)\\mathbf{e}_r$（$E_\\theta = E_\\varphi = 0$）。原点中心・半径 $r$ の同心球面 $S$（外向き法線 $\\mathbf{n} = \\mathbf{e}_r$）をガウス面に選ぶと $\\oint_S \\mathbf{E}\\cdot d\\mathbf{S} = 4\\pi r^2 E_r(r) = \\frac{Q_{\\text{in}}(r)}{\\varepsilon_0}$ となり、$E_r(r) = \\frac{Q_{\\text{in}}(r)}{4\\pi\\varepsilon_0 r^2}$、ただし $Q_{\\text{in}}(r) = \\int_0^r \\rho(r')\\,4\\pi r'^2\\,dr'$",
+        "球対称なので $\\mathbf{E}(\\mathbf{r}) = E_r(r)\\mathbf{e}_r$ だが、ガウス面の表面積は半球面積の $2\\pi r^2$ となるため $E_r(r) = \\frac{Q_{\\text{in}}(r)}{2\\pi\\varepsilon_0 r^2}$ であり、$Q_{\\text{in}}(r) = \\int_0^r \\rho(r')\\,2\\pi r'\\,dr'$ である",
+        "$\\mathbf{E}(\\mathbf{r}) = E_r(r)\\mathbf{e}_r$ であり、非一様密度のとき内部電荷は $Q_{\\text{in}}(r) = \\frac{4}{3}\\pi r^3 \\rho(r)$ と局所密度に体積を直接掛けて求められる",
+        "非一様密度 $\\rho(r) = \\alpha r$ は $r$ に依存するため球対称性が破れ、$E_\\theta \\neq 0$ となるのでガウスの法則では電界を求められない"
+      ],
+      "answer": 0,
+      "noteLine": "基盤公式：$\\mathbf{E}=E_r(r)\\mathbf{e}_r$、$E_r(r)=\\frac{Q_{\\text{in}}(r)}{4\\pi\\varepsilon_0 r^2}$、$Q_{\\text{in}}(r)=\\int_0^r \\rho(r')\\,4\\pi r'^2\\,dr'$",
+      "explanation": "【方針・途中式】電荷密度 $\\rho(r)$ は原点からの距離 $r$ のみに依存し、極角 $\\theta$・方位角 $\\varphi$ に依らない（原点周りのあらゆる回転に対して不変な）「球対称分布」です。もし動径以外の成分（$E_\\theta$ や $E_\\varphi$）があると、動径軸周りの回転で電界の向きが変わってしまい対称性と矛盾するため、必ず $\\mathbf{E}(\\mathbf{r}) = E_r(r)\\mathbf{e}_r$ の形になります。そこで原点中心・半径 $r$ の同心球面 $S$ をガウス面にとると、$S$ 上の至るところで $\\mathbf{E} \\parallel d\\mathbf{S} = \\mathbf{e}_r\\,dS$ かつ $|\\mathbf{E}|$ 一定ゆえ $\\oint_S \\mathbf{E}\\cdot d\\mathbf{S} = E_r(r)\\oint_S dS = 4\\pi r^2 E_r(r)$ が成り立ちます。一方、半径 $r'$、厚さ $dr'$ の薄い球殻の体積要素は $dV' = 4\\pi r'^2\\,dr'$ なので、半径 $r$ 内の総電荷は $Q_{\\text{in}}(r) = \\int_0^r \\rho(r')\\,4\\pi r'^2\\,dr'$ です。【よくあるミス】非一様密度なのに積分せず $\\frac{4}{3}\\pi r^3 \\rho(r)$ としてしまったり、球殻面積 $4\\pi r'^2$ を忘れて $\\int \\rho(r')\\,dr'$ にしてしまうミスに要注意！"
+    },
+    {
+      "id": "em-gs-01-q2",
+      "stepLabel": "Step 2 / 14：【Case A：一様密度 $\\rho_0$】内部電荷 $Q_{\\text{in},A}(r)$・総電荷 $Q_A$ と内外の電界 $E_A(r)$",
+      "question": "Case A（$0 \\le r \\le a$ で $\\rho_A(r) = \\rho_0 \\gt 0$ 一定、$r \\gt a$ で $0$）について、総電荷 $Q_A$ [C]、球内（$0 \\le r \\le a$）および球外（$r \\ge a$）の電界 $E_A(r)$ [V/m] の正しい組はどれ？",
+      "choices": [
+        "$Q_A = \\frac{4}{3}\\pi a^3 \\rho_0$。球内（$0 \\le r \\le a$）：$Q_{\\text{in},A}(r) = \\frac{4}{3}\\pi r^3 \\rho_0$ より $E_A(r) = \\frac{\\rho_0 r}{3\\varepsilon_0} = \\frac{Q_A r}{4\\pi\\varepsilon_0 a^3}$（$r$ に比例）。球外（$r \\ge a$）：$Q_{\\text{in},A}(r) = Q_A$ より $E_A(r) = \\frac{Q_A}{4\\pi\\varepsilon_0 r^2} = \\frac{\\rho_0 a^3}{3\\varepsilon_0 r^2}$（境界 $r = a$ で $E_A(a^-) = E_A(a^+) = \\frac{\\rho_0 a}{3\\varepsilon_0}$ と連続）",
+        "球内（$0 \\le r \\le a$）：$E_A(r) = \\frac{\\rho_0 r}{\\varepsilon_0} = \\frac{3Q_A r}{4\\pi\\varepsilon_0 a^3}$、球外（$r \\ge a$）：$E_A(r) = \\frac{Q_A}{4\\pi\\varepsilon_0 r^2}$",
+        "球内（$0 \\le r \\le a$）：球対称なので導体球と同じく $E_A(r) = 0$、球外（$r \\ge a$）：$E_A(r) = \\frac{Q_A}{4\\pi\\varepsilon_0 r^2}$",
+        "球内（$0 \\le r \\le a$）：$E_A(r) = \\frac{\\rho_0 a}{3\\varepsilon_0}$（一定）、球外（$r \\ge a$）：$E_A(r) = \\frac{\\rho_0 a^3}{3\\varepsilon_0 r^2}$"
+      ],
+      "answer": 0,
+      "noteLine": "Case A 電界：$Q_A=\\frac{4}{3}\\pi a^3\\rho_0$；$E_A(r)=\\frac{\\rho_0 r}{3\\varepsilon_0}\\ (r\\le a)$、$\\frac{Q_A}{4\\pi\\varepsilon_0 r^2}\\ (r\\ge a)$（$r=a$ 連続）",
+      "explanation": "【途中式】① 球内（$0 \\le r \\le a$）：一様密度 $\\rho_0$ は定数なので積分の外に出て $Q_{\\text{in},A}(r) = 4\\pi\\rho_0 \\int_0^r r'^2\\,dr' = \\frac{4}{3}\\pi r^3\\rho_0$。これを Step 1 の式に代入すると $E_A(r) = \\frac{\\frac{4}{3}\\pi r^3\\rho_0}{4\\pi\\varepsilon_0 r^2} = \\frac{\\rho_0 r}{3\\varepsilon_0}$。特に $r = a$ で総電荷 $Q_A = \\frac{4}{3}\\pi a^3\\rho_0$ なので、$Q_A$ で書き換えれば $E_A(r) = \\frac{Q_A}{4\\pi\\varepsilon_0 a^3}r$（$r = 0$ で $0$、$r$ に比例して単調増加）となります。② 球外（$r \\ge a$）：半径 $r$ のガウス面内部には球全体の電荷 $Q_A$ だけが含まれる（$r' \\gt a$ は $\\rho = 0$）ため、$E_A(r) = \\frac{Q_A}{4\\pi\\varepsilon_0 r^2} = \\frac{\\rho_0 a^3}{3\\varepsilon_0 r^2}$ です。③ 境界確認：$r = a^-$ と $r = a^+$ の両側で $\\frac{\\rho_0 a}{3\\varepsilon_0} = \\frac{Q_A}{4\\pi\\varepsilon_0 a^2}$ となり面電荷 $\\sigma = 0$ ゆえ電界は連続（最大値は表面 $r = a$）です！"
+    },
+    {
+      "id": "em-gs-01-q3",
+      "stepLabel": "Step 3 / 14：【Case A：一様密度 $\\rho_0$】無限遠基準電位 $V_A(r)$ の導出と中心電位 $V_A(0)$",
+      "question": "無限遠を電位の基準 $V_A(\\infty) = 0$ [V] として $V_A(r) = -\\int_\\infty^r \\mathbf{E}_A\\cdot d\\mathbf{r}' = \\int_r^\\infty E_A(r')\\,dr'$ を計算する。Case A の球外（$r \\ge a$）、球内（$0 \\le r \\le a$）、および中心（$r = 0$）における電位 $V_A(r)$ [V] の正しい組はどれ？",
+      "choices": [
+        "球外（$r \\ge a$）：$V_A(r) = \\frac{Q_A}{4\\pi\\varepsilon_0 r} = \\frac{\\rho_0 a^3}{3\\varepsilon_0 r}$（表面電位 $V_A(a) = \\frac{\\rho_0 a^2}{3\\varepsilon_0}$）。球内（$0 \\le r \\le a$）：$V_A(r) = \\int_r^a \\frac{\\rho_0 r'}{3\\varepsilon_0}\\,dr' + V_A(a) = \\frac{\\rho_0}{6\\varepsilon_0}(3a^2 - r^2) = \\frac{Q_A}{8\\pi\\varepsilon_0 a}\\left(3 - \\frac{r^2}{a^2}\\right)$。中心電位は $V_A(0) = \\frac{\\rho_0 a^2}{2\\varepsilon_0} = \\frac{3}{2}V_A(a)$",
+        "球外（$r \\ge a$）：$V_A(r) = \\frac{Q_A}{4\\pi\\varepsilon_0 r}$、球内（$0 \\le r \\le a$）：$V_A(r) = \\frac{\\rho_0}{6\\varepsilon_0}(a^2 - r^2)$（$r = a$ で $V_A(a) = 0$ となる）",
+        "球外（$r \\ge a$）：$V_A(r) = \\frac{Q_A}{4\\pi\\varepsilon_0 r}$、球内（$0 \\le r \\le a$）：$V_A(r) = \\frac{\\rho_0}{6\\varepsilon_0}(2a^2 - r^2)$、中心電位は $V_A(0) = V_A(a)$",
+        "球外（$r \\ge a$）：$V_A(r) = \\frac{Q_A}{4\\pi\\varepsilon_0 r}$、球内（$0 \\le r \\le a$）：$V_A(r) = \\frac{\\rho_0 r^2}{6\\varepsilon_0}$（中心 $r = 0$ で $V_A(0) = 0$ が最小となる）"
+      ],
+      "answer": 0,
+      "noteLine": "Case A 電位：$V_A(r)=\\frac{Q_A}{4\\pi\\varepsilon_0 r}\\ (r\\ge a)$；$\\frac{\\rho_0}{6\\varepsilon_0}(3a^2-r^2)=\\frac{Q_A}{8\\pi\\varepsilon_0 a}(3-\\frac{r^2}{a^2})\\ (r\\le a)$、$V_A(0)=\\frac{3}{2}V_A(a)$",
+      "explanation": "【途中式】① 球外（$r \\ge a$）：$V_A(r) = \\int_r^\\infty \\frac{Q_A}{4\\pi\\varepsilon_0 r'^2}\\,dr' = \\left[-\\frac{Q_A}{4\\pi\\varepsilon_0 r'}\\right]_r^\\infty = \\frac{Q_A}{4\\pi\\varepsilon_0 r} = \\frac{\\rho_0 a^3}{3\\varepsilon_0 r}$。よって表面は $V_A(a) = \\frac{\\rho_0 a^2}{3\\varepsilon_0} = \\frac{Q_A}{4\\pi\\varepsilon_0 a}$。② 球内（$0 \\le r \\le a$）：$r' = a$ で $E_A(r')$ の式が切り替わるため、必ず積分を $[r, a]$ と $[a, \\infty)$ に分けます！$V_A(r) = \\int_r^a \\frac{\\rho_0 r'}{3\\varepsilon_0}\\,dr' + V_A(a) = \\frac{\\rho_0}{6\\varepsilon_0}(a^2 - r^2) + \\frac{\\rho_0 a^2}{3\\varepsilon_0} = \\frac{\\rho_0}{6\\varepsilon_0}(a^2 - r^2 + 2a^2) = \\frac{\\rho_0}{6\\varepsilon_0}(3a^2 - r^2)$。また $\\rho_0 = \\frac{3Q_A}{4\\pi a^3}$ を代入すれば $\\frac{Q_A}{8\\pi\\varepsilon_0 a}(3 - \\frac{r^2}{a^2})$ となり、$r = 0$ で $V_A(0) = \\frac{3}{2}V_A(a)$（表面電位の $1.5$ 倍）です。【よくあるミス】表面電位 $V_A(a)$ を足し忘れて $a^2 - r^2$（表面で $V=0$ の接地導体球と同じ式！）にしてしまうのが定番の減点ポイントです。"
+    },
+    {
+      "id": "em-gs-01-q4",
+      "stepLabel": "Step 4 / 14：【Case B：非一様密度 $\\rho_B(r) = \\alpha r$】$\\alpha$ の次元・内部電荷 $Q_{\\text{in},B}(r)$ と総電荷 $Q_B$",
+      "question": "ここからは Case B に移る。半径 $a$ の球内に動径距離に比例する非一様体積電荷密度 $\\rho_B(r) = \\alpha r$（$0 \\le r \\le a$、$\\alpha \\gt 0$ 定数；$r \\gt a$ で $0$）が分布している。比例定数 $\\alpha$ の SI 単位、半径 $r$（$0 \\le r \\le a$）のガウス面内の電荷 $Q_{\\text{in},B}(r)$ [C]、および球の総電荷 $Q_B$ [C] の正しい組はどれ？",
+      "choices": [
+        "$[\\alpha] = \\text{C/m}^4$、$Q_{\\text{in},B}(r) = \\int_0^r (\\alpha r')\\,4\\pi r'^2\\,dr' = 4\\pi\\alpha\\int_0^r r'^3\\,dr' = \\pi\\alpha r^4$、総電荷 $Q_B = \\pi\\alpha a^4$（すなわち $Q_{\\text{in},B}(r) = Q_B\\left(\\frac{r}{a}\\right)^4$）",
+        "$[\\alpha] = \\text{C/m}^3$、$Q_{\\text{in},B}(r) = \\frac{4}{3}\\pi r^3 \\cdot \\rho_B(r) = \\frac{4}{3}\\pi\\alpha r^4$、総電荷 $Q_B = \\frac{4}{3}\\pi\\alpha a^4$",
+        "$[\\alpha] = \\text{C/m}^4$、$Q_{\\text{in},B}(r) = \\frac{1}{4}\\pi\\alpha r^4$、総電荷 $Q_B = \\frac{1}{4}\\pi\\alpha a^4$（係数 $4\\pi$ を落とし $\\frac{1}{4}$ が残る）",
+        "$[\\alpha] = \\text{C/m}^4$、$Q_{\\text{in},B}(r) = \\int_0^r (\\alpha r')\\,dr' = \\frac{1}{2}\\alpha r^2$、総電荷 $Q_B = \\frac{1}{2}\\alpha a^2$"
+      ],
+      "answer": 0,
+      "noteLine": "Case B 電荷：$[\\alpha]=\\text{C/m}^4$、$Q_{\\text{in},B}(r)=\\pi\\alpha r^4$、総電荷 $Q_B=\\pi\\alpha a^4=Q_B\\cdot 1$（$Q_{\\text{in},B}=Q_B(r/a)^4$）",
+      "explanation": "【途中式と次元】体積電荷密度の単位は $[\\rho_B] = \\text{C/m}^3$、距離は $[r] = \\text{m}$ なので、$\\alpha = \\rho_B / r$ の単位は $[\\alpha] = \\text{C/m}^4$ です。半径 $r'$ の薄い球殻の体積 $4\\pi r'^2\\,dr'$ に密度 $\\rho_B(r') = \\alpha r'$ を掛けて $0$ から $r$ まで積分すると、$Q_{\\text{in},B}(r) = \\int_0^r (\\alpha r')\\,4\\pi r'^2\\,dr' = 4\\pi\\alpha\\left[\\frac{r'^4}{4}\\right]_0^r = \\pi\\alpha r^4$ [C] となります（$4$ が綺麗に約分されて $\\pi\\alpha r^4$！）。$r = a$ を代入すれば総電荷 $Q_B = \\pi\\alpha a^4$ が得られ、$\\alpha = \\frac{Q_B}{\\pi a^4}$ となります。【次元検算】$[\\pi\\alpha r^4] = (\\text{C/m}^4)\\cdot\\text{m}^4 = \\text{C}$ で一致！【よくあるミス】最も多い誤答は球体積 $\\frac{4}{3}\\pi r^3$ に表面密度 $\\alpha r$ をそのまま掛けて $\\frac{4}{3}\\pi\\alpha r^4$ にしてしまう（体積内の大部分が $r$ より小さい領域なのに最大値 $\\alpha r$ で代表させてしまう）ミスです。"
+    },
+    {
+      "id": "em-gs-01-q5",
+      "stepLabel": "Step 5 / 14：【Case B：非一様密度 $\\rho_B(r) = \\alpha r$】内外の電界 $E_B(r)$ と境界 $r = a$ での連続性",
+      "question": "Step 4 で求めた $Q_{\\text{in},B}(r) = \\pi\\alpha r^4$ と $Q_B = \\pi\\alpha a^4$ をガウスの法則 $E_B(r) = \\frac{Q_{\\text{in},B}(r)}{4\\pi\\varepsilon_0 r^2}$ に適用して得られる球内（$0 \\le r \\le a$）と球外（$r \\ge a$）の電界 $E_B(r)$ [V/m] および境界 $r = a$ での挙動として正しいものはどれ？",
+      "choices": [
+        "球内（$0 \\le r \\le a$）：$E_B(r) = \\frac{\\pi\\alpha r^4}{4\\pi\\varepsilon_0 r^2} = \\frac{\\alpha r^2}{4\\varepsilon_0} = \\frac{Q_B r^2}{4\\pi\\varepsilon_0 a^4}$（$r^2$ に比例）。球外（$r \\ge a$）：$E_B(r) = \\frac{\\alpha a^4}{4\\varepsilon_0 r^2} = \\frac{Q_B}{4\\pi\\varepsilon_0 r^2}$。境界 $r = a$ で $E_B(a^-) = E_B(a^+) = \\frac{\\alpha a^2}{4\\varepsilon_0} = \\frac{Q_B}{4\\pi\\varepsilon_0 a^2}$ と連続（最大値）になる",
+        "球内（$0 \\le r \\le a$）：$E_B(r) = \\frac{\\alpha r^2}{3\\varepsilon_0}$、球外（$r \\ge a$）：$E_B(r) = \\frac{\\alpha a^4}{3\\varepsilon_0 r^2}$",
+        "球内（$0 \\le r \\le a$）：$E_B(r) = \\frac{\\alpha r}{4\\varepsilon_0}$（Case A と同じ $r$ の 1 乗に比例する）、球外（$r \\ge a$）：$E_B(r) = \\frac{\\alpha a^4}{4\\varepsilon_0 r^2}$",
+        "球内（$0 \\le r \\le a$）：$E_B(r) = \\frac{\\alpha r^2}{4\\varepsilon_0}$、球外（$r \\ge a$）：密度が非一様なので外部も $\\frac{\\alpha a^3}{4\\varepsilon_0 r}$ と $1/r$ で減衰する"
+      ],
+      "answer": 0,
+      "noteLine": "Case B 電界：$E_B(r)=\\frac{\\alpha r^2}{4\\varepsilon_0}=\\frac{Q_B r^2}{4\\pi\\varepsilon_0 a^4}\\ (r\\le a)$、$\\frac{Q_B}{4\\pi\\varepsilon_0 r^2}=\\frac{\\alpha a^4}{4\\varepsilon_0 r^2}\\ (r\\ge a)$（$r=a$ 連続）",
+      "explanation": "【途中式】① 球内（$0 \\le r \\le a$）：$E_B(r) = \\frac{Q_{\\text{in},B}(r)}{4\\pi\\varepsilon_0 r^2} = \\frac{\\pi\\alpha r^4}{4\\pi\\varepsilon_0 r^2} = \\frac{\\alpha r^2}{4\\varepsilon_0}$。総電荷 $Q_B = \\pi\\alpha a^4$ で表せば $E_B(r) = \\frac{Q_B}{4\\pi\\varepsilon_0 a^2}\\left(\\frac{r}{a}\\right)^2$ です！$r = 0$ 付近で密度 $\\alpha r \\to 0$ となるため、Case A（$\\propto r$）よりもさらに緩やかに $r^2$ で立ち上がります。② 球外（$r \\ge a$）：半径 $r$ のガウス面には常に総電荷 $Q_B = \\pi\\alpha a^4$ だけが入るため、球対称性より外部電界は必ず点電荷と同じ逆2乗則 $E_B(r) = \\frac{Q_B}{4\\pi\\varepsilon_0 r^2} = \\frac{\\alpha a^4}{4\\varepsilon_0 r^2}$ になります。③ 境界連続性：$r = a^-$ と $r = a^+$ の両側が $\\frac{\\alpha a^2}{4\\varepsilon_0}$ で一致し、面電荷密度 $\\sigma = 0$ の条件を満たします。【次元検算】$[\\frac{\\alpha r^2}{\\varepsilon_0}] = \\frac{(\\text{C/m}^4)\\cdot\\text{m}^2}{\\text{C}/(\\text{V}\\cdot\\text{m})} = \\text{V/m}$ で完璧です！"
+    },
+    {
+      "id": "em-gs-01-q6",
+      "stepLabel": "Step 6 / 14：【Case B：非一様密度 $\\rho_B(r) = \\alpha r$】無限遠基準電位 $V_B(r)$ と中心電位 $V_B(0)$",
+      "question": "無限遠基準 $V_B(\\infty) = 0$ [V] に対して Step 5 の $E_B(r)$ を $V_B(r) = \\int_r^\\infty E_B(r')\\,dr'$ に代入する。Case B の球外（$r \\ge a$）、球内（$0 \\le r \\le a$）、および中心（$r = 0$）における電位 $V_B(r)$ [V] の正しい組はどれ？",
+      "choices": [
+        "球外（$r \\ge a$）：$V_B(r) = \\frac{Q_B}{4\\pi\\varepsilon_0 r} = \\frac{\\alpha a^4}{4\\varepsilon_0 r}$（表面電位 $V_B(a) = \\frac{\\alpha a^3}{4\\varepsilon_0}$）。球内（$0 \\le r \\le a$）：$V_B(r) = \\int_r^a \\frac{\\alpha r'^2}{4\\varepsilon_0}\\,dr' + V_B(a) = \\frac{\\alpha}{12\\varepsilon_0}(4a^3 - r^3) = \\frac{Q_B}{12\\pi\\varepsilon_0 a}\\left(4 - \\frac{r^3}{a^3}\\right)$。中心電位は $V_B(0) = \\frac{\\alpha a^3}{3\\varepsilon_0} = \\frac{4}{3}V_B(a)$",
+        "球外（$r \\ge a$）：$V_B(r) = \\frac{\\alpha a^4}{4\\varepsilon_0 r}$、球内（$0 \\le r \\le a$）：$V_B(r) = \\frac{\\alpha}{12\\varepsilon_0}(3a^3 - r^3)$、中心電位は $V_B(0) = \\frac{3}{2}V_B(a)$",
+        "球外（$r \\ge a$）：$V_B(r) = \\frac{\\alpha a^4}{4\\varepsilon_0 r}$、球内（$0 \\le r \\le a$）：$V_B(r) = \\frac{\\alpha}{12\\varepsilon_0}(a^3 - r^3)$、中心電位は $V_B(0) = \\frac{1}{3}V_B(a)$",
+        "球外（$r \\ge a$）：$V_B(r) = \\frac{\\alpha a^4}{4\\varepsilon_0 r}$、球内（$0 \\le r \\le a$）：$V_B(r) = \\frac{\\alpha}{8\\varepsilon_0}(3a^3 - r^3)$、中心電位は $V_B(0) = \\frac{3}{2}V_B(a)$"
+      ],
+      "answer": 0,
+      "noteLine": "Case B 電位：$V_B(r)=\\frac{Q_B}{4\\pi\\varepsilon_0 r}\\ (r\\ge a)$；$\\frac{\\alpha}{12\\varepsilon_0}(4a^3-r^3)=\\frac{Q_B}{12\\pi\\varepsilon_0 a}(4-\\frac{r^3}{a^3})\\ (r\\le a)$、$V_B(0)=\\frac{4}{3}V_B(a)$",
+      "explanation": "【途中式】① 球外（$r \\ge a$）：$V_B(r) = \\int_r^\\infty \\frac{\\alpha a^4}{4\\varepsilon_0 r'^2}\\,dr' = \\frac{\\alpha a^4}{4\\varepsilon_0 r} = \\frac{Q_B}{4\\pi\\varepsilon_0 r}$。よって表面電位は $V_B(a) = \\frac{\\alpha a^3}{4\\varepsilon_0} = \\frac{Q_B}{4\\pi\\varepsilon_0 a}$。② 球内（$0 \\le r \\le a$）：$\\int_r^a \\frac{\\alpha r'^2}{4\\varepsilon_0}\\,dr' = \\frac{\\alpha}{4\\varepsilon_0}\\left[\\frac{r'^3}{3}\\right]_r^a = \\frac{\\alpha}{12\\varepsilon_0}(a^3 - r^3)$。ここに表面電位 $V_B(a) = \\frac{\\alpha a^3}{4\\varepsilon_0} = \\frac{3\\alpha a^3}{12\\varepsilon_0}$ を足すと、$V_B(r) = \\frac{\\alpha}{12\\varepsilon_0}(a^3 - r^3 + 3a^3) = \\frac{\\alpha}{12\\varepsilon_0}(4a^3 - r^3)$ となります！さらに $\\alpha = \\frac{Q_B}{\\pi a^4}$ を代入すれば $\\frac{Q_B}{12\\pi\\varepsilon_0 a}\\left(4 - \\frac{r^3}{a^3}\\right)$ となり、$r = a$ で $V_B(a)$ と連続、$r = 0$ で $V_B(0) = \\frac{\\alpha a^3}{3\\varepsilon_0} = \\frac{4}{3}V_B(a)$ となります！【検算】$-\\frac{dV_B}{dr} = -\\frac{\\alpha}{12\\varepsilon_0}(-3r^2) = +\\frac{\\alpha r^2}{4\\varepsilon_0} = E_B(r)$ で厳密一致！"
+    },
+    {
+      "id": "em-gs-01-q7",
+      "stepLabel": "Step 7 / 14：【微積検算】球座標発散 $\\nabla\\cdot\\mathbf{E} = \\frac{\\rho}{\\varepsilon_0}$・ポアソン方程式・境界 $r=a$ の傾き跳躍",
+      "question": "球対称な場 $\\mathbf{E} = E_r(r)\\mathbf{e}_r$ と $V(r)$ に対する球座標の発散 $\\nabla\\cdot\\mathbf{E} = \\frac{1}{r^2}\\frac{d}{dr}(r^2 E_r)$、ポアソン方程式 $\\nabla^2 V = \\frac{d^2 V}{dr^2} + \\frac{2}{r}\\frac{dV}{dr} = -\\frac{\\rho}{\\varepsilon_0}$、および $r = a$ における傾き $\\frac{dE_r}{dr}$ の不連続跳躍 $\\Delta E'_r = \\left.\\frac{dE_r}{dr}\\right|_{a^-} - \\left.\\frac{dE_r}{dr}\\right|_{a^+}$ を用いた Case A・Case B の検算結果としてすべて正しいものはどれ？",
+      "choices": [
+        "球内（$0 \\lt r \\lt a$）では Case A：$\\frac{1}{r^2}\\frac{d}{dr}\\left(\\frac{\\rho_0 r^3}{3\\varepsilon_0}\\right) = \\frac{\\rho_0}{\\varepsilon_0}$、Case B：$\\frac{1}{r^2}\\frac{d}{dr}\\left(\\frac{\\alpha r^4}{4\\varepsilon_0}\\right) = \\frac{\\alpha r}{\\varepsilon_0} = \\frac{\\rho_B}{\\varepsilon_0}$（ポアソン方程式も同様に一致）。球外（$r \\gt a$）では $\\nabla\\cdot\\mathbf{E} = 0, \\nabla^2 V = 0$。また $r = a$ での傾き差 $\\Delta E'_r$ は、Case A が $\\frac{\\rho_0}{3\\varepsilon_0} - \\left(-\\frac{2\\rho_0}{3\\varepsilon_0}\\right) = \\frac{\\rho_0}{\\varepsilon_0}$、Case B が $\\frac{\\alpha a}{2\\varepsilon_0} - \\left(-\\frac{\\alpha a}{2\\varepsilon_0}\\right) = \\frac{\\alpha a}{\\varepsilon_0} = \\frac{\\rho_B(a^-)}{\\varepsilon_0}$ で厳密に一致する",
+        "球内ではポアソン方程式の球座標形は $\\frac{d^2 V}{dr^2} = -\\frac{\\rho}{\\varepsilon_0}$ となるため、Case A の $V_A(r) = \\frac{\\rho_0}{6\\varepsilon_0}(3a^2 - r^2)$ からは $-\\frac{\\rho_0}{3\\varepsilon_0}$ が得られ一致しない",
+        "$E_r(r)$ が $r = a$ で連続なので、その微分 $\\frac{dE_r}{dr}$ も Case A・Case B ともに $r = a$ で必ず連続（$\\Delta E'_r = 0$）となる",
+        "Case B の $E_B(r)$ の発散は $\\frac{dE_B}{dr} = \\frac{\\alpha r}{2\\varepsilon_0}$ のみで計算されるため、$\\rho_B/\\varepsilon_0$ の半分になる"
+      ],
+      "answer": 0,
+      "noteLine": "微分検算：$\\nabla\\cdot\\mathbf{E}=\\frac{1}{r^2}(r^2 E_r)'=\\frac{\\rho}{\\varepsilon_0}$、$\\nabla^2 V=-\\frac{\\rho}{\\varepsilon_0}$、境界傾き差 $\\Delta E'_r(a)=\\frac{\\rho(a^-)}{\\varepsilon_0}$ 一致",
+      "explanation": "【厳密検算】球座標の発散公式 $\\nabla\\cdot\\mathbf{E} = \\frac{1}{r^2}\\frac{d}{dr}(r^2 E_r) = \\frac{dE_r}{dr} + \\frac{2}{r}E_r$ を使うと、$r^2$ を先に掛けてから微分するだけで一瞬で検算できます！Case A では $r^2 E_A = \\frac{\\rho_0}{3\\varepsilon_0}r^3$ を微分して $r^2$ で割れば $\\frac{\\rho_0}{\\varepsilon_0}$、Case B では $r^2 E_B = \\frac{\\alpha}{4\\varepsilon_0}r^4$ を微分して $r^2$ で割れば $\\frac{\\alpha r}{\\varepsilon_0}$ になります。ポアソン方程式も $\\frac{d^2 V_B}{dr^2} + \\frac{2}{r}\\frac{dV_B}{dr} = -\\frac{\\alpha r}{2\\varepsilon_0} + \\frac{2}{r}(-\\frac{\\alpha r^2}{4\\varepsilon_0}) = -\\frac{\\alpha r}{\\varepsilon_0}$ となり、$\\frac{2}{r}\\frac{dV}{dr}$ の項（曲率の寄与！）を落とさないことが重要です。さらに $\\frac{dE_r}{dr} + \\frac{2}{r}E_r = \\frac{\\rho}{\\varepsilon_0}$ より、$E_r(a)$ が連続なら $r=a$ での傾きのジャンプは $\\frac{\\rho(a^-) - \\rho(a^+)}{\\varepsilon_0} = \\frac{\\rho(a^-)}{\\varepsilon_0}$ に等しくなります（Case B は $r=a$ で正の傾き $+\\frac{\\alpha a}{2\\varepsilon_0}$ と負の傾き $-\\frac{\\alpha a}{2\\varepsilon_0}$ が綺麗に対称になります！）。"
+    },
+    {
+      "id": "em-gs-01-q8",
+      "stepLabel": "Step 8 / 14：【共通 $Q$ 比較と一般則】Case A・Case B・導体球の比較と一般べき分布 $\\rho(r) = \\beta r^n$",
+      "question": "同じ半径 $a$・同じ総電荷 $Q \\gt 0$ を持つ ① Case A（一様 $\\rho_0$）、② Case B（$\\alpha r$）、③ 導体球（表面のみに電荷）、および ④ 一般のべき乗分布 $\\rho(r) = \\beta r^n$（$0 \\le r \\le a$、$n \\gt -3$）を比較するとき、電界・中心電位に関する正しい記述はどれ？（ただし $E_0 = \\frac{Q}{4\\pi\\varepsilon_0 a^2},\\; V_0 = \\frac{Q}{4\\pi\\varepsilon_0 a}$ とする）",
+      "choices": [
+        "球外（$r \\ge a$）の $E(r), V(r)$ は全種同一。球内（$0 \\lt r \\lt a$）では Case B は $\\rho_B(a) = \\frac{4}{3}\\rho_0$ と電荷が外殻寄りにあるため $E_{\\text{cond}}(r) = 0 \\lt E_B(r) = E_0\\left(\\frac{r}{a}\\right)^2 \\lt E_A(r) = E_0\\left(\\frac{r}{a}\\right)$ となり、中心電位も $V_A(0) = \\frac{3}{2}V_0 \\gt V_B(0) = \\frac{4}{3}V_0 \\gt V_{\\text{cond}}(0) = V_0$ の順に小さくなる。一般分布 $\\rho = \\beta r^n$ では $E(r) = E_0\\left(\\frac{r}{a}\\right)^{n+1}$、中心電位は $n \\gt -2$ で $V(0) = \\frac{n+3}{n+2}V_0$（$n \\le -2$ で発散）となる",
+        "同じ総電荷 $Q$ なら中心電位 $V(0)$ は電荷密度の分布に依らず常に $\\frac{3}{2}V_0$ で等しい",
+        "Case B は外側ほど密度が高いため、内部（$0 \\lt r \\lt a$）の電界 $E_B(r)$ は一様な Case A の電界 $E_A(r)$ より大きくなる（$E_B(r) \\gt E_A(r)$）",
+        "一般分布 $\\rho(r) = \\beta r^n$ の中心電位は $n = -1$ のとき発散するため、$\\rho(r) \\propto 1/r$ では $V(0)$ が無限大になる"
+      ],
+      "answer": 0,
+      "noteLine": "共通Q比較：$E_{\\text{cond}}(0)\\lt E_B\\propto r^2 \\lt E_A\\propto r$、$V_A(0)=\\frac{3}{2}V_0 \\gt V_B(0)=\\frac{4}{3}V_0 \\gt V_{\\text{cond}}=V_0$；一般則 $V(0)=\\frac{n+3}{n+2}V_0\\ (n\\gt -2)$",
+      "explanation": "【物理的直感と一般則】同じ総電荷 $Q$ を半径 $a$ に詰めるとき、$Q_A = \\frac{4}{3}\\pi a^3\\rho_0$ と $Q_B = \\pi a^4\\alpha$ より $\\rho_B(a) = \\alpha a = \\frac{Q}{\\pi a^3} = \\frac{4}{3}\\rho_0$ となり、Case B は中心付近がスカスカで表面寄りに電荷が集まっています。ガウスの法則は「半径 $r$ の「内側」にある電荷だけ」が効くため、$0 \\lt r \\lt a$ では $Q_{\\text{in},B}/Q = (r/a)^4 \\lt (r/a)^3 = Q_{\\text{in},A}/Q$、すなわち $E_B(r) \\lt E_A(r)$ となります！$V(0) = V_0 + \\int_0^a E(r)\\,dr$ も内部電界が大きい順に $V_A(0)=\\frac{3}{2}V_0 \\gt V_B(0)=\\frac{4}{3}V_0 \\gt V_{\\text{cond}}(0)=V_0$ となります。一般則 $\\rho(r) = \\beta r^n$（$n \\gt -3$ で総電荷有限）では $Q_{\\text{in}}(r) = Q(r/a)^{n+3} \\implies E(r) = E_0(r/a)^{n+1}$、これを $0 \\to a$ で積分すると $V(0) = V_0(1 + \\frac{1}{n+2}) = \\frac{n+3}{n+2}V_0$（$n=0\\Rightarrow\\frac{3}{2}$, $n=1\\Rightarrow\\frac{4}{3}$, $n=-1\\Rightarrow 2$（有限！）, $n\\to\\infty\\Rightarrow 1$（導体球！））とすべてが一本に統合されます！"
+    },
+    {
+      "id": "em-gs-01-q9",
+      "stepLabel": "Step 9 / 14：【応用：重ね合わせ分布】$\\rho_C(r) = \\rho_0\\left(1 - \\frac{r}{a}\\right)$ の電界と内部極大点",
+      "question": "Case A と Case B の結果を線形重ね合わせして、中心で最大・表面 $r = a$ でゼロになる分布 $\\rho_C(r) = \\rho_0\\left(1 - \\frac{r}{a}\\right)$（$0 \\le r \\le a$、$r \\gt a$ で $0$）を解析する。総電荷 $Q_C$、内部電界 $E_C(r)$、および $E_C(r)$ が最大値をとる位置 $r_{\\max}$ と最大値 $E_{C,\\max}$ の正しい組はどれ？",
+      "choices": [
+        "$Q_C = \\frac{1}{3}\\pi a^3 \\rho_0$。$\\alpha = \\frac{\\rho_0}{a}$ として $E_C(r) = E_A(r) - E_B(r) = \\frac{\\rho_0 r}{3\\varepsilon_0} - \\frac{\\rho_0 r^2}{4\\varepsilon_0 a} = \\frac{\\rho_0 r}{12\\varepsilon_0}\\left(4 - 3\\frac{r}{a}\\right)$（$0 \\le r \\le a$）。$\\frac{dE_C}{dr} = \\frac{\\rho_0}{12\\varepsilon_0}\\left(4 - 6\\frac{r}{a}\\right) = 0$ より表面より内側の $r_{\\max} = \\frac{2}{3}a$ で極大値 $E_{C,\\max} = \\frac{\\rho_0 a}{9\\varepsilon_0} \\gt E_C(a) = \\frac{\\rho_0 a}{12\\varepsilon_0}$ をとる（$\\rho_C(a^-)=0$ ゆえ $r=a$ で傾きも連続）",
+        "$Q_C = \\frac{2}{3}\\pi a^3 \\rho_0$、$E_C(r) = \\frac{\\rho_0 r}{12\\varepsilon_0}\\left(4 - 3\\frac{r}{a}\\right)$、電界の最大値は他の球と同じく必ず表面 $r_{\\max} = a$ でとる",
+        "$Q_C = \\frac{1}{3}\\pi a^3 \\rho_0$、$E_C(r) = \\frac{\\rho_0 r}{12\\varepsilon_0}\\left(4 - 3\\frac{r}{a}\\right)$ だが、最大位置は $r_{\\max} = \\frac{1}{2}a$ で $E_{C,\\max} = \\frac{\\rho_0 a}{8\\varepsilon_0}$ である",
+        "$Q_C = \\frac{1}{2}\\pi a^3 \\rho_0$、$E_C(r) = \\frac{\\rho_0 r}{6\\varepsilon_0}\\left(2 - \\frac{r}{a}\\right)$、最大位置は $r_{\\max} = \\frac{2}{3}a$ である"
+      ],
+      "answer": 0,
+      "noteLine": "重ね合わせ $\\rho_C=\\rho_0(1-\\frac{r}{a})$：$Q_C=\\frac{1}{3}\\pi a^3\\rho_0$、$E_C=\\frac{\\rho_0 r}{12\\varepsilon_0}(4-3\\frac{r}{a})$、内部 $r_{\\max}=\\frac{2}{3}a$ で最大 $\\frac{\\rho_0 a}{9\\varepsilon_0}$",
+      "explanation": "【方針・途中式】線形性（重ね合わせの原理）より $\\rho_C(r) = \\rho_0 - \\frac{\\rho_0}{a}r$ は Case A（$\\rho_0$）から Case B（$\\alpha = \\frac{\\rho_0}{a}$）を引いた分布です！よって総電荷は $Q_C = \\frac{4}{3}\\pi a^3\\rho_0 - \\pi(\\frac{\\rho_0}{a})a^4 = \\frac{1}{3}\\pi a^3\\rho_0$。内部電界は $E_C(r) = \\frac{\\rho_0 r}{3\\varepsilon_0} - \\frac{\\rho_0 r^2}{4\\varepsilon_0 a} = \\frac{\\rho_0 r}{12\\varepsilon_0}(4 - 3\\frac{r}{a})$。ここで $\\frac{dE_C}{dr} = \\frac{\\rho_0}{12\\varepsilon_0}(4 - 6\\frac{r}{a}) = 0$ を解くと $r_{\\max} = \\frac{2}{3}a \\lt a$ で極大値 $E_{C,\\max} = \\frac{\\rho_0 (2a/3)}{12\\varepsilon_0}(4 - 2) = \\frac{\\rho_0 a}{9\\varepsilon_0}$ となります！なぜ表面 $r = a$ より内側で最大になるのか？外層ほど電荷が希薄になって表面では $\\rho_C(a^-) = 0$ となるため、半径増加によるガウス面積 $4\\pi r^2$ の拡大が内部電荷の増加を追い越すからです。さらに $E'_C(a^-) = -\\frac{\\rho_0}{6\\varepsilon_0} = E'_C(a^+)$ となり、$\\rho(a^-)=0$ ゆえ傾きまで連続になります！"
+    },
+    {
+      "id": "em-gs-01-q10",
+      "stepLabel": "Step 10 / 14：【応用：重ね合わせ電位と逆問題】$V_C(r)$ の導出＆一定電界 $E_r = E_0$ の電荷分布逆算",
+      "question": "① Step 9 の分布 $\\rho_C(r) = \\rho_0\\left(1 - \\frac{r}{a}\\right)$ の内部電位 $V_C(r)$（$0 \\le r \\le a$、無限遠基準）および $V_C(0)/V_C(a)$ の比、ならびに ② 【逆問題】球内（$0 \\lt r \\le a$）の電界が大きさ一定の動径電界 $\\mathbf{E}(\\mathbf{r}) = E_0\\mathbf{e}_r$（$E_0 \\gt 0$ 定数）となるために必要な内部電荷密度 $\\rho(r)$ [C/m$^3$] と $V(0)/V(a)$ の正しい組はどれ？",
+      "choices": [
+        "① $V_C(r) = V_A(r) - V_B(r)\\big|_{\\alpha=\\rho_0/a} = \\frac{\\rho_0}{12\\varepsilon_0}\\left(2a^2 - 2r^2 + \\frac{r^3}{a}\\right)$、$V_C(a) = \\frac{\\rho_0 a^2}{12\\varepsilon_0}$、中心電位は $V_C(0) = \\frac{\\rho_0 a^2}{6\\varepsilon_0} = 2V_C(a)$。② $\\rho(r) = \\varepsilon_0\\nabla\\cdot\\mathbf{E} = \\frac{\\varepsilon_0}{r^2}\\frac{d}{dr}(r^2 E_0) = \\frac{2\\varepsilon_0 E_0}{r}$（$r \\to 0$ で発散するが積分可能な総電荷 $Q = 4\\pi\\varepsilon_0 E_0 a^2$ を持ち、$V(r) = E_0(2a - r)$ より $V(0) = 2V(a)$）",
+        "① $V_C(r) = \\frac{\\rho_0}{12\\varepsilon_0}\\left(2a^2 - 2r^2 + \\frac{r^3}{a}\\right)$、$V_C(0) = \\frac{3}{2}V_C(a)$。② 電界が一定なので電荷密度も定数 $\\rho(r) = \\varepsilon_0 E_0$ でなければならない",
+        "① $V_C(r) = \\frac{\\rho_0}{6\\varepsilon_0}\\left(3a^2 - r^2\\right)$。② $\\rho(r) = \\frac{\\varepsilon_0 E_0}{r^2}$ であり、原点に必ず点電荷が必要になる",
+        "① $V_C(0) = \\frac{4}{3}V_C(a)$。② $\\rho(r) = \\frac{2\\varepsilon_0 E_0}{r}$ だが、中心電位 $V(0)$ は無限大に発散する"
+      ],
+      "answer": 0,
+      "noteLine": "電位＆逆算：$V_C(r)=\\frac{\\rho_0}{12\\varepsilon_0}(2a^2-2r^2+\\frac{r^3}{a})$（$V_C(0)=2V_C(a)$）；一定電界 $E_0\\iff \\rho=\\frac{2\\varepsilon_0 E_0}{r}$",
+      "explanation": "【途中式と逆算】① Case A と Case B（$\\alpha = \\rho_0/a$）の電位の差をとると、$V_C(r) = \\frac{\\rho_0}{12\\varepsilon_0}(6a^2 - 2r^2) - \\frac{\\rho_0}{12\\varepsilon_0 a}(4a^3 - r^3) = \\frac{\\rho_0}{12\\varepsilon_0}\\left(2a^2 - 2r^2 + \\frac{r^3}{a}\\right)$！検算すると $-\\frac{dV_C}{dr} = \\frac{\\rho_0 r}{12\\varepsilon_0}(4 - 3\\frac{r}{a}) = E_C(r)$、$V_C(a) = \\frac{\\rho_0 a^2}{12\\varepsilon_0} = \\frac{Q_C}{4\\pi\\varepsilon_0 a}$、$V_C(0) = \\frac{\\rho_0 a^2}{6\\varepsilon_0} = 2V_C(a)$（中心寄りの電荷ゆえ $1.5$ 倍よりさらに高い $2$ 倍！）と完璧です。② 逆に電界 $\\mathbf{E} = E_0\\mathbf{e}_r$ から電荷密度を逆算するには微分形ガウスの法則を使います：$\\rho(r) = \\varepsilon_0 \\frac{1}{r^2}\\frac{d}{dr}(r^2 E_0) = \\frac{2\\varepsilon_0 E_0}{r}$。$r \\to 0$ で $\\rho \\propto 1/r$ ですが、球殻体積要素 $4\\pi r^2 dr$ との積は $r\\,dr$ でゼロになるため総電荷 $Q_{\\text{in}}(r) = 4\\pi\\varepsilon_0 E_0 r^2$（$r \\to 0$ で $0$、点電荷なし！）となり、電位も $V(r) = E_0 a + \\int_r^a E_0\\,dr' = E_0(2a - r)$ で $V(0) = 2V(a)$ と有限値に収束します！"
+    },
+    {
+      "id": "em-gs-01-q11",
+      "stepLabel": "Step 11 / 14：【物理的意味と力学的接続】電位差の仕事＆一様球内部の負粒子単振動 $\\omega_{\\text{osc}}$",
+      "question": "Case A（一様密度 $\\rho_0 \\gt 0$、総電荷 $Q_A$、半径 $a$）の電界・電位中における荷電粒子の仕事と運動について、① 正の点電荷 $+q_0$（$q_0 \\gt 0$）を無限遠から中心 $r = 0$ まで準静的に運ぶ外力の仕事 $W_{\\text{ext}}$、および ② 半径 $a$ の一様正電荷球（電荷は固定、微小トンネル想定）の内部に置いた負の点粒子（質量 $m$、電荷 $-q_0 \\lt 0$）の運動の正しい記述はどれ？",
+      "choices": [
+        "① $W_{\\text{ext}}(\\infty\\to 0) = q_0[V_A(0) - V_A(\\infty)] = \\frac{3 q_0 Q_A}{8\\pi\\varepsilon_0 a}$（うち表面 $r=a$ から中心 $r=0$ までの仕事は $\\frac{q_0 Q_A}{8\\pi\\varepsilon_0 a}$ で全体の $\\frac{1}{3}$）。② 粒子が受ける力は $\\mathbf{F}(\\mathbf{r}) = (-q_0)\\mathbf{E}_A(\\mathbf{r}) = -\\frac{q_0 \\rho_0}{3\\varepsilon_0}\\mathbf{r}$ と原点向きの線形復元力になるため、中心を平衡点とする単振動を行い角周波数は $\\omega_{\\text{osc}} = \\sqrt{\\frac{q_0 \\rho_0}{3\\varepsilon_0 m}} = \\sqrt{\\frac{q_0 Q_A}{4\\pi\\varepsilon_0 m a^3}}$ となる（Case B では $\\mathbf{F} \\propto -r^2\\mathbf{e}_r$ となり単振動しない）",
+        "① $W_{\\text{ext}}(\\infty\\to 0) = \\frac{q_0 Q_A}{4\\pi\\varepsilon_0 a}$。② 負粒子は中心から外周へ向かって斥力で飛び出す",
+        "① $W_{\\text{ext}}(\\infty\\to 0) = \\frac{3 q_0 Q_A}{8\\pi\\varepsilon_0 a}$。② 単振動角周波数は $\\omega_{\\text{osc}} = \\sqrt{\\frac{q_0 \\rho_0}{\\varepsilon_0 m}}$ である",
+        "① 内部電界が中心に向かって減少するため仕事は $r = a$ 以降ゼロであり $W_{\\text{ext}}(\\infty\\to 0) = W_{\\text{ext}}(\\infty\\to a)$。② 単振動は Case A でも Case B でも同じ $\\omega_{\\text{osc}}$ で起こる"
+      ],
+      "answer": 0,
+      "noteLine": "仕事＆単振動：$W_{\\text{ext}}(\\infty\\to 0)=q_0 V_A(0)=\\frac{3 q_0 Q_A}{8\\pi\\varepsilon_0 a}$；Case A 内の $-q_0$ は $\\mathbf{F}=-\\frac{q_0\\rho_0}{3\\varepsilon_0}\\mathbf{r}\\Rightarrow \\omega_{\\text{osc}}=\\sqrt{\\frac{q_0\\rho_0}{3\\varepsilon_0 m}}$",
+      "explanation": "【力学との融合（トムソン原子モデル）】① 静電場では保存力なので外力の仕事は経路に依らず電位差だけで決まります：$W_{\\text{ext}}(\\infty\\to 0) = q_0[V_A(0) - 0] = \\frac{3 q_0 Q_A}{8\\pi\\varepsilon_0 a}$。また $V_A(0) = \\frac{3}{2}V_A(a)$ より $W_{\\text{ext}}(a\\to 0) = q_0[V_A(0)-V_A(a)] = \\frac{1}{2}q_0 V_A(a) = \\frac{1}{3}W_{\\text{ext}}(\\infty\\to 0)$ です。② Case A の内部（$r \\le a$）では電界が $\\mathbf{E}_A(\\mathbf{r}) = \\frac{\\rho_0}{3\\varepsilon_0}\\mathbf{r}$ と位置ベクトル $\\mathbf{r}$ に比例するため、負電荷 $-q_0$ には $\\mathbf{F} = -\\frac{q_0\\rho_0}{3\\varepsilon_0}\\mathbf{r} = -k_{\\text{eff}}\\mathbf{r}$（等方3次元調和振動子！）が働きます。運動方程式 $m\\ddot{\\mathbf{r}} = -k_{\\text{eff}}\\mathbf{r}$ より $\\omega_{\\text{osc}} = \\sqrt{\\frac{k_{\\text{eff}}}{m}} = \\sqrt{\\frac{q_0\\rho_0}{3\\varepsilon_0 m}}$ [rad/s]（重力で地球中心トンネルを落ちる質点の単振動と全く同じ数理構造！）。【次元検算】$[\\frac{q_0 Q_A}{\\varepsilon_0 m a^3}] = \\frac{\\text{C}\\cdot\\text{V}\\cdot\\text{m}}{\\text{kg}\\cdot\\text{m}^3} = \\frac{\\text{J}}{\\text{kg}\\cdot\\text{m}^2} = \\text{s}^{-2}$ ゆえ平方根は [rad/s] です！"
+    },
+    {
+      "id": "em-gs-01-q12",
+      "stepLabel": "Step 12 / 14：【数値検算 1】$a = 0.10\\ \\text{m}, Q = 8.0\\ \\text{nC}$ における Case A・Case B の具体値",
+      "question": "クーロン定数 $k_e = \\frac{1}{4\\pi\\varepsilon_0} = 9.0\\times 10^9\\ \\text{N}\\cdot\\text{m}^2/\\text{C}^2$（すなわち $\\frac{1}{\\varepsilon_0} = 36\\pi\\times 10^9\\ \\text{m/F}$）とする。半径 $a = 0.10\\ \\text{m}$、総電荷 $Q = 8.0\\ \\text{nC} = 8.0\\times 10^{-9}\\ \\text{C}$ が共通の Case A（一様 $\\rho_0$）と Case B（$\\rho_B = \\alpha r$）について、定数 $\\rho_0, \\alpha$、境界 $r = a$・外部 $r = 2a = 0.20\\ \\text{m}$、内部中点 $r = \\frac{a}{2} = 0.050\\ \\text{m}$、および中心 $r = 0$ の数値としてすべて正しい組はどれ？",
+      "choices": [
+        "$\\rho_0 = \\frac{6.0}{\\pi}\\ \\mu\\text{C/m}^3\\ (\\approx 1.91\\ \\mu\\text{C/m}^3)$、$\\alpha = \\frac{80}{\\pi}\\ \\mu\\text{C/m}^4\\ (\\approx 25.5\\ \\mu\\text{C/m}^4)$。共通の境界値・外部値：$E(a) = 7200\\ \\text{V/m},\\; V(a) = 720\\ \\text{V}$；$E(2a) = 1800\\ \\text{V/m},\\; V(2a) = 360\\ \\text{V}$。内部比較：$r=\\frac{a}{2}$ で $E_A = 3600\\ \\text{V/m},\\; V_A = 990\\ \\text{V}$ に対し $E_B = 1800\\ \\text{V/m},\\; V_B = 930\\ \\text{V}$。中心：$V_A(0) = 1080\\ \\text{V},\\; V_B(0) = 960\\ \\text{V}$",
+        "$\\rho_0 = \\frac{6.0}{\\pi}\\ \\mu\\text{C/m}^3$、$\\alpha = \\frac{80}{\\pi}\\ \\mu\\text{C/m}^4$。$E(a) = 720\\ \\text{V/m},\\; V(a) = 72\\ \\text{V}$、中心は $V_A(0) = 108\\ \\text{V},\\; V_B(0) = 96\\ \\text{V}$",
+        "$\\rho_0 = \\frac{6.0}{\\pi}\\ \\mu\\text{C/m}^3$、$\\alpha = \\frac{60}{\\pi}\\ \\mu\\text{C/m}^4$。$r = \\frac{a}{2}$ で $E_A = 3600\\ \\text{V/m},\\; E_B = 3600\\ \\text{V/m}$、中心は $V_A(0) = 1080\\ \\text{V},\\; V_B(0) = 1080\\ \\text{V}$",
+        "$\\rho_0 = \\frac{6.0}{\\pi}\\ \\mu\\text{C/m}^3$、$\\alpha = \\frac{80}{\\pi}\\ \\mu\\text{C/m}^4$。$r = \\frac{a}{2}$ で $V_A = 900\\ \\text{V},\\; V_B = 840\\ \\text{V}$、$E(2a) = 3600\\ \\text{V/m}$"
+      ],
+      "answer": 0,
+      "noteLine": "数値1 ($a=0.10\\text{m}, Q=8\\text{nC}$)：$E(a)=7200\\text{V/m}, V(a)=720\\text{V}$；$r=\\frac{a}{2}$ で $A:(3600, 990), B:(1800, 930)$；$V_A(0)=1080\\text{V}, V_B(0)=960\\text{V}$",
+      "explanation": "【途中計算（すべて厳密整数！）】$k_e Q = (9.0\\times 10^9)(8.0\\times 10^{-9}) = 72\\ \\text{V}\\cdot\\text{m}$。① 定数：$\\rho_0 = \\frac{3Q}{4\\pi a^3} = \\frac{24\\times 10^{-9}}{4\\pi\\times 10^{-3}} = \\frac{6.0}{\\pi}\\ \\mu\\text{C/m}^3$、$\\alpha = \\frac{Q}{\\pi a^4} = \\frac{8.0\\times 10^{-9}}{\\pi\\times 10^{-4}} = \\frac{80}{\\pi}\\ \\mu\\text{C/m}^4$。② 境界・外部：$E(a) = \\frac{72}{0.10^2} = 7200\\ \\text{V/m}$、$V(a) = \\frac{72}{0.10} = 720\\ \\text{V}$。$r = 2a = 0.20\\ \\text{m}$ では $1/r^2$ と $1/r$ より $E(2a) = 7200/4 = 1800\\ \\text{V/m}$、$V(2a) = 720/2 = 360\\ \\text{V}$。③ 内部 $r = \\frac{a}{2} = 0.050\\ \\text{m}$：Case A は $E_A = \\frac{1}{2}(7200) = 3600\\ \\text{V/m}$、$V_A = 720\\cdot\\frac{3-(1/2)^2}{2} = 720\\cdot\\frac{11}{8} = 990\\ \\text{V}$（$\\rho_0/(3\\varepsilon_0)\\cdot r$ からも $\\frac{6\\times 10^{-6}/\\pi \\cdot 36\\pi\\times 10^9}{3}\\cdot 0.05 = 7.2\\times 10^4 \\times 0.05 = 3600$ で一致！）。Case B は $E_B = (\\frac{1}{2})^2(7200) = 1800\\ \\text{V/m}$、$V_B = 720\\cdot\\frac{4-(1/2)^3}{3} = 720\\cdot\\frac{31}{24} = 930\\ \\text{V}$。④ 中心：$V_A(0) = \\frac{3}{2}(720) = 1080\\ \\text{V}$、$V_B(0) = \\frac{4}{3}(720) = 960\\ \\text{V}$ です！"
+    },
+    {
+      "id": "em-gs-01-q13",
+      "stepLabel": "Step 13 / 14：【数値検算 2】重ね合わせ分布 $\\rho_C(r) = \\rho_0\\left(1 - \\frac{r}{a}\\right)$ の具体数値",
+      "question": "Step 12 と同じ半径 $a = 0.10\\ \\text{m}$ および中心密度 $\\rho_0 = \\frac{6.0}{\\pi}\\ \\mu\\text{C/m}^3$ を用いて、Step 9〜10 の重ね合わせ分布 $\\rho_C(r) = \\rho_0\\left(1 - \\frac{r}{a}\\right)$（$0 \\le r \\le a$）の総電荷 $Q_C$、内部極大電界 $E_{C,\\max}$（$r = \\frac{2}{3}a$）、表面電界 $E_C(a)$、表面電位 $V_C(a)$、および中心電位 $V_C(0)$ を求めた正しい組はどれ？",
+      "choices": [
+        "$Q_C = 2.0\\ \\text{nC}$、$E_{C,\\max}\\left(\\frac{2}{3}a\\right) = 2400\\ \\text{V/m}$、$E_C(a) = 1800\\ \\text{V/m}$、$V_C(a) = 180\\ \\text{V}$、$V_C(0) = 360\\ \\text{V}$",
+        "$Q_C = 4.0\\ \\text{nC}$、$E_{C,\\max}\\left(\\frac{2}{3}a\\right) = 4800\\ \\text{V/m}$、$E_C(a) = 3600\\ \\text{V/m}$、$V_C(a) = 360\\ \\text{V}$、$V_C(0) = 720\\ \\text{V}$",
+        "$Q_C = 2.0\\ \\text{nC}$、$E_{C,\\max} = 1800\\ \\text{V/m}$（表面で最大）、$E_C(a) = 1800\\ \\text{V/m}$、$V_C(a) = 180\\ \\text{V}$、$V_C(0) = 270\\ \\text{V}$",
+        "$Q_C = 2.0\\ \\text{nC}$、$E_{C,\\max} = 2400\\ \\text{V/m}$、$E_C(a) = 0\\ \\text{V/m}$（$\\rho_C(a)=0$ なので表面電界もゼロ）、$V_C(a) = 0\\ \\text{V}$、$V_C(0) = 360\\ \\text{V}$"
+      ],
+      "answer": 0,
+      "noteLine": "数値2 ($\\rho_C$)：$Q_C=2.0\\text{nC}$、$E_{C,\\max}(\\frac{2}{3}a)=2400\\text{V/m} \\gt E_C(a)=1800\\text{V/m}$、$V_C(a)=180\\text{V}, V_C(0)=360\\text{V}$",
+      "explanation": "【2通り検算】① 総電荷：$Q_C = \\frac{1}{3}\\pi a^3\\rho_0 = \\frac{1}{4}Q_A = \\frac{8.0\\ \\text{nC}}{4} = 2.0\\ \\text{nC}$。すると $k_e Q_C = 9.0\\times 10^9 \\times 2.0\\times 10^{-9} = 18\\ \\text{V}\\cdot\\text{m}$。② 表面値（外部式と直結！）：$E_C(a) = \\frac{k_e Q_C}{a^2} = \\frac{18}{0.01} = 1800\\ \\text{V/m}$、$V_C(a) = \\frac{k_e Q_C}{a} = \\frac{18}{0.10} = 180\\ \\text{V}$。公式 $\\frac{\\rho_0 a}{12\\varepsilon_0}$ からも $\\frac{(6\\times 10^{-6}/\\pi)(0.10)(36\\pi\\times 10^9)}{12} = 1800\\ \\text{V/m}$ で厳密一致！③ 内部極大値：$E_{C,\\max} = \\frac{\\rho_0 a}{9\\varepsilon_0} = \\frac{4}{3}E_C(a) = \\frac{4}{3}(1800) = 2400\\ \\text{V/m}$。④ 中心電位：$V_C(0) = 2V_C(a) = 360\\ \\text{V}$（別検算：同じ $\\rho_0$ の Case A 値 $1080\\ \\text{V}$ から $\\alpha = \\rho_0/a = \\frac{60}{\\pi}\\ \\mu\\text{C/m}^4$ すなわち $Q_B = 6.0\\ \\text{nC}$ の Case B 値 $\\frac{3}{4}\\times 960 = 720\\ \\text{V}$ を引くと $1080 - 720 = 360\\ \\text{V}$ で完全一致！）。【よくあるミス】$\\rho_C(a) = 0$ なのに「表面の電界までゼロ」と誤解しないこと（内側に $+2.0\\ \\text{nC}$ が詰まっているため $E_C(a) = 1800\\ \\text{V/m} \\gt 0$ です！）。"
+    },
+    {
+      "id": "em-gs-01-q14",
+      "stepLabel": "Step 14 / 14：【総検算】単位・次元・境界条件・全極限条件の最終チェック（ゴール！）",
+      "question": "本問で導出した球対称電荷分布の公式群について、単位・次元、境界条件、およびすべての極限条件の総検算として正しいものはどれ？",
+      "choices": [
+        "① 次元：$[\\varepsilon_0] = \\text{C}/(\\text{V}\\cdot\\text{m}),\\; [\\rho_0] = \\text{C/m}^3,\\; [\\alpha] = \\text{C/m}^4$ より $[\\frac{\\rho_0 r}{\\varepsilon_0}] = [\\frac{\\alpha r^2}{\\varepsilon_0}] = \\text{V/m}$、$[\\frac{\\rho_0 a^2}{\\varepsilon_0}] = [\\frac{\\alpha a^3}{\\varepsilon_0}] = \\text{V}$ で全式一致。② 境界条件：$r = a$ で面電荷 $\\sigma = 0$ ゆえ $E_r, V$ は連続、傾き差は $E'_r(a^-) - E'_r(a^+) = \\frac{\\rho(a^-)}{\\varepsilon_0}$。③ 極限：$r \\to 0$ で $E_A \\propto r \\to 0, E_B \\propto r^2 \\to 0$（原点特異性なし）・$V(0)$ 有限（$n \\gt -2$）；$r \\gg a$ または $Q$ 固定の $a \\to 0$ で全種が点電荷 $\\frac{Q}{4\\pi\\varepsilon_0 r^2},\\; \\frac{Q}{4\\pi\\varepsilon_0 r}$ に一致；$Q$ 固定の $n \\to \\infty$ で $E(r \\lt a) \\to 0,\\; V(0) \\to V(a)$（導体球極限）へ帰着する",
+        "① $[\\frac{\\alpha r^2}{\\varepsilon_0}]$ の単位は [V]（電位）であり、電界の次元 [V/m] ではない。③ $r \\to 0$ で Case A・Case B ともに電界は無限大に発散する",
+        "② 球表面 $r = a$ では電荷密度 $\\rho(r)$ が不連続なので、電界 $E_r(r)$ 自身も必ず $\\frac{\\rho(a^-)}{\\varepsilon_0}$ だけ不連続にジャンプする",
+        "③ $Q$ を一定に保ったまま $a \\to 0$ に縮めても、中心電位 $V_A(0) = \\frac{3Q}{8\\pi\\varepsilon_0 a}$ は有限定数に留まる"
+      ],
+      "answer": 0,
+      "noteLine": "総検算OK：$[\\rho_0 r/\\varepsilon_0]=[\\alpha r^2/\\varepsilon_0]=\\text{V/m}$；$r=a$ で $E, V$ 連続；$r\\to 0$ 特異性なし・$r\\gg a$ 点電荷・$n\\to\\infty$ 導体球一致",
+      "explanation": "【総検算完了】① 単位・次元：$[\\varepsilon_0] = \\text{C}/(\\text{V}\\cdot\\text{m})$ から電界の比は $[\\frac{\\rho_0 r}{\\varepsilon_0}] = \\frac{(\\text{C/m}^3)\\cdot\\text{m}}{\\text{C}/(\\text{V}\\cdot\\text{m})} = \\text{V/m}$、$[\\frac{\\alpha r^2}{\\varepsilon_0}] = \\frac{(\\text{C/m}^4)\\cdot\\text{m}^2}{\\text{C}/(\\text{V}\\cdot\\text{m})} = \\text{V/m}$、さらに長さ $a$ が 1 つ掛かる電位はすべて [V] で整合します。② 境界条件：面電荷密度 $\\sigma = 0$（体積密度のみ有限ジャンプ）のときは $E_r(a^+) - E_r(a^-) = \\sigma/\\varepsilon_0 = 0$ より $E_r$ 自体は連続となり、代わりに 1 階微分 $dE_r/dr$ が $\\rho(a^-)/\\varepsilon_0$ だけ跳躍します。③ 全極限チェック：$r \\to 0$ で電界はゼロ（特異点なし）、$r \\gg a$ や $Q$ 一定の $a \\to 0$ では点電荷解（なお中心電位 $V(0) \\propto Q/a$ は $a \\to 0$ で自己エネルギー同様に発散！）、$n \\to \\infty$ では電荷が表面に押し出されて導体球解（$E_{\\text{in}} = 0,\\; V(0)=V(a)$）と厳密に一致します。これで EM-2-3 完全攻略です！"
+    }
+  ]
+}

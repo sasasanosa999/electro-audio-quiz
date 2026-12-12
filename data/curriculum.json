@@ -208,7 +208,9 @@
       "category": "electromagnetism",
       "topic": "静電界：ガウスの法則（球対称・非一様分布）",
       "detail": "半径aの球内の一様密度 ρ0 と非一様密度 ρ(r)=αr に対する内外の E(r) と無限遠基準電位 V(r)",
-      "status": "pending"
+      "status": "done",
+      "setFile": "./data/sets/basic-em-gauss-spherical.json",
+      "completedAt": "2026-12-12"
     },
     {
       "id": "ec-2-3",

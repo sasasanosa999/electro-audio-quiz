@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 246" width="100%" height="auto">
+  <defs>
+    <marker id="arr-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#22c55e"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#c084fc"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#94a3b8"/>
+    </marker>
+    <radialGradient id="sphere-grad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.16"/>
+      <stop offset="70%" stop-color="#c084fc" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#c084fc" stop-opacity="0.34"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="640" height="246" rx="14" fill="#0f172a"/>
+  <text x="16" y="21" fill="#38bdf8" font-family="sans-serif" font-size="11.6" font-weight="bold">静電界：ガウスの法則（球対称・一様密度 ρ<tspan dy="1.5" font-size="8.2">0</tspan><tspan dy="-1.5"> と非一様密度 ρ(r) = αr の電界 E(r)・電位 V(r)）</tspan></text>
+
+  <!-- ==================== Panel 1: Spherical Symmetry & Gaussian Surfaces ==================== -->
+  <rect x="14" y="30" width="196" height="160" rx="10" fill="#111b2e" stroke="#334155"/>
+  <text x="112" y="44" text-anchor="middle" fill="#38bdf8" font-family="sans-serif" font-size="9.1" font-weight="bold">① 球対称ガウス面と内部電荷 Q<tspan dy="1.3" font-size="6.4">in</tspan><tspan dy="-1.3">(r)</tspan></text>
+
+  <!-- Outer Gaussian sphere S_out (r > a) -->
+  <circle cx="108" cy="97" r="40" fill="none" stroke="#fbbf24" stroke-width="1.2" stroke-dasharray="3.5,2.2"/>
+  <!-- Charged sphere of radius a -->
+  <circle cx="108" cy="97" r="29" fill="url(#sphere-grad)" stroke="#c084fc" stroke-width="1.6"/>
+  <!-- Inner Gaussian sphere S_in (r < a) -->
+  <circle cx="108" cy="97" r="17" fill="none" stroke="#38bdf8" stroke-width="1.3" stroke-dasharray="2.8,1.8"/>
+
+  <!-- Center O and radius a -->
+  <circle cx="108" cy="97" r="2.1" fill="#e2e8f0"/>
+  <text x="103" y="101" text-anchor="end" fill="#cbd5e1" font-family="serif" font-size="7.2">O</text>
+  <line x1="108" y1="97" x2="128.5" y2="117.5" stroke="#c084fc" stroke-width="1.1"/>
+  <text x="124" y="105" fill="#e9d5ff" font-family="serif" font-size="7.6" font-style="italic" font-weight="bold">a</text>
+
+  <!-- Radial electric field & dS arrows -->
+  <line x1="148" y1="97" x2="169" y2="97" stroke="#22c55e" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <text x="172" y="99.5" fill="#22c55e" font-family="sans-serif" font-size="7.1" font-weight="bold">E ∥ dS</text>
+  <line x1="138.6" y1="71.3" x2="152" y2="60" stroke="#22c55e" stroke-width="1.4" marker-end="url(#arr-green)"/>
+  <text x="155" y="61" fill="#22c55e" font-family="serif" font-size="7.6" font-weight="bold">E</text>
+  <line x1="138.6" y1="122.7" x2="152" y2="134" stroke="#22c55e" stroke-width="1.4" marker-end="url(#arr-green)"/>
+  <line x1="77.4" y1="71.3" x2="64" y2="60" stroke="#22c55e" stroke-width="1.4" marker-end="url(#arr-green)"/>
+  <line x1="77.4" y1="122.7" x2="64" y2="134" stroke="#22c55e" stroke-width="1.4" marker-end="url(#arr-green)"/>
+
+  <!-- Left callout labels with clean leaders -->
+  <text x="20" y="64" fill="#fbbf24" font-family="sans-serif" font-size="6.8" font-weight="bold">S<tspan dy="1.2" font-size="5">out</tspan><tspan dy="-1.2"> (r&gt;a)</tspan></text>
+  <line x1="53" y1="66" x2="72" y2="80" stroke="#fbbf24" stroke-width="0.8" stroke-dasharray="1.5,1.5"/>
+
+  <text x="20" y="91" fill="#38bdf8" font-family="sans-serif" font-size="6.8" font-weight="bold">S<tspan dy="1.2" font-size="5">in</tspan><tspan dy="-1.2"> (r&lt;a)</tspan></text>
+  <line x1="50" y1="91" x2="91" y2="95" stroke="#38bdf8" stroke-width="0.8" stroke-dasharray="1.5,1.5"/>
+
+  <text x="20" y="116" fill="#c084fc" font-family="sans-serif" font-size="6.8" font-weight="bold">帯電球 (a)</text>
+  <line x1="56" y1="114" x2="82" y2="111" stroke="#c084fc" stroke-width="0.8" stroke-dasharray="1.5,1.5"/>
+
+  <text x="108" y="87" text-anchor="middle" fill="#cbd5e1" font-family="serif" font-size="6.8">ρ(r')</text>
+
+  <!-- Panel 1 formula box -->
+  <rect x="20" y="144" width="184" height="39" rx="6" fill="#0f172a" stroke="#1e293b"/>
+  <text x="112" y="159" text-anchor="middle" fill="#fbbf24" font-family="serif" font-size="7.7" font-weight="bold">∮ E·dS = 4πr<tspan dy="-2.2" font-size="5.2">2</tspan><tspan dy="2.2"> E</tspan><tspan dy="1.3" font-size="5.2">r</tspan><tspan dy="-1.3">(r) = Q</tspan><tspan dy="1.3" font-size="5.2">in</tspan><tspan dy="-1.3">(r)/ε</tspan><tspan dy="1.3" font-size="5.2">0</tspan></text>
+  <text x="112" y="175" text-anchor="middle" fill="#e2e8f0" font-family="serif" font-size="7.6" font-weight="bold">Q<tspan dy="1.3" font-size="5.2">in</tspan><tspan dy="-1.3">(r) = ∫</tspan><tspan dy="1.3" font-size="5">0</tspan><tspan dy="-3.5" font-size="5">r</tspan><tspan dy="2.2"> ρ(r') 4πr'</tspan><tspan dy="-2.2" font-size="5">2</tspan><tspan dy="2.2"> dr'</tspan></text>
+
+  <!-- ==================== Panel 2: Electric Field E(r) ==================== -->
+  <rect x="220" y="30" width="200" height="160" rx="10" fill="#111b2e" stroke="#334155"/>
+  <text x="320" y="44" text-anchor="middle" fill="#c084fc" font-family="sans-serif" font-size="9.1" font-weight="bold">② 電界 E(r) 分布（同総電荷 Q）</text>
+
+  <!-- Axes -->
+  <line x1="244" y1="132" x2="407" y2="132" stroke="#64748b" stroke-width="1.0" marker-end="url(#arr-slate)"/>
+  <line x1="244" y1="132" x2="244" y2="52" stroke="#64748b" stroke-width="1.0" marker-end="url(#arr-slate)"/>
+  <text x="410" y="135" fill="#94a3b8" font-family="serif" font-size="7.5" font-style="italic">r</text>
+  <text x="249" y="57" fill="#94a3b8" font-family="serif" font-size="7.5" font-style="italic">E</text>
+  <text x="239" y="140" text-anchor="end" fill="#94a3b8" font-family="serif" font-size="7.0">O</text>
+
+  <!-- Vertical boundary r = a & tick 2a -->
+  <line x1="314" y1="58" x2="314" y2="132" stroke="#475569" stroke-width="1.0" stroke-dasharray="2.5,2"/>
+  <line x1="384" y1="130" x2="384" y2="134" stroke="#64748b" stroke-width="1.0"/>
+  <text x="314" y="140.5" text-anchor="middle" fill="#cbd5e1" font-family="serif" font-size="7.4" font-style="italic">a</text>
+  <text x="384" y="140.5" text-anchor="middle" fill="#94a3b8" font-family="serif" font-size="7.2">2<tspan font-style="italic">a</tspan></text>
+
+  <!-- Horizontal E(a) guide -->
+  <line x1="244" y1="66" x2="314" y2="66" stroke="#475569" stroke-width="0.9" stroke-dasharray="2,2"/>
+  <text x="242" y="68.5" text-anchor="end" fill="#fbbf24" font-family="serif" font-size="6.6" font-weight="bold">E(a)</text>
+
+  <!-- Curves: Case A (linear), Case B (parabolic), Common outside (1/r^2) -->
+  <line x1="244" y1="132" x2="314" y2="66" stroke="#38bdf8" stroke-width="2.0"/>
+  <path d="M 244 132 Q 279 132 314 66" fill="none" stroke="#c084fc" stroke-width="2.0"/>
+  <path d="M 314.0 66.0 L 319.5 75.3 L 325.0 82.7 L 330.5 88.8 L 336.0 93.8 L 341.5 98.0 L 347.0 101.5 L 352.5 104.6 L 358.1 107.1 L 363.6 109.4 L 369.1 111.3 L 374.6 113.0 L 380.1 114.5 L 385.6 115.9 L 391.1 117.1 L 396.6 118.1" fill="none" stroke="#fbbf24" stroke-width="2.1"/>
+  <circle cx="314" cy="66" r="2.7" fill="#fbbf24" stroke="#0f172a" stroke-width="0.7"/>
+
+  <!-- Curve Labels -->
+  <text x="275" y="83" text-anchor="end" fill="#38bdf8" font-family="sans-serif" font-size="6.9" font-weight="bold">A: ∝ r</text>
+  <text x="311" y="124" text-anchor="end" fill="#c084fc" font-family="sans-serif" font-size="6.9" font-weight="bold">B: ∝ r²</text>
+  <text x="336" y="79" fill="#fbbf24" font-family="sans-serif" font-size="6.9" font-weight="bold">外: ∝ 1/r² (共通)</text>
+
+  <!-- Panel 2 formula box -->
+  <rect x="226" y="144" width="188" height="39" rx="6" fill="#0f172a" stroke="#1e293b"/>
+  <text x="320" y="159" text-anchor="middle" fill="#38bdf8" font-family="serif" font-size="7.6" font-weight="bold">内: E<tspan dy="1.3" font-size="5.1">A</tspan><tspan dy="-1.3">=ρ</tspan><tspan dy="1.3" font-size="5.1">0</tspan><tspan dy="-1.3">r/(3ε</tspan><tspan dy="1.3" font-size="5.1">0</tspan><tspan dy="-1.3">),  </tspan><tspan fill="#c084fc">E<tspan dy="1.3" font-size="5.1">B</tspan><tspan dy="-1.3">=αr</tspan><tspan dy="-2.2" font-size="5">2</tspan><tspan dy="2.2">/(4ε</tspan><tspan dy="1.3" font-size="5.1">0</tspan><tspan dy="-1.3">)</tspan></tspan></text>
+  <text x="320" y="175" text-anchor="middle" fill="#fbbf24" font-family="serif" font-size="7.6" font-weight="bold">外: E = Q/(4πε<tspan dy="1.3" font-size="5.1">0</tspan><tspan dy="-1.3">r</tspan><tspan dy="-2.2" font-size="5">2</tspan><tspan dy="2.2">)  (r=a で連続)</tspan></text>
+
+  <!-- ==================== Panel 3: Electric Potential V(r) ==================== -->
+  <rect x="430" y="30" width="196" height="160" rx="10" fill="#111b2e" stroke="#334155"/>
+  <text x="528" y="44" text-anchor="middle" fill="#fbbf24" font-family="sans-serif" font-size="9.1" font-weight="bold">③ 無限遠基準電位 V(r) (V(∞)=0)</text>
+
+  <!-- Axes -->
+  <line x1="452" y1="132" x2="610" y2="132" stroke="#64748b" stroke-width="1.0" marker-end="url(#arr-slate)"/>
+  <line x1="452" y1="132" x2="452" y2="52" stroke="#64748b" stroke-width="1.0" marker-end="url(#arr-slate)"/>
+  <text x="613" y="135" fill="#94a3b8" font-family="serif" font-size="7.5" font-style="italic">r</text>
+  <text x="457" y="57" fill="#94a3b8" font-family="serif" font-size="7.5" font-style="italic">V</text>
+  <text x="447" y="140" text-anchor="end" fill="#94a3b8" font-family="serif" font-size="7.0">O</text>
+
+  <!-- Vertical boundary r = a & tick 2a -->
+  <line x1="518" y1="58" x2="518" y2="132" stroke="#475569" stroke-width="1.0" stroke-dasharray="2.5,2"/>
+  <line x1="584" y1="130" x2="584" y2="134" stroke="#64748b" stroke-width="1.0"/>
+  <text x="518" y="140.5" text-anchor="middle" fill="#cbd5e1" font-family="serif" font-size="7.4" font-style="italic">a</text>
+  <text x="584" y="140.5" text-anchor="middle" fill="#94a3b8" font-family="serif" font-size="7.2">2<tspan font-style="italic">a</tspan></text>
+
+  <!-- Conductor sphere reference line V0 = V(a) -->
+  <line x1="452" y1="90" x2="518" y2="90" stroke="#22c55e" stroke-width="1.3" stroke-dasharray="3,2"/>
+  <text x="449" y="92.5" text-anchor="end" fill="#22c55e" font-family="serif" font-size="6.8" font-weight="bold">V<tspan dy="1.2" font-size="5">0</tspan></text>
+
+  <!-- Curves: Case A, Case B, Common outside 1/r -->
+  <path d="M 452.0 69.0 L 458.6 69.2 L 465.2 69.8 L 471.8 70.9 L 478.4 72.4 L 485.0 74.2 L 491.6 76.6 L 498.2 79.3 L 504.8 82.4 L 511.4 86.0 L 518.0 90.0" fill="none" stroke="#38bdf8" stroke-width="2.0"/>
+  <path d="M 452.0 76.0 L 458.6 76.0 L 465.2 76.1 L 471.8 76.4 L 478.4 76.9 L 485.0 77.8 L 491.6 79.0 L 498.2 80.8 L 504.8 83.2 L 511.4 86.2 L 518.0 90.0" fill="none" stroke="#c084fc" stroke-width="2.0"/>
+  <path d="M 518.0 90.0 L 523.4 93.2 L 528.7 95.9 L 534.1 98.2 L 539.5 100.3 L 544.8 102.1 L 550.2 103.8 L 555.6 105.2 L 560.9 106.6 L 566.3 107.8 L 571.7 108.8 L 577.0 109.8 L 582.4 110.7 L 587.8 111.6 L 593.2 112.4 L 598.5 113.1" fill="none" stroke="#fbbf24" stroke-width="2.1"/>
+  <circle cx="452" cy="69" r="2.2" fill="#38bdf8"/>
+  <circle cx="452" cy="76" r="2.2" fill="#c084fc"/>
+  <circle cx="518" cy="90" r="2.7" fill="#fbbf24" stroke="#0f172a" stroke-width="0.7"/>
+
+  <!-- Labels -->
+  <text x="486" y="64" text-anchor="middle" fill="#38bdf8" font-family="sans-serif" font-size="6.7" font-weight="bold">A: 1.5 V₀</text>
+  <text x="476" y="86.5" text-anchor="middle" fill="#c084fc" font-family="sans-serif" font-size="6.5" font-weight="bold">B: 4/3 V₀</text>
+  <text x="485" y="102" text-anchor="middle" fill="#22c55e" font-family="sans-serif" font-size="6.6">導体球 (V₀)</text>
+  <text x="564" y="92" text-anchor="middle" fill="#fbbf24" font-family="sans-serif" font-size="6.9" font-weight="bold">外: ∝ 1/r (共通)</text>
+
+  <!-- Panel 3 formula box -->
+  <rect x="436" y="144" width="184" height="39" rx="6" fill="#0f172a" stroke="#1e293b"/>
+  <text x="528" y="159" text-anchor="middle" fill="#38bdf8" font-family="serif" font-size="7.4" font-weight="bold">A: V=ρ<tspan dy="1.2" font-size="5">0</tspan><tspan dy="-1.2">(3a</tspan><tspan dy="-2" font-size="4.8">2</tspan><tspan dy="2">−r</tspan><tspan dy="-2" font-size="4.8">2</tspan><tspan dy="2">)/(6ε</tspan><tspan dy="1.2" font-size="5">0</tspan><tspan dy="-1.2">), V(0)=1.5V</tspan><tspan dy="1.2" font-size="5">0</tspan></text>
+  <text x="528" y="175" text-anchor="middle" fill="#c084fc" font-family="serif" font-size="7.4" font-weight="bold">B: V=α(4a<tspan dy="-2" font-size="4.8">3</tspan><tspan dy="2">−r</tspan><tspan dy="-2" font-size="4.8">3</tspan><tspan dy="2">)/(12ε</tspan><tspan dy="1.2" font-size="5">0</tspan><tspan dy="-1.2">), V(0)=4/3 V</tspan><tspan dy="1.2" font-size="5">0</tspan></text>
+
+  <!-- ==================== Bottom Verification Strip ==================== -->
+  <rect x="14" y="196" width="612" height="42" rx="8" fill="#111b2e" stroke="#334155"/>
+  <text x="320" y="212" text-anchor="middle" fill="#fbbf24" font-family="sans-serif" font-size="8.2" font-weight="bold">検算：E<tspan dy="1.3" font-size="5.8">r</tspan><tspan dy="-1.3"> = −dV/dr ／ ∇·E = (1/r²)d(r²E</tspan><tspan dy="1.3" font-size="5.8">r</tspan><tspan dy="-1.3">)/dr = ρ/ε₀ ／ r=a で E 連続（傾き差 ρ(a⁻)/ε₀）</tspan></text>
+  <text x="320" y="229" text-anchor="middle" fill="#22c55e" font-family="sans-serif" font-size="8.1" font-weight="bold">同Q数値(a=0.1m, 8nC)：E(a)=7200 V/m, V(a)=720 V ｜ V<tspan dy="1.3" font-size="5.7">A</tspan><tspan dy="-1.3">(0)=1080 V &gt; V</tspan><tspan dy="1.3" font-size="5.7">B</tspan><tspan dy="-1.3">(0)=960 V &gt; 導体 720 V</tspan></text>
+</svg>
