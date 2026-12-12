@@ -241,7 +241,9 @@
       "category": "circuits",
       "topic": "交流電力：力率改善と送電損失の低減",
       "detail": "8kW遅れ0.6負荷を力率0.95・1.0へ改善する並列コンデンサCと線路抵抗r=0.5Ωの損失減少率",
-      "status": "pending"
+      "status": "done",
+      "setFile": "./data/sets/basic-circuits-pf-improvement.json",
+      "completedAt": "2026-12-13"
     },
     {
       "id": "em-2-5",
