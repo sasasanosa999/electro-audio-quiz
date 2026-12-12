@@ -1,0 +1,192 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 246" width="100%" height="auto">
+  <defs>
+    <marker id="arr-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#22c55e"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#c084fc"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.4" markerHeight="4.4" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#94a3b8"/>
+    </marker>
+    <linearGradient id="cyl-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#c084fc" stop-opacity="0.34"/>
+      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#c084fc" stop-opacity="0.34"/>
+    </linearGradient>
+    <linearGradient id="slab-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.26"/>
+      <stop offset="50%" stop-color="#c084fc" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#fbbf24" stop-opacity="0.26"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="640" height="246" rx="14" fill="#0f172a"/>
+  <text x="16" y="21" fill="#38bdf8" font-family="sans-serif" font-size="11.3" font-weight="bold">静電界：ガウスの法則（円筒対称・無限長円柱と平面対称・厚さ 2a 無限平板）</text>
+
+  <!-- ==================== Panel 1: Infinite Cylinder ==================== -->
+  <rect x="14" y="30" width="196" height="160" rx="10" fill="#111b2e" stroke="#334155"/>
+  <text x="112" y="44" text-anchor="middle" fill="#38bdf8" font-family="sans-serif" font-size="9.0" font-weight="bold">① 無限長円柱（半径 a, 一様 ρ<tspan dy="1.2" font-size="6.3">0</tspan><tspan dy="-1.2">）</tspan></text>
+
+  <!-- Charged infinite cylinder (cx=114, rx=18, x=96..132, y=62..130) -->
+  <rect x="96" y="62" width="36" height="68" fill="url(#cyl-grad)" stroke="none"/>
+  <line x1="96" y1="54" x2="96" y2="136" stroke="#c084fc" stroke-width="1.2" stroke-dasharray="2.5,1.5"/>
+  <line x1="132" y1="54" x2="132" y2="136" stroke="#c084fc" stroke-width="1.2" stroke-dasharray="2.5,1.5"/>
+  <line x1="96" y1="62" x2="96" y2="130" stroke="#c084fc" stroke-width="1.5"/>
+  <line x1="132" y1="62" x2="132" y2="130" stroke="#c084fc" stroke-width="1.5"/>
+  <ellipse cx="114" cy="62" rx="18" ry="4.2" fill="rgba(192,132,252,0.18)" stroke="#c084fc" stroke-width="1.2"/>
+  <ellipse cx="114" cy="130" rx="18" ry="4.2" fill="rgba(192,132,252,0.12)" stroke="#c084fc" stroke-width="1.2"/>
+
+  <!-- z axis -->
+  <line x1="114" y1="138" x2="114" y2="51" stroke="#64748b" stroke-width="0.9" stroke-dasharray="2.5,2" marker-end="url(#arr-slate)"/>
+  <text x="118" y="54" fill="#94a3b8" font-family="serif" font-size="7.2" font-style="italic">z</text>
+
+  <!-- Coaxial Gaussian cylinder S (rx=32, x=82..146, y=75..119, L=44) -->
+  <ellipse cx="114" cy="75" rx="32" ry="5.8" fill="rgba(251,191,36,0.08)" stroke="#fbbf24" stroke-width="1.3" stroke-dasharray="3.2,2"/>
+  <ellipse cx="114" cy="119" rx="32" ry="5.8" fill="none" stroke="#fbbf24" stroke-width="1.3" stroke-dasharray="3.2,2"/>
+  <line x1="82" y1="75" x2="82" y2="119" stroke="#fbbf24" stroke-width="1.3" stroke-dasharray="3.2,2"/>
+  <line x1="146" y1="75" x2="146" y2="119" stroke="#fbbf24" stroke-width="1.3" stroke-dasharray="3.2,2"/>
+
+  <!-- Radius markers a and r -->
+  <line x1="114" y1="130" x2="132" y2="130" stroke="#e9d5ff" stroke-width="1.0"/>
+  <text x="123" y="137.5" text-anchor="middle" fill="#e9d5ff" font-family="serif" font-size="6.9" font-style="italic" font-weight="bold">a</text>
+  <line x1="114" y1="119" x2="146" y2="119" stroke="#fbbf24" stroke-width="1.0"/>
+  <text x="139" y="116" text-anchor="middle" fill="#fbbf24" font-family="serif" font-size="7.0" font-style="italic" font-weight="bold">r</text>
+
+  <!-- Top lid normal dS ⊥ E (shifted cleanly to the right of purple wall) -->
+  <line x1="136" y1="72.5" x2="136" y2="59" stroke="#94a3b8" stroke-width="1.2" marker-end="url(#arr-slate)"/>
+  <text x="142" y="61" fill="#cbd5e1" font-family="sans-serif" font-size="6.1">上下蓋 dS⊥E</text>
+  <text x="145" y="69" fill="#94a3b8" font-family="sans-serif" font-size="5.9">(流束 0)</text>
+
+  <!-- Right radial E ∥ dS arrows -->
+  <line x1="146" y1="90" x2="168" y2="90" stroke="#22c55e" stroke-width="1.6" marker-end="url(#arr-green)"/>
+  <line x1="146" y1="106" x2="168" y2="106" stroke="#22c55e" stroke-width="1.6" marker-end="url(#arr-green)"/>
+  <text x="172" y="100" fill="#22c55e" font-family="sans-serif" font-size="6.9" font-weight="bold">E ∥ dS</text>
+
+  <!-- Left radial E arrow (82 -> 64) and length L bracket at x=57 (no crossing!) -->
+  <line x1="82" y1="97" x2="64" y2="97" stroke="#22c55e" stroke-width="1.6" marker-end="url(#arr-green)"/>
+  <text x="72" y="92" text-anchor="middle" fill="#22c55e" font-family="serif" font-size="7.2" font-weight="bold">E</text>
+
+  <line x1="56" y1="75" x2="56" y2="119" stroke="#38bdf8" stroke-width="0.9"/>
+  <line x1="53.5" y1="75" x2="58.5" y2="75" stroke="#38bdf8" stroke-width="0.9"/>
+  <line x1="53.5" y1="119" x2="58.5" y2="119" stroke="#38bdf8" stroke-width="0.9"/>
+  <text x="51" y="99.5" text-anchor="end" fill="#38bdf8" font-family="serif" font-size="7.2" font-style="italic" font-weight="bold">L</text>
+
+  <text x="19" y="66" fill="#fbbf24" font-family="sans-serif" font-size="6.3" font-weight="bold">ガウス面 S</text>
+  <line x1="58" y1="65" x2="82" y2="75" stroke="#fbbf24" stroke-width="0.8" stroke-dasharray="1.5,1.5"/>
+
+  <text x="19" y="128" fill="#c084fc" font-family="sans-serif" font-size="6.3" font-weight="bold">帯電柱 ρ<tspan dy="1.2" font-size="4.8">0</tspan></text>
+  <line x1="58" y1="126" x2="96" y2="126" stroke="#c084fc" stroke-width="0.8" stroke-dasharray="1.5,1.5"/>
+
+  <text x="106" y="99" text-anchor="middle" fill="#e2e8f0" font-family="serif" font-size="7.2">ρ<tspan dy="1.2" font-size="5">0</tspan></text>
+
+  <!-- Panel 1 formula box -->
+  <rect x="20" y="144" width="184" height="39" rx="6" fill="#0f172a" stroke="#1e293b"/>
+  <text x="112" y="159" text-anchor="middle" fill="#fbbf24" font-family="serif" font-size="7.5" font-weight="bold">∮ E·dS = 2πrL E<tspan dy="1.2" font-size="5">r</tspan><tspan dy="-1.2"> = λ</tspan><tspan dy="1.2" font-size="5">in</tspan><tspan dy="-1.2">(r)L/ε</tspan><tspan dy="1.2" font-size="5">0</tspan></text>
+  <text x="112" y="175" text-anchor="middle" fill="#38bdf8" font-family="serif" font-size="7.5" font-weight="bold">内: ρ<tspan dy="1.2" font-size="5">0</tspan><tspan dy="-1.2">r/(2ε</tspan><tspan dy="1.2" font-size="5">0</tspan><tspan dy="-1.2">) , 外: ρ</tspan><tspan dy="1.2" font-size="5">0</tspan><tspan dy="-1.2">a</tspan><tspan dy="-2" font-size="4.8">2</tspan><tspan dy="2">/(2ε</tspan><tspan dy="1.2" font-size="5">0</tspan><tspan dy="-1.2">r)</tspan></text>
+
+  <!-- ==================== Panel 2: Infinite Slab ==================== -->
+  <rect x="220" y="30" width="200" height="160" rx="10" fill="#111b2e" stroke="#334155"/>
+  <text x="320" y="44" text-anchor="middle" fill="#fbbf24" font-family="sans-serif" font-size="9.0" font-weight="bold">② 無限平板（厚さ 2a, −a ≤ x ≤ a）</text>
+
+  <!-- Slab (-a to +a: x=288..352, center=320, y=54..132) -->
+  <rect x="288" y="55" width="64" height="75" fill="url(#slab-grad)" stroke="none"/>
+  <line x1="288" y1="52" x2="288" y2="134" stroke="#c084fc" stroke-width="1.4"/>
+  <line x1="352" y1="52" x2="352" y2="134" stroke="#c084fc" stroke-width="1.4"/>
+  <!-- Center symmetry plane x=0 -->
+  <line x1="320" y1="52" x2="320" y2="134" stroke="#64748b" stroke-width="0.9" stroke-dasharray="2.5,2"/>
+
+  <!-- Horizontal x axis -->
+  <line x1="229" y1="95" x2="409" y2="95" stroke="#64748b" stroke-width="1.0" marker-end="url(#arr-slate)"/>
+  <text x="412" y="97.5" fill="#94a3b8" font-family="serif" font-size="7.4" font-style="italic">x</text>
+
+  <!-- Axis tick labels -->
+  <text x="288" y="140" text-anchor="middle" fill="#c084fc" font-family="serif" font-size="7.1">−<tspan font-style="italic">a</tspan></text>
+  <text x="320" y="140" text-anchor="middle" fill="#94a3b8" font-family="serif" font-size="7.0">0</text>
+  <text x="352" y="140" text-anchor="middle" fill="#c084fc" font-family="serif" font-size="7.1">+<tspan font-style="italic">a</tspan></text>
+
+  <!-- Symmetric Gaussian pillbox from -|x| (268) to +|x| (372), y=75..115 -->
+  <rect x="268" y="75" width="104" height="40" fill="rgba(251,191,36,0.06)" stroke="#fbbf24" stroke-width="1.3" stroke-dasharray="3.2,2"/>
+  <text x="268" y="125" text-anchor="middle" fill="#fbbf24" font-family="serif" font-size="6.7">−|<tspan font-style="italic">x</tspan>|</text>
+  <text x="372" y="125" text-anchor="middle" fill="#fbbf24" font-family="serif" font-size="6.7">+|<tspan font-style="italic">x</tspan>|</text>
+
+  <!-- Center zero-field point & slab density label (cleanly inside 288..352) -->
+  <circle cx="320" cy="95" r="2.1" fill="#e2e8f0"/>
+  <text x="320" y="65.5" text-anchor="middle" fill="#e2e8f0" font-family="sans-serif" font-size="6.8" font-weight="bold">一様 ρ<tspan dy="1.2" font-size="4.8">0</tspan></text>
+  <text x="320" y="85.5" text-anchor="middle" fill="#cbd5e1" font-family="sans-serif" font-size="5.8">側面 ⊥ E (流束0)</text>
+  <text x="320" y="106.5" text-anchor="middle" fill="#e2e8f0" font-family="sans-serif" font-size="6.1">E<tspan dy="1.1" font-size="4.6">x</tspan><tspan dy="-1.1">(0) = 0</tspan></text>
+
+  <!-- Left & Right endcap flux arrows (labels outside slab walls!) -->
+  <line x1="372" y1="95" x2="399" y2="95" stroke="#22c55e" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <text x="386" y="88" text-anchor="middle" fill="#22c55e" font-family="sans-serif" font-size="6.6" font-weight="bold">E ∥ dS</text>
+  <text x="386" y="107" text-anchor="middle" fill="#fbbf24" font-family="sans-serif" font-size="6.1" font-weight="bold">端面 A</text>
+
+  <line x1="268" y1="95" x2="241" y2="95" stroke="#22c55e" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <text x="254" y="88" text-anchor="middle" fill="#22c55e" font-family="sans-serif" font-size="6.6" font-weight="bold">E ∥ dS</text>
+  <text x="254" y="107" text-anchor="middle" fill="#fbbf24" font-family="sans-serif" font-size="6.1" font-weight="bold">端面 A</text>
+
+  <!-- Panel 2 formula box -->
+  <rect x="226" y="144" width="188" height="39" rx="6" fill="#0f172a" stroke="#1e293b"/>
+  <text x="320" y="159" text-anchor="middle" fill="#fbbf24" font-family="serif" font-size="7.5" font-weight="bold">∮ E·dS = 2A E<tspan dy="1.2" font-size="5">x</tspan><tspan dy="-1.2">(|x|) = Q</tspan><tspan dy="1.2" font-size="5">in</tspan><tspan dy="-1.2">/ε</tspan><tspan dy="1.2" font-size="5">0</tspan></text>
+  <text x="320" y="175" text-anchor="middle" fill="#fbbf24" font-family="serif" font-size="7.5" font-weight="bold">内: ρ<tspan dy="1.2" font-size="5">0</tspan><tspan dy="-1.2">x/ε</tspan><tspan dy="1.2" font-size="5">0</tspan><tspan dy="-1.2"> , 外: ±ρ</tspan><tspan dy="1.2" font-size="5">0</tspan><tspan dy="-1.2">a/ε</tspan><tspan dy="1.2" font-size="5">0</tspan><tspan dy="-1.2"> (一定)</tspan></text>
+
+  <!-- ==================== Panel 3: D=1,2,3 Comparison Graph ==================== -->
+  <rect x="430" y="30" width="196" height="160" rx="10" fill="#111b2e" stroke="#334155"/>
+  <text x="528" y="44" text-anchor="middle" fill="#c084fc" font-family="sans-serif" font-size="8.8" font-weight="bold">③ D次元比較：E(ξ)/(ρ<tspan dy="1.2" font-size="6.1">0</tspan><tspan dy="-1.2">a/ε</tspan><tspan dy="1.2" font-size="6.1">0</tspan><tspan dy="-1.2">)</tspan></text>
+
+  <!-- Axes: O=(458, 130) -->
+  <line x1="458" y1="130" x2="608" y2="130" stroke="#64748b" stroke-width="1.0" marker-end="url(#arr-slate)"/>
+  <line x1="458" y1="130" x2="458" y2="51" stroke="#64748b" stroke-width="1.0" marker-end="url(#arr-slate)"/>
+  <text x="611" y="133" fill="#94a3b8" font-family="serif" font-size="7.5" font-style="italic">ξ</text>
+  <text x="462" y="56" fill="#94a3b8" font-family="serif" font-size="7.3" font-style="italic">E</text>
+  <text x="453" y="138" text-anchor="end" fill="#94a3b8" font-family="serif" font-size="6.8">O</text>
+
+  <!-- Vertical boundary xi = a (504) & tick 2a (550) -->
+  <line x1="504" y1="56" x2="504" y2="130" stroke="#475569" stroke-width="1.0" stroke-dasharray="2.5,2"/>
+  <line x1="550" y1="128" x2="550" y2="132" stroke="#64748b" stroke-width="1.0"/>
+  <text x="504" y="139" text-anchor="middle" fill="#cbd5e1" font-family="serif" font-size="7.3" font-style="italic">a</text>
+  <text x="550" y="139" text-anchor="middle" fill="#94a3b8" font-family="serif" font-size="7.1">2<tspan font-style="italic">a</tspan></text>
+
+  <!-- Y ticks: 1 (y=64), 1/2 (y=97), 1/3 (y=108) -->
+  <line x1="458" y1="64" x2="504" y2="64" stroke="#475569" stroke-width="0.7" stroke-dasharray="2,2"/>
+  <line x1="458" y1="97" x2="504" y2="97" stroke="#475569" stroke-width="0.7" stroke-dasharray="2,2"/>
+  <line x1="458" y1="108" x2="504" y2="108" stroke="#475569" stroke-width="0.7" stroke-dasharray="2,2"/>
+  <text x="455" y="66.5" text-anchor="end" fill="#fbbf24" font-family="serif" font-size="6.6" font-weight="bold">1</text>
+  <text x="455" y="99" text-anchor="end" fill="#38bdf8" font-family="serif" font-size="6.3" font-weight="bold">1/2</text>
+  <text x="455" y="110.5" text-anchor="end" fill="#c084fc" font-family="serif" font-size="6.3" font-weight="bold">1/3</text>
+
+  <!-- D=1 Slab (amber), ends at x=559.2 -->
+  <line x1="458" y1="130" x2="504" y2="64" stroke="#fbbf24" stroke-width="1.9"/>
+  <line x1="504" y1="64" x2="559.2" y2="64" stroke="#fbbf24" stroke-width="1.9"/>
+  <circle cx="504" cy="64" r="2.3" fill="#fbbf24" stroke="#0f172a" stroke-width="0.6"/>
+  <text x="534" y="58.5" text-anchor="middle" fill="#fbbf24" font-family="sans-serif" font-size="6.4" font-weight="bold">平板(D=1): 一定</text>
+
+  <!-- D=2 Cylinder (cyan), ends at x=559.2, y=115.0 -->
+  <line x1="458" y1="130" x2="504" y2="97" stroke="#38bdf8" stroke-width="1.9"/>
+  <path d="M 504.0 97.0 L 507.9 99.6 L 511.9 101.8 L 515.8 103.8 L 519.8 105.4 L 523.7 106.9 L 527.7 108.2 L 531.6 109.4 L 535.5 110.4 L 539.5 111.4 L 543.4 112.2 L 547.4 113.0 L 551.3 113.7 L 555.3 114.4 L 559.2 115.0" fill="none" stroke="#38bdf8" stroke-width="1.9"/>
+  <circle cx="504" cy="97" r="2.3" fill="#38bdf8" stroke="#0f172a" stroke-width="0.6"/>
+  <text x="563" y="114.5" fill="#38bdf8" font-family="sans-serif" font-size="6.3" font-weight="bold">円柱(D=2): ∝1/r</text>
+
+  <!-- D=3 Sphere (purple), ends at x=559.2, y=125.5 -->
+  <line x1="458" y1="130" x2="504" y2="108" stroke="#c084fc" stroke-width="1.8"/>
+  <path d="M 504.0 108.0 L 507.9 111.3 L 511.9 114.0 L 515.8 116.1 L 519.8 117.8 L 523.7 119.2 L 527.7 120.4 L 531.6 121.4 L 535.5 122.3 L 539.5 123.0 L 543.4 123.6 L 547.4 124.2 L 551.3 124.7 L 555.3 125.1 L 559.2 125.5" fill="none" stroke="#c084fc" stroke-width="1.8"/>
+  <circle cx="504" cy="108" r="2.3" fill="#c084fc" stroke="#0f172a" stroke-width="0.6"/>
+  <text x="563" y="126.5" fill="#c084fc" font-family="sans-serif" font-size="6.3" font-weight="bold">球(D=3): ∝1/r²</text>
+
+  <!-- Panel 3 formula box -->
+  <rect x="436" y="144" width="184" height="39" rx="6" fill="#0f172a" stroke="#1e293b"/>
+  <text x="528" y="159" text-anchor="middle" fill="#e2e8f0" font-family="serif" font-size="7.3" font-weight="bold">E<tspan dy="1.2" font-size="5">in</tspan><tspan dy="-1.2"> = ρ</tspan><tspan dy="1.2" font-size="5">0</tspan><tspan dy="-1.2">ξ/(Dε</tspan><tspan dy="1.2" font-size="5">0</tspan><tspan dy="-1.2">) , E</tspan><tspan dy="1.2" font-size="5">out</tspan><tspan dy="-1.2"> ∝ ξ</tspan><tspan dy="-2" font-size="4.8">−(D−1)</tspan></text>
+  <text x="528" y="175" text-anchor="middle" fill="#22c55e" font-family="serif" font-size="7.3" font-weight="bold">ΔV = ρ<tspan dy="1.2" font-size="5">0</tspan><tspan dy="-1.2">a</tspan><tspan dy="-2" font-size="4.8">2</tspan><tspan dy="2">/(2Dε</tspan><tspan dy="1.2" font-size="5">0</tspan><tspan dy="-1.2">)  (比 6:3:2)</tspan></text>
+
+  <!-- ==================== Bottom Verification Strip ==================== -->
+  <rect x="14" y="196" width="612" height="42" rx="8" fill="#111b2e" stroke="#334155"/>
+  <text x="320" y="212" text-anchor="middle" fill="#fbbf24" font-family="sans-serif" font-size="7.9" font-weight="bold">微分検算：∇·E = ρ<tspan dy="1.2" font-size="5.5">0</tspan><tspan dy="-1.2">/ε</tspan><tspan dy="1.2" font-size="5.5">0</tspan><tspan dy="-1.2"> ／ ∇²V = −ρ</tspan><tspan dy="1.2" font-size="5.5">0</tspan><tspan dy="-1.2">/ε</tspan><tspan dy="1.2" font-size="5.5">0</tspan><tspan dy="-1.2"> ／ 境界(r=a, x=±a)で E・V 連続・傾き跳躍 ρ</tspan><tspan dy="1.2" font-size="5.5">0</tspan><tspan dy="-1.2">/ε</tspan><tspan dy="1.2" font-size="5.5">0</tspan><tspan dy="-1.2"> ／ V(∞)発散のため有限点基準</tspan></text>
+  <text x="320" y="229" text-anchor="middle" fill="#22c55e" font-family="sans-serif" font-size="7.9" font-weight="bold">数値(a=0.1m, ρ<tspan dy="1.2" font-size="5.5">0</tspan><tspan dy="-1.2">=2/π μC/m³)：E(a)=[板7200, 柱3600, 球2400] V/m ｜ ΔV=[板360, 柱180, 球120] V ｜ ω比 1 : 1/√2 : 1/√3</tspan></text>
+</svg>

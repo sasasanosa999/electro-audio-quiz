@@ -1,0 +1,242 @@
+{
+  "id": "basic-em-gauss-cylindrical-planar-01",
+  "mode": "basic",
+  "category": "electromagnetism",
+  "title": "EM-2-4：静電界（ガウスの法則：円筒対称・平面対称）",
+  "createdAt": "2026-12-13",
+  "diagram": "./assets/diagrams/basic-em-gauss-cylindrical-planar.svg",
+  "examPrompt": "真空の誘電率を $\\varepsilon_0$ [F/m]、$k_e = \\frac{1}{4\\pi\\varepsilon_0}$ [$\\text{N}\\cdot\\text{m}^2/\\text{C}^2$] とする。以下の $2$ つの無限長／無限広さの連続帯電体について、静電界 $\\mathbf{E}$ [V/m] と電位 $V$ [V] をガウスの法則から導出せよ。(1)【Part 1：円筒対称】円筒座標系 $(r, \\varphi, z)$（$z$ 軸からの距離 $r = \\sqrt{x^2+y^2} \\ge 0$ [m]、動径単位ベクトル $\\mathbf{e}_r$、方位角 $\\mathbf{e}_\\varphi$、軸方向 $\\mathbf{e}_z$）において、半径 $a \\gt 0$ [m] の無限長絶縁円柱内部（$0 \\le r \\le a$）に一様な体積電荷密度 $\\rho_0 \\gt 0$ [C/m$^3$] が分布し、外部（$r \\gt a$）は真空である。単位長さあたりの総電荷 $\\lambda_{\\text{cyl}}$ [C/m]、内外の電界 $\\mathbf{E}_{\\text{cyl}}(r) = E_r(r)\\mathbf{e}_r$、および表面基準 $V_{\\text{cyl}}(a) = 0$ [V] での内外の電位 $V_{\\text{cyl}}(r)$（無限遠を基準にできない理由および一般基準での電位差 $\\Delta V$ を含む）を求めよ。(2)【Part 2：平面対称】右手系直交座標系 $(x, y, z)$ [m]（基底 $(\\mathbf{e}_x, \\mathbf{e}_y, \\mathbf{e}_z)$）において、$x = 0$（$yz$ 平面）を対称中心面とし、区間 $-a \\le x \\le a$（総厚さ $2a \\gt 0$ [m]）を占め $y, z$ 方向に無限に広がる絶縁平板の内部に一様な体積電荷密度 $\\rho_0 \\gt 0$ [C/m$^3$] が分布し、外部（$|x| \\gt a$）は真空である。単位面積あたりの総電荷 $\\sigma_{\\text{slab}}$ [C/m$^2$]、内外の電界 $\\mathbf{E}_{\\text{slab}}(x) = E_x(x)\\mathbf{e}_x$、および中心面基準 $V_{\\text{slab}}(0) = 0$ [V] での内外の電位 $V_{\\text{slab}}(x)$（表面基準 $V(\\pm a) = 0$ への換算を含む）を求めよ。(3) 微分形 $\\nabla\\cdot\\mathbf{E} = \\frac{\\rho}{\\varepsilon_0}$、ポアソン方程式 $\\nabla^2 V = -\\frac{\\rho}{\\varepsilon_0}$、境界傾き跳躍を検算し、平板 ($D=1$)・円柱 ($D=2$)・球 ($D=3$) の $D$ 次元統一法則、さらに中空円筒殻（$b \\le r \\le c$）・非一様円柱 $\\rho = \\alpha r$、逆符号平行 $2$ 平板の重ね合わせ、内部負粒子 $-q_0$（質量 $m$）の単振動角周波数 $\\omega_{\\text{osc}}$ を導出せよ。(4) $k_e = 9.0\\times 10^9\\ \\text{N}\\cdot\\text{m}^2/\\text{C}^2$、$a = 0.10\\ \\text{m}$、$\\rho_0 = \\frac{2.0}{\\pi}\\ \\mu\\text{C/m}^3$ での数値計算および単位・次元・全極限条件を検証せよ。",
+  "audioTip": "同軸オーディオケーブル（S/PDIF や RCA シールド線）内の半径方向電界 $E_r \\propto 1/r$ と対数電位差 $\\propto \\ln(r_2/r_1)$ は「円筒対称ガウスの法則」そのものであり、線間静電容量 $C$ や特性インピーダンス設計の基盤です。またギターアンプ用真空管の円筒電極間やコンデンサマイク・平面スピーカーのギャップ内における空間電荷分布の電界計算では、まさにこの円筒対称と平面対称の公式が直接使われます！",
+  "lesson": {
+    "headline": "「無限円柱（$1/r$・$\\ln r$）」と「無限平板（一様・$|x|$）」をガウス面・有限基準電位・$D$次元統一則で完全攻略",
+    "summary": "球対称（EM-2-3）に続く円筒対称・平面対称のガウスの法則は、定期試験で最もよくセットで問われる鉄板テーマです。円柱では「長さ $L$ の同軸円筒ガウス面（上下面の流束ゼロ）」、平板では「中心面 $x=0$ を挟む対称ピルボックス（両端面で $2A E_x$）」を選ぶだけで、複雑な積分なしに電界が求まります。最大の注意点は、どちらも無限遠で電位 $V(\\infty)$ が発散するため「有限の基準点（$V(a)=0$ や $V(0)=0$）」から積分すること、そして次元 $D=1, 2, 3$ に応じて内部電界が $\\frac{\\rho_0\\xi}{D\\varepsilon_0}$ になる統一美を押さえることです。",
+    "keyPoints": [
+      {
+        "title": "円筒対称（半径 $a$, 一様 $\\rho_0$）：$2\\pi r L$ と対数電位",
+        "formula": "$E_{\\text{cyl}}(r) = \\begin{cases} \\frac{\\rho_0 r}{2\\varepsilon_0} & (0\\le r\\le a) \\\\ \\frac{\\rho_0 a^2}{2\\varepsilon_0 r} = \\frac{\\lambda_{\\text{cyl}}}{2\\pi\\varepsilon_0 r} & (r\\ge a) \\end{cases},\\qquad V_{\\text{cyl}}(r)\\big|_{V(a)=0} = \\begin{cases} \\frac{\\rho_0}{4\\varepsilon_0}(a^2-r^2) & (r\\le a) \\\\ -\\frac{\\rho_0 a^2}{2\\varepsilon_0}\\ln\\frac{r}{a} & (r\\ge a) \\end{cases}$",
+        "body": "無限長円柱では上下の蓋が電界と直交して流束ゼロになり、側面 $2\\pi r L$ だけが効きます。外部電界が $1/r$ でしか減衰しないため、電位は対数関数 $\\ln(r/a)$ となり $r\\to\\infty$ で発散します。"
+      },
+      {
+        "title": "平面対称（厚さ $2a$, 一様 $\\rho_0$）：両端面 $2A$ と一様外部電界",
+        "formula": "$E_{\\text{slab}}(x) = \\begin{cases} \\frac{\\rho_0 x}{\\varepsilon_0} & (|x|\\le a) \\\\ \\operatorname{sgn}(x)\\frac{\\rho_0 a}{\\varepsilon_0} = \\operatorname{sgn}(x)\\frac{\\sigma_{\\text{slab}}}{2\\varepsilon_0} & (|x|\\ge a) \\end{cases},\\qquad V_{\\text{slab}}(x)\\big|_{V(0)=0} = \\begin{cases} -\\frac{\\rho_0 x^2}{2\\varepsilon_0} & (|x|\\le a) \\\\ -\\frac{\\rho_0 a}{\\varepsilon_0}\\left(|x|-\\frac{a}{2}\\right) & (|x|\\ge a) \\end{cases}$",
+        "body": "中心面 $x=0$ の鏡映対称性より $E_x(-x)=-E_x(x),\\; E_x(0)=0$ となり、対称ピルボックスの両端面が同符号で足されて $2AE_x(|x|)$ になります。外部では距離 $|x|$ に依らず完全な一様電界になります！"
+      },
+      {
+        "title": "なぜ無限遠基準 $V(\\infty)=0$ が使えないのか？",
+        "formula": "$\\int_a^\\infty \\frac{dr}{r} = [\\ln r]_a^\\infty = \\infty\\ \\text{(円柱)},\\qquad \\int_a^\\infty 1\\,dx = [x]_a^\\infty = \\infty\\ \\text{(平板)}$",
+        "body": "電荷総量が無限大のモデル（無限長円柱・無限平板）では、遠方の電界減衰が $1/r^2$ より遅いため、無限遠まで仕事が発散します。必ず問題で指定された有限点（表面 $r=a$ や中心面 $x=0$）を $V=0$ の基準にとります。"
+      },
+      {
+        "title": "$D = 1, 2, 3$ 次元の統一公式と微分検算",
+        "formula": "$E_{\\text{in}}(\\xi) = \\frac{\\rho_0\\xi}{D\\varepsilon_0},\\quad E_{\\text{out}}(\\xi) = \\frac{\\rho_0 a}{D\\varepsilon_0}\\left(\\frac{a}{\\xi}\\right)^{D-1},\\quad V(0)-V(a) = \\frac{\\rho_0 a^2}{2D\\varepsilon_0}$",
+        "body": "平板 ($D=1$)・円柱 ($D=2$)・球 ($D=3$) で、体積とガウス面積の比が $\\xi/D$ になるため係数は綺麗に $1, \\frac{1}{2}, \\frac{1}{3}$（比 $6:3:2$）になります。また境界での傾き跳躍 $E'(a^-)-E'(a^+) = \\frac{\\rho_0}{\\varepsilon_0}$ は次元に依らず共通です！"
+      }
+    ],
+    "roadmap": [
+      "Step 1：【基盤】円筒対称・平面対称における $\\mathbf{E}$ の向きと、無限遠電位基準 $V(\\infty)=0$ が使えない理由を押さえる",
+      "Step 2〜4：【Part 1：無限長円柱】同軸円筒ガウス面から内外電界 $E_{\\text{cyl}}(r)$ と表面基準電位 $V_{\\text{cyl}}(r)$ を導く",
+      "Step 5〜7：【Part 2：厚さ $2a$ 無限平板】鏡映対称性とピルボックスから内外電界 $E_{\\text{slab}}(x)$ と中心面基準電位 $V_{\\text{slab}}(x)$ を導く",
+      "Step 8〜9：【微積検算＆$D$次元統一】$\\nabla\\cdot\\mathbf{E}, \\nabla^2 V$・境界傾き跳躍を検算し、平板・円柱・球 ($D=1,2,3$) を統一比較する",
+      "Step 10〜12：【試験応用】中空円筒・非一様円柱、逆符号平行 $2$ 平板の重ね合わせ、負粒子の単振動 $\\omega_{\\text{osc}}$ を攻略する",
+      "Step 13〜14：【数値＆総検算】$a=0.10\\,\\text{m}, \\rho_0=\\frac{2.0}{\\pi}\\,\\mu\\text{C/m}^3$ の厳密数値と単位・次元・全極限を検証する"
+    ]
+  },
+  "questions": [
+    {
+      "id": "em-gcp-01-q1",
+      "stepLabel": "Step 1 / 14：【共通基盤】対称性による電界の形と有限基準電位が必要な理由",
+      "question": "真空中の一様な体積電荷密度 $\\rho_0 \\gt 0$ [C/m$^3$] をもつ ① 半径 $a$ の無限長円柱（$z$ 軸対称）と ② 厚さ $2a$ の無限平板（$-a \\le x \\le a$、$yz$ 平面に平行）について、空間対称性から確定する電界ベクトルの形、および電位 $V$ の基準点に関する正しい記述はどれ？",
+      "choices": [
+        "① 円柱は $z$ 並進・$\\varphi$ 回転対称より $\\mathbf{E}_{\\text{cyl}} = E_r(r)\\mathbf{e}_r$（$E_\\varphi = E_z = 0$）、② 平板は $y,z$ 並進・面内回転対称より $\\mathbf{E}_{\\text{slab}} = E_x(x)\\mathbf{e}_x$（$E_y = E_z = 0$）となる。両系とも総電荷が無限大のため外部電界の減衰が $1/r^2$ より遅く（それぞれ $\\propto 1/r,\\; \\text{定数}$）、$\\int_a^\\infty E\\,d\\xi$ が発散するので無限遠基準 $V(\\infty) = 0$ は設定できず、表面 $r=a$ や中心面 $x=0$ など**有限点**を基準にとる必要がある",
+        "① 円柱は無限長なので $z$ 軸方向成分 $E_z(z) \\neq 0$ が残り、② 平板は $y, z$ 方向にも電界を持つ。ただしどちらも無限遠では電界が $0$ になるため、球対称と同じく $V(\\infty) = 0$ を基準にとれる",
+        "① 円柱では外部電界が $1/r^2$ で減衰するため $V(\\infty) = 0$ が使えるが、② 平板だけは無限遠基準が使えない",
+        "① 円柱・② 平板ともに内部電界が $0$（導体と同じ）になり、外部電界も距離の $2$ 乗に反比例する"
+      ],
+      "answer": 0,
+      "noteLine": "対称性：円柱 $\\mathbf{E}=E_r(r)\\mathbf{e}_r$、平板 $\\mathbf{E}=E_x(x)\\mathbf{e}_x$（ともに $V(\\infty)$ 発散ゆえ有限点基準）",
+      "explanation": "【方針】ガウスの法則を代数的に解く第一歩は「対称性で不要な成分と依存変数を消すこと」です！① 無限長円柱：$z$ 軸方向の並進と $z$ 軸周りの回転・鏡映（$z\\to -z$）に対して電荷分布が完全に不変なので、電界は必ず動径方向のみ $\\mathbf{E}_{\\text{cyl}} = E_r(r)\\mathbf{e}_r$ になります（$E_\\varphi \\neq 0$ や $E_z \\neq 0$ があると鏡映対称性と矛盾します）。② 無限平板：$y, z$ 軸方向の並進および $x$ 軸周りの面内回転に対して不変なので、電界は必ず平板に垂直な $x$ 方向のみ $\\mathbf{E}_{\\text{slab}} = E_x(x)\\mathbf{e}_x$ になります。③ 電位の基準：球（3次元有限体）では $E \\propto 1/r^2$ ゆえ $\\int_a^\\infty r^{-2}dr$ が収束しますが、円柱は $E \\propto 1/r$（対数発散 $\\ln\\infty$）、平板は $E = \\text{定数}$（線形発散）となるため、どちらも $V(\\infty) = 0$ と置けません！【よくあるミス】うっかり「無限遠で $V=0$」と書いてしまい、$\\ln r$ の上限が無限大になって手が止まるミスに注意しましょう。"
+    },
+    {
+      "id": "em-gcp-01-q2",
+      "stepLabel": "Step 2 / 14：【Part 1：円柱】閉円筒ガウス面の流束と一般公式 $E_r(r)$",
+      "question": "円筒対称な電荷分布 $\\rho(r)$ [C/m$^3$] に対し、$z$ 軸と同軸で半径 $r \\gt 0$ [m]・長さ $L \\gt 0$ [m] の閉円筒ガウス面 $S$（側面 $S_{\\text{side}}$ と上下面 $S_{\\text{top}}, S_{\\text{bot}}$ からなる）を設定する。単位長さあたりの内部電荷を $\\lambda_{\\text{in}}(r) = \\int_0^r \\rho(r')\\,2\\pi r'\\,dr'$ [C/m] とするとき、ガウスの法則 $\\oint_S \\mathbf{E}_{\\text{cyl}}\\cdot d\\mathbf{S} = \\frac{Q_{\\text{in}}}{\\varepsilon_0}$ から得られる一般式として正しいものはどれ？",
+      "choices": [
+        "上下面 $S_{\\text{top}}, S_{\\text{bot}}$ では法線 $\\mathbf{n} = \\pm\\mathbf{e}_z \\perp \\mathbf{e}_r$ ゆえ流束は $0$。側面 $S_{\\text{side}}$（面積 $2\\pi r L$）では $\\mathbf{E}_{\\text{cyl}} \\parallel d\\mathbf{S}$ かつ $E_r(r)$ 一定ゆえ $\\oint_S \\mathbf{E}_{\\text{cyl}}\\cdot d\\mathbf{S} = 2\\pi r L\\,E_r(r) = \\frac{\\lambda_{\\text{in}}(r) L}{\\varepsilon_0}$ となり、$L$ が約分されて $E_r(r) = \\frac{\\lambda_{\\text{in}}(r)}{2\\pi\\varepsilon_0 r}$ を得る",
+        "上下面の面積 $2\\times\\pi r^2$ も流束に寄与するため $(2\\pi r L + 2\\pi r^2)E_r(r) = \\frac{\\lambda_{\\text{in}}(r) L}{\\varepsilon_0}$ となる",
+        "側面の面積は円柱体積の $\\pi r^2 L$ であるため $\\pi r^2 L\\,E_r(r) = \\frac{\\lambda_{\\text{in}}(r) L}{\\varepsilon_0}$ となり、$E_r(r) = \\frac{\\lambda_{\\text{in}}(r)}{\\pi\\varepsilon_0 r^2}$ である",
+        "ガウス面の半径 $r$ での単位長さ電荷は $\\lambda_{\\text{in}}(r) = \\int_0^r \\rho(r')\\,4\\pi r'^2\\,dr'$ として計算される"
+      ],
+      "answer": 0,
+      "noteLine": "円柱ガウス式：上下蓋流束 $0$、側面 $2\\pi r L E_r(r) = \\frac{\\lambda_{\\text{in}}(r) L}{\\varepsilon_0} \\implies E_r(r) = \\frac{\\lambda_{\\text{in}}(r)}{2\\pi\\varepsilon_0 r}$",
+      "explanation": "【途中式】閉曲面 $S = S_{\\text{side}} \\cup S_{\\text{top}} \\cup S_{\\text{bot}}$ 上の面積分を $3$ つの面に分解します。① 上下の蓋 $S_{\\text{top}}, S_{\\text{bot}}$：外向き法線は $\\pm\\mathbf{e}_z$ であるのに対し電界は $\\mathbf{E}_{\\text{cyl}} = E_r(r)\\mathbf{e}_r$ なので、内積 $\\mathbf{E}_{\\text{cyl}}\\cdot(\\pm\\mathbf{e}_z) = 0$（電気力線が蓋を一切貫かない！）。よって流束は厳密に $0$ です。② 側面 $S_{\\text{side}}$：半径 $r$ 一定、高さ $L$ の円筒側面積は $2\\pi r L$ であり、至るところ $\\mathbf{E}_{\\text{cyl}}\\cdot d\\mathbf{S} = E_r(r)\\,dS$ ゆえ $\\int_{S_{\\text{side}}} \\mathbf{E}_{\\text{cyl}}\\cdot d\\mathbf{S} = 2\\pi r L\\,E_r(r)$。③ 内部電荷：長さ $L$ の円筒内の電荷は薄い円筒殻の体積 $dV' = 2\\pi r' L\\,dr'$ を積分して $Q_{\\text{in}} = L\\int_0^r \\rho(r')\\,2\\pi r'\\,dr' = \\lambda_{\\text{in}}(r) L$。両辺から任意の補助長さ $L$ が綺麗に約分され、$E_r(r) = \\frac{\\lambda_{\\text{in}}(r)}{2\\pi\\varepsilon_0 r}$ が得られます！【次元検算】$[\\lambda/( \\varepsilon_0 r)] = \\frac{\\text{C/m}}{(\\text{C}/(\\text{V}\\cdot\\text{m}))\\cdot\\text{m}} = \\text{V/m}$ で一致！"
+    },
+    {
+      "id": "em-gcp-01-q3",
+      "stepLabel": "Step 3 / 14：【Part 1：円柱】一様密度 $\\rho_0$ の内外電界 $E_{\\text{cyl}}(r)$ と境界 $r=a$ の連続性",
+      "question": "半径 $a \\gt 0$ [m] の無限長円柱内部（$0 \\le r \\le a$）に一様体積電荷密度 $\\rho_0 \\gt 0$ [C/m$^3$]（外部 $r \\gt a$ は $0$）が分布し、単位長さあたりの総電荷を $\\lambda_{\\text{cyl}} = \\pi a^2\\rho_0$ [C/m] とする。Step 2 の公式から導かれる円柱内部（$0 \\le r \\le a$）・外部（$r \\ge a$）の電界 $E_{\\text{cyl}}(r)$ [V/m] および境界 $r = a$ での値の正しい組はどれ？",
+      "choices": [
+        "内部（$0 \\le r \\le a$）：$\\lambda_{\\text{in}}(r) = \\pi r^2\\rho_0$ より $E_{\\text{cyl}}(r) = \\frac{\\rho_0 r}{2\\varepsilon_0} = \\frac{\\lambda_{\\text{cyl}} r}{2\\pi\\varepsilon_0 a^2}$（$r$ に比例）。外部（$r \\ge a$）：$\\lambda_{\\text{in}}(r) = \\lambda_{\\text{cyl}}$ より $E_{\\text{cyl}}(r) = \\frac{\\rho_0 a^2}{2\\varepsilon_0 r} = \\frac{\\lambda_{\\text{cyl}}}{2\\pi\\varepsilon_0 r}$（$1/r$ に比例）。境界 $r = a$ で $E_{\\text{cyl}}(a^-) = E_{\\text{cyl}}(a^+) = \\frac{\\rho_0 a}{2\\varepsilon_0}$ と連続（最大値）になる",
+        "内部（$0 \\le r \\le a$）：$E_{\\text{cyl}}(r) = \\frac{\\rho_0 r}{3\\varepsilon_0}$（球と同じ係数 $1/3$）、外部（$r \\ge a$）：$E_{\\text{cyl}}(r) = \\frac{\\rho_0 a^3}{3\\varepsilon_0 r^2}$",
+        "内部（$0 \\le r \\le a$）：$E_{\\text{cyl}}(r) = \\frac{\\rho_0 r}{\\varepsilon_0}$、外部（$r \\ge a$）：$E_{\\text{cyl}}(r) = \\frac{\\rho_0 a^2}{\\varepsilon_0 r}$",
+        "内部（$0 \\le r \\le a$）：導体円柱と同じく $E_{\\text{cyl}}(r) = 0$、外部（$r \\ge a$）：$E_{\\text{cyl}}(r) = \\frac{\\lambda_{\\text{cyl}}}{2\\pi\\varepsilon_0 r}$"
+      ],
+      "answer": 0,
+      "noteLine": "円柱電界：$E_{\\text{cyl}}(r)=\\frac{\\rho_0 r}{2\\varepsilon_0}\\ (r\\le a)$、$\\frac{\\rho_0 a^2}{2\\varepsilon_0 r}=\\frac{\\lambda_{\\text{cyl}}}{2\\pi\\varepsilon_0 r}\\ (r\\ge a)$（$r=a$ 連続）",
+      "explanation": "【途中式】① 円柱内部（$0 \\le r \\le a$）：一様密度 $\\rho_0$ ゆえ $\\lambda_{\\text{in}}(r) = \\rho_0(\\pi r^2) = \\pi r^2\\rho_0$。これを Step 2 の式に代入すると $E_{\\text{cyl}}(r) = \\frac{\\pi r^2\\rho_0}{2\\pi\\varepsilon_0 r} = \\frac{\\rho_0 r}{2\\varepsilon_0}$ となります！$\\lambda_{\\text{cyl}} = \\pi a^2\\rho_0$ を用いて書けば $E_{\\text{cyl}}(r) = \\frac{\\lambda_{\\text{cyl}}}{2\\pi\\varepsilon_0 a^2}r$ です。② 円柱外部（$r \\ge a$）：ガウス面内の電荷は $r'=a$ までで頭打ちになるため $\\lambda_{\\text{in}}(r) = \\pi a^2\\rho_0 = \\lambda_{\\text{cyl}}$ となり、$E_{\\text{cyl}}(r) = \\frac{\\pi a^2\\rho_0}{2\\pi\\varepsilon_0 r} = \\frac{\\rho_0 a^2}{2\\varepsilon_0 r} = \\frac{\\lambda_{\\text{cyl}}}{2\\pi\\varepsilon_0 r}$（無限長直線電荷と同じ $1/r$ 則！）となります。③ 境界確認：$r = a$ では両式とも $\\frac{\\rho_0 a}{2\\varepsilon_0}$ に一致して連続（面電荷 $\\sigma = 0$ と整合）かつここで最大値になります。【よくあるミス】球の公式 $\\frac{\\rho_0 r}{3\\varepsilon_0}$ と混同して分母を $3\\varepsilon_0$ にしてしまうミスが最も多いので「円柱は $2\\varepsilon_0$！」と明確に区別しましょう。"
+    },
+    {
+      "id": "em-gcp-01-q4",
+      "stepLabel": "Step 4 / 14：【Part 1：円柱】表面基準 $V_{\\text{cyl}}(a) = 0$ の内外電位 $V_{\\text{cyl}}(r)$ と電位差",
+      "question": "円柱表面を電位の基準 $V_{\\text{cyl}}(a) = 0$ [V] に選び、$V_{\\text{cyl}}(r) = -\\int_a^r E_{\\text{cyl}}(r')\\,dr'$ を計算する。円柱内部（$0 \\le r \\le a$）・外部（$r \\ge a$）の電位 $V_{\\text{cyl}}(r)$ [V]、中心電位 $V_{\\text{cyl}}(0)$、および外部の任意の $2$ 点 $r_1, r_2 \\ge a$ 間の電位差 $V_{\\text{cyl}}(r_1) - V_{\\text{cyl}}(r_2)$（基準位置に依らない量）として正しい組はどれ？",
+      "choices": [
+        "内部（$0 \\le r \\le a$）：$V_{\\text{cyl}}(r) = \\frac{\\rho_0}{4\\varepsilon_0}(a^2 - r^2) = \\frac{\\lambda_{\\text{cyl}}}{4\\pi\\varepsilon_0}\\left(1 - \\frac{r^2}{a^2}\\right) \\ge 0$（中心電位 $V_{\\text{cyl}}(0) = \\frac{\\rho_0 a^2}{4\\varepsilon_0} = \\frac{\\lambda_{\\text{cyl}}}{4\\pi\\varepsilon_0}$）。外部（$r \\ge a$）：$V_{\\text{cyl}}(r) = -\\frac{\\rho_0 a^2}{2\\varepsilon_0}\\ln\\left(\\frac{r}{a}\\right) = -\\frac{\\lambda_{\\text{cyl}}}{2\\pi\\varepsilon_0}\\ln\\left(\\frac{r}{a}\\right) \\le 0$。また任意の基準に対して $V_{\\text{cyl}}(r_1) - V_{\\text{cyl}}(r_2) = \\frac{\\lambda_{\\text{cyl}}}{2\\pi\\varepsilon_0}\\ln\\left(\\frac{r_2}{r_1}\\right)$ となる",
+        "内部（$0 \\le r \\le a$）：$V_{\\text{cyl}}(r) = -\\frac{\\rho_0}{4\\varepsilon_0}(a^2 - r^2) \\le 0$、外部（$r \\ge a$）：$V_{\\text{cyl}}(r) = +\\frac{\\rho_0 a^2}{2\\varepsilon_0}\\ln\\left(\\frac{r}{a}\\right) \\ge 0$",
+        "内部（$0 \\le r \\le a$）：$V_{\\text{cyl}}(r) = \\frac{\\rho_0}{2\\varepsilon_0}(a^2 - r^2)$、外部（$r \\ge a$）：$V_{\\text{cyl}}(r) = -\\frac{\\rho_0 a^2}{2\\varepsilon_0}\\ln\\left(\\frac{r}{a}\\right)$",
+        "内部（$0 \\le r \\le a$）：$V_{\\text{cyl}}(r) = \\frac{\\rho_0}{4\\varepsilon_0}(a^2 - r^2)$、外部（$r \\ge a$）：$V_{\\text{cyl}}(r) = \\frac{\\lambda_{\\text{cyl}}}{2\\pi\\varepsilon_0 r}$（$1/r$ で減衰し $r\\to\\infty$ で $0$ に収束する）"
+      ],
+      "answer": 0,
+      "noteLine": "円柱電位 ($V(a)=0$)：$V_{\\text{cyl}}=\\frac{\\rho_0}{4\\varepsilon_0}(a^2-r^2)\\ (r\\le a)$、$-\\frac{\\rho_0 a^2}{2\\varepsilon_0}\\ln\\frac{r}{a}\\ (r\\ge a)$、$V(0)=\\frac{\\rho_0 a^2}{4\\varepsilon_0}$",
+      "explanation": "【途中式と符号チェック】定義 $V(r) - V(a) = -\\int_a^r E_{\\text{cyl}}(r')\\,dr'$（$V(a)=0$）を素直に積分します。① 内部（$0 \\le r \\le a$）：$-\\int_a^r \\frac{\\rho_0 r'}{2\\varepsilon_0}\\,dr' = +\\int_r^a \\frac{\\rho_0 r'}{2\\varepsilon_0}\\,dr' = \\frac{\\rho_0}{4\\varepsilon_0}(a^2 - r^2)$。正電荷なので電界は外向き、したがって中心 $r=0$ ほど電位が高く $V_{\\text{cyl}}(0) = +\\frac{\\rho_0 a^2}{4\\varepsilon_0} \\gt V_{\\text{cyl}}(a) = 0$ です！② 外部（$r \\ge a$）：$-\\int_a^r \\frac{\\rho_0 a^2}{2\\varepsilon_0 r'}\\,dr' = -\\frac{\\rho_0 a^2}{2\\varepsilon_0}\\ln\\left(\\frac{r}{a}\\right)$。$r \\gt a$ では基準表面 $a$ よりさらに外へ下るので電位は負になり、$r \\to \\infty$ で $-\\infty$ に発散します。③ 微分検算：$-\\frac{dV_{\\text{cyl}}}{dr}$ をとると、内部は $+\\frac{\\rho_0 r}{2\\varepsilon_0}$、外部は $+\\frac{\\rho_0 a^2}{2\\varepsilon_0 r}$ となり符号まで完璧一致！また $V(r_1) - V(r_2) = \\frac{\\lambda_{\\text{cyl}}}{2\\pi\\varepsilon_0}\\left(-\\ln\\frac{r_1}{a} + \\ln\\frac{r_2}{a}\\right) = \\frac{\\lambda_{\\text{cyl}}}{2\\pi\\varepsilon_0}\\ln\\frac{r_2}{r_1}$ となり、$r_1 \\lt r_2$ なら正（同軸ケーブルの静電容量公式の元！）になります。"
+    },
+    {
+      "id": "em-gcp-01-q5",
+      "stepLabel": "Step 5 / 14：【Part 2：平板】鏡映対称性と対称ピルボックス・ガウス面の流束",
+      "question": "ここからは Part 2（$x = 0$ を対称中心面とする厚さ $2a$ の無限平板：$-a \\le x \\le a$ に一様密度 $\\rho_0 \\gt 0$）を解析する。$x = 0$ 面に関する鏡映対称性（$x \\to -x$）から導かれる $E_x(x)$ の性質と、底面積 $A \\gt 0$ [m$^2$]・両端面の位置 $x = \\pm|x|$（長さ $2|x|$、$x$ 軸に平行）をもつ対称ガウス面（ピルボックス）$S$ に対する全電気流束 $\\oint_S \\mathbf{E}_{\\text{slab}}\\cdot d\\mathbf{S}$ の正しい組はどれ？",
+      "choices": [
+        "$x \\to -x$ で電荷分布が不変ゆえ $E_x(-x) = -E_x(x)$（奇関数）となり中心面では必ず $E_x(0) = 0$。ピルボックス側面（$x$ 軸に平行）の流束は $0$ であり、左右両端面（$x = +|x|$ で $\\mathbf{n}=+\\mathbf{e}_x$、$x = -|x|$ で $\\mathbf{n}=-\\mathbf{e}_x$）の流束が同符号で加わるため $\\oint_S \\mathbf{E}_{\\text{slab}}\\cdot d\\mathbf{S} = E_x(|x|)A + (-E_x(-|x|))A = 2A\\,E_x(|x|) = \\frac{Q_{\\text{in}}(|x|)}{\\varepsilon_0}$ となる",
+        "片側端面のみが流束に寄与するため $\\oint_S \\mathbf{E}_{\\text{slab}}\\cdot d\\mathbf{S} = A\\,E_x(|x|) = \\frac{Q_{\\text{in}}(|x|)}{\\varepsilon_0}$ となる",
+        "左端面（$x=-|x|$）の電界は右端面と打ち消し合うため $\\oint_S \\mathbf{E}_{\\text{slab}}\\cdot d\\mathbf{S} = 0$ となり、中心面の電界 $E_x(0)$ が最大となる",
+        "平板は $y, z$ 方向に無限大なのでピルボックスの側面積 $2\\pi r \\cdot (2|x|)$ にも電気力線が貫く"
+      ],
+      "answer": 0,
+      "noteLine": "平板対称・ガウス式：$E_x(-x)=-E_x(x),\\ E_x(0)=0$；対称ピルボックスで $\\oint\\mathbf{E}\\cdot d\\mathbf{S} = 2A E_x(|x|) = \\frac{Q_{\\text{in}}(|x|)}{\\varepsilon_0}$",
+      "explanation": "【方針・途中式】平面対称（1次元対称）の最大のカギは「必ず中心対称面 $x=0$ を挟んで対称なピルボックス（$x = -|x|$ から $+|x|$）をとること」です！なぜなら電荷分布 $\\rho(x)$ が $x=0$ に関して偶関数 $\\rho(-x)=\\rho(x)$ のため、電界は奇関数 $E_x(-x) = -E_x(x)$ になり、特に $x=0$ で $E_x(0) = -E_x(0) \\implies E_x(0) = 0$ と値が自動的にゼロに決まるからです。左端面 $x = -|x|$ では電界が $-E_x(|x|)\\mathbf{e}_x$、外向き法線も $-\\mathbf{e}_x$ なので、内積は $(-E_x(|x|))(-1)A = +A E_x(|x|)$ と右端面と全く同じ正の値になり、合計 $2A E_x(|x|)$ となります！（もし片面を $x=0$ に置いても $E_x(0)=0$ より $A E_x(|x|)$ で、このとき内部電荷も半分の $A|x|\\rho_0$ になるため同じ結果が得られます。）"
+    },
+    {
+      "id": "em-gcp-01-q6",
+      "stepLabel": "Step 6 / 14：【Part 2：平板】一様密度 $\\rho_0$ の内外電界 $E_{\\text{slab}}(x)$ と $x=\\pm a$ 連続性",
+      "question": "厚さ $2a$ の無限平板（$-a \\le x \\le a$ で $\\rho_0 \\gt 0$、$|x| \\gt a$ で $0$）について、単位面積あたりの総電荷（等価面電荷密度）を $\\sigma_{\\text{slab}} = 2a\\rho_0$ [C/m$^2$] とおく。Step 5 の $2A\\,E_x(|x|) = \\frac{Q_{\\text{in}}(|x|)}{\\varepsilon_0}$ と奇関数性から導かれる平板内部（$-a \\le x \\le a$）・外部（$|x| \\ge a$）の電界 $E_{\\text{slab}}(x)$ [V/m] および境界 $x = \\pm a$ での値の正しい組はどれ？",
+      "choices": [
+        "内部（$-a \\le x \\le a$）：$Q_{\\text{in}}(|x|) = \\rho_0 (2|x|A)$ より $E_{\\text{slab}}(x) = \\frac{\\rho_0 x}{\\varepsilon_0} = \\frac{\\sigma_{\\text{slab}}}{2\\varepsilon_0}\\frac{x}{a}$（$x$ に比例）。外部（$|x| \\ge a$）：$Q_{\\text{in}}(|x|) = \\rho_0 (2aA) = \\sigma_{\\text{slab}} A$ より $E_{\\text{slab}}(x) = \\operatorname{sgn}(x)\\frac{\\rho_0 a}{\\varepsilon_0} = \\operatorname{sgn}(x)\\frac{\\sigma_{\\text{slab}}}{2\\varepsilon_0}$（$x \\ge a$ で $+\\frac{\\rho_0 a}{\\varepsilon_0}$、$x \\le -a$ で $-\\frac{\\rho_0 a}{\\varepsilon_0}$ と距離に依らず一定！）。境界 $x = \\pm a$ で $\\pm\\frac{\\rho_0 a}{\\varepsilon_0}$ と連続になる",
+        "内部（$-a \\le x \\le a$）：$E_{\\text{slab}}(x) = \\frac{\\rho_0 x}{2\\varepsilon_0}$、外部（$|x| \\ge a$）：$E_{\\text{slab}}(x) = \\operatorname{sgn}(x)\\frac{\\rho_0 a}{2\\varepsilon_0}$",
+        "内部（$-a \\le x \\le a$）：$E_{\\text{slab}}(x) = \\frac{\\rho_0 x}{\\varepsilon_0}$、外部（$|x| \\ge a$）：平板から離れると逆比例するため $E_{\\text{slab}}(x) = \\frac{\\rho_0 a^2}{\\varepsilon_0 x}$",
+        "外部（$|x| \\ge a$）では等価面電荷密度が $\\sigma_{\\text{slab}} = a\\rho_0$ であるため $E_{\\text{slab}}(x) = \\operatorname{sgn}(x)\\frac{\\rho_0 a}{2\\varepsilon_0} = \\operatorname{sgn}(x)\\frac{\\sigma_{\\text{slab}}}{2\\varepsilon_0}$"
+      ],
+      "answer": 0,
+      "noteLine": "平板電界：$E_{\\text{slab}}(x)=\\frac{\\rho_0 x}{\\varepsilon_0}\\ (|x|\\le a)$、$\\operatorname{sgn}(x)\\frac{\\rho_0 a}{\\varepsilon_0}=\\operatorname{sgn}(x)\\frac{\\sigma_{\\text{slab}}}{2\\varepsilon_0}\\ (|x|\\ge a)$（連続）",
+      "explanation": "【途中式】① 平板内部（$|x| \\le a$）：ピルボックスは $-|x|$ から $+|x|$（全長 $2|x|$）を占めるため内部電荷は $Q_{\\text{in}}(|x|) = \\rho_0 (2|x|A)$ です。$2A\\,E_x(|x|) = \\frac{2\\rho_0 |x| A}{\\varepsilon_0}$ より $E_x(|x|) = \\frac{\\rho_0 |x|}{\\varepsilon_0}$。さらに $x \\lt 0$ では負向き（奇関数）なので、$-a \\le x \\le a$ 全域で $E_{\\text{slab}}(x) = \\frac{\\rho_0 x}{\\varepsilon_0}$ と絶対値なしで書けます！② 平板外部（$|x| \\ge a$）：ピルボックス内の帯電部分の長さは最大 $2a$ で止まるため $Q_{\\text{in}}(|x|) = \\rho_0 (2aA) = \\sigma_{\\text{slab}} A$。よって $E_x(|x|) = \\frac{\\rho_0 a}{\\varepsilon_0} = \\frac{\\sigma_{\\text{slab}}}{2\\varepsilon_0}$（$x \\ge a$ で $+\\frac{\\rho_0 a}{\\varepsilon_0}$、$x \\le -a$ で $-\\frac{\\rho_0 a}{\\varepsilon_0}$）となり、無限帯電平面の公式 $\\pm\\frac{\\sigma}{2\\varepsilon_0}$ と完全一致します！③ 境界 $x = \\pm a$ でも左右の極限が $\\pm\\frac{\\rho_0 a}{\\varepsilon_0}$ で連続です。【よくあるミス】内部の分母を $2\\varepsilon_0$ にしたり、厚さ $2a$ なのに $\\sigma = a\\rho_0$ と $2$ 倍を落とすミスが多発します。"
+    },
+    {
+      "id": "em-gcp-01-q7",
+      "stepLabel": "Step 7 / 14：【Part 2：平板】中心面基準 $V_{\\text{slab}}(0) = 0$ の内外電位 $V_{\\text{slab}}(x)$",
+      "question": "平板の中心面を電位の基準 $V_{\\text{slab}}(0) = 0$ [V] に選び、$V_{\\text{slab}}(x) = -\\int_0^x E_{\\text{slab}}(x')\\,dx'$ を計算する。内部（$|x| \\le a$）・外部（$|x| \\ge a$）の電位 $V_{\\text{slab}}(x)$ [V]、表面電位 $V_{\\text{slab}}(\\pm a)$、およびもし表面基準 $V(\\pm a) = 0$ に移したときの式の正しい組はどれ？",
+      "choices": [
+        "内部（$|x| \\le a$）：$V_{\\text{slab}}(x) = -\\frac{\\rho_0 x^2}{2\\varepsilon_0} \\le 0$（表面電位は $V_{\\text{slab}}(\\pm a) = -\\frac{\\rho_0 a^2}{2\\varepsilon_0}$）。外部（$|x| \\ge a$）：$V_{\\text{slab}}(x) = -\\frac{\\rho_0 a}{\\varepsilon_0}\\left(|x| - \\frac{a}{2}\\right) = -\\frac{\\sigma_{\\text{slab}}}{2\\varepsilon_0}\\left(|x| - \\frac{a}{2}\\right)$（直線的に減少、$x = \\pm a$ で連続）。表面基準 $V(\\pm a) = 0$ に換算すると全域に $+\\frac{\\rho_0 a^2}{2\\varepsilon_0}$ を足して、内部 $\\frac{\\rho_0}{2\\varepsilon_0}(a^2 - x^2)$、外部 $-\\frac{\\rho_0 a}{\\varepsilon_0}(|x| - a)$ となる",
+        "内部（$|x| \\le a$）：$V_{\\text{slab}}(x) = +\\frac{\\rho_0 x^2}{2\\varepsilon_0}$、外部（$|x| \\ge a$）：$V_{\\text{slab}}(x) = +\\frac{\\rho_0 a}{\\varepsilon_0}\\left(|x| - \\frac{a}{2}\\right)$",
+        "内部（$|x| \\le a$）：$V_{\\text{slab}}(x) = -\\frac{\\rho_0 x^2}{2\\varepsilon_0}$、外部（$|x| \\ge a$）：$V_{\\text{slab}}(x) = -\\frac{\\rho_0 a}{\\varepsilon_0}|x|$（定数項 $\\frac{\\rho_0 a^2}{2\\varepsilon_0}$ を足し忘れる）",
+        "内部（$|x| \\le a$）：$V_{\\text{slab}}(x) = -\\frac{\\rho_0 x^2}{4\\varepsilon_0}$、外部（$|x| \\ge a$）：$V_{\\text{slab}}(x) = -\\frac{\\rho_0 a}{\\varepsilon_0}(|x| - a)$"
+      ],
+      "answer": 0,
+      "noteLine": "平板電位 ($V(0)=0$)：$V_{\\text{slab}}=-\\frac{\\rho_0 x^2}{2\\varepsilon_0}\\ (|x|\\le a)$、$-\\frac{\\rho_0 a}{\\varepsilon_0}(|x|-\\frac{a}{2})\\ (|x|\\ge a)$（$V(0)-V(a)=\\frac{\\rho_0 a^2}{2\\varepsilon_0}$）",
+      "explanation": "【途中式】① 内部（$|x| \\le a$）：$V_{\\text{slab}}(x) = -\\int_0^x \\frac{\\rho_0 x'}{\\varepsilon_0}\\,dx' = -\\frac{\\rho_0 x^2}{2\\varepsilon_0}$（上に凸の放物線、偶関数）。表面 $x = \\pm a$ では $V_{\\text{slab}}(\\pm a) = -\\frac{\\rho_0 a^2}{2\\varepsilon_0}$ です。② 外部（$x \\ge a$）：区間 $[0, a]$ と $[a, x]$ に分けて積分すると、$V_{\\text{slab}}(x) = V_{\\text{slab}}(a) - \\int_a^x \\frac{\\rho_0 a}{\\varepsilon_0}\\,dx' = -\\frac{\\rho_0 a^2}{2\\varepsilon_0} - \\frac{\\rho_0 a}{\\varepsilon_0}(x - a) = -\\frac{\\rho_0 a}{\\varepsilon_0}x + \\frac{\\rho_0 a^2}{2\\varepsilon_0} = -\\frac{\\rho_0 a}{\\varepsilon_0}\\left(x - \\frac{a}{2}\\right)$。対称性 $V(-x)=V(x)$ より $|x| \\ge a$ 全域で $-\\frac{\\rho_0 a}{\\varepsilon_0}(|x| - \\frac{a}{2})$ と書けます！③ 検算：$-\\frac{dV_{\\text{slab}}}{dx}$ は内部で $+\\frac{\\rho_0 x}{\\varepsilon_0}$、$x \\gt a$ で $+\\frac{\\rho_0 a}{\\varepsilon_0}$、$x \\lt -a$ で $-\\frac{\\rho_0 a}{\\varepsilon_0}$ となり全領域で完全一致！また表面基準 $V(\\pm a)=0$ にするには一様に $+\\frac{\\rho_0 a^2}{2\\varepsilon_0}$ を加えるだけです。【よくあるミス】外部電位で $V(a) = -\\frac{\\rho_0 a^2}{2\\varepsilon_0}$ との接続（$-\\frac{a}{2}$ のオフセット）を忘れて $-\\frac{\\rho_0 a}{\\varepsilon_0}|x|$ にすると $x = \\pm a$ で電位が不連続になってしまいます！"
+    },
+    {
+      "id": "em-gcp-01-q8",
+      "stepLabel": "Step 8 / 14：【微積検算】$\\nabla\\cdot\\mathbf{E} = \\frac{\\rho}{\\varepsilon_0}$・ポアソン方程式・境界傾き跳躍",
+      "question": "導出した円柱・平板の $E, V$ に対し、円筒座標発散 $\\nabla\\cdot\\mathbf{E}_{\\text{cyl}} = \\frac{1}{r}\\frac{d}{dr}(r E_r)$、直交座標発散 $\\nabla\\cdot\\mathbf{E}_{\\text{slab}} = \\frac{dE_x}{dx}$、ポアソン方程式 $\\nabla^2 V = -\\frac{\\rho}{\\varepsilon_0}$、および境界（$r = a$ または $x = a$）における傾き跳躍 $\\Delta E' = E'(a^-) - E'(a^+)$ を用いた検算結果としてすべて正しいものはどれ？",
+      "choices": [
+        "内部では、円柱：$\\frac{1}{r}\\frac{d}{dr}\\left(r\\cdot\\frac{\\rho_0 r}{2\\varepsilon_0}\\right) = \\frac{\\rho_0}{\\varepsilon_0}$ かつ $\\nabla^2 V_{\\text{cyl}} = \\frac{1}{r}\\frac{d}{dr}\\left(-\\frac{\\rho_0 r^2}{2\\varepsilon_0}\\right) = -\\frac{\\rho_0}{\\varepsilon_0}$；平板：$\\frac{d}{dx}\\left(\\frac{\\rho_0 x}{\\varepsilon_0}\\right) = \\frac{\\rho_0}{\\varepsilon_0}$ かつ $\\frac{d^2 V_{\\text{slab}}}{dx^2} = -\\frac{\\rho_0}{\\varepsilon_0}$。外部では両系とも $\\nabla\\cdot\\mathbf{E} = 0,\\; \\nabla^2 V = 0$。さらに境界傾き跳躍は、円柱が $\\frac{\\rho_0}{2\\varepsilon_0} - \\left(-\\frac{\\rho_0}{2\\varepsilon_0}\\right) = \\frac{\\rho_0}{\\varepsilon_0}$、平板が $\\frac{\\rho_0}{\\varepsilon_0} - 0 = \\frac{\\rho_0}{\\varepsilon_0}$ となり、両系とも $\\frac{\\rho_0}{\\varepsilon_0}$ で一致する",
+        "円柱の発散は $\\frac{dE_r}{dr} = \\frac{\\rho_0}{2\\varepsilon_0}$ のみで計算されるため $\\frac{\\rho_0}{\\varepsilon_0}$ の半分になる",
+        "平板の外部（$x \\gt a$）では電界が $E_x = \\frac{\\rho_0 a}{\\varepsilon_0} \\neq 0$ なので、ポアソン方程式は $\\frac{d^2 V}{dx^2} = \\frac{\\rho_0}{\\varepsilon_0} \\neq 0$ となる",
+        "境界 $r = a$ での傾き差 $\\Delta E'_r$ は円柱では $\\frac{\\rho_0}{2\\varepsilon_0}$ であり、平板の $\\frac{\\rho_0}{\\varepsilon_0}$ とは異なる"
+      ],
+      "answer": 0,
+      "noteLine": "微分検算：$\\nabla\\cdot\\mathbf{E}=\\frac{\\rho}{\\varepsilon_0}$・$\\nabla^2 V=-\\frac{\\rho}{\\varepsilon_0}$ 両系成立、境界傾き跳躍 $\\Delta E'(a)=\\frac{\\rho_0}{\\varepsilon_0}$ 一致",
+      "explanation": "【厳密検算】① 円柱（$r \\gt 0$）：発散は $\\frac{1}{r}\\frac{d}{dr}(r E_r) = \\frac{dE_r}{dr} + \\frac{E_r}{r}$ です！内部では $\\frac{1}{r}\\frac{d}{dr}(\\frac{\\rho_0 r^2}{2\\varepsilon_0}) = \\frac{\\rho_0}{\\varepsilon_0}$、外部では $\\frac{1}{r}\\frac{d}{dr}(\\frac{\\rho_0 a^2}{2\\varepsilon_0}) = 0$（$rE_r$ が定数なので $\\frac{dE_r}{dr}$ と $\\frac{E_r}{r}$ が打ち消し合う！）。② 平板：$\\frac{dE_x}{dx} = \\frac{\\rho_0}{\\varepsilon_0}$（$|x| \\lt a$）、$= 0$（$|x| \\gt a$：定数の微分はゼロ！）。③ 境界傾き跳躍の統一定理：任意の次元 $D=1, 2, 3$ で $\\frac{dE}{d\\xi} + \\frac{D-1}{\\xi}E = \\frac{\\rho}{\\varepsilon_0}$ が成立します。境界 $\\xi = a$ で $E$ 自身が連続なので曲率項 $\\frac{D-1}{a}E$ は左右で同じ値になり、引き算すると消えて必ず $E'(a^-) - E'(a^+) = \\frac{\\rho(a^-)}{\\varepsilon_0} = \\frac{\\rho_0}{\\varepsilon_0}$ になります！（円柱：$\\frac{\\rho_0}{2\\varepsilon_0} - (-\\frac{\\rho_0}{2\\varepsilon_0}) = \\frac{\\rho_0}{\\varepsilon_0}$、平板：$\\frac{\\rho_0}{\\varepsilon_0} - 0 = \\frac{\\rho_0}{\\varepsilon_0}$、球：$\\frac{\\rho_0}{3\\varepsilon_0} - (-\\frac{2\\rho_0}{3\\varepsilon_0}) = \\frac{\\rho_0}{\\varepsilon_0}$ と全次元で同じ！）"
+    },
+    {
+      "id": "em-gcp-01-q9",
+      "stepLabel": "Step 9 / 14：【$D$ 次元統一法則】平板 ($D=1$)・円柱 ($D=2$)・球 ($D=3$) の比較",
+      "question": "中心から表面までの特性距離（半幅／半径）が同じ $a$、内部の一様電荷密度が同じ $\\rho_0 \\gt 0$ である ① 無限平板 ($D=1$)、② 無限長円柱 ($D=2$)、③ 球 ($D=3$, EM-2-3) について、中心からの距離 $\\xi$（$\\xi = |x|, r_{\\text{cyl}}, r_{\\text{sph}}$）における内部電界 $E_{\\text{in}}(\\xi)$、外部電界 $E_{\\text{out}}(\\xi)$、および中心と表面の電位差 $\\Delta V = V(0) - V(a)$ を統一的に比較した正しい記述はどれ？",
+      "choices": [
+        "全 $3$ 種は単一の $D$ 次元統一式 $E_{\\text{in}}(\\xi) = \\frac{\\rho_0\\xi}{D\\varepsilon_0}\\ (0\\le\\xi\\le a)$、$E_{\\text{out}}(\\xi) = \\frac{\\rho_0 a}{D\\varepsilon_0}\\left(\\frac{a}{\\xi}\\right)^{D-1}\\ (\\xi\\ge a)$、および $\\Delta V = V(0) - V(a) = \\frac{\\rho_0 a^2}{2D\\varepsilon_0}$ に従う。したがって同位置の内部電界比および電位差比は「平板 : 円柱 : 球 $= 1 : \\frac{1}{2} : \\frac{1}{3} = 6 : 3 : 2$」となる",
+        "同じ密度 $\\rho_0$ なら球のほうが 3 方向に電荷が広がるため、内部電界および電位差 $\\Delta V$ は「平板 $\\lt$ 円柱 $\\lt$ 球（比 $1 : 2 : 3$）」の順に大きくなる",
+        "外部電界の減衰則は 3 次元空間のクーロン力と同じため、円柱も平板も球と同様に $E_{\\text{out}} \\propto \\xi^{-2}$ で減衰する",
+        "電位差 $\\Delta V = V(0) - V(a)$ の分母はどの次元でも同じ $2\\varepsilon_0$（すなわち $\\frac{\\rho_0 a^2}{2\\varepsilon_0}$）になる"
+      ],
+      "answer": 0,
+      "noteLine": "D次元統一則 ($D=1,2,3$)：$E_{\\text{in}}=\\frac{\\rho_0\\xi}{D\\varepsilon_0}$、$E_{\\text{out}}\\propto \\xi^{-(D-1)}$、$\\Delta V=\\frac{\\rho_0 a^2}{2D\\varepsilon_0}$（板:柱:球 $= 6:3:2$）",
+      "explanation": "【幾何学で一発理解！】ガウス面の面積を $S_D(\\xi)$、囲まれた体積を $V_D(\\xi)$ とすると、1次元（平板：$V_1 = 2A\\xi,\\; S_1 = 2A$）、2次元（円柱：$V_2 = \\pi\\xi^2 L,\\; S_2 = 2\\pi\\xi L$）、3次元（球：$V_3 = \\frac{4}{3}\\pi\\xi^3,\\; S_3 = 4\\pi\\xi^2$）であり、体積と表面積の比は常に $V_D/S_D = \\xi/D$ になります！よって $E_{\\text{in}}(\\xi) = \\frac{\\rho_0 V_D}{\\varepsilon_0 S_D} = \\frac{\\rho_0\\xi}{D\\varepsilon_0}$、これを $0 \\to a$ で積分すれば $\\Delta V = V(0)-V(a) = \\frac{\\rho_0 a^2}{2D\\varepsilon_0}$ が即座に出ます（$D=1: \\frac{1}{2},\\; D=2: \\frac{1}{4},\\; D=3: \\frac{1}{6}$）。外部では面積が $\\xi^{D-1}$ で広がるため $E_{\\text{out}} \\propto \\xi^{-(D-1)}$（平板は $0$ 次＝一定、円柱は $\\xi^{-1}$、球は $\\xi^{-2}$）になります。つまり無限に広がる方向が多いほど電気力線が横に逃げないため電界が強く残るのです！"
+    },
+    {
+      "id": "em-gcp-01-q10",
+      "stepLabel": "Step 10 / 14：【応用 1：円筒拡張】中空円筒殻（$b \\le r \\le c$）と非一様円柱 $\\rho(r)=\\alpha r$",
+      "question": "円筒対称ガウスの法則の代表的な応用問題として、① 内半径 $b$・外半径 $c$（$0 \\lt b \\lt c$）の中空無限円筒殻の肉厚部（$b \\le r \\le c$）のみに一様密度 $\\rho_0 \\gt 0$（他は真空）が分布する場合の全 3 領域の電界 $E_r(r)$、および ② 半径 $a$ の充実円柱（$0 \\le r \\le a$）に非一様密度 $\\rho(r) = \\alpha r$（$\\alpha \\gt 0$ [C/m$^4$]）が分布する場合の内部電界 $E_r(r)$ の正しい組はどれ？",
+      "choices": [
+        "① 中空円筒殻：$0 \\le r \\le b$ で $E_r = 0$（静電遮蔽）、$b \\le r \\le c$ で $\\lambda_{\\text{in}}(r) = \\pi(r^2 - b^2)\\rho_0$ より $E_r(r) = \\frac{\\rho_0(r^2 - b^2)}{2\\varepsilon_0 r}$、$r \\ge c$ で $E_r(r) = \\frac{\\rho_0(c^2 - b^2)}{2\\varepsilon_0 r}$。② 非一様円柱：$0 \\le r \\le a$ で $\\lambda_{\\text{in}}(r) = \\int_0^r (\\alpha r')\\,2\\pi r'\\,dr' = \\frac{2\\pi\\alpha r^3}{3}$ より $E_r(r) = \\frac{\\alpha r^2}{3\\varepsilon_0}$（$r \\ge a$ で $\\frac{\\alpha a^3}{3\\varepsilon_0 r}$）",
+        "① 中空円筒殻：$b \\le r \\le c$ で $E_r(r) = \\frac{\\rho_0(r - b)^2}{2\\varepsilon_0 r}$。② 非一様円柱：$0 \\le r \\le a$ で $E_r(r) = \\frac{\\alpha r^2}{4\\varepsilon_0}$（球と同じ分母 $4\\varepsilon_0$）",
+        "① 中空円筒殻：$0 \\le r \\le b$ でも外殻の電荷により内側向き電界 $E_r = -\\frac{\\rho_0 b}{2\\varepsilon_0}$ が生じる。② 非一様円柱：$E_r(r) = \\frac{\\alpha r^2}{2\\varepsilon_0}$",
+        "① 中空円筒殻：$b \\le r \\le c$ で $E_r(r) = \\frac{\\rho_0 r}{2\\varepsilon_0}$。② 非一様円柱：$\\lambda_{\\text{in}}(r) = \\pi r^2(\\alpha r) = \\pi\\alpha r^3$ より $E_r(r) = \\frac{\\alpha r^2}{2\\varepsilon_0}$"
+      ],
+      "answer": 0,
+      "noteLine": "円筒応用：中空殻 $E_r=\\frac{\\rho_0(r^2-b^2)}{2\\varepsilon_0 r}\\ (b\\le r\\le c)$；非一様 $\\rho=\\alpha r$ は $E_r=\\frac{\\alpha r^2}{3\\varepsilon_0}\\ (r\\le a)$",
+      "explanation": "【途中式と極限検算】① 中空円筒殻：内腔（$r \\lt b$）にはガウス面内に電荷がゼロなので $E_r = 0$。肉厚部（$b \\le r \\le c$）の断面積は $\\pi r^2 - \\pi b^2$ なので $\\lambda_{\\text{in}}(r) = \\pi(r^2 - b^2)\\rho_0 \\implies E_r(r) = \\frac{\\rho_0(r^2 - b^2)}{2\\varepsilon_0 r}$。（よくある誤答 $(r-b)^2$ に注意！面積は $r^2 - b^2$ です！）検算すると $b \\to 0, c \\to a$ で充実円柱 $\\frac{\\rho_0 r}{2\\varepsilon_0}$ に戻り、$\\nabla\\cdot\\mathbf{E} = \\frac{1}{r}\\frac{d}{dr}(\\frac{\\rho_0(r^2-b^2)}{2\\varepsilon_0}) = \\frac{\\rho_0}{\\varepsilon_0}$ で厳密一致します。② 非一様円柱 $\\rho(r) = \\alpha r$：円筒殻体積要素 $2\\pi r' L\\,dr'$ を用いると $\\lambda_{\\text{in}}(r) = \\int_0^r \\alpha r'\\,2\\pi r'\\,dr' = 2\\pi\\alpha\\frac{r^3}{3}$ となり、$E_r(r) = \\frac{\\lambda_{\\text{in}}}{2\\pi\\varepsilon_0 r} = \\frac{\\alpha r^2}{3\\varepsilon_0}$（球では $\\frac{\\alpha r^2}{4\\varepsilon_0}$、円柱では $\\frac{\\alpha r^2}{3\\varepsilon_0}$！）です。発散検算 $\\frac{1}{r}\\frac{d}{dr}(\\frac{\\alpha r^3}{3\\varepsilon_0}) = \\frac{\\alpha r}{\\varepsilon_0}$ も完璧です！"
+    },
+    {
+      "id": "em-gcp-01-q11",
+      "stepLabel": "Step 11 / 14：【応用 2：平板拡張】平行 $2$ 平板の重ね合わせ＆非一様平板 $\\rho(x)=\\rho_0(1-\\frac{|x|}{a})$",
+      "question": "平板ガウスの法則の $2$ つの重要な応用として、① 中心 $x = -d$ に厚さ $2a$・密度 $+\\rho_0$ の無限平板、中心 $x = +d$（$d \\gt a$）に厚さ $2a$・密度 $-\\rho_0$ の無限平板を平行配置したときの重畳電界 $E_x(x)$（および $a \\to 0,\\; \\sigma = 2a\\rho_0$ 一定の極限）、ならびに ② $-a \\le x \\le a$ の単一平板で中心最大・表面ゼロの非一様密度 $\\rho(x) = \\rho_0\\left(1 - \\frac{|x|}{a}\\right)$ としたときの内部電界 $E_x(x)$（$0 \\le x \\le a$）の最大位置として正しい組はどれ？",
+      "choices": [
+        "① 重ね合わせ：平板間の真空領域（$-d+a \\le x \\le d-a$）では両平板の電界が同向きに足されて一様電界 $E_x = +\\frac{2a\\rho_0}{\\varepsilon_0} = +\\frac{\\sigma}{\\varepsilon_0}$ となり、両平板の完全外側（$x \\le -d-a$ および $x \\ge d+a$）では互いに打ち消し合って $E_x = 0$ となる（$a \\to 0$ で平行平板コンデンサに帰着）。② 非一様平板：$0 \\le x \\le a$ で $E_x(x) = \\frac{\\rho_0 x}{\\varepsilon_0}\\left(1 - \\frac{x}{2a}\\right)$ となり、球（EM-2-3：$r_{\\max}=\\frac{2}{3}a$）と異なりピルボックス面積 $A$ が拡大しないため**単調増加して表面 $x = a$ で最大**（$\\frac{\\rho_0 a}{2\\varepsilon_0}$）をとる",
+        "① 重ね合わせ：平板間（$-d+a \\le x \\le d-a$）で電界が打ち消し合って $E_x = 0$ になり、外側で $E_x = \\pm\\frac{\\sigma}{\\varepsilon_0}$ が残る",
+        "② 非一様平板：$E_x(x) = \\frac{\\rho_0 x}{\\varepsilon_0}\\left(1 - \\frac{x}{2a}\\right)$ は球の場合と同じく表面より内側の $x = \\frac{2}{3}a$ で極大値をとる",
+        "① 重ね合わせ：平板間の真空領域の電界は単一平板と同じ $E_x = +\\frac{\\sigma}{2\\varepsilon_0}$ であり、$a \\to 0$ でも $\\frac{\\sigma}{2\\varepsilon_0}$ のままである"
+      ],
+      "answer": 0,
+      "noteLine": "平板応用：$+\\rho_0,-\\rho_0$ 平行配置で間隙 $E=\\frac{\\sigma}{\\varepsilon_0}$・外側 $0$（コンデンサ極限）；$\\rho_0(1-\\frac{|x|}{a})$ は $E_x=\\frac{\\rho_0 x}{\\varepsilon_0}(1-\\frac{x}{2a})$ で単調増加",
+      "explanation": "【重ね合わせの威力を体感！】① $+\\rho_0$ 平板（左）は左外側に $-\\frac{\\sigma}{2\\varepsilon_0}$・右外側に $+\\frac{\\sigma}{2\\varepsilon_0}$ を作り、$-\\rho_0$ 平板（右）は右向きに引き込むため左外側に $+\\frac{\\sigma}{2\\varepsilon_0}$・右外側に $-\\frac{\\sigma}{2\\varepsilon_0}$ を作ります（ここで $\\sigma = 2a\\rho_0$）。よって両平板の「間」では $+\\frac{\\sigma}{2\\varepsilon_0} + \\frac{\\sigma}{2\\varepsilon_0} = +\\frac{\\sigma}{\\varepsilon_0}$ に強め合い、「外側」では完璧に打ち消し合って $0$ になります！$a \\to 0$ にすれば平行平板コンデンサの公式そのものです（なお各平板の内部では $0$ から $\\frac{\\sigma}{\\varepsilon_0}$ へ直線変化します）。② $\\rho(x) = \\rho_0(1-|x|/a)$ の 1 次元版：$\\frac{dE_x}{dx} = \\frac{\\rho(x)}{\\varepsilon_0} \\ge 0$ なので、$\\rho \\ge 0$ である限り $E_x(x)$ は絶対に減少せず、表面 $x=a$ まで単調増加します！（球では $\\frac{dE}{dr} = \\frac{\\rho}{\\varepsilon_0} - \\frac{2E}{r}$ の $-\\frac{2E}{r}$ 項があるため内部極大が出ましたが、平板には曲率項がないのです！）"
+    },
+    {
+      "id": "em-gcp-01-q12",
+      "stepLabel": "Step 12 / 14：【応用 3：仕事と力学】内部電位差の仕事＆負粒子 $-q_0$ の単振動角周波数 $\\omega_{\\text{osc}}$",
+      "question": "一様正電荷密度 $\\rho_0 \\gt 0$ を固定した ① 無限平板（$-a \\le x \\le a$）、② 無限長円柱（$0 \\le r \\le a$）、および ③ 球（EM-2-3）について、(A) 正の試験電荷 $+q_0 \\gt 0$ を表面から中心まで運ぶ外力の仕事 $W_{\\text{ext}}(a \\to 0)$、および (B) 各電荷分布の中心付近（内部）に置いた負の点粒子（質量 $m$、電荷 $-q_0 \\lt 0$）が行う単振動の角周波数 $\\omega_{\\text{osc}}$ [rad/s] の正しい組はどれ？",
+      "choices": [
+        "(A) $W_{\\text{ext}}(a\\to 0) = q_0[V(0)-V(a)] = \\frac{q_0\\rho_0 a^2}{2D\\varepsilon_0}$（平板 $\\frac{q_0\\rho_0 a^2}{2\\varepsilon_0}$、円柱 $\\frac{q_0\\rho_0 a^2}{4\\varepsilon_0}$）。(B) 内部電界が距離に比例するため復元力 $\\mathbf{F} = -\\frac{q_0\\rho_0}{D\\varepsilon_0}\\boldsymbol{\\xi}$ が働き、単振動角周波数は $\\omega_{\\text{slab}} = \\sqrt{\\frac{q_0\\rho_0}{\\varepsilon_0 m}}$、$\\omega_{\\text{cyl}} = \\sqrt{\\frac{q_0\\rho_0}{2\\varepsilon_0 m}}$、$\\omega_{\\text{sph}} = \\sqrt{\\frac{q_0\\rho_0}{3\\varepsilon_0 m}}$ となり、比 $\\omega_{\\text{slab}} : \\omega_{\\text{cyl}} : \\omega_{\\text{sph}} = 1 : \\frac{1}{\\sqrt{2}} : \\frac{1}{\\sqrt{3}}$ を満たす",
+        "(A) 平板・円柱ともに $W_{\\text{ext}}(a\\to 0) = 0$。(B) $\\omega_{\\text{slab}} = \\sqrt{\\frac{q_0\\rho_0}{\\varepsilon_0 m}}$ だが、円柱と球の内部では復元力が距離に比例せず単振動しない",
+        "(B) 単振動角周波数は $\\omega_{\\text{slab}} = \\sqrt{\\frac{q_0\\rho_0}{2\\varepsilon_0 m}}$、$\\omega_{\\text{cyl}} = \\sqrt{\\frac{q_0\\rho_0}{4\\varepsilon_0 m}}$（$2$ 倍小さい値になる）",
+        "(B) 球の方が $3$ 次元的に囲まれているため復元力が強く、$\\omega_{\\text{slab}} \\lt \\omega_{\\text{cyl}} \\lt \\omega_{\\text{sph}}$ となる"
+      ],
+      "answer": 0,
+      "noteLine": "仕事＆単振動：$W_{\\text{ext}}(a\\to 0)=\\frac{q_0\\rho_0 a^2}{2D\\varepsilon_0}$；$-q_0$ の単振動 $\\omega=\\sqrt{\\frac{q_0\\rho_0}{D\\varepsilon_0 m}}$（比 $1:\\frac{1}{\\sqrt{2}}:\\frac{1}{\\sqrt{3}}$）",
+      "explanation": "【力学との美しい融合】① 仕事：$W_{\\text{ext}}(a\\to 0) = q_0[V(0)-V(a)]$ なので、Step 9 の電位差 $\\Delta V = \\frac{\\rho_0 a^2}{2D\\varepsilon_0}$ に $q_0$ を掛けるだけです！② 単振動：一様分布 $\\rho_0$ の内部では平板（$x$ 軸方向）、円柱（$xy$ 面内の動径方向）、球（3次元動径方向）のすべてで電界が $\\mathbf{E}_{\\text{in}} = \\frac{\\rho_0}{D\\varepsilon_0}\\boldsymbol{\\xi}$ と位置に比例します！したがって負電荷 $-q_0$ にはばね定数 $k_{\\text{eff}} = \\frac{q_0\\rho_0}{D\\varepsilon_0}$ のフック型復元力 $\\mathbf{F} = -k_{\\text{eff}}\\boldsymbol{\\xi}$ が働き、運動方程式 $m\\ddot{\\boldsymbol{\\xi}} = -k_{\\text{eff}}\\boldsymbol{\\xi}$ より $\\omega_{\\text{osc}} = \\sqrt{\\frac{k_{\\text{eff}}}{m}} = \\sqrt{\\frac{q_0\\rho_0}{D\\varepsilon_0 m}}$ となります！（プラズマ中の電子のプラズマ振動数 $\\omega_p = \\sqrt{\\frac{n e^2}{\\varepsilon_0 m_e}}$ は、実はこの 1 次元平板振動 $D=1$ と全く同じ式です！）【次元検算】$[\\frac{q_0\\rho_0}{\\varepsilon_0 m}] = \\frac{\\text{C}\\cdot(\\text{C/m}^3)}{(\\text{C/V}\\cdot\\text{m})\\cdot\\text{kg}} = \\frac{\\text{C}\\cdot\\text{V}}{\\text{kg}\\cdot\\text{m}^2} = \\frac{\\text{J}}{\\text{kg}\\cdot\\text{m}^2} = \\text{s}^{-2}$ ゆえ平方根は [rad/s] です！"
+    },
+    {
+      "id": "em-gcp-01-q13",
+      "stepLabel": "Step 13 / 14：【数値検算】$a = 0.10\\ \\text{m},\\; \\rho_0 = \\frac{2.0}{\\pi}\\ \\mu\\text{C/m}^3$ での円柱・平板（＋球・中空）具体値",
+      "question": "$k_e = \\frac{1}{4\\pi\\varepsilon_0} = 9.0\\times 10^9\\ \\text{N}\\cdot\\text{m}^2/\\text{C}^2$（すなわち $\\frac{1}{\\varepsilon_0} = 36\\pi\\times 10^9\\ \\text{m/F}$）の真空中において、$a = 0.10\\ \\text{m}$、$\\rho_0 = \\frac{2.0}{\\pi}\\ \\mu\\text{C/m}^3$（$\\approx 0.637\\ \\mu\\text{C/m}^3$）とする（$\\frac{\\rho_0}{\\varepsilon_0} = 7.2\\times 10^4\\ \\text{V/m}^2$）。円柱（$V_{\\text{cyl}}(a)=0$ 基準）と平板（$V_{\\text{slab}}(0)=0$ 基準）の境界・内部・外部の数値としてすべて正しい組はどれ？",
+      "choices": [
+        "等価密度：$\\lambda_{\\text{cyl}} = 20\\ \\text{nC/m},\\; \\sigma_{\\text{slab}} = \\frac{400}{\\pi}\\ \\text{nC/m}^2$。円柱：$E_{\\text{cyl}}(a) = 3600\\ \\text{V/m}$、$E_{\\text{cyl}}(\\frac{a}{2}) = E_{\\text{cyl}}(2a) = 1800\\ \\text{V/m}$、$V_{\\text{cyl}}(0) = 180\\ \\text{V}$、$V_{\\text{cyl}}(\\frac{a}{2}) = 135\\ \\text{V}$、$V_{\\text{cyl}}(2a) = -360\\ln 2 \\approx -249.5\\ \\text{V}$。平板：$E_{\\text{slab}}(a) = E_{\\text{slab}}(2a) = 7200\\ \\text{V/m}$、$E_{\\text{slab}}(\\frac{a}{2}) = 3600\\ \\text{V/m}$、$V_{\\text{slab}}(\\frac{a}{2}) = -90\\ \\text{V}$、$V_{\\text{slab}}(a) = -360\\ \\text{V}$、$V_{\\text{slab}}(2a) = -1080\\ \\text{V}$（同条件の球は $E_{\\text{sph}}(a) = 2400\\ \\text{V/m},\\; \\Delta V_{\\text{sph}} = 120\\ \\text{V}$）",
+        "円柱：$E_{\\text{cyl}}(a) = 7200\\ \\text{V/m}$、$V_{\\text{cyl}}(0) = 360\\ \\text{V}$。平板：$E_{\\text{slab}}(a) = 3600\\ \\text{V/m}$、$V_{\\text{slab}}(a) = -180\\ \\text{V}$",
+        "円柱：$E_{\\text{cyl}}(a) = 3600\\ \\text{V/m}$、$E_{\\text{cyl}}(2a) = 900\\ \\text{V/m}$（$1/r^2$ 減衰）。平板：$E_{\\text{slab}}(2a) = 3600\\ \\text{V/m}$",
+        "円柱：$V_{\\text{cyl}}(0) = 180\\ \\text{V}$、$V_{\\text{cyl}}(\\frac{a}{2}) = 90\\ \\text{V}$。平板：$V_{\\text{slab}}(2a) = -720\\ \\text{V}$"
+      ],
+      "answer": 0,
+      "noteLine": "数値検算 ($a=0.1\\text{m}, \\rho_0=\\frac{2}{\\pi}\\mu\\text{C/m}^3$)：柱 $E(a)=3600\\text{V/m}, V(0)=180\\text{V}$；板 $E(a)=7200\\text{V/m}, V(a)=-360\\text{V}, V(2a)=-1080\\text{V}$",
+      "explanation": "【途中計算（すべて美しい整数！）】まず基本定数比を計算すると $\\frac{\\rho_0}{\\varepsilon_0} = \\left(\\frac{2.0}{\\pi}\\times 10^{-6}\\right)(36\\pi\\times 10^9) = 7.2\\times 10^4\\ \\text{V/m}^2$ です！① 等価密度：$\\lambda_{\\text{cyl}} = \\pi(0.10)^2\\left(\\frac{2.0}{\\pi}\\times 10^{-6}\\right) = 2.0\\times 10^{-8}\\ \\text{C/m} = 20\\ \\text{nC/m}$、$\\sigma_{\\text{slab}} = 2(0.10)\\left(\\frac{2.0}{\\pi}\\times 10^{-6}\\right) = \\frac{0.40}{\\pi}\\ \\mu\\text{C/m}^2 = \\frac{400}{\\pi}\\ \\text{nC/m}^2$。② 円柱：$E_{\\text{cyl}}(a) = \\frac{1}{2}(7.2\\times 10^4)(0.10) = 3600\\ \\text{V/m}$、$E_{\\text{cyl}}(a/2) = 1800\\ \\text{V/m}$、外部 $r=2a$ は $1/r$ ゆえ $E_{\\text{cyl}}(2a) = 3600/2 = 1800\\ \\text{V/m}$（内側の $a/2$ と外側の $2a$ が等しい！）。電位は $V_{\\text{cyl}}(0) = \\frac{1}{4}(7.2\\times 10^4)(0.01) = 180\\ \\text{V}$、$V_{\\text{cyl}}(a/2) = 180(1 - \\frac{1}{4}) = 135\\ \\text{V}$、$V_{\\text{cyl}}(2a) = -360\\ln 2 \\approx -249.5\\ \\text{V}$。③ 平板：$E_{\\text{slab}}(a) = (7.2\\times 10^4)(0.10) = 7200\\ \\text{V/m} = E_{\\text{slab}}(2a)$、$E_{\\text{slab}}(a/2) = 3600\\ \\text{V/m}$。電位は $V_{\\text{slab}}(a/2) = -\\frac{1}{2}(7.2\\times 10^4)(0.05)^2 = -90\\ \\text{V}$、$V_{\\text{slab}}(a) = -360\\ \\text{V}$、$V_{\\text{slab}}(2a) = -7200\\times (0.20 - 0.05) = -1080\\ \\text{V}$（別検算：$V(a) - E(a)\\cdot a = -360 - 720 = -1080\\ \\text{V}$ で完全一致！）。"
+    },
+    {
+      "id": "em-gcp-01-q14",
+      "stepLabel": "Step 14 / 14：【総検算】単位・次元・境界条件・全極限条件の最終チェック（ゴール！）",
+      "question": "本問で導出した円筒対称・平面対称の公式群について、単位・次元、境界条件、およびすべての極限条件の総検算として正しいものはどれ？",
+      "choices": [
+        "① 次元：$[\\frac{\\rho_0 a}{\\varepsilon_0}] = \\frac{(\\text{C/m}^3)\\cdot\\text{m}}{\\text{C}/(\\text{V}\\cdot\\text{m})} = \\text{V/m}$、$[\\frac{\\lambda_{\\text{cyl}}}{\\varepsilon_0 r}] = \\text{V/m}$、$[\\frac{\\sigma_{\\text{slab}}}{\\varepsilon_0}] = \\text{V/m}$、$[\\frac{\\rho_0 a^2}{\\varepsilon_0}] = \\text{V}$ で全式整合。② 境界条件：$r = a,\\; x = \\pm a$ で面電荷 $\\sigma_{\\text{surf}} = 0$ ゆえ $E, V$ 連続・傾き跳躍 $\\frac{\\rho_0}{\\varepsilon_0}$。③ 極限：中心 $r, x \\to 0$ で $E \\to 0$（特異性なし）；細線極限（$a\\to 0,\\; \\lambda_{\\text{cyl}} = \\pi a^2\\rho_0$ 一定）で円柱外は無限直線電荷 $\\frac{\\lambda_{\\text{cyl}}}{2\\pi\\varepsilon_0 r}$ に一致；薄膜極限（$a\\to 0,\\; \\sigma_{\\text{slab}} = 2a\\rho_0$ 一定）で平板外は無限平面電荷 $\\pm\\frac{\\sigma_{\\text{slab}}}{2\\varepsilon_0}$ に一致かつ $\\Delta V = \\frac{\\sigma_{\\text{slab}}a}{4\\varepsilon_0} \\to 0$ で $x=0$ 電位連続・電界不連続跳躍 $\\frac{\\sigma_{\\text{slab}}}{\\varepsilon_0}$ へ帰着する",
+        "① $[\\frac{\\rho_0 a^2}{\\varepsilon_0}]$ の単位は電界の [V/m] であり、電位の [V] ではない。③ 中心 $r\\to 0$ では円柱外部の式 $\\frac{\\lambda_{\\text{cyl}}}{2\\pi\\varepsilon_0 r}$ が適用されて無限大に発散する",
+        "③ 薄膜極限（$a\\to 0,\\; \\sigma_{\\text{slab}}$ 一定）では平板外部の電界も $\\frac{\\sigma_{\\text{slab}}}{2\\varepsilon_0} \\to 0$ になって消滅する",
+        "③ 細線極限（$a\\to 0,\\; \\lambda_{\\text{cyl}}$ 一定）をとると、円柱内部の中心・表面間電位差 $V_{\\text{cyl}}(0)-V_{\\text{cyl}}(a) = \\frac{\\lambda_{\\text{cyl}}}{4\\pi\\varepsilon_0}$ も必ず $0$ に収束する"
+      ],
+      "answer": 0,
+      "noteLine": "総検算OK：全式次元一致；中心 $E\\to 0$；$a\\to 0$ で無限直線 $\\frac{\\lambda}{2\\pi\\varepsilon_0 r}$・無限平面 $\\pm\\frac{\\sigma}{2\\varepsilon_0}$ へ帰着",
+      "explanation": "【総検算完了】① 「単位・次元」：$[\\varepsilon_0] = \\text{C}/(\\text{V}\\cdot\\text{m})$ から $[\\rho_0 a / \\varepsilon_0] = \\text{V/m}$、$[\\rho_0 a^2 / \\varepsilon_0] = \\text{V}$ で、さらに $\\ln(r/a)$ の中身が無次元・$\\operatorname{sgn}(x)$ が無次元であるため全式の次元が完全一致します。② 「中心極限」：$r, x \\to 0$ では内部式が使われるため $E \\to 0$ で発散しません。③ 「細線・薄膜極限（EM-2-1 との完全接続！）」：$\\lambda_{\\text{cyl}} = \\pi a^2\\rho_0$ を保って $a \\to 0$ とすると円柱外は無限直線電荷（$E = \\frac{\\lambda}{2\\pi\\varepsilon_0 r}$）に一致します（なお内部電位差 $\\frac{\\lambda_{\\text{cyl}}}{4\\pi\\varepsilon_0}$ は $a$ に依らず定数で、$r\\gt a$ の $\\ln(r/a)$ が発散します）。一方 $\\sigma_{\\text{slab}} = 2a\\rho_0$ を保って $a \\to 0$ とすると、平板外は無限帯電平面 $\\pm\\frac{\\sigma_{\\text{slab}}}{2\\varepsilon_0}$ に一致し、表裏の電位差 $\\frac{\\sigma_{\\text{slab}}a}{4\\varepsilon_0} \\to 0$ となって薄い面電荷膜（$V$ 連続・$E$ が $\\frac{\\sigma}{\\varepsilon_0}$ ジャンプ）へ美しく移行します。④ 「無電荷極限」：$\\rho_0 \\to 0$ で $E \\to 0,\\; V \\to 0$。これで EM-2-4 完全制覇です！"
+    }
+  ]
+}

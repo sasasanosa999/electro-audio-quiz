@@ -230,7 +230,9 @@
       "category": "electromagnetism",
       "topic": "静電界：ガウスの法則（円筒対称・平面対称）",
       "detail": "無限長円柱内部の一様密度 ρ0、厚さ2a無限平板内部の一様密度 ρ0 の内外の電界 E と電位 V",
-      "status": "pending"
+      "status": "done",
+      "setFile": "./data/sets/basic-em-gauss-cylindrical-planar.json",
+      "completedAt": "2026-12-13"
     },
     {
       "id": "ec-2-4",

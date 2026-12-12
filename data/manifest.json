@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-12T15:04:29.777Z",
-  "setCount": 32,
-  "totalQuestions": 374,
+  "generatedAt": "2026-12-12T18:06:16.786Z",
+  "setCount": 33,
+  "totalQuestions": 388,
   "files": [
     "./data/sets/advanced-amp-01.json",
     "./data/sets/advanced-dac-01.json",
@@ -27,6 +27,7 @@
     "./data/sets/basic-em-cylindrical-spherical.json",
     "./data/sets/basic-em-divergence-theorem.json",
     "./data/sets/basic-em-electric-dipole.json",
+    "./data/sets/basic-em-gauss-cylindrical-planar.json",
     "./data/sets/basic-em-gauss-spherical.json",
     "./data/sets/basic-em-line-integral-potential.json",
     "./data/sets/basic-em-maxwell-wave.json",
