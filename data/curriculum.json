@@ -164,7 +164,9 @@
       "category": "electromagnetism",
       "topic": "静電界：クーロンの法則と連続分布電荷の直接積分",
       "detail": "有限長直線電荷・帯電リング・帯電円板の軸上電界Eと電位Vの直接積分と極限確認",
-      "status": "pending"
+      "status": "done",
+      "setFile": "./data/sets/basic-em-coulomb-continuous.json",
+      "completedAt": "2026-12-12"
     },
     {
       "id": "ec-2-1",

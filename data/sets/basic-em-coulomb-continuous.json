@@ -1,0 +1,241 @@
+{
+  "id": "basic-em-coulomb-continuous-01",
+  "mode": "basic",
+  "category": "electromagnetism",
+  "title": "EM-2-1：静電界（クーロンの法則と連続分布電荷の直接積分）",
+  "createdAt": "2026-12-12",
+  "diagram": "./assets/diagrams/basic-em-coulomb-continuous.svg",
+  "examPrompt": "3次元右手系直交座標系 $(x, y, z)$ [m]（正規直交基底 $(\\mathbf{e}_x, \\mathbf{e}_y, \\mathbf{e}_z)$）の真空中において、真空の誘電率を $\\varepsilon_0$ [F/m]、クーロン定数を $k_e = \\frac{1}{4\\pi\\varepsilon_0}$ [$\\text{N}\\cdot\\text{m}^2/\\text{C}^2$] とする。有限分布電荷に対しては無限遠を電位の基準 $V(\\infty) = 0$ [V] と定め、静電界 $\\mathbf{E}$ [V/m] と電位 $V$ [V] をクーロンの法則から直接積分によって求めよ。(1) 有限長直線電荷：$x$ 軸上の区間 $-L \\le x' \\le L$（$L \\gt 0$ [m]）に一様な線電荷密度 $\\lambda \\gt 0$ [C/m]（総電荷 $Q_{\\text{line}} = 2\\lambda L$ [C]）が分布している。垂直二等分線上（$y$ 軸上）の点 $P(0, y, 0)$（$y \\gt 0$ [m]）における $\\mathbf{E}(0,y,0)$ と電位 $V(0,y,0)$ を直接積分で導出し、$E_y = -\\left.\\frac{\\partial V}{\\partial y}\\right|_{x=0}$ を検算せよ。また、無限長極限 $L \\to \\infty$（$\\lambda$ 一定、電位差 $V(y)-V(y_0)$ 含む）および遠方点電荷極限 $y \\gg L$（$Q_{\\text{line}}$ 一定）を確認せよ。(2) 帯電リング：$xy$ 平面（$z'=0$）上の原点中心・半径 $a \\gt 0$ [m] の円周に一様な総電荷 $Q = 2\\pi a\\lambda \\gt 0$ [C] が分布している。$z$ 軸上の任意の点 $P(0, 0, z)$（$z \\in \\mathbb{R}$）における $\\mathbf{E}(0,0,z)$ と電位 $V(0,0,z)$ を求め、$E_z = -\\frac{dV}{dz}$ および $|E_z(z)|$ が最大となる位置 $z$ を導出せよ。(3) 帯電円板：$xy$ 平面（$z'=0$）上の原点中心・半径 $R \\gt 0$ [m] の円板（$0 \\le r' \\le R$）に一様な面電荷密度 $\\sigma \\gt 0$ [C/m$^2$]（総電荷 $Q_{\\text{disk}} = \\pi R^2\\sigma$ [C]）が分布している。$z$ 軸上の点 $P(0, 0, z)$（$z \\neq 0$）における $\\mathbf{E}(0,0,z)$ と $V(0,0,z)$ を帯電リングの重ね合わせとして導出し、$E_z = -\\frac{dV}{dz}$、$z = 0^\\pm$ での電界の不連続跳躍 $\\Delta E_z$、無限平面極限 $R \\to \\infty$、遠方極限 $|z| \\gg R$、ならびに立体角表現と穴あき円板（$R_1 \\le r' \\le R_2$）への拡張を示せ。(4) 近傍・遠方スケール則の比較（なぜ有限長ではガウスの法則単独で解けないかを含む）、$k_e = 9.0 \\times 10^9\\ \\text{N}\\cdot\\text{m}^2/\\text{C}^2$ における 3-4-5 数値検証（$L=a=R=3\\ \\text{m}$、観測距離 $4\\ \\text{m}$；$\\lambda = 1.0\\ \\text{nC/m},\\; Q = 5.0\\ \\text{nC},\\; \\sigma = 1.0\\ \\text{nC/m}^2$）、および単位・次元・全極限の総検算を行え。",
+  "audioTip": "コンデンサマイクの振動膜や静電型（エレクトロスタティック）スピーカー／ヘッドホンの平面ダイヤフラムが作る電界・静電力は、まさに「有限半径 $R$ の帯電円板」そのものです。無限平板近似 $\\sigma/(2\\varepsilon_0)$ は中心近傍（$z \\ll R$）でしか成り立たず、エッジ付近や少し離れた距離のフリンジング効果・静電容量補正を正確に見積もるには、本問の直接積分と遠方・近傍極限の理解が不可欠になります！",
+  "lesson": {
+    "headline": "対称性で不要成分を消し、直接積分で『有限直線・リング・円板』の $E$ と $V$ を極限まで統一攻略",
+    "summary": "大学2年次の静電界で最初の関門となる「連続分布電荷の直接積分」は、むやみに3次元積分を振り回すのではなく、① 微小電荷 $dq$ と変位ベクトル $\\mathbf{r}-\\mathbf{r}'$ を正確に書く、② 対称性から相殺する成分を見抜く、③ 帯電リングの結果を重ね合わせて円板を積分する、という黄金手順で驚くほどスッキリ解けます。さらに求めた $E$ と $V$ が $E = -\\nabla V$ を満たすか、そして「サイズ $\\to \\infty$（無限直線・無限平面）」と「距離 $\\gg$ サイズ（点電荷）」の2つの極限に帰着するかを毎回チェックすれば、符号ミスや係数ミスはゼロにできます。",
+    "keyPoints": [
+      {
+        "title": "連続分布のクーロンの法則（ベクトル $E$ とスカラー $V$）",
+        "formula": "$d\\mathbf{E}(\\mathbf{r}) = \\frac{dq}{4\\pi\\varepsilon_0}\\frac{\\mathbf{r}-\\mathbf{r}'}{|\\mathbf{r}-\\mathbf{r}'|^3},\\qquad dV(\\mathbf{r}) = \\frac{dq}{4\\pi\\varepsilon_0|\\mathbf{r}-\\mathbf{r}'|}\\quad (dq = \\lambda\\,ds,\\; \\sigma\\,dS,\\; \\rho\\,dV)$",
+        "body": "電界はベクトル和なので必ず方向ベクトル $(\\mathbf{r}-\\mathbf{r}')/|\\mathbf{r}-\\mathbf{r}'|^3$（分母は 3 乗！）を掛けます。電位 $V$ はスカラー和なので向きが不要で積分しやすく、対称軸上では $-\\partial V/\\partial z$ で $E$ の強力な検算に使えます。"
+      },
+      {
+        "title": "有限長直線電荷 $[-L, L]$ の軸上電界・電位",
+        "formula": "$E_y(y) = \\frac{\\lambda L}{2\\pi\\varepsilon_0 y\\sqrt{L^2+y^2}},\\qquad V(0,y) = \\frac{\\lambda}{2\\pi\\varepsilon_0}\\ln\\left(\\frac{L+\\sqrt{L^2+y^2}}{y}\\right)$",
+        "body": "対称性により $E_x = 0$ が即座に消え、$x' = y\\tan\\theta$ の三角置換で $E_y$ が求まります。$L \\to \\infty$ では $E_y \\to \\frac{\\lambda}{2\\pi\\varepsilon_0 y}$ となる一方、$V(y)$ は発散するため電位差 $V(y)-V(y_0)$ で扱います。"
+      },
+      {
+        "title": "帯電リングから帯電円板へのステップアップ",
+        "formula": "リング: $E_z = \\frac{Qz}{4\\pi\\varepsilon_0(a^2+z^2)^{3/2}}$ $\\xrightarrow{dq=2\\pi\\sigma r'dr'}$ 円板: $E_z = \\frac{\\sigma}{2\\varepsilon_0}\\left(\\frac{z}{|z|} - \\frac{z}{\\sqrt{R^2+z^2}}\\right)$",
+        "body": "リング上では距離 $\\sqrt{a^2+z^2}$ が一定なため角度積分が $2\\pi$ 倍だけで完了します。円板はそのリングを $r'=0\\to R$ で足し上げるだけ！ただし下端 $r'=0$ で $\\sqrt{z^2} = |z|$ になる絶対値符号が最大の急所です。"
+      },
+      {
+        "title": "両極限一致＆不連続跳躍による鉄壁の検算",
+        "formula": "$E_z(0^+) - E_z(0^-) = \\frac{\\sigma}{\\varepsilon_0},\\qquad R \\to \\infty \\Rightarrow \\pm\\frac{\\sigma}{2\\varepsilon_0},\\qquad |z| \\gg R \\Rightarrow \\frac{Q_{\\text{disk}}}{4\\pi\\varepsilon_0 z^2}\\operatorname{sgn}(z)$",
+        "body": "円板は近傍・大半径で無限平面板 $\\pm\\sigma/(2\\varepsilon_0)$ に、遠方では全種が点電荷 $Q/(4\\pi\\varepsilon_0 d^2)$ に一致します。さらに $z=0$ を跨ぐと面電荷境界条件どおり $\\sigma/\\varepsilon_0$ だけ電界がジャンプします。"
+      }
+    ],
+    "roadmap": [
+      "Step 1：【共通基盤】連続分布電荷の微小電界 $d\\mathbf{E}$・微小電位 $dV$ と密度表現 $dq$ を確立する",
+      "Step 2〜5：【Part 1：有限長直線】対称性による $E_x=0$、三角置換での $E_y(y)$、電位 $V(y)$ の積分と微分検算、$L\\to\\infty$・$y\\gg L$ 極限を攻略する",
+      "Step 6〜7：【Part 2：帯電リング】$z$ 軸上の $\\mathbf{E}(0,0,z)$ と $V(z)$、$-dV/dz$ 検算、$|E_z|$ 最大点 $z=\\pm a/\\sqrt{2}$ を導出する",
+      "Step 8〜11：【Part 3：帯電円板】リング重ね合わせによる $E_z(z)$（$\\sqrt{z^2}=|z|$ に注意）と $V(z)$、$z=0$ 跳躍・両極限・立体角と穴あき円板を攻略する",
+      "Step 12〜14：【比較・数値・総検算】3分布の近傍/遠方スケール則（ガウスの法則が使えない理由含む）、3-4-5 具体数値計算、単位次元・全極限を総検証する"
+    ]
+  },
+  "questions": [
+    {
+      "id": "em-cc-01-q1",
+      "stepLabel": "Step 1 / 14：【共通基盤】連続分布電荷に対するクーロンの法則の積分形",
+      "question": "位置 $\\mathbf{r}'$ [m] にある微小電荷要素 $dq$ [C] が観測点 $\\mathbf{r}$ [m]（$\\mathbf{r} \\neq \\mathbf{r}'$）に作る微小静電界 $d\\mathbf{E}(\\mathbf{r})$ [V/m] および（有限分布・無限遠基準 $V(\\infty)=0$ における）微小電位 $dV(\\mathbf{r})$ [V] の正しい組と、線・面電荷密度の表現はどれ？",
+      "choices": [
+        "$d\\mathbf{E}(\\mathbf{r}) = \\frac{dq}{4\\pi\\varepsilon_0}\\frac{\\mathbf{r}-\\mathbf{r}'}{|\\mathbf{r}-\\mathbf{r}'|^3},\\quad dV(\\mathbf{r}) = \\frac{dq}{4\\pi\\varepsilon_0|\\mathbf{r}-\\mathbf{r}'|}$（線分布 $dq = \\lambda\\,ds$、面分布 $dq = \\sigma\\,dS$）",
+        "$d\\mathbf{E}(\\mathbf{r}) = \\frac{dq}{4\\pi\\varepsilon_0}\\frac{\\mathbf{r}-\\mathbf{r}'}{|\\mathbf{r}-\\mathbf{r}'|^2},\\quad dV(\\mathbf{r}) = \\frac{dq}{4\\pi\\varepsilon_0|\\mathbf{r}-\\mathbf{r}'|^2}$",
+        "$d\\mathbf{E}(\\mathbf{r}) = \\frac{dq}{4\\pi\\varepsilon_0}\\frac{\\mathbf{r}'-\\mathbf{r}}{|\\mathbf{r}-\\mathbf{r}'|^3},\\quad dV(\\mathbf{r}) = \\frac{dq}{4\\pi\\varepsilon_0|\\mathbf{r}-\\mathbf{r}'|}$",
+        "$d\\mathbf{E}(\\mathbf{r}) = \\frac{dq}{2\\pi\\varepsilon_0}\\frac{\\mathbf{r}-\\mathbf{r}'}{|\\mathbf{r}-\\mathbf{r}'|^3},\\quad dV(\\mathbf{r}) = \\frac{dq}{2\\pi\\varepsilon_0|\\mathbf{r}-\\mathbf{r}'|}$"
+      ],
+      "answer": 0,
+      "noteLine": "基礎式：$d\\mathbf{E}=\\frac{dq}{4\\pi\\varepsilon_0}\\frac{\\mathbf{r}-\\mathbf{r}'}{|\\mathbf{r}-\\mathbf{r}'|^3},\\ dV=\\frac{dq}{4\\pi\\varepsilon_0|\\mathbf{r}-\\mathbf{r}'|}\\ (dq=\\lambda\\,ds,\\ \\sigma\\,dS)$",
+      "explanation": "【方針・途中式】点電荷に対するクーロンの法則と重ね合わせの原理より、正の電荷 $dq$ から観測点 $\\mathbf{r}$ へ向かう単位ベクトルは $\\mathbf{u} = \\frac{\\mathbf{r}-\\mathbf{r}'}{|\\mathbf{r}-\\mathbf{r}'|}$ です。逆2乗則 $\\frac{dq}{4\\pi\\varepsilon_0|\\mathbf{r}-\\mathbf{r}'|^2}\\mathbf{u}$ にこれを掛けると、分母が $|\\mathbf{r}-\\mathbf{r}'|^3$ になります！一方、電位 $dV$ はスカラーであり逆1乗で減衰します。線電荷では微小長さ $ds$ [m] に $\\lambda$ [C/m] を掛けた $dq = \\lambda\\,ds$、面電荷では微小面積 $dS$ [m$^2$] に $\\sigma$ [C/m$^2$] を掛けた $dq = \\sigma\\,dS$ を積分します。【よくあるミス】ベクトル $\\mathbf{r}-\\mathbf{r}'$ を掛けながら分母を 2 乗のままにしてしまったり、電界の向き $\\mathbf{r}-\\mathbf{r}'$（電荷$\\to$観測点）を逆の $\\mathbf{r}'-\\mathbf{r}$ にして符号を反転させるミスに要注意！"
+    },
+    {
+      "id": "em-cc-01-q2",
+      "stepLabel": "Step 2 / 14：【Part 1：有限長直線】微小要素の立式と対称性による $E_x$ の消去",
+      "question": "$x$ 軸上の区間 $-L \\le x' \\le L$（$L \\gt 0$）に一様な線電荷密度 $\\lambda \\gt 0$ [C/m] が分布している。垂直二等分線上の点 $P(0, y, 0)$（$y \\gt 0$）において、$x'$ にある微小電荷 $dq = \\lambda\\,dx'$ が作る微小電界 $d\\mathbf{E}$ を立式し、対称性から $E_x, E_z$ と $E_y$ の積分表現を求めた式として正しいものはどれ？",
+      "choices": [
+        "$\\mathbf{r}-\\mathbf{r}'=(-x',y,0),\\ |\\mathbf{r}-\\mathbf{r}'|=\\sqrt{x'^2+y^2}$ より $dE_x = -\\frac{\\lambda x'\\,dx'}{4\\pi\\varepsilon_0(x'^2+y^2)^{3/2}}$ は $[-L,L]$ 上の奇関数なので $E_x = 0$、$E_z=0$。偶関数より $E_y(y) = \\frac{\\lambda y}{2\\pi\\varepsilon_0}\\int_0^L \\frac{dx'}{(x'^2+y^2)^{3/2}}$",
+        "$dE_x = \\frac{\\lambda x'\\,dx'}{4\\pi\\varepsilon_0(x'^2+y^2)^{3/2}}$ が偶関数となるため $E_x \\neq 0$ となり、$E_y(y) = \\frac{\\lambda y}{4\\pi\\varepsilon_0}\\int_0^L \\frac{dx'}{(x'^2+y^2)^{3/2}}$",
+        "$|\\mathbf{r}-\\mathbf{r}'| = y$ 一定とみなせるため $E_y(y) = \\frac{\\lambda}{4\\pi\\varepsilon_0 y^2}\\int_{-L}^L dx'$",
+        "$dE_y = \\frac{\\lambda\\,dx'}{4\\pi\\varepsilon_0(x'^2+y^2)}$ となるため $E_y(y) = \\frac{\\lambda}{2\\pi\\varepsilon_0}\\int_0^L \\frac{dx'}{x'^2+y^2}$"
+      ],
+      "answer": 0,
+      "noteLine": "有限直線 $[-L,L]$：対称性より $E_x=E_z=0$、$E_y(y)=\\frac{\\lambda y}{2\\pi\\varepsilon_0}\\int_0^L \\frac{dx'}{(x'^2+y^2)^{3/2}}$",
+      "explanation": "【途中式】電荷要素の位置は $\\mathbf{r}'=(x',0,0)$、観測点は $\\mathbf{r}=(0,y,0)$ なので $\\mathbf{r}-\\mathbf{r}'=(-x',y,0)$、距離は $\\sqrt{x'^2+y^2}$ です。よって $d\\mathbf{E}=\\frac{\\lambda\\,dx'}{4\\pi\\varepsilon_0(x'^2+y^2)^{3/2}}(-x'\\mathbf{e}_x+y\\mathbf{e}_y)$ となります。ここで $x'$ と $-x'$ にある対称な微小電荷ペアを考えると、$x$ 成分は大きさが等しく逆向き（$dE_x(-x') = -dE_x(x')$：奇関数）なので、対称区間 $[-L,L]$ の積分で厳密に $E_x = 0$ となります！一方 $y$ 成分は偶関数なので $\\int_{-L}^L = 2\\int_0^L$ と整理でき、$E_y(y) = \\frac{2\\lambda y}{4\\pi\\varepsilon_0}\\int_0^L \\frac{dx'}{(x'^2+y^2)^{3/2}} = \\frac{\\lambda y}{2\\pi\\varepsilon_0}\\int_0^L \\frac{dx'}{(x'^2+y^2)^{3/2}}$ が得られます。"
+    },
+    {
+      "id": "em-cc-01-q3",
+      "stepLabel": "Step 3 / 14：【Part 1：有限長直線】三角置換による $E_y(y)$ の積分計算",
+      "question": "Step 2 の積分 $E_y(y) = \\frac{\\lambda y}{2\\pi\\varepsilon_0}\\int_0^L \\frac{dx'}{(x'^2+y^2)^{3/2}}$ に対し、三角置換 $x' = y\\tan\\theta$（$0 \\le \\theta \\le \\theta_0,\\; \\tan\\theta_0 = \\frac{L}{y}$）を行って計算した $E_y(y)$ [V/m]（総電荷 $Q_{\\text{line}} = 2\\lambda L$ を用いた表現を含む）はどれ？",
+      "choices": [
+        "$E_y(y) = \\frac{\\lambda L}{2\\pi\\varepsilon_0 y\\sqrt{L^2+y^2}} = \\frac{Q_{\\text{line}}}{4\\pi\\varepsilon_0 y\\sqrt{L^2+y^2}}$",
+        "$E_y(y) = \\frac{\\lambda}{2\\pi\\varepsilon_0\\sqrt{L^2+y^2}}$（分母の $y$ や分子の $L$ が付かない）",
+        "$E_y(y) = \\frac{\\lambda L}{2\\pi\\varepsilon_0 (L^2+y^2)}$",
+        "$E_y(y) = \\frac{\\lambda}{2\\pi\\varepsilon_0 y}\\arctan\\left(\\frac{L}{y}\\right)$"
+      ],
+      "answer": 0,
+      "noteLine": "直線電界：$E_y(y)=\\frac{\\lambda L}{2\\pi\\varepsilon_0 y\\sqrt{L^2+y^2}}=\\frac{Q_{\\text{line}}}{4\\pi\\varepsilon_0 y\\sqrt{L^2+y^2}}$",
+      "explanation": "【途中式】$x' = y\\tan\\theta$ とおくと $dx' = y\\sec^2\\theta\\,d\\theta = \\frac{y\\,d\\theta}{\\cos^2\\theta}$、および $\\sqrt{x'^2+y^2} = y\\sqrt{\\tan^2\\theta+1} = \\frac{y}{\\cos\\theta}$ なので、$(x'^2+y^2)^{3/2} = \\frac{y^3}{\\cos^3\\theta}$ となります。被積分関数に代入すると $\\int_0^L \\frac{y\\,dx'}{(x'^2+y^2)^{3/2}} = \\int_0^{\\theta_0} \\frac{y(y/\\cos^2\\theta)\\,d\\theta}{y^3/\\cos^3\\theta} = \\frac{1}{y}\\int_0^{\\theta_0}\\cos\\theta\\,d\\theta = \\frac{\\sin\\theta_0}{y}$！ここで直角三角形（底辺 $y$、高さ $L$、斜辺 $\\sqrt{L^2+y^2}$）より $\\sin\\theta_0 = \\frac{L}{\\sqrt{L^2+y^2}}$ なので、$E_y(y) = \\frac{\\lambda}{2\\pi\\varepsilon_0}\\cdot\\frac{L}{y\\sqrt{L^2+y^2}} = \\frac{2\\lambda L}{4\\pi\\varepsilon_0 y\\sqrt{L^2+y^2}}$ を得ます。【次元検算】$[\\lambda L/(\\varepsilon_0 y\\sqrt{L^2+y^2})] = \\frac{\\text{C}}{(\\text{C}/(\\text{V}\\cdot\\text{m}))\\cdot\\text{m}^2} = \\text{V/m}$ で一致！"
+    },
+    {
+      "id": "em-cc-01-q4",
+      "stepLabel": "Step 4 / 14：【Part 1：有限長直線】電位 $V(0,y)$ の直接積分と $E_y = -\\partial_y V$ 検算",
+      "question": "次に同じ有限長直線電荷 $[-L, L]$ が点 $P(0, y, 0)$（$y \\gt 0$）に作る電位 $V(0, y)$ [V]（$V(\\infty)=0$）を直接積分 $V(0, y) = \\int_{-L}^L \\frac{\\lambda\\,dx'}{4\\pi\\varepsilon_0\\sqrt{x'^2+y^2}}$ から求め、さらに $-\\left.\\frac{\\partial V}{\\partial y}\\right|_{x=0}$ を計算して Step 3 の $E_y(y)$ と一致するか検算した正しい記述はどれ？",
+      "choices": [
+        "$V(0,y) = \\frac{\\lambda}{2\\pi\\varepsilon_0}\\ln\\left(\\frac{L+\\sqrt{L^2+y^2}}{y}\\right) = \\frac{\\lambda}{2\\pi\\varepsilon_0}\\operatorname{arsinh}\\left(\\frac{L}{y}\\right)$。対数微分すると $\\frac{d}{dy}\\ln\\left(\\frac{L+\\sqrt{L^2+y^2}}{y}\\right) = \\frac{y/\\sqrt{L^2+y^2}}{L+\\sqrt{L^2+y^2}} - \\frac{1}{y} = -\\frac{L}{y\\sqrt{L^2+y^2}}$ となり、$x=0$ で $E_x=0$ ゆえ $-\\frac{dV(0,y)}{dy} = \\frac{\\lambda L}{2\\pi\\varepsilon_0 y\\sqrt{L^2+y^2}} = E_y(y)$ が厳密一致する",
+        "$V(0,y) = \\frac{\\lambda}{2\\pi\\varepsilon_0}\\ln\\left(\\frac{\\sqrt{L^2+y^2}}{y}\\right)$。よって $-\\frac{dV}{dy} = \\frac{\\lambda L^2}{2\\pi\\varepsilon_0 y(L^2+y^2)}$ となる",
+        "$V(0,y) = \\frac{\\lambda}{2\\pi\\varepsilon_0}\\arctan\\left(\\frac{L}{y}\\right)$。微分すると $-\\frac{dV}{dy} = \\frac{\\lambda L}{2\\pi\\varepsilon_0 (L^2+y^2)}$",
+        "$V(0,y) = \\frac{\\lambda L}{2\\pi\\varepsilon_0 \\sqrt{L^2+y^2}}$ であり、これは $E_y(y) \\cdot y$ に等しい"
+      ],
+      "answer": 0,
+      "noteLine": "直線電位：$V(0,y)=\\frac{\\lambda}{2\\pi\\varepsilon_0}\\ln\\left(\\frac{L+\\sqrt{L^2+y^2}}{y}\\right)$、$-\\frac{dV(0,y)}{dy}=E_y$ 厳密一致",
+      "explanation": "【途中式】偶関数より $V(0,y) = \\frac{2\\lambda}{4\\pi\\varepsilon_0}\\int_0^L \\frac{dx'}{\\sqrt{x'^2+y^2}}$。不定積分 $\\int \\frac{dx'}{\\sqrt{x'^2+y^2}} = \\ln(x'+\\sqrt{x'^2+y^2})$（$x'=y\\sinh t$ 置換でも $\\operatorname{arsinh}(x'/y)$ として即導出可）に上端 $L$・下端 $0$ を代入すると $\\ln(L+\\sqrt{L^2+y^2}) - \\ln y = \\ln\\left(\\frac{L+\\sqrt{L^2+y^2}}{y}\\right)$ を得ます。【微分検算】$\\ln$ の中身を通分微分すると、分子は $y^2 - (L+\\sqrt{L^2+y^2})\\sqrt{L^2+y^2} = y^2 - L^2 - y^2 - L\\sqrt{L^2+y^2} = -L(L+\\sqrt{L^2+y^2})$ となり、分母の $(L+\\sqrt{L^2+y^2})$ と綺麗に約分されて $-\\frac{L}{y\\sqrt{L^2+y^2}}$ になります！なお、$V(0,y)$ は $x=0$ を固定した $y$ の関数なので、$y$ 微分はそのまま偏微分 $\\left.\\partial_y V(x,y)\\right|_{x=0}$ に等しく $E_y(0,y)$ を厳密に再現します（ただし $V(0,y)$ だけでは $x\\neq 0$ での $E_x$ は求められない点に注意）。"
+    },
+    {
+      "id": "em-cc-01-q5",
+      "stepLabel": "Step 5 / 14：【Part 1：極限確認】無限長直線極限 $L\\to\\infty$ と遠方点電荷極限 $y\\gg L$",
+      "question": "Step 3・4 の有限長直線の結果について、2つの極限（① 線電荷密度 $\\lambda$ を固定した無限長直線極限 $L \\to \\infty$［または $y \\ll L$］、② 総電荷 $Q_{\\text{line}} = 2\\lambda L$ を固定した遠方極限 $y \\gg L$）を評価した結果として正しいものはどれ？（無限長直線での電位の扱いに注意！）",
+      "choices": [
+        "① $L\\to\\infty$：$\\frac{L}{\\sqrt{L^2+y^2}}\\to 1$ より $E_y \\to \\frac{\\lambda}{2\\pi\\varepsilon_0 y}$（ガウスの法則と一致）。一方 $V(0,y) \\approx \\frac{\\lambda}{2\\pi\\varepsilon_0}\\ln\\frac{2L}{y} \\to +\\infty$ と発散するため無限遠基準は使えず、有限基準点 $y_0 \\gt 0$ との電位差 $V(y)-V(y_0) \\to \\frac{\\lambda}{2\\pi\\varepsilon_0}\\ln\\frac{y_0}{y}$ を用いる。② $y\\gg L$：$E_y \\approx \\frac{Q_{\\text{line}}}{4\\pi\\varepsilon_0 y^2},\\; V \\approx \\frac{Q_{\\text{line}}}{4\\pi\\varepsilon_0 y}$ の点電荷式に帰着する",
+        "① $L\\to\\infty$：$E_y \\to \\frac{\\lambda}{4\\pi\\varepsilon_0 y}$ となり、電位も有限値 $V(y) \\to \\frac{\\lambda}{2\\pi\\varepsilon_0}\\ln\\frac{1}{y}$ に収束する",
+        "① $L\\to\\infty$：電線が無限長になると電荷も無限大になるため、電界 $E_y$ も $+\\infty$ に発散する",
+        "② $y\\gg L$：遠方でも直線形状が残るため $E_y \\propto 1/y$ のまま減衰する"
+      ],
+      "answer": 0,
+      "noteLine": "直線極限：$L\\to\\infty \\Rightarrow E_y\\to\\frac{\\lambda}{2\\pi\\varepsilon_0 y},\\ V(y)-V(y_0)\\to\\frac{\\lambda}{2\\pi\\varepsilon_0}\\ln\\frac{y_0}{y}$；$y\\gg L \\Rightarrow$ 点電荷",
+      "explanation": "【極限の物理と数学】① $L \\gg y$ で $\\sqrt{L^2+y^2} = L\\sqrt{1+(y/L)^2} \\approx L$ となるため、$E_y \\to \\frac{\\lambda}{2\\pi\\varepsilon_0 y}$ に収束します（無限遠くの電荷からの寄与は距離 2 乗と角度 $\\cos\\theta$ で落ちるため有限値になり、円筒ガウス面による $\\frac{\\lambda}{2\\pi\\varepsilon_0 r}$ と完全一致！）。一方、電位は $1/R$ の積分が対数発散するため $L\\to\\infty$ で $V(0,y) \\sim \\frac{\\lambda}{2\\pi\\varepsilon_0}\\ln(2L/y) \\to \\infty$ となります。そこで 2 点間の差をとれば $\\ln(2L)$ が相殺し、$V(y)-V(y_0) \\to \\frac{\\lambda}{2\\pi\\varepsilon_0}\\ln(y_0/y)$ が有限で確定します！② $y \\gg L$ では $\\frac{L}{y}\\ll 1$ より $\\operatorname{arsinh}(L/y) \\approx \\frac{L}{y}$、$\\sqrt{L^2+y^2}\\approx y$ となり、全電荷 $Q_{\\text{line}}=2\\lambda L$ の点電荷に完璧に帰着します。"
+    },
+    {
+      "id": "em-cc-01-q6",
+      "stepLabel": "Step 6 / 14：【Part 2：帯電リング】軸上電界 $\\mathbf{E}(0,0,z)$ の直接積分",
+      "question": "ここからは Part (2) の帯電リングに移ろう。$xy$ 平面（$z'=0$）上の原点中心・半径 $a \\gt 0$ [m] の円周に、総電荷 $Q = 2\\pi a\\lambda \\gt 0$ [C] が一様に分布している。$z$ 軸上の任意の点 $P(0, 0, z)$（$z \\in \\mathbb{R}$）における電界ベクトル $\\mathbf{E}(0, 0, z)$ [V/m] の直接積分結果として正しいものはどれ？",
+      "choices": [
+        "円周要素 $\\mathbf{r}'=(a\\cos\\varphi', a\\sin\\varphi', 0)$、$dq = \\frac{Q}{2\\pi}d\\varphi'$ より $|\\mathbf{r}-\\mathbf{r}'| = \\sqrt{a^2+z^2}$ 一定。$\\int_0^{2\\pi}\\cos\\varphi'\\,d\\varphi' = \\int_0^{2\\pi}\\sin\\varphi'\\,d\\varphi' = 0$ で $E_x=E_y=0$ となり、$\\mathbf{E}(0,0,z) = \\frac{Q z}{4\\pi\\varepsilon_0 (a^2+z^2)^{3/2}}\\,\\mathbf{e}_z = \\frac{\\lambda a z}{2\\varepsilon_0 (a^2+z^2)^{3/2}}\\,\\mathbf{e}_z$",
+        "$\\mathbf{E}(0,0,z) = \\frac{Q}{4\\pi\\varepsilon_0 (a^2+z^2)}\\,\\mathbf{e}_z$（分母が 1 乗で、$z=0$ でも非ゼロになる）",
+        "$\\mathbf{E}(0,0,z) = \\frac{Q |z|}{4\\pi\\varepsilon_0 (a^2+z^2)^{3/2}}\\,\\mathbf{e}_z$（$z \\lt 0$ でも $+z$ 向きになる）",
+        "$\\mathbf{E}(0,0,z) = \\frac{Q a}{4\\pi\\varepsilon_0 (a^2+z^2)^{3/2}}\\,\\mathbf{e}_z$（分子の幾何係数は $\\sin\\theta = a/\\sqrt{a^2+z^2}$ である）"
+      ],
+      "answer": 0,
+      "noteLine": "リング電界：$\\mathbf{E}(0,0,z)=\\frac{Q z}{4\\pi\\varepsilon_0(a^2+z^2)^{3/2}}\\mathbf{e}_z=\\frac{\\lambda a z}{2\\varepsilon_0(a^2+z^2)^{3/2}}\\mathbf{e}_z$",
+      "explanation": "【途中式】$\\mathbf{r}=(0,0,z),\\; \\mathbf{r}'=(a\\cos\\varphi', a\\sin\\varphi', 0)$ より $\\mathbf{r}-\\mathbf{r}' = (-a\\cos\\varphi', -a\\sin\\varphi', z)$、距離は $\\varphi'$ によらず一定値 $\\sqrt{a^2+z^2}$ です！クーロンの法則に代入すると $x, y$ 成分はそれぞれ $\\cos\\varphi', \\sin\\varphi'$ を含むため $0\\to 2\\pi$ の積分でゼロに相殺します。残る $z$ 成分も被積分関数が $\\varphi'$ に一切依存しないため、$\\int_0^{2\\pi} \\frac{Q}{2\\pi}d\\varphi' = Q$ となり、即座に $\\mathbf{E}(0,0,z) = \\frac{Qz}{4\\pi\\varepsilon_0(a^2+z^2)^{3/2}}\\mathbf{e}_z$ を得ます！なお $Q=2\\pi a\\lambda$ を代入すれば $\\frac{\\lambda a z}{2\\varepsilon_0(a^2+z^2)^{3/2}}\\mathbf{e}_z$ です。【物理検算】中心 $z=0$ では全周から均等に押されるため $E_z(0)=0$、$z \\lt 0$ では $-z$ 向き（$z \\lt 0$ により自動的に負！）に働き、$|z| \\gg a$ では点電荷 $\\frac{Q}{4\\pi\\varepsilon_0 z^2}\\operatorname{sgn}(z)\\mathbf{e}_z$ に一致します。"
+    },
+    {
+      "id": "em-cc-01-q7",
+      "stepLabel": "Step 7 / 14：【Part 2：帯電リング】軸上電位 $V(z)$、微分検算、$|E_z|$ 最大位置",
+      "question": "帯電リングの $z$ 軸上点 $P(0,0,z)$ の電位 $V(0,0,z)$（$V(\\infty)=0$）を直接積分で求め、$-\\frac{dV}{dz} = E_z(z)$ を確認した上で、中心 $z=0$ における $E_z(0), V(0)$ の値および電界の大きさ $|E_z(z)|$ が最大となる位置 $z$ と最大値を求めた正しい組はどれ？",
+      "choices": [
+        "$V(z) = \\frac{Q}{4\\pi\\varepsilon_0\\sqrt{a^2+z^2}}$（$-\\frac{dV}{dz} = \\frac{Qz}{4\\pi\\varepsilon_0(a^2+z^2)^{3/2}} = E_z$ 一致）。中心 $z=0$ で $E_z(0)=0$ だが電位は極大で $V(0) = \\frac{Q}{4\\pi\\varepsilon_0 a} \\neq 0$。また $\\frac{dE_z}{dz} = \\frac{Q(a^2-2z^2)}{4\\pi\\varepsilon_0(a^2+z^2)^{5/2}} = 0$ より $|E_z|$ 最大は $z = \\pm\\frac{a}{\\sqrt{2}}$ で、最大値は $\\frac{Q}{6\\sqrt{3}\\pi\\varepsilon_0 a^2}$",
+        "$V(z) = \\frac{Q}{4\\pi\\varepsilon_0\\sqrt{a^2+z^2}}$ であり、$z=0$ では $E_z(0)=0$ なので $V(0)=0$ となる。$|E_z|$ 最大は $z = \\pm a$",
+        "$V(z) = \\frac{Q z}{4\\pi\\varepsilon_0(a^2+z^2)}$。$|E_z|$ 最大は $z = \\pm\\frac{a}{2}$",
+        "$V(z) = \\frac{Q}{4\\pi\\varepsilon_0\\sqrt{a^2+z^2}}$。$|E_z|$ 最大は $z = \\pm\\sqrt{2}\\,a$ で、最大値は $\\frac{Q}{6\\sqrt{3}\\pi\\varepsilon_0 a^2}$"
+      ],
+      "answer": 0,
+      "noteLine": "リング電位＆最大点：$V(z)=\\frac{Q}{4\\pi\\varepsilon_0\\sqrt{a^2+z^2}}$（$V(0)=\\frac{Q}{4\\pi\\varepsilon_0 a}$）；$|E_z|$ 最大は $z=\\pm\\frac{a}{\\sqrt{2}}$",
+      "explanation": "【途中式】リング上のすべての電荷要素 $dq$ から $P(0,0,z)$ までの距離は等しく $\\sqrt{a^2+z^2}$ なので、$V(z) = \\int \\frac{dq}{4\\pi\\varepsilon_0\\sqrt{a^2+z^2}} = \\frac{Q}{4\\pi\\varepsilon_0\\sqrt{a^2+z^2}}$ が一発で求まります！$z$ で微分してマイナスを付けると $-\\frac{dV}{dz} = -\\frac{Q}{4\\pi\\varepsilon_0}\\left(-\\frac{1}{2}(a^2+z^2)^{-3/2}\\cdot 2z\\right) = \\frac{Qz}{4\\pi\\varepsilon_0(a^2+z^2)^{3/2}} = E_z(z)$ となり完全一致します。さらに $E_z(0)=0$（打ち消し合い）ですが $V(0) = \\frac{Q}{4\\pi\\varepsilon_0 a} \\gt 0$（正電荷に近づくほど高電位）である点は試験頻出の概念ポイントです！最大位置は $\\frac{d}{dz}[z(a^2+z^2)^{-3/2}] = \\frac{(a^2+z^2) - 3z^2}{(a^2+z^2)^{5/2}} = \\frac{a^2-2z^2}{(a^2+z^2)^{5/2}} = 0$ より $z = \\pm\\frac{a}{\\sqrt{2}}$。代入すると $a^2+z^2 = \\frac{3}{2}a^2$ なので $|E_z|_{\\max} = \\frac{Q(a/\\sqrt{2})}{4\\pi\\varepsilon_0 (\\frac{3}{2}a^2)^{3/2}} = \\frac{Q}{4\\pi\\varepsilon_0 a^2}\\frac{2}{3\\sqrt{3}} = \\frac{Q}{6\\sqrt{3}\\pi\\varepsilon_0 a^2}$ となります！"
+    },
+    {
+      "id": "em-cc-01-q8",
+      "stepLabel": "Step 8 / 14：【Part 3：帯電円板】同心円リング分割による軸上電界 $E_z(z)$ の導出",
+      "question": "ここからは Part (3) の帯電円板（$z'=0$、$0 \\le r' \\le R$、一様面電荷密度 $\\sigma \\gt 0$ [C/m$^2$]）に移ろう。円板を半径 $r'$・幅 $dr'$ の微小リング（$dq = \\sigma\\cdot 2\\pi r'\\,dr'$）に分割し、Step 6 のリング電界式を $r'=0 \\to R$ で積分して求まる $z$ 軸上（$z \\neq 0$）の電界 $E_z(z)$（$z \\gt 0$ と $z \\lt 0$ の両方に成り立つ一般式）はどれ？",
+      "choices": [
+        "$E_z(z) = \\frac{\\sigma z}{2\\varepsilon_0}\\int_0^R \\frac{r'\\,dr'}{(r'^2+z^2)^{3/2}} = \\frac{\\sigma z}{2\\varepsilon_0}\\left(\\frac{1}{|z|} - \\frac{1}{\\sqrt{R^2+z^2}}\\right) = \\frac{\\sigma}{2\\varepsilon_0}\\left(\\frac{z}{|z|} - \\frac{z}{\\sqrt{R^2+z^2}}\\right)$（$z \\gt 0$ で $+1 - \\frac{z}{\\sqrt{R^2+z^2}}$、$z \\lt 0$ で $-1 - \\frac{z}{\\sqrt{R^2+z^2}}$）",
+        "$E_z(z) = \\frac{\\sigma z}{2\\varepsilon_0}\\left(\\frac{1}{z} - \\frac{1}{\\sqrt{R^2+z^2}}\\right) = \\frac{\\sigma}{2\\varepsilon_0}\\left(1 - \\frac{z}{\\sqrt{R^2+z^2}}\\right)$（すべての $z \\neq 0$ で第 1 項は常に $+1$）",
+        "$E_z(z) = \\frac{\\sigma}{4\\varepsilon_0}\\left(\\frac{z}{|z|} - \\frac{z}{\\sqrt{R^2+z^2}}\\right)$",
+        "$E_z(z) = \\frac{\\sigma z}{2\\varepsilon_0}\\left(\\frac{1}{\\sqrt{R^2+z^2}} - \\frac{1}{|z|}\\right)$"
+      ],
+      "answer": 0,
+      "noteLine": "円板電界：$E_z(z)=\\frac{\\sigma}{2\\varepsilon_0}\\left(\\frac{z}{|z|}-\\frac{z}{\\sqrt{R^2+z^2}}\\right)$（下端 $\\sqrt{z^2}=|z|$ に要注意）",
+      "explanation": "【途中式】Step 6 のリング公式 $\\frac{dq\\cdot z}{4\\pi\\varepsilon_0(r'^2+z^2)^{3/2}}$ に $dq = 2\\pi\\sigma r'\\,dr'$ を代入すると $dE_z = \\frac{\\sigma z}{2\\varepsilon_0}\\frac{r'\\,dr'}{(r'^2+z^2)^{3/2}}$ となります。$u = r'^2 + z^2$（$du = 2r'\\,dr'$）と置換すると不定積分は $\\int \\frac{1}{2}u^{-3/2}du = -u^{-1/2} = -\\frac{1}{\\sqrt{r'^2+z^2}}$。ここに上端 $r'=R$ と下端 $r'=0$ を代入すると $\\left[-\\frac{1}{\\sqrt{r'^2+z^2}}\\right]_0^R = \\frac{1}{\\sqrt{0^2+z^2}} - \\frac{1}{\\sqrt{R^2+z^2}} = \\frac{1}{|z|} - \\frac{1}{\\sqrt{R^2+z^2}}$ となります！【最大の罠】ここで $\\sqrt{z^2}$ を安易に $z$ と書くと、$z \\lt 0$ のときに電界が円板に吸い込まれる向き（正電荷なのに誤符号！）になってしまいます。必ず $\\sqrt{z^2} = |z|$ として $z/|z| = \\operatorname{sgn}(z)$ を残しましょう！"
+    },
+    {
+      "id": "em-cc-01-q9",
+      "stepLabel": "Step 9 / 14：【Part 3：帯電円板】軸上電位 $V(z)$ の直接積分・微分検算・$z=0$ 跳躍",
+      "question": "同様に微小リングの電位 $dV = \\frac{2\\pi\\sigma r'\\,dr'}{4\\pi\\varepsilon_0\\sqrt{r'^2+z^2}}$ を $r'=0 \\to R$ で直接積分して帯電円板の軸上電位 $V(0,0,z)$（$V(\\infty)=0$）を求め、$-\\frac{dV}{dz} = E_z(z)$（$z \\neq 0$）および円板面 $z = 0^\\pm$ を跨ぐときの電界の不連続跳躍 $\\Delta E_z = E_z(0^+) - E_z(0^-)$ を確認した正しい組はどれ？",
+      "choices": [
+        "$V(z) = \\frac{\\sigma}{2\\varepsilon_0}\\left(\\sqrt{R^2+z^2} - |z|\\right)$（$z=0$ で連続かつ最大値 $V(0) = \\frac{\\sigma R}{2\\varepsilon_0}$）。$\\frac{d|z|}{dz} = \\frac{z}{|z|}$ より $-\\frac{dV}{dz} = \\frac{\\sigma}{2\\varepsilon_0}\\left(\\frac{z}{|z|} - \\frac{z}{\\sqrt{R^2+z^2}}\\right) = E_z(z)$ が厳密一致し、$E_z(0^+) - E_z(0^-) = \\frac{\\sigma}{2\\varepsilon_0} - \\left(-\\frac{\\sigma}{2\\varepsilon_0}\\right) = \\frac{\\sigma}{\\varepsilon_0}$ となる",
+        "$V(z) = \\frac{\\sigma}{2\\varepsilon_0}\\left(\\sqrt{R^2+z^2} - z\\right)$ であり、$z \\lt 0$ では $V(z)$ が $V(-\\infty) \\to +\\infty$ に発散する",
+        "$V(z) = \\frac{\\sigma}{2\\varepsilon_0}\\ln\\left(\\frac{\\sqrt{R^2+z^2}}{|z|}\\right)$ であり、$z=0$ で電位も無限大に発散する",
+        "$V(z) = \\frac{\\sigma}{2\\varepsilon_0}\\left(\\sqrt{R^2+z^2} - |z|\\right)$ であり、$z=0$ を跨ぐとき電界も連続（$\\Delta E_z = 0$）である"
+      ],
+      "answer": 0,
+      "noteLine": "円板電位＆跳躍：$V(z)=\\frac{\\sigma}{2\\varepsilon_0}\\left(\\sqrt{R^2+z^2}-|z|\\right)$、$-\\frac{dV}{dz}=E_z$、$E_z(0^+)-E_z(0^-)=\\frac{\\sigma}{\\varepsilon_0}$",
+      "explanation": "【途中式】$dV = \\frac{\\sigma}{2\\varepsilon_0}\\frac{r'\\,dr'}{\\sqrt{r'^2+z^2}}$ に対し、$u=r'^2+z^2$ で $\\int \\frac{1}{2}u^{-1/2}du = \\sqrt{u}$ なので、$V(z) = \\frac{\\sigma}{2\\varepsilon_0}\\left[\\sqrt{r'^2+z^2}\\right]_0^R = \\frac{\\sigma}{2\\varepsilon_0}\\left(\\sqrt{R^2+z^2} - |z|\\right)$ が求まります！$z \\to \\pm\\infty$ の両方とも $\\sqrt{R^2+z^2} - |z| \\approx \\frac{R^2}{2|z|} \\to 0$ で $V(\\infty)=0$ を満たします。また $z \\neq 0$ で $\\frac{d|z|}{dz} = \\frac{z}{|z|} = \\operatorname{sgn}(z)$ を使って $-\\frac{dV}{dz}$ を計算すると、Step 8 の $E_z(z)$ と寸分違わず一致します！さらに $z \\to 0^+$ で $E_z \\to +\\frac{\\sigma}{2\\varepsilon_0}$、$z \\to 0^-$ で $E_z \\to -\\frac{\\sigma}{2\\varepsilon_0}$ となるため、跳躍量 $\\frac{\\sigma}{\\varepsilon_0}$ はガウスの法則の面境界条件 $E_{1n}-E_{2n}=\\frac{\\sigma}{\\varepsilon_0}$ そのものです（電位 $V(z)$ は $z=0$ で連続、傾きが折れ曲がる）。"
+    },
+    {
+      "id": "em-cc-01-q10",
+      "stepLabel": "Step 10 / 14：【Part 3：極限確認】無限平面極限 $R\\to\\infty$ と遠方点電荷極限 $|z|\\gg R$",
+      "question": "Step 8・9 で得た帯電円板の $E_z(z), V(z)$ について、2つの極限（① 面電荷密度 $\\sigma$ を固定した無限平面極限 $R \\to \\infty$［または $|z| \\ll R$］、② 総電荷 $Q_{\\text{disk}} = \\pi R^2\\sigma$ を固定した遠方極限 $|z| \\gg R$）の正しい導出と結果はどれ？",
+      "choices": [
+        "① $R\\to\\infty$：$\\frac{z}{\\sqrt{R^2+z^2}}\\to 0$ より $E_z \\to \\operatorname{sgn}(z)\\frac{\\sigma}{2\\varepsilon_0}$（距離に依らない一様電界）、電位差 $V(z)-V(0) = \\frac{\\sigma}{2\\varepsilon_0}(\\sqrt{R^2+z^2}-R-|z|) \\to -\\frac{\\sigma}{2\\varepsilon_0}|z|$。② $|z|\\gg R$：$(1+\\frac{R^2}{z^2})^{-1/2} \\approx 1-\\frac{R^2}{2z^2}$ および $(1+\\frac{R^2}{z^2})^{1/2} \\approx 1+\\frac{R^2}{2z^2}$ より $E_z \\approx \\frac{\\sigma}{2\\varepsilon_0}\\frac{R^2}{2z^2}\\operatorname{sgn}(z) = \\frac{Q_{\\text{disk}}}{4\\pi\\varepsilon_0 z^2}\\operatorname{sgn}(z)$、$V \\approx \\frac{Q_{\\text{disk}}}{4\\pi\\varepsilon_0|z|}$",
+        "① $R\\to\\infty$：$E_z \\to \\operatorname{sgn}(z)\\frac{\\sigma}{\\varepsilon_0}$（導体表面と同じく係数 1 である）",
+        "② $|z|\\gg R$：$(1+\\frac{R^2}{z^2})^{-1/2} \\approx 1-\\frac{R^2}{z^2}$ と展開されるため、$E_z \\approx \\frac{2Q_{\\text{disk}}}{4\\pi\\varepsilon_0 z^2}\\operatorname{sgn}(z)$ となる",
+        "① $R\\to\\infty$：面電荷が無限になるため $E_z$ も無限大に発散し、有限の電界は得られない"
+      ],
+      "answer": 0,
+      "noteLine": "円板極限：$R\\to\\infty\\Rightarrow E_z\\to\\operatorname{sgn}(z)\\frac{\\sigma}{2\\varepsilon_0},\\ V(z)-V(0)\\to-\\frac{\\sigma}{2\\varepsilon_0}|z|$；$|z|\\gg R\\Rightarrow$ 点電荷",
+      "explanation": "【極限の検算】① 無限平面（あるいは円板に十分近い $|z| \\ll R$）では $\\frac{|z|}{R} \\to 0$ より $E_z \\to \\pm\\frac{\\sigma}{2\\varepsilon_0}$ と距離によらない一様電界になります（導体表面の $\\sigma/\\varepsilon_0$ との違いは、導体が内部 $E=0$ かつ両面や片面に電荷が溜まるのに対し、絶縁シートは上下両側に等しく電束を放出して半分ずつ $\\frac{\\sigma}{2\\varepsilon_0}$ になる点です！）。電位自体は $R\\to\\infty$ で $\\frac{\\sigma R}{2\\varepsilon_0}\\to\\infty$ に発散しますが、原点基準の電位差 $V(z)-V(0)$ は $\\sqrt{R^2+z^2}-R = R(\\sqrt{1+z^2/R^2}-1) \\approx \\frac{z^2}{2R} \\to 0$ より $-\\frac{\\sigma}{2\\varepsilon_0}|z|$ に収束します。② 遠方 $|z| \\gg R$ では $u=(R/z)^2 \\ll 1$ の 1 次近似 $(1+u)^{\\pm 1/2} \\approx 1 \\pm \\frac{1}{2}u$ を使うと、$E_z \\approx \\frac{\\sigma}{2\\varepsilon_0}\\operatorname{sgn}(z)\\left(1 - \\left(1-\\frac{R^2}{2z^2}\\right)\\right) = \\frac{\\pi R^2\\sigma}{4\\pi\\varepsilon_0 z^2}\\operatorname{sgn}(z) = \\frac{Q_{\\text{disk}}}{4\\pi\\varepsilon_0 z^2}\\operatorname{sgn}(z)$ と完璧に点電荷に帰着します！"
+    },
+    {
+      "id": "em-cc-01-q11",
+      "stepLabel": "Step 11 / 14：【発展幾何】立体角表現 $E_z = \\frac{\\sigma\\Omega}{4\\pi\\varepsilon_0}$ と中空円板（穴あき円板）",
+      "question": "点 $P(0,0,z)$（$z \\gt 0$）から半径 $R$ の円板を見込む半頂角を $\\alpha$（$\\cos\\alpha = \\frac{z}{\\sqrt{R^2+z^2}}$）、立体角を $\\Omega = 2\\pi(1 - \\cos\\alpha)$ [sr] とするとき、① 帯電円板の $E_z(z)$ の立体角表現、および ② 内半径 $R_1$・外半径 $R_2$（$0 \\lt R_1 \\lt R_2$）の一様帯電中空円板（穴あき円板、面密度 $\\sigma$）が $P(0,0,z)$（$z \\gt 0$）に作る $E_z(z)$ と $V(z)$ の正しい組はどれ？",
+      "choices": [
+        "① $E_z(z) = \\frac{\\sigma\\Omega}{4\\pi\\varepsilon_0}$（$z \\gt 0$）。② 中空円板は半径 $R_2$ の円板から $R_1$ の円板を引く（あるいは $r'=R_1\\to R_2$ 積分）ことで、$E_z(z) = \\frac{\\sigma}{2\\varepsilon_0}\\left(\\frac{z}{\\sqrt{R_1^2+z^2}} - \\frac{z}{\\sqrt{R_2^2+z^2}}\\right)$、$V(z) = \\frac{\\sigma}{2\\varepsilon_0}\\left(\\sqrt{R_2^2+z^2} - \\sqrt{R_1^2+z^2}\\right)$ となり、特に $z=0$ で $E_z(0)=0$ かつ $V(0) = \\frac{\\sigma(R_2-R_1)}{2\\varepsilon_0}$ になる",
+        "① $E_z(z) = \\frac{\\sigma\\Omega}{2\\pi\\varepsilon_0}$。② $E_z(z) = \\frac{\\sigma}{2\\varepsilon_0}\\left(1 - \\frac{z}{\\sqrt{(R_2-R_1)^2+z^2}}\\right)$",
+        "② 中空円板でも中心 $z \\to 0^+$ で $E_z(0^+) = \\frac{\\sigma}{2\\varepsilon_0}$ に近づき跳躍が残る",
+        "① $E_z(z) = \\frac{\\sigma\\Omega}{4\\pi\\varepsilon_0}$。② $V(z) = \\frac{\\sigma}{2\\varepsilon_0}\\left(\\sqrt{R_2^2+z^2} + \\sqrt{R_1^2+z^2} - 2z\\right)$"
+      ],
+      "answer": 0,
+      "noteLine": "立体角＆中空円板：$E_z=\\frac{\\sigma\\Omega}{4\\pi\\varepsilon_0}$；穴あき($R_1\\le r'\\le R_2$)は $E_z=\\frac{\\sigma}{2\\varepsilon_0}\\left(\\frac{z}{\\sqrt{R_1^2+z^2}}-\\frac{z}{\\sqrt{R_2^2+z^2}}\\right)$",
+      "explanation": "【幾何的洞察＆重ね合わせ】① 立体角 $\\Omega = 2\\pi(1-\\cos\\alpha) = 2\\pi\\left(1 - \\frac{z}{\\sqrt{R^2+z^2}}\\right)$ を用いると、$E_z = \\frac{\\sigma}{2\\varepsilon_0}\\frac{\\Omega}{2\\pi} = \\frac{\\sigma\\Omega}{4\\pi\\varepsilon_0}$ と驚くほど簡潔に書けます（円錐側面からの見込み角だけで決まる！）。② 穴あき円板では積分範囲を $[R_1, R_2]$ に変えるか、重ね合わせ $E(R_2) - E(R_1)$ をとるだけで、$1$ の項が相殺して $E_z(z) = \\frac{\\sigma}{2\\varepsilon_0}\\left(\\frac{z}{\\sqrt{R_1^2+z^2}} - \\frac{z}{\\sqrt{R_2^2+z^2}}\\right)$（$z \\gt 0$）になります！なお $R_1 \\gt 0$ なので原点 $(0,0,0)$ には面電荷が存在せず、$z \\to 0$ で $E_z \\to 0$ と連続になる（跳躍が消える！）のも非常に美しい物理検算です。"
+    },
+    {
+      "id": "em-cc-01-q12",
+      "stepLabel": "Step 12 / 14：【比較整理】3分布の近傍・遠方スケール則とガウスの法則との使い分け",
+      "question": "有限長直線・帯電リング・帯電円板の 3 つを比較したとき、① 観測距離が分布サイズより十分小さい「近傍極限」における $E$ の振る舞い、および ②「なぜこれら 3 つの有限分布の電界はガウスの法則 $\\oint \\mathbf{E}\\cdot d\\mathbf{S} = Q/\\varepsilon_0$ だけでは求められず、直接積分が必要なのか」の正しい説明はどれ？",
+      "choices": [
+        "① 近傍では：直線（$y\\ll L$）は $E_y \\propto 1/y$、リング（$|z|\\ll a$）は $E_z \\approx \\frac{Q}{4\\pi\\varepsilon_0 a^3}z \\propto z$（原点で線形にゼロ）、円板（$0 \\lt z \\ll R$）は $E_z \\approx \\frac{\\sigma}{2\\varepsilon_0}(1 - \\frac{z}{R})$（ほぼ一定）。遠方では 3 つとも点電荷 $1/d^2$ に揃う。② 有限長直線・リング・円板には対称性が不十分なため、すべての面上で $|\\mathbf{E}|$ が一定かつ面に垂直（または平行）になる閉曲面（ガウス面）を作れず、$\\oint\\mathbf{E}\\cdot d\\mathbf{S}$ から $E$ を積分の外に出せないから",
+        "① 近傍では 3 つとも点電荷と同じく $1/d^2$ で発散する。② ガウスの法則は点電荷と無限平面でしか成り立たない物理法則だから",
+        "① リングの近傍（$|z|\\ll a$）では電界は距離によらず一定値 $\\frac{Q}{4\\pi\\varepsilon_0 a^2}$ に近づく。② ガウスの法則でも対称軸上の電界だけは直接計算できる",
+        "① 円板の近傍（$0 \\lt z \\ll R$）では $E_z \\propto 1/z$ で発散する。② クーロンの法則の方がガウスの法則より一般性が高いから"
+      ],
+      "answer": 0,
+      "noteLine": "近傍/遠方＆手法：遠方は全種 $1/d^2$；近傍は直線 $1/y$・リング $\\propto z$・円板 $\\approx\\frac{\\sigma}{2\\varepsilon_0}$；有限幾何はガウス面対称性不足で直接積分必須",
+      "explanation": "【重要比較】ガウスの法則 $\\oint\\mathbf{E}\\cdot d\\mathbf{S} = Q_{\\text{in}}/\\varepsilon_0$ 自体は「どんな電荷分布に対しても常に厳密に成り立つ」マクスウェル方程式ですが、それを使って**電界 $\\mathbf{E}$ を逆算できる**のは、球・無限円筒・無限平面のように「適切な閉曲面上で $E_n$ が定数となり積分の外にくくり出せる」高い対称性がある場合に限られます！有限長直線・リング・有限円板では端（エッジ）があるため閉曲面上で $|\\mathbf{E}|$ が一定にならず、直接積分が不可欠になります。近傍の振る舞いも、1次元（無限直線的 $\\to 1/y$）、2次元面（無限平面的 $\\to$ 定数 $\\sigma/2\\varepsilon_0$）、リング中心（対称相殺 $\\to \\propto z$ でゼロ）と次元ごとの特徴が鮮やかに現れます！"
+    },
+    {
+      "id": "em-cc-01-q13",
+      "stepLabel": "Step 13 / 14：【数値検算】3-4-5 直角三角形パラメータによる具体数値検証",
+      "question": "クーロン定数を $k_e = \\frac{1}{4\\pi\\varepsilon_0} = 9.0 \\times 10^9\\ \\text{N}\\cdot\\text{m}^2/\\text{C}^2$（$\\frac{1}{2\\varepsilon_0} = 2\\pi k_e = 18\\pi\\times 10^9\\ \\text{m/F}$）とする。3-4-5 の比をもつ次の具体数値での軸上電界と電位の組として正しいものはどれ？ (a) 有限長直線：$L = 3.0\\ \\text{m},\\; y = 4.0\\ \\text{m},\\; \\lambda = 1.0\\ \\text{nC/m}$ ($Q_{\\text{line}} = 6.0\\ \\text{nC}$) ／ (b) 帯電リング：$a = 3.0\\ \\text{m},\\; z = 4.0\\ \\text{m},\\; Q = 5.0\\ \\text{nC}$ ／ (c) 帯電円板：$R = 3.0\\ \\text{m},\\; z = +4.0\\ \\text{m},\\; \\sigma = 1.0\\ \\text{nC/m}^2$",
+      "choices": [
+        "(a) $E_y = 2.7\\ \\text{V/m},\\; V = 18\\ln 2 \\approx 12.5\\ \\text{V}$ ／ (b) $E_z = 1.44\\ \\text{V/m},\\; V = 9.0\\ \\text{V}$ ／ (c) $E_z = 3.6\\pi \\approx 11.3\\ \\text{V/m},\\; V = 18\\pi \\approx 56.5\\ \\text{V}$",
+        "(a) $E_y = 3.375\\ \\text{V/m},\\; V = 13.5\\ \\text{V}$ ／ (b) $E_z = 1.80\\ \\text{V/m},\\; V = 9.0\\ \\text{V}$ ／ (c) $E_z = 18\\pi \\approx 56.5\\ \\text{V/m},\\; V = 90\\pi\\ \\text{V}$",
+        "(a) $E_y = 2.7\\ \\text{V/m},\\; V = 9\\ln 2\\ \\text{V}$ ／ (b) $E_z = 2.81\\ \\text{V/m},\\; V = 11.25\\ \\text{V}$ ／ (c) $E_z = 14.4\\pi\\ \\text{V/m},\\; V = 72\\pi\\ \\text{V}$",
+        "(a) $E_y = 1.35\\ \\text{V/m},\\; V = 18\\ln 2\\ \\text{V}$ ／ (b) $E_z = 1.44\\ \\text{V/m},\\; V = 7.2\\ \\text{V}$ ／ (c) $E_z = 3.6\\pi\\ \\text{V/m},\\; V = 9\\pi\\ \\text{V}$"
+      ],
+      "answer": 0,
+      "noteLine": "数値検算：直線 $E_y=2.7\\ \\text{V/m}, V=18\\ln 2\\ \\text{V}$；リング $1.44\\ \\text{V/m}, 9.0\\ \\text{V}$；円板 $3.6\\pi\\ \\text{V/m}, 18\\pi\\ \\text{V}$",
+      "explanation": "【途中計算】斜辺がすべて $\\sqrt{3^2+4^2} = 5.0\\ \\text{m}$ になります！ (a) 直線：$E_y = \\frac{k_e Q_{\\text{line}}}{y\\sqrt{L^2+y^2}} = \\frac{9.0\\times 10^9 \\times 6.0\\times 10^{-9}}{4\\times 5} = \\frac{54}{20} = 2.7\\ \\text{V/m}$（もし点電荷なら $54/16 = 3.375\\ \\text{V/m}$ なので分布の広がりで小さくなっています！）。$V = 2 k_e\\lambda\\ln\\left(\\frac{3+5}{4}\\right) = 18\\ln 2 \\approx 12.48\\ \\text{V}$。 (b) リング：$V = \\frac{k_e Q}{5} = \\frac{9.0\\times 5.0}{5} = 9.0\\ \\text{V}$、$E_z = \\frac{k_e Q z}{5^3} = \\frac{45\\times 4}{125} = \\frac{180}{125} = 1.44\\ \\text{V/m}$（$z/5 = 4/5$ の射影が効き、点電荷 $45/16=2.8125$ より小さい）。 (c) 円板：$\\frac{\\sigma}{2\\varepsilon_0} = 2\\pi k_e\\sigma = 18\\pi\\ \\text{V/m} \\approx 56.55\\ \\text{V/m}$。よって $E_z = 18\\pi\\left(1 - \\frac{4}{5}\\right) = \\frac{18\\pi}{5} = 3.6\\pi \\approx 11.31\\ \\text{V/m}$、$V = 18\\pi(5 - 4) = 18\\pi \\approx 56.55\\ \\text{V}$！"
+    },
+    {
+      "id": "em-cc-01-q14",
+      "stepLabel": "Step 14 / 14：【総検算】単位・次元および全極限条件・対称性の最終確認",
+      "question": "本問で導出した有限長直線・帯電リング・帯電円板の公式群について、単位・次元および各種極限条件（ゼロサイズ極限 $L,a,R\\to 0$・反転対称性 $z\\to -z$・境界条件）の総検算として正しいものはどれ？",
+      "choices": [
+        "① 次元：$[\\varepsilon_0]=\\text{F/m}=\\text{C}/(\\text{V}\\cdot\\text{m}),\\ [\\lambda]=\\text{C/m},\\ [\\sigma]=\\text{C/m}^2$ より、直線 $[\\lambda L/(\\varepsilon_0 y\\sqrt{L^2+y^2})]=\\text{V/m}$・$[\\lambda/\\varepsilon_0]=\\text{V}$（$\\ln$ 引数は無次元）、リング $[Qz/(\\varepsilon_0(a^2+z^2)^{3/2})]=\\text{V/m}$・$[Q/(\\varepsilon_0\\sqrt{a^2+z^2})]=\\text{V}$、円板 $[\\sigma/\\varepsilon_0]=\\text{V/m}$・$[(\\sigma/\\varepsilon_0)\\cdot\\text{m}]=\\text{V}$ で全式一致。② ゼロサイズ極限：総電荷一定で $L,a,R\\to 0$ ならすべて点電荷 $\\frac{Q}{4\\pi\\varepsilon_0 d^2}$ に帰着（密度一定なら $0$）。③ 反転対称性：$z\\to -z$ で $E_z(-z)=-E_z(z)$（奇関数）、$V(-z)=V(z)$（偶関数）が成り立つ",
+        "① $\\ln\\left(\\frac{L+\\sqrt{L^2+y^2}}{y}\\right)$ の中身は長さ [m] の次元をもつ。② 総電荷一定で $a\\to 0$ とするとリングの電界は無限大に発散する",
+        "③ 帯電円板の電位 $V(z) = \\frac{\\sigma}{2\\varepsilon_0}(\\sqrt{R^2+z^2}-|z|)$ は $z \\to -z$ で符号が反転する奇関数である",
+        "① $[\\sigma/\\varepsilon_0] = \\text{V}$ であり、円板の式 $\\frac{\\sigma}{2\\varepsilon_0}(\\sqrt{R^2+z^2}-|z|)$ の次元は $\\text{V}\\cdot\\text{m}$ になる"
+      ],
+      "answer": 0,
+      "noteLine": "総検算OK：全式 $[E]=\\text{V/m},\\ [V]=\\text{V}$・無次元引数一致；$L,a,R\\to 0$（$Q$一定）$\\Rightarrow$ 点電荷；$z\\to -z$ 奇偶対称性整合",
+      "explanation": "【総検算完了】① 次元検算：$[\\varepsilon_0] = \\text{F/m} = \\text{C}/(\\text{V}\\cdot\\text{m})$（$\\because Q=CV$）を使うと計算が最速です！$\\lambda/\\varepsilon_0$ は $(\\text{C/m})/(\\text{C}/(\\text{V}\\cdot\\text{m})) = \\text{V}$、$\\sigma/\\varepsilon_0$ は $(\\text{C/m}^2)/(\\text{C}/(\\text{V}\\cdot\\text{m})) = \\text{V/m}$、$Q/(\\varepsilon_0\\cdot\\text{m}^2) = \\text{V/m}$ となり、対数や平方根比の無次元性まで含めてすべての式の次元が 100% 一致します。② 極限確認：総電荷 $Q$ を保ってサイズ $(L,a,R)\\to 0$ に縮めると点電荷の公式に一致し、逆に密度 $(\\lambda,\\sigma)$ を保ってサイズ $\\to 0$ なら電荷が消えて $E, V \\to 0$ となります（また $L\\to\\infty$ で無限直線、$R\\to\\infty$ で無限平面板）。③ 奇偶対称性：正電荷のリングも円板も $z=0$ 面に関して鏡映対称なため、スカラー電位 $V(z)$ は偶関数（$V(-z)=V(z)$）、軸方向ベクトル電界 $E_z(z)$ は奇関数（$E_z(-z)=-E_z(z)$）になることが必須であり、導出した両式とも厳密に満たしています。これで EM-2-1 完全攻略です！"
+    }
+  ]
+}

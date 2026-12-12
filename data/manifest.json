@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-11T21:07:56.419Z",
-  "setCount": 26,
-  "totalQuestions": 290,
+  "generatedAt": "2026-12-12T00:05:33.752Z",
+  "setCount": 27,
+  "totalQuestions": 304,
   "files": [
     "./data/sets/advanced-amp-01.json",
     "./data/sets/advanced-dac-01.json",
@@ -20,6 +20,7 @@
     "./data/sets/basic-circuits-transmission-line.json",
     "./data/sets/basic-circuits-waveform-params.json",
     "./data/sets/basic-em-ampere-line.json",
+    "./data/sets/basic-em-coulomb-continuous.json",
     "./data/sets/basic-em-cylindrical-spherical.json",
     "./data/sets/basic-em-divergence-theorem.json",
     "./data/sets/basic-em-line-integral-potential.json",
