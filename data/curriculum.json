@@ -263,7 +263,9 @@
       "category": "circuits",
       "topic": "交流電力：最大電力供給の定理（3条件の比較）",
       "detail": "(a)共役整合 Z_L=Z_0*、(b)純抵抗のみ可変 R_L=|Z_0|、(c)X_L固定・R_L可変の3条件と最大電力値",
-      "status": "pending"
+      "status": "done",
+      "setFile": "./data/sets/basic-circuits-max-power-transfer.json",
+      "completedAt": "2026-12-13"
     },
     {
       "id": "em-2-6",
