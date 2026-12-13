@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-13T15:08:44.495Z",
-  "setCount": 40,
-  "totalQuestions": 486,
+  "generatedAt": "2026-12-13T18:06:30.506Z",
+  "setCount": 41,
+  "totalQuestions": 500,
   "files": [
     "./data/sets/advanced-amp-01.json",
     "./data/sets/advanced-dac-01.json",
@@ -35,6 +35,7 @@
     "./data/sets/basic-em-gauss-cylindrical-planar.json",
     "./data/sets/basic-em-gauss-spherical.json",
     "./data/sets/basic-em-image-method-plane.json",
+    "./data/sets/basic-em-image-method-sphere.json",
     "./data/sets/basic-em-line-integral-potential.json",
     "./data/sets/basic-em-maxwell-wave.json",
     "./data/sets/basic-em-poisson-laplace.json",

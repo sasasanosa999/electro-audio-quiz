@@ -1,0 +1,242 @@
+{
+  "id": "basic-em-image-method-sphere-01",
+  "mode": "basic",
+  "category": "electromagnetism",
+  "title": "EM-2-8：静電界（電気影像法：導体球・接地と絶縁）",
+  "createdAt": "2026-12-14",
+  "diagram": "./assets/diagrams/basic-em-image-method-sphere.svg",
+  "examPrompt": "真空中（真空の誘電率 $\\varepsilon_0$ [F/m]、クーロン定数 $k_e = \\frac{1}{4\\pi\\varepsilon_0}$ [$\\text{N}\\cdot\\text{m}^2/\\text{C}^2$]）において、原点 $O$ を中心とする半径 $a$ [m] の導体球（領域 $r \\le a$、ここで $r = \\sqrt{x^2+y^2+z^2} \\ge 0$ は動径距離、$\\theta \\in [0, \\pi]$ は $+z$ 軸からの極角、$\\mathbf{e}_r, \\mathbf{e}_z$ は単位ベクトル）が置かれている。無限遠の電位基準を $V(\\infty) = 0$ [V] とし、導体球外部 $r \\gt a$ の $z$ 軸上の点 $P_0(0, 0, d)$（$d \\gt a \\gt 0$ [m]）に正の点電荷 $q \\gt 0$ [C] を置いたとき、以下を求めよ。(1)【Case A：接地導体球（$V|_{r=a} = 0$）】球内部の点 $(0, 0, b)$（$0 \\lt b \\lt a$）に置く影像電荷 $q'$ と位置 $b$、球外部 $r \\ge a$ の電位 $V_A(r,\\theta)$ と遠方極限、導体表面直上 $r = a^+$ の垂直電界 $E_r(a^+, \\theta)$ と誘導面電荷密度 $\\sigma_A(\\theta)$ [C/m$^2$]（および最接近点 $\\theta=0$ と最遠点 $\\theta=\\pi$ の比）、面積分による総誘導電荷 $Q_{\\text{ind}}$、静電力 $F_{A,z}$ [N]、ならびに静電エネルギー $U_A$ [J] を導出せよ。(2)【Case B：一定電位 $V_0$ の導体球（$V|_{r=a} = V_0$）】中心 $O$ に追加する影像電荷 $q_0$、導体球総電荷 $Q_B$、静電力 $F_{B,z}$、および引力と斥力が切り替わる臨界電位 $V_{0,\\text{crit}}$ を求めよ。(3)【Case C：絶縁された導体球（総電荷 $Q$ 保存）】球表面等電位かつ総電荷 $Q$ を満たす中心追加影像電荷 $q''$、球電位 $V_{\\text{sph}}$、表面電荷密度 $\\sigma_C(\\theta)$、静電力 $F_{C,z}$、中性球（$Q = 0$）での $d^{-5}$ 誘起双極子引力、同符号帯電（$Q \\gt 0, q \\gt 0$）における引力反転条件（および $Q=q$ のときの釣り合い距離比）、ならびに絶縁系の静電エネルギー $U_C(d)$ と $-\\partial U_C/\\partial d = F_{C,z}$ を導け。(4)【数値＆全極限検算】$k_e = 9.0\\times 10^9\\ \\text{N}\\cdot\\text{m}^2/\\text{C}^2,\\; a = 0.20\\ \\text{m},\\; d = 0.40\\ \\text{m},\\; q = 3.6\\ \\text{nC}$ に対して Case A〜C の全物理量（$Q = 0,\\; 1.00,\\; 1.40,\\; 2.00\\ \\text{nC}$ を含む）を算出し、単位・次元と 4 つの極限条件（$a\\to\\infty$ 平面極限、$d\\gg a$、$d\\to a^+$、3 ケースの整合）を検証せよ。",
+  "audioTip": "静電型マイクロホン（ECM）の金属製シールド筐体や、ゲーム機の静電容量式タッチパネル・スティック周辺に浮遊（絶縁）または GND 接地された金属球状部品・電子部品リードがあるとき、浮遊電極（$Q=0$）であっても近接する帯電体（指や帯電振動膜）との間に誘起双極子引力 $F \\propto -d^{-5}$ が働き、さらに同符号に帯電していても接触直前 $d \\to a^+$ では必ず静電誘導が勝って引力へ反転します。これが静電アクチュエータの「プルイン（吸着）現象」や ESD 放電直前の局所電界集中 $\\sigma(0)/\\sigma(\\pi)=((d+a)/(d-a))^3$ を支配しています！",
+  "lesson": {
+    "headline": "アポロニウスの球 $q'=-(a/d)q,\\ b=a^2/d$ を土台に、中心電荷の追加で「接地・定電位・絶縁」を一網打尽",
+    "summary": "接地平面の次に学ぶのが「導体球」の電気影像法です。球面上のすべての角度 $\\theta$ で電位を $V=0$ に揃えるには、球内部の点 $b = a^2/d$ に大きさを縮小した影像電荷 $q' = -(a/d)q$ を置きます（アポロニウスの球の幾何相似！）。さらに球が一定電位 $V_0$ や絶縁（総電荷 $Q$ 一定）になった場合は、「球面の等電位性を崩さずに電位と総電荷だけを調整できる唯一の点＝中心 $O$」にもう 1 個の影像電荷を追加するだけで、驚くほど機械的にすべての問題が解けます。",
+    "keyPoints": [
+      {
+        "title": "接地導体球の基本セット（アポロニウスの相似比 $a/d$）",
+        "formula": "位置 $b = \\frac{a^2}{d}\\ (\\lt a)$、影像電荷 $q' = -\\frac{a}{d}q = Q_{\\text{ind}}$、静電力 $F_{A,z} = -\\frac{q^2 a d}{4\\pi\\varepsilon_0 (d^2 - a^2)^2}$",
+        "body": "平面導体と違い、球面では影像電荷の大きさが $|q'| = (a/d)q \\lt q$ に縮みます！総誘導電荷も $Q_{\\text{ind}} = -(a/d)q$ であり、残りの電気力線は無限遠へ逃げます。実電荷と影像電荷の距離は $d - b = (d^2-a^2)/d$ です。"
+      },
+      {
+        "title": "定電位 $V_0$・絶縁 $Q$ への拡張＝「中心 $O$ への追加影像電荷」",
+        "formula": "定電位 $V_0$：$q_0 = 4\\pi\\varepsilon_0 a V_0$ ／ 絶縁（総電荷 $Q$）：$q'' = Q - q' = Q + \\frac{a}{d}q$",
+        "body": "中心 $O$ に点電荷を置いても球面 $r=a$ 上は完全に等電位のまま一様に電位がシフトします。絶縁球の総電荷を $Q$ に保つには $q' + q'' = Q$ とすればよく、特に中性球（$Q=0$）は $q' = -\\frac{a}{d}q$（$z=b$）と $q'' = +\\frac{a}{d}q$（$z=0$）の対になります。"
+      },
+      {
+        "title": "絶縁中性球（$Q=0$）の常に引力と、同符号帯電球（$Q\\gt 0$）の引力反転",
+        "formula": "$F_{C,z} = \\frac{q}{4\\pi\\varepsilon_0}\\left[\\frac{Q}{d^2} - \\frac{q a^3 (2d^2 - a^2)}{d^3 (d^2 - a^2)^2}\\right]$（$Q=0$ で遠方 $F_z \\approx -\\frac{2 q^2 a^3}{4\\pi\\varepsilon_0 d^5}$）",
+        "body": "中性導体球（$Q=0$）には点電荷に引き寄せられた反対符号電荷のほうが近いため距離によらず常に引力が働きます。さらに同符号（$Q\\gt 0, q\\gt 0$）で帯電していても、十分近づければ（$d \\to a^+$）分母 $(d^2-a^2)^2 \\to 0$ が勝って必ず引力へ反転します！"
+      },
+      {
+        "title": "平面極限（$a \\to \\infty,\\; d - a = h$ 固定）での完全検算",
+        "formula": "$a \\to \\infty,\\; d=a+h \\implies q' \\to -q,\\quad a - b = h\\frac{a}{a+h} \\to h,\\quad F_{A,z} \\to -\\frac{q^2}{16\\pi\\varepsilon_0 h^2}$",
+        "body": "球半径 $a$ を無限大に大きくしながら球面からの隙間 $h = d - a$ を固定すると、導体球は無限平面導体と区別できなくなり、すべての式（影像電荷・位置・面電荷密度・静電力・エネルギー）が EM-2-7 の平面の結果へピタリと一致します！"
+      }
+    ],
+    "roadmap": [
+      "Step 1〜4：【Case A：接地導体球の基本】アポロニウスの球による $b=a^2/d, q'=-(a/d)q$、球外電位、表面密度 $\\sigma_A(\\theta)$ の集中比、面積分による $Q_{\\text{ind}} = q'$ を導く",
+      "Step 5〜6：【Case A：力とエネルギー】距離 $d-b$ のクーロン引力 $F_{A,z}$（表面直接積分検算含む）とエネルギー $U_A = -\\frac{q^2 a}{8\\pi\\varepsilon_0(d^2-a^2)}$ を求める",
+      "Step 7：【Case B：一定電位 $V_0$】中心電荷 $q_0 = 4\\pi\\varepsilon_0 a V_0$ の追加で総電荷 $Q_B$ と引力/斥力臨界電位 $V_{0,\\text{crit}}$ を導く",
+      "Step 8〜10：【Case C：絶縁導体球】中心追加電荷 $q'' = Q + (a/d)q$、球電位 $V_{\\text{sph}}$、分極密度 $\\sigma_C(\\theta)$、厳密静電力 $F_{C,z}$ と中性球 $d^{-5}$ 双極子引力を攻略する",
+      "Step 11〜12：【引力反転＆エネルギー】同符号帯電球での引力反転条件（$Q=q$ の黄金比釣り合い点含む）と $U_C(d)$・$-\\partial U_C/\\partial d = F_{C,z}$ を検証する",
+      "Step 13〜14：【数値＆総検算】$a=0.20\\,\\text{m}, d=0.40\\,\\text{m}, q=3.6\\,\\text{nC}$ の全数値計算と単位・次元・4極限（平面極限含む）で仕上げる"
+    ]
+  },
+  "questions": [
+    {
+      "id": "em-ims-01-q1",
+      "stepLabel": "Step 1 / 14：【Case A：接地①】アポロニウスの球の幾何条件と影像電荷 $q', b$ の導出",
+      "question": "原点 $O$ 中心・半径 $a$ の接地導体球（$V|_{r=a} = 0$、領域 $r \\le a$）の外部点 $(0, 0, d)$（$d \\gt a$）に点電荷 $q \\gt 0$ が置かれている。球外 $r \\ge a$ の電位を求めるため、物理領域の外側（導体球内部）の $z$ 軸上の点 $(0, 0, b)$（$0 \\lt b \\lt a$）に影像電荷 $q'$ を置くとき、球面上のすべての点 $P(a, \\theta)$（$\\theta \\in [0, \\pi]$）で $V(a, \\theta) = 0$ が成立するための $b$ および $q'$ の正しい組み合わせはどれ？",
+      "choices": [
+        "球面上の点 $P(a,\\theta)$ から $+q$ と $q'$ までの距離をそれぞれ $R_+ = \\sqrt{a^2 + d^2 - 2ad\\cos\\theta}$、$R_- = \\sqrt{a^2 + b^2 - 2ab\\cos\\theta}$ とおくと、$b = \\frac{a^2}{d}$ を選ぶことで $R_- = \\frac{a}{d}\\sqrt{d^2 + a^2 - 2ad\\cos\\theta} = \\frac{a}{d}R_+$（$\\theta$ に無関係な相似比 $a/d$）が成り立ち、よって $q' = -\\frac{a}{d}q$ で全角度 $\\theta$ において $V(a,\\theta) = 0$ となる",
+        "無限平面と同じく導体表面から等距離の鏡像位置 $b = 2a - d$ に同じ大きさで逆符号の影像電荷 $q' = -q$ を置けば、球面全体で $V(a,\\theta) = 0$ となる",
+        "球面中心に対して反転する位置 $b = \\frac{a^2}{d}$ に、大きさは実電荷と等しい影像電荷 $q' = -q$ を置く（距離のみ縮めて電荷量は変えない）",
+        "影像電荷の位置は $b = \\frac{a}{d} \\cdot a$ ではなく $b = \\frac{d^2}{a}$（球の外部）に置き、影像電荷の大きさは $q' = -\\frac{d}{a}q$ とする"
+      ],
+      "answer": 0,
+      "noteLine": "接地境界 $V(a,\\theta)=0$（全$\\theta$）：物理領域外 $b = \\frac{a^2}{d} \\lt a$ に影像電荷 $q' = -\\frac{a}{d}q$ を配置",
+      "explanation": "【方針：アポロニウスの球と一意性定理】球面 $r = a$ 上の任意の点 $P$（極角 $\\theta$）において $V(a, \\theta) = \\frac{1}{4\\pi\\varepsilon_0}\\left(\\frac{q}{R_+} + \\frac{q'}{R_-}\\right) = 0$ がすべての $\\theta \\in [0,\\pi]$ で成り立つには、比 $R_-/R_+$ が $\\theta$ によらない定数にならなければなりません。【途中式】$R_+^2 = a^2 + d^2 - 2ad\\cos\\theta$、$R_-^2 = a^2 + b^2 - 2ab\\cos\\theta$ において、$\\theta = 0$ と $\\theta = \\pi$ の 2 点だけからでも $\\frac{a-b}{d-a} = \\frac{a+b}{d+a} \\implies (a-b)(d+a) = (a+b)(d-a) \\implies 2a^2 = 2bd \\implies b = \\frac{a^2}{d}$ が必要とわかります。実際に $b = \\frac{a^2}{d}$ を代入すると、$R_- = \\sqrt{a^2 + \\frac{a^4}{d^2} - \\frac{2a^3}{d}\\cos\\theta} = \\frac{a}{d}\\sqrt{d^2 + a^2 - 2ad\\cos\\theta} = \\frac{a}{d}R_+$ となり、すべての $\\theta$ で比が一定の $\\frac{a}{d}$ になります（幾何学的には $\\triangle OPP_0 \\sim \\triangle OP'P$ の 2 辺比挟角相似＝アポロニウスの球！）。よって $\\frac{q'}{R_-} + \\frac{q}{R_+} = 0 \\implies q' = -\\frac{R_-}{R_+}q = -\\frac{a}{d}q$。さらに $d \\gt a \\implies 0 \\lt b = a\\frac{a}{d} \\lt a$ なので、$q'$ は必ず解きたい外部領域（$r \\gt a$）の外側である球内部に収まり、一意性定理が厳密に適用できます！"
+    },
+    {
+      "id": "em-ims-01-q2",
+      "stepLabel": "Step 2 / 14：【Case A：接地②】球外部 $r \\ge a$ の電位 $V_A(r, \\theta)$ と遠方極限",
+      "question": "Step 1 で定めた影像電荷を用いて表される接地導体球外部（$r \\ge a$）の電位 $V_A(r, \\theta)$ [V]、および導体球から十分遠方 $r \\gg d$ における主要項（単極子項）の振る舞いとして正しいものはどれ？",
+      "choices": [
+        "$V_A(r, \\theta) = \\frac{q}{4\\pi\\varepsilon_0}\\left[\\frac{1}{\\sqrt{r^2 + d^2 - 2rd\\cos\\theta}} - \\frac{a/d}{\\sqrt{r^2 + (a^2/d)^2 - 2r(a^2/d)\\cos\\theta}}\\right]\\ (r \\ge a)$。遠方 $r \\gg d$ では両項の $1/r$ 項が打ち消し合わないため、正味電荷 $q + q' = \\left(1 - \\frac{a}{d}\\right)q \\gt 0$ による単極子電位 $V_A(r,\\theta) \\approx \\frac{(1 - a/d)q}{4\\pi\\varepsilon_0 r} \\propto r^{-1}$ として減衰する",
+        "$V_A(r, \\theta) = \\frac{q}{4\\pi\\varepsilon_0}\\left[\\frac{1}{\\sqrt{r^2 + d^2 - 2rd\\cos\\theta}} - \\frac{1}{\\sqrt{r^2 + (a^2/d)^2 - 2r(a^2/d)\\cos\\theta}}\\right]$ であり、遠方 $r \\gg d$ では総電荷が $0$ になるため双極子電位 $V_A \\propto r^{-2}$ として減衰する",
+        "$V_A(r, \\theta) = \\frac{q}{4\\pi\\varepsilon_0}\\left[\\frac{1}{\\sqrt{r^2 + d^2 - 2rd\\cos\\theta}} - \\frac{a/d}{\\sqrt{r^2 + (a^2/d)^2 - 2r(a^2/d)\\cos\\theta}}\\right]$ は導体球内部 $r \\lt a$ の真の電位も表しており、$r \\to b$ で $-\\infty$ に発散する",
+        "$V_A(r, \\theta)$ は球面 $r = a$ だけでなく、中心 $O$ の極限 $r \\to 0$ でも $V_A = 0$ となる"
+      ],
+      "answer": 0,
+      "noteLine": "接地 電位：$V_A(r,\\theta) = \\frac{q}{4\\pi\\varepsilon_0}\\left(\\frac{1}{\\sqrt{r^2+d^2-2rd\\cos\\theta}} - \\frac{a/d}{\\sqrt{r^2+b^2-2rb\\cos\\theta}}\\right)\\ (r\\ge a)$、遠方 $V_A \\sim \\frac{(1-a/d)q}{4\\pi\\varepsilon_0 r}$",
+      "explanation": "【途中式と適用範囲・遠方検算】① 実電荷 $+q$（$(0,0,d)$）からの距離は $\\sqrt{r^2 + d^2 - 2rd\\cos\\theta}$、影像電荷 $q' = -(a/d)q$（$(0,0,b)$、$b=a^2/d$）からの距離は $\\sqrt{r^2 + b^2 - 2rb\\cos\\theta}$ なので、重ね合わせの理より $V_A(r,\\theta) = \\frac{q}{4\\pi\\varepsilon_0}\\left[(r^2+d^2-2rd\\cos\\theta)^{-1/2} - \\frac{a}{d}(r^2+b^2-2rb\\cos\\theta)^{-1/2}\\right]$（$r \\ge a$）となります。② 導体球内部 $r \\lt a$ は非物理領域であり、実際の電位は導体球の静電平衡により全領域で定数 $V(r \\lt a) \\equiv 0,\\; \\mathbf{E} \\equiv \\mathbf{0}$ です（絶対に $b$ で発散しません！）。③ 遠方極限 $r \\gg d$: 各距離の逆数が $\\approx 1/r$ となるため、$V_A(r,\\theta) \\approx \\frac{q + q'}{4\\pi\\varepsilon_0 r} = \\frac{(1 - a/d)q}{4\\pi\\varepsilon_0 r}$！無限平面では $q + q' = 0$ ゆえ遠方は双極子 $r^{-2}$ でしたが、有限半径の接地導体球では誘導電荷の絶対値が $q$ より小さいため、遠方でも単極子成分 $r^{-1}$ が残ります！"
+    },
+    {
+      "id": "em-ims-01-q3",
+      "stepLabel": "Step 3 / 14：【Case A：接地③】導体表面直上 $r = a^+$ の垂直電界 $E_r(a^+,\\theta)$ と誘導面電荷密度 $\\sigma_A(\\theta)$",
+      "question": "Step 2 の電位 $V_A(r, \\theta)$ から $E_r(a^+, \\theta) = -\\left.\\frac{\\partial V_A}{\\partial r}\\right|_{r=a^+}$ を計算して求まる誘導面電荷密度 $\\sigma_A(\\theta) = \\varepsilon_0 E_r(a^+, \\theta)$ [C/m$^2$] の表式、および点電荷に最も近い点 $\\theta = 0$ と最も遠い点 $\\theta = \\pi$ の密度比 $\\sigma_A(0) / \\sigma_A(\\pi)$ として正しいものはどれ？",
+      "choices": [
+        "$E_r(a^+, \\theta) = -\\frac{q(d^2 - a^2)}{4\\pi\\varepsilon_0 a (a^2 + d^2 - 2ad\\cos\\theta)^{3/2}}$ より、$\\sigma_A(\\theta) = -\\frac{q(d^2 - a^2)}{4\\pi a (a^2 + d^2 - 2ad\\cos\\theta)^{3/2}} \\lt 0$（全域で負、接線電界 $E_\\theta(a^+,\\theta)=0$）。集中比は $\\frac{\\sigma_A(0)}{\\sigma_A(\\pi)} = \\left(\\frac{d + a}{d - a}\\right)^3$（$d=2a$ なら $27$ 倍も $\\theta=0$ に集中）となる",
+        "$\\sigma_A(\\theta) = -\\frac{q(d^2 - a^2)}{4\\pi a (a^2 + d^2 - 2ad\\cos\\theta)^{3/2}}$ であり、最接近点と最遠点の密度比は $\\frac{\\sigma_A(0)}{\\sigma_A(\\pi)} = \\frac{d + a}{d - a}$ である",
+        "$\\sigma_A(\\theta) = -\\frac{q(d - a\\cos\\theta)}{4\\pi (a^2 + d^2 - 2ad\\cos\\theta)^{3/2}}$ であり、遠い側（$\\theta = \\pi$ 付近）では分子の符号により正電荷が誘導される",
+        "$\\sigma_A(\\theta) = -\\frac{q d}{2\\pi (a^2 + d^2 - 2ad\\cos\\theta)^{3/2}}$ であり、球の半径 $a$ が分母に含まれない"
+      ],
+      "answer": 0,
+      "noteLine": "面電荷密度：$\\sigma_A(\\theta) = -\\frac{q(d^2-a^2)}{4\\pi a (a^2+d^2-2ad\\cos\\theta)^{3/2}} \\lt 0$、集中比 $\\frac{\\sigma_A(0)}{\\sigma_A(\\pi)} = \\left(\\frac{d+a}{d-a}\\right)^3$",
+      "explanation": "【途中式の完全導出】① $E_r = -\\frac{\\partial V_A}{\\partial r}$ を計算します。$(r^2 + c^2 - 2rc\\cos\\theta)^{-1/2}$ を $r$ で偏微分すると $-\\frac{r - c\\cos\\theta}{(r^2 + c^2 - 2rc\\cos\\theta)^{3/2}}$ なので、$r = a$ で $R_+(a) = \\sqrt{a^2+d^2-2ad\\cos\\theta}$、$R_-(a) = \\frac{a}{d}R_+(a)$、$b = \\frac{a^2}{d}$ を代入すると、$E_r(a^+,\\theta) = \\frac{q}{4\\pi\\varepsilon_0}\\left[\\frac{a - d\\cos\\theta}{R_+(a)^3} - \\frac{a}{d}\\frac{a - (a^2/d)\\cos\\theta}{(a/d)^3 R_+(a)^3}\\right] = \\frac{q}{4\\pi\\varepsilon_0 R_+(a)^3}\\left[(a - d\\cos\\theta) - \\left(\\frac{d^2}{a} - d\\cos\\theta\\right)\\right]$。なんと $\\cos\\theta$ の項が綺麗に相殺し、分子が $a - \\frac{d^2}{a} = -\\frac{d^2 - a^2}{a}$ になります！② 境界条件：導体内 $E_r(a^-) = 0$、外向き法線 $+\\mathbf{e}_r$ より $\\sigma_A(\\theta) = \\varepsilon_0 E_r(a^+,\\theta) = -\\frac{q(d^2-a^2)}{4\\pi a (a^2+d^2-2ad\\cos\\theta)^{3/2}}$。③ チェック：$d \\gt a$ より全域で $\\sigma_A(\\theta) \\lt 0$（接地導体球はすべて負電荷！）。$\\theta=0$ で分母 $(d-a)^3$、$\\theta=\\pi$ で分母 $(d+a)^3$ ゆえ、比は $\\left(\\frac{d+a}{d-a}\\right)^3$ と 3 乗で効きます。次元も $[q L^2 / (L \\cdot L^3)] = \\text{C/m}^2$ で厳密一致！"
+    },
+    {
+      "id": "em-ims-01-q4",
+      "stepLabel": "Step 4 / 14：【Case A：接地④】総誘導電荷 $Q_{\\text{ind}}$ の面積分と $|Q_{\\text{ind}}| \\lt q$ の物理的理由",
+      "question": "Step 3 の誘導面電荷密度 $\\sigma_A(\\theta)$ を導体球全面（$\\theta \\in [0, \\pi]$、微小帯面積 $dS = 2\\pi a^2\\sin\\theta\\,d\\theta$）にわたって積分して得られる総誘導電荷 $Q_{\\text{ind}}$ [C] と、なぜ平面導体の $-q$ とは異なり $|Q_{\\text{ind}}| \\lt q$ になるのかの正しい説明はどれ？",
+      "choices": [
+        "$u = a^2 + d^2 - 2ad\\cos\\theta$（$du = 2ad\\sin\\theta\\,d\\theta$）と置換すると $Q_{\\text{ind}} = -\\frac{q(d^2 - a^2)}{2d}\\left(\\frac{1}{d - a} - \\frac{1}{d + a}\\right) = -\\frac{a}{d}q = q'$ となり、影像電荷 $q'$ に厳密一致する。無限平面と異なり有限サイズの球では $+q$ から出た電気力線の一部（$q + q' = (1-a/d)q$ に相当する分）が導体球に終端せず無限遠へ抜けていくため、$|Q_{\\text{ind}}| \\lt q$ となる",
+        "積分すると $Q_{\\text{ind}} = -q$ となり、影像電荷 $q' = -(a/d)q$ とは一致しない",
+        "$u = a^2 + d^2 - 2ad\\cos\\theta$ の置換積分において上下端を取り違えるため符号が逆転し、$Q_{\\text{ind}} = +\\frac{a}{d}q$ となる",
+        "距離が遠くなるほど球の立体角が小さくなるため、総誘導電荷は立体角に比例して $Q_{\\text{ind}} = -\\frac{a^2}{d^2}q$（$d^{-2}$ に比例）となる"
+      ],
+      "answer": 0,
+      "noteLine": "総誘導電荷：$Q_{\\text{ind}} = \\int_0^\\pi \\sigma_A(\\theta)\\,2\\pi a^2\\sin\\theta\\,d\\theta = -\\frac{a}{d}q = q'$（残りの電気力線は $\\infty$ へ逃げる）",
+      "explanation": "【直接面積分の途中式】$Q_{\\text{ind}} = \\int_0^\\pi \\left(-\\frac{q(d^2-a^2)}{4\\pi a (a^2+d^2-2ad\\cos\\theta)^{3/2}}\\right) 2\\pi a^2\\sin\\theta\\,d\\theta = -\\frac{q a(d^2-a^2)}{2}\\int_0^\\pi \\frac{\\sin\\theta\\,d\\theta}{(a^2+d^2-2ad\\cos\\theta)^{3/2}}$。ここで $u = a^2+d^2-2ad\\cos\\theta$ とおくと $du = 2ad\\sin\\theta\\,d\\theta \\implies \\sin\\theta\\,d\\theta = \\frac{du}{2ad}$、積分範囲は $\\theta=0 \\to (d-a)^2$、$\\theta=\\pi \\to (d+a)^2$ です（$d \\gt a$ ゆえ正の平方根はそれぞれ $d-a$ と $d+a$！ここを $a-d$ にするミスに注意）。よって $Q_{\\text{ind}} = -\\frac{q a(d^2-a^2)}{4ad}\\left[-2 u^{-1/2}\\right]_{(d-a)^2}^{(d+a)^2} = -\\frac{q(d^2-a^2)}{2d}\\left(\\frac{1}{d-a} - \\frac{1}{d+a}\\right) = -\\frac{q(d^2-a^2)}{2d}\\frac{2a}{d^2-a^2} = -\\frac{a}{d}q = q'$！【ガウスの法則による必然性】球面直外 $r = a^+$ の閉曲面ガウス面での電束 $\\oint_{r=a^+} \\varepsilon_0 \\mathbf{E}\\cdot d\\mathbf{S}$ は、球外電場を作る等価源が球内では $q'$ のみであるため必ず $q'$ に等しく、一方それは真電荷では $Q_{\\text{ind}}$ に等しいため、必ず $Q_{\\text{ind}} = q'$ が成り立ちます！"
+    },
+    {
+      "id": "em-ims-01-q5",
+      "stepLabel": "Step 5 / 14：【Case A：接地⑤】点電荷 $q$ に働く静電力 $F_{A,z}$ と表面直接積分の検算",
+      "question": "接地導体球（Case A）の外部点 $(0, 0, d)$ にある点電荷 $q$ に働く静電力 $\\mathbf{F}_A = F_{A,z}\\mathbf{e}_z$ [N] を影像電荷 $q' = -\\frac{a}{d}q$（位置 $z = b = \\frac{a^2}{d}$）とのクーロン力から導出した式（および誘導面電荷密度 $\\sigma_A(\\theta)$ からの直接積分との整合）として正しいものはどれ？",
+      "choices": [
+        "2 電荷間の距離が $d - b = d - \\frac{a^2}{d} = \\frac{d^2 - a^2}{d}$ であるため、$F_{A,z} = \\frac{q q'}{4\\pi\\varepsilon_0 (d - b)^2} = \\frac{q (-\\frac{a}{d}q)}{4\\pi\\varepsilon_0 \\left(\\frac{d^2 - a^2}{d}\\right)^2} = -\\frac{q^2 a d}{4\\pi\\varepsilon_0 (d^2 - a^2)^2} \\lt 0$（常に導体球へ向かう引力）。誘導面電荷 $\\sigma_A(\\theta)$ に働く力を直接積分しても同値が得られる",
+        "2 電荷間の距離が $d - b$ であるため、分母の $d^2$ がそのまま残り $F_{A,z} = -\\frac{q^2 a}{4\\pi\\varepsilon_0 d (d^2 - a^2)^2}$ となる",
+        "影像電荷は導体球中心 $O$ に引き寄せられるため距離は $d$ であり、$F_{A,z} = -\\frac{q^2 a}{4\\pi\\varepsilon_0 d^3}$ となる",
+        "点電荷が導体球から受ける力は、距離 $(d - a)$ の 2 乗に反比例して $F_{A,z} = -\\frac{q^2 (a/d)}{4\\pi\\varepsilon_0 (d - a)^2}$ である"
+      ],
+      "answer": 0,
+      "noteLine": "接地 静電力：$F_{A,z} = \\frac{q q'}{4\\pi\\varepsilon_0(d-b)^2} = -\\frac{q^2 a d}{4\\pi\\varepsilon_0 (d^2-a^2)^2} \\lt 0$（常に引力）",
+      "explanation": "【途中式と頻出ミス防止】実電荷 $+q$（位置 $z = d$）に力を及ぼすのは、誘導電荷が外部に作る電界 $\\mathbf{E}_{\\text{ind}}(0,0,d)$、すなわち影像電荷 $q' = -\\frac{a}{d}q$（位置 $z = b = \\frac{a^2}{d}$）が $(0,0,d)$ に作るクーロン電界のみです。両者の距離は $d - b = d - \\frac{a^2}{d} = \\frac{d^2 - a^2}{d}$ です。したがって、$F_{A,z} = \\frac{q q'}{4\\pi\\varepsilon_0 (d - b)^2} = \\frac{-q^2 (a/d)}{4\\pi\\varepsilon_0 \\frac{(d^2 - a^2)^2}{d^2}} = -\\frac{q^2 a d}{4\\pi\\varepsilon_0 (d^2 - a^2)^2}$！分母にあった $d^{-2}$ が分子にひっくり返り、$q'$ の $d^{-1}$ と打ち消し合って分子に $a d$（$d$ の $+1$ 乗！）が現れるところが計算ミスの急所です。【直接積分の確認】$F_{A,z} = \\int_0^\\pi \\frac{q\\,\\sigma_A(\\theta)\\,2\\pi a^2\\sin\\theta\\,d\\theta}{4\\pi\\varepsilon_0 R_+(a)^2}\\frac{d - a\\cos\\theta}{R_+(a)}$ に $R_+ = \\sqrt{a^2+d^2-2ad\\cos\\theta}$ と $2ad\\cos\\theta = a^2+d^2-R_+^2$ を用いて積分しても、完全に $-\\frac{q^2 a d}{4\\pi\\varepsilon_0 (d^2-a^2)^2}$ に一致します！"
+    },
+    {
+      "id": "em-ims-01-q6",
+      "stepLabel": "Step 6 / 14：【Case A：接地⑥】無限遠からの外力仕事と静電エネルギー $U_A$（$\\frac{1}{2}$ 因子の整合）",
+      "question": "接地導体球（Case A）が原点にあるとき、点電荷 $q$ を無限遠 $z = \\infty$ から $z = d$（$d \\gt a$）まで準静的に運ぶ外力の仕事（＝系の静電エネルギー $U_A$ [J]、無限遠基準 $U_A(\\infty)=0$）を導出し、さらに $-\\frac{d U_A}{d d}$ を計算して Step 5 の力 $F_{A,z}$ と比較した正しいものはどれ？",
+      "choices": [
+        "外力 $F_{\\text{ext}}(z) = -F_{A,z}(z) = +\\frac{q^2 a z}{4\\pi\\varepsilon_0 (z^2 - a^2)^2}$ より、$U_A = \\int_\\infty^d F_{\\text{ext}}(z)\\,dz = -\\frac{q^2 a}{8\\pi\\varepsilon_0 (d^2 - a^2)} \\lt 0$。これは誘導電位による式 $\\frac{1}{2}q V_{\\text{ind}}(0,0,d) = \\frac{1}{2}q\\frac{q'}{4\\pi\\varepsilon_0(d-b)}$ とも厳密に一致し、さらに接地 $V=0$ のため $-\\frac{d U_A}{d d} = -\\frac{q^2 a d}{4\\pi\\varepsilon_0 (d^2 - a^2)^2} = F_{A,z}$ が成り立つ",
+        "実電荷 $q$ と影像電荷 $q'$ の相互作用エネルギーそのものであるため $\\frac{1}{2}$ 因子は不要であり、$U_A = \\frac{q q'}{4\\pi\\varepsilon_0 (d - b)} = -\\frac{q^2 a}{4\\pi\\varepsilon_0 (d^2 - a^2)}$ である",
+        "$U_A = -\\frac{q^2 a}{8\\pi\\varepsilon_0 (d - a)^2}$ であり、$d$ で微分して符号を反転すると $F_{A,z}$ に一致する",
+        "導体球は $V = 0$ に接地されており大地から電源と同じ仕事を受け取るため、$-\\frac{d U_A}{d d}$ は $F_{A,z}$ の半分しか与えない"
+      ],
+      "answer": 0,
+      "noteLine": "接地 エネルギー：$U_A = -\\frac{q^2 a}{8\\pi\\varepsilon_0(d^2-a^2)} = \\frac{1}{2}qV_{\\text{ind}}$、$-\\frac{dU_A}{dd} = F_{A,z}$",
+      "explanation": "【2通りの完全導出と電源仕事ゼロの確認】① 外力仕事の積分：$q$ を無限遠から $z=d$ へ準静的に近づけるとき、引力 $F_{A,z}(z) \\lt 0$ に釣り合う外力は $F_{\\text{ext}}(z) = -F_{A,z}(z) = +\\frac{q^2 a z}{4\\pi\\varepsilon_0 (z^2-a^2)^2}$ です。移動方向は $\\infty \\to d$（負向き）なので、$U_A = \\int_\\infty^d F_{\\text{ext}}(z)\\,dz = -\\int_d^\\infty \\frac{q^2 a z}{4\\pi\\varepsilon_0 (z^2 - a^2)^2}\\,dz$。$w = z^2 - a^2,\\; dw = 2z\\,dz$ とおけば、$U_A = -\\frac{q^2 a}{8\\pi\\varepsilon_0}\\left[-\\frac{1}{w}\\right]_{d^2-a^2}^\\infty = -\\frac{q^2 a}{8\\pi\\varepsilon_0 (d^2 - a^2)}$！② 公式 $U_A = \\frac{1}{2}q V_{\\text{ind}}(0,0,d)$ 検算：$V_{\\text{ind}}(0,0,d) = \\frac{q'}{4\\pi\\varepsilon_0(d-b)} = -\\frac{qa}{4\\pi\\varepsilon_0(d^2-a^2)}$。これに $\\frac{1}{2}q$ を掛けると $-\\frac{q^2 a}{8\\pi\\varepsilon_0(d^2-a^2)}$ でピタリ一致！③ 接地導体でのエネルギー保存：$V = 0$ のアースとの電荷のやり取り $V\\,dQ_{\\text{ind}} = 0\\cdot dQ_{\\text{ind}} = 0$ は仕事を一切しないため、$-\\frac{dU_A}{dd} = F_{A,z}$ が厳密に成立します（定電位 $V_0 \\neq 0$ の電池接続では電源仕事 $V_0\\,dQ_B \\neq 0$ があるため $U_B - Q_B V_0$ の微分になります！）。"
+    },
+    {
+      "id": "em-ims-01-q7",
+      "stepLabel": "Step 7 / 14：【Case B：定電位 $V_0$ 導体球】中心電荷 $q_0$ の追加と総電荷 $Q_B$・臨界電位 $V_{0,\\text{crit}}$",
+      "question": "ここからは Case B として、導体球を電池等で一定電位 $V|_{r=a} = V_0$ [V] に保った場合を考える（外部点 $(0,0,d)$ に点電荷 $q \\gt 0$ がある）。$V|_{r=a} = 0$ を作る $(q', b)$ に加えて、球面の等電位性を保ったまま電位を $V_0$ へ上げるために追加すべき影像電荷 $q_0$ の位置・大きさ、導体球上の総電荷 $Q_B$、および点電荷 $q$ に働く力が引力から斥力へ反転する臨界電位 $V_{0,\\text{crit}}$ としてすべて正しいものはどれ？",
+      "choices": [
+        "球の中心 $O(0,0,0)$ に追加影像電荷 $q_0 = 4\\pi\\varepsilon_0 a V_0$ を置く。球の総電荷は $Q_B = q' + q_0 = -\\frac{a}{d}q + 4\\pi\\varepsilon_0 a V_0$、静電力は $F_{B,z} = -\\frac{q^2 a d}{4\\pi\\varepsilon_0 (d^2 - a^2)^2} + \\frac{q a V_0}{d^2}$ となり、臨界電位 $V_{0,\\text{crit}} = \\frac{q d^3}{4\\pi\\varepsilon_0 (d^2 - a^2)^2}$ を超えると $F_{B,z} \\gt 0$（斥力）になる",
+        "球面全体から等距離の中心 $O$ に $q_0 = 4\\pi\\varepsilon_0 d V_0$ を置き、総電荷は $Q_B = q_0$ となる",
+        "追加電荷 $q_0 = 4\\pi\\varepsilon_0 a V_0$ も影像電荷 $q'$ と同じ位置 $z = b = a^2/d$ に重ねて置くため、静電力の斥力項は $\\frac{q a V_0}{(d - b)^2}$ になる",
+        "球の電位 $V_0$ が正（$V_0 \\gt 0$）であれば、どんな小さな正電位 $V_0 \\gt 0$ でも直ちに点電荷 $q \\gt 0$ には斥力のみが働く"
+      ],
+      "answer": 0,
+      "noteLine": "定電位 $V_0$：中心 $q_0=4\\pi\\varepsilon_0 a V_0$ 追加、$Q_B = -\\frac{a}{d}q + 4\\pi\\varepsilon_0 a V_0$、$V_{0,\\text{crit}}=\\frac{qd^3}{4\\pi\\varepsilon_0(d^2-a^2)^2}$",
+      "explanation": "【方針：一様電位オフセットは中心 $O$ の点電荷で実現！】Step 1 の $(q', b)$ と $+q$ だけでは $r = a$ 上の電位はちょうど $0$ です。ここで「球面 $r=a$ のあらゆる点で等しく $+V_0$ の電位を加える」には、球面上のすべての点から距離 $a$ だけ離れた「球の中心 $O(0,0,0)$」 に点電荷 $q_0$ を置けばよく、$\\frac{q_0}{4\\pi\\varepsilon_0 a} = V_0 \\implies q_0 = 4\\pi\\varepsilon_0 a V_0$ と一発で決まります！【途中式】① ガウスの法則より球上の総電荷は球内の全影像電荷の和 $Q_B = q' + q_0 = -\\frac{a}{d}q + 4\\pi\\varepsilon_0 a V_0$。② $q$（位置 $d$）への静電力は $q'$（位置 $b$）と $q_0$（位置 $0$）からの和：$F_{B,z} = -\\frac{q^2 a d}{4\\pi\\varepsilon_0 (d^2-a^2)^2} + \\frac{q (4\\pi\\varepsilon_0 a V_0)}{4\\pi\\varepsilon_0 d^2} = -\\frac{q^2 a d}{4\\pi\\varepsilon_0 (d^2-a^2)^2} + \\frac{q a V_0}{d^2}$。③ $F_{B,z} = 0$ とおくと $\\frac{q a V_{0,\\text{crit}}}{d^2} = \\frac{q^2 a d}{4\\pi\\varepsilon_0 (d^2-a^2)^2} \\implies V_{0,\\text{crit}} = \\frac{q d^3}{4\\pi\\varepsilon_0 (d^2-a^2)^2} \\gt 0$！例えば $V_0$ が正でも $0 \\lt V_0 \\lt V_{0,\\text{crit}}$ の範囲では、近い側の負誘導電荷 $q'$ からの引力が勝って引き寄せられます！"
+    },
+    {
+      "id": "em-ims-01-q8",
+      "stepLabel": "Step 8 / 14：【Case C：絶縁①】総電荷 $Q$ 保存のための中心追加影像電荷 $q''$ と中性球（$Q=0$）の影像ペア",
+      "question": "ここからは Case C として、外部と絶縁され、あらかじめ正味総電荷 $Q$ [C] が与えられた導体球（$V|_{r=a} = V_{\\text{sph}}$ は未知定数）を考える。球外部 $(0,0,d)$ の点電荷 $q \\gt 0$ に対し、球面の等電位条件と総電荷保存則の両方を満たすために球中心 $O(0,0,0)$ に追加すべき影像電荷 $q''$ [C]、球外電位 $V_C(r,\\theta)$、および特に絶縁中性球（$Q = 0$）における球内影像電荷の構成として正しいものはどれ？",
+      "choices": [
+        "中心 $O(0,0,0)$ に $q'' = Q - q' = Q + \\frac{a}{d}q$ を追加し、球外電位は $V_C(r,\\theta) = \\frac{1}{4\\pi\\varepsilon_0}\\left[\\frac{q}{R_+} - \\frac{(a/d)q}{R_-} + \\frac{Q + (a/d)q}{r}\\right]$（$r \\ge a$）となる。特に絶縁中性球（$Q = 0$）では、$q' = -\\frac{a}{d}q$（$z = b = a^2/d$）と $q'' = +\\frac{a}{d}q$（中心 $O$）という大きさが等しく逆符号の 2 個の影像電荷ペアになる",
+        "絶縁導体球（$Q = 0$）では球全体の電荷がゼロのままなので、接地時と違って影像電荷は 1 個も現れず $q' = q'' = 0$ となる",
+        "総電荷を $Q$ にするには中心 $O$ に $q'' = Q$ のみを追加すればよく、影像電荷の合計は $q' + q'' = Q - \\frac{a}{d}q$ になる",
+        "中性球（$Q = 0$）では正電荷が $+z$ 軸対称位置 $z = -b$ に現れるため、$q'' = +\\frac{a}{d}q$ は $(0, 0, -b)$ に置く"
+      ],
+      "answer": 0,
+      "noteLine": "絶縁(総電荷 $Q$)：中心に $q'' = Q - q' = Q + \\frac{a}{d}q$ を追加（$Q=0$ なら $q'=-\\frac{a}{d}q,\\; q''=+\\frac{a}{d}q$ のペア）",
+      "explanation": "【方針：等電位＋ガウス総電荷保存の 2 条件】① まず $q' = -(a/d)q$ を $z = b = a^2/d$ に置くと球面 $r=a$ 上で電位は $0$（等電位）になります。② 球面の等電位性を保ったまま電位定数をシフトでき、かつ球外のラプラス方程式を乱さない点電荷の位置は「中心 $O(0,0,0)$ だけ」です（もし $z = -b$ など中心以外に置くと $r=a$ での電位が $\\theta$ 依存してしまい等電位が壊れます！）。③ 球直外 $r=a^+$ のガウス面より導体球上の正味電荷は球内の全影像電荷の和に等しいため、電荷保存則 $q' + q'' = Q$ が成り立たねばなりません。よって $q'' = Q - q' = Q + \\frac{a}{d}q$！【中性球 $Q=0$ の直観イメージ】もともと中性だった絶縁導体球の右端（$+q$ 側）に自由電子 $-\\frac{a}{d}q$ が引き寄せられ（影像 $q'$）、その分だけ取り残された正電荷 $+\\frac{a}{d}q$ が球全体に押し出される（中心の影像 $q''$）ため、合計 $q' + q'' = 0$ で中性が厳密に保たれます！"
+    },
+    {
+      "id": "em-ims-01-q9",
+      "stepLabel": "Step 9 / 14：【Case C：絶縁②】導体球の電位 $V_{\\text{sph}}$ と表面電荷密度 $\\sigma_C(\\theta)$ の分極",
+      "question": "Case C（絶縁導体球・総電荷 $Q$）における導体球の電位 $V_{\\text{sph}} = V_C(a, \\theta)$ [V]、表面電荷密度 $\\sigma_C(\\theta)$ [C/m$^2$]、および絶縁中性球（$Q = 0$）での $\\theta = 0$（$+q$ 側）と $\\theta = \\pi$（反対側）における $\\sigma_C$ の符号として正しいものはどれ？",
+      "choices": [
+        "$V_{\\text{sph}} = \\frac{q''}{4\\pi\\varepsilon_0 a} = \\frac{Q}{4\\pi\\varepsilon_0 a} + \\frac{q}{4\\pi\\varepsilon_0 d}$（孤立球電位と $+q$ が中心 $O$ に作る電位の和）。表面電荷密度は $\\sigma_C(\\theta) = \\sigma_A(\\theta) + \\frac{Q + (a/d)q}{4\\pi a^2}$ となり、$Q = 0$（中性球）では近い側 $\\sigma_C(0) \\lt 0$（負）、遠い側 $\\sigma_C(\\pi) = +\\frac{q(3ad + a^2)}{4\\pi a d (d+a)^2} \\gt 0$（正）と分極する",
+        "$V_{\\text{sph}} = \\frac{Q}{4\\pi\\varepsilon_0 a}$ のみ（外部電荷 $q$ の影響はゼロ）であり、$Q = 0$ の中性絶縁球の電位は常に $V_{\\text{sph}} = 0$ である",
+        "$\\sigma_C(\\theta) = \\sigma_A(\\theta) + \\frac{Q}{4\\pi a^2}$ であり、$Q = 0$ のときは接地と同じく球面全域で $\\sigma_C(\\theta) \\lt 0$ となる",
+        "$V_{\\text{sph}} = \\frac{Q}{4\\pi\\varepsilon_0 a} + \\frac{q}{4\\pi\\varepsilon_0 (d - a)}$ となり、表面密度には中心電荷 $q''$ は寄与しない"
+      ],
+      "answer": 0,
+      "noteLine": "球電位 $V_{\\text{sph}} = \\frac{Q}{4\\pi\\varepsilon_0 a} + \\frac{q}{4\\pi\\varepsilon_0 d}$；$\\sigma_C(\\theta)=\\sigma_A(\\theta)+\\frac{q''}{4\\pi a^2}$（$Q=0$ で $\\theta=0$ 負, $\\theta=\\pi$ 正）",
+      "explanation": "【途中式と平均値定理による検算】① 球電位：$V_C(a, \\theta)$ において $+q$ と $q'$ の項は厳密に $0$ になるため、残るのは中心電荷 $q'' = Q + \\frac{a}{d}q$ が半径 $a$ の位置に作る電位だけ！すなわち $V_{\\text{sph}} = \\frac{q''}{4\\pi\\varepsilon_0 a} = \\frac{Q}{4\\pi\\varepsilon_0 a} + \\frac{q}{4\\pi\\varepsilon_0 d}$。なんと、中性球（$Q=0$）でも正の点電荷 $q$ が近くにあると導体球全体の電位は $+\\frac{q}{4\\pi\\varepsilon_0 d} \\gt 0$ に持ち上がります（調和関数の平均値定理より、球面平均電位＝$+q$ が球心 $O$ に作る電位、かつ球面は等電位ゆえ全点この値！）。② 表面電荷密度：中心の $q''$ は球面 $r=a^+$ に一様な外向き電界 $\\frac{q''}{4\\pi\\varepsilon_0 a^2}$ を加えるため、$\\sigma_C(\\theta) = \\sigma_A(\\theta) + \\frac{q''}{4\\pi a^2}$。$Q=0$ を代入して $\\theta = \\pi$ を評価すると $\\sigma_{C,Q=0}(\\pi) = -\\frac{q(d-a)}{4\\pi a(d+a)^2} + \\frac{q}{4\\pi a d} = \\frac{q\\left[(d+a)^2 - d(d-a)\\right]}{4\\pi a d(d+a)^2} = \\frac{q(3ad + a^2)}{4\\pi a d(d+a)^2} \\gt 0$！近傍は負、遠方は正に分極し、全面積分すると $q' + q'' = 0$ に戻ります！"
+    },
+    {
+      "id": "em-ims-01-q10",
+      "stepLabel": "Step 10 / 14：【Case C：絶縁③】静電力 $F_{C,z}$ の厳密式と中性球（$Q=0$）の $d^{-5}$ 誘起双極子引力",
+      "question": "絶縁導体球（総電荷 $Q$）が点電荷 $q$ に及ぼす静電力 $F_{C,z}$ [N] を $q'$（位置 $b$）と $q''$（位置 $0$）の合算・通分により整理した厳密式、および特に中性球（$Q = 0$）における距離 $d \\gt a$ での力の符号と遠方 $d \\gg a$ での漸近形（物理的機構含む）として正しいものはどれ？",
+      "choices": [
+        "$F_{C,z} = \\frac{q}{4\\pi\\varepsilon_0}\\left[\\frac{Q}{d^2} - \\frac{q a^3 (2d^2 - a^2)}{d^3 (d^2 - a^2)^2}\\right]$。$Q = 0$（中性）のときは $d \\gt a$ で $2d^2 - a^2 \\gt 0$ ゆえ「常に引力」（$F_{C,z} \\lt 0$）が働き、遠方 $d \\gg a$ では $F_{C,Q=0,z} \\approx -\\frac{2 q^2 a^3}{4\\pi\\varepsilon_0 d^5}$ となる（$+q$ の電界 $E_0 = \\frac{q}{4\\pi\\varepsilon_0 d^2}$ で球に誘起双極子 $p = 4\\pi\\varepsilon_0 a^3 E_0 = \\frac{qa^3}{d^2}$ が生じ、電界勾配 $|\\frac{dE_0}{dd}| \\propto d^{-3}$ による力 $p|\\frac{dE_0}{dd}| \\propto d^{-5}$ が働くため）",
+        "$F_{C,z} = \\frac{q}{4\\pi\\varepsilon_0}\\left[\\frac{Q}{d^2} - \\frac{q a d}{(d^2 - a^2)^2}\\right]$ であり、$Q = 0$ のときの遠方漸近形は接地と同じ $F \\propto -d^{-3}$ となる",
+        "中性導体球（$Q = 0$）では球内の影像電荷 $q'$ と $q''$ の和がゼロ $q' + q'' = 0$ であるため、静電力は互いに打ち消し合って $F_{C,Q=0,z} = 0$ となる",
+        "$F_{C,z} = \\frac{q}{4\\pi\\varepsilon_0}\\left[\\frac{Q}{d^2} + \\frac{q a^3 (2d^2 - a^2)}{d^3 (d^2 - a^2)^2}\\right]$ であり、$Q = 0$ では常に斥力が働く"
+      ],
+      "answer": 0,
+      "noteLine": "絶縁 静電力：$F_{C,z} = \\frac{q}{4\\pi\\varepsilon_0}\\left[\\frac{Q}{d^2} - \\frac{q a^3(2d^2-a^2)}{d^3(d^2-a^2)^2}\\right]$（$Q=0$ は常に引力、遠方 $\\propto -d^{-5}$）",
+      "explanation": "【途中式の完全整理】$q'$（位置 $b = a^2/d$）と $q'' = Q + (a/d)q$（位置 $0$）が $+q$（位置 $d$）に及ぼす力を足します：$F_{C,z} = \\frac{q}{4\\pi\\varepsilon_0}\\left[-\\frac{q a d}{(d^2 - a^2)^2} + \\frac{Q + (a/d)q}{d^2}\\right] = \\frac{q}{4\\pi\\varepsilon_0}\\left[\\frac{Q}{d^2} + q a\\left(\\frac{1}{d^3} - \\frac{d}{(d^2 - a^2)^2}\\right)\\right]$。カッコ内を通分すると、$(d^2 - a^2)^2 - d^4 = (d^4 - 2a^2 d^2 + a^4) - d^4 = -a^2(2d^2 - a^2)$！したがって $F_{C,z} = \\frac{q}{4\\pi\\varepsilon_0}\\left[\\frac{Q}{d^2} - \\frac{q a^3 (2d^2 - a^2)}{d^3 (d^2 - a^2)^2}\\right]$ となります！【遠方 $d \\gg a$（$Q=0$）での $d^{-5}$ 則の二重検算】式から直ちに $2d^2 - a^2 \\approx 2d^2$、$(d^2-a^2)^2 \\approx d^4$ より $F_{C,Q=0,z} \\approx -\\frac{2q^2 a^3}{4\\pi\\varepsilon_0 d^5}$。物理的にも、$q'=-\\frac{a}{d}q$（$z=b$）と $q''=+\\frac{a}{d}q$（$z=0$）の間隔は $b = a^2/d$ なので誘起双極子モーメントは $p = |q'|b = \\frac{q a^3}{d^2}$（$-z$ 向き、つまり $+q$ に向かう向きが負で実際は $q'$ が $+b$ 側ゆえ $-z$ 向き：電気双極子モーメントは負から正へ向かうので $q'(-)\\to q''(+)$ は $-z$ 向きで、電界 $E_0$ は $-z$ 向きゆえ同方向！）。これと $q$ との双極子−単極子力は $\\frac{2 p q}{4\\pi\\varepsilon_0 d^3} = \\frac{2 q^2 a^3}{4\\pi\\varepsilon_0 d^5}$ で完全に一致します！"
+    },
+    {
+      "id": "em-ims-01-q11",
+      "stepLabel": "Step 11 / 14：【Case C：絶縁④】同符号帯電（$Q \\gt 0, q \\gt 0$）での引力反転条件と不安定平衡点",
+      "question": "絶縁導体球が点電荷 $q \\gt 0$ と同符号の正電荷 $Q \\gt 0$ を持つ場合について、静電力が引力（$F_{C,z} \\lt 0$）となる条件を $Q/q$ と $d/a$ で表したもの、$d \\to a^+$ および $d \\to \\infty$ での性質、ならびに $d = 2a$ のときの臨界電荷比 $Q/q$（および $Q = q$ のときの釣り合い距離比 $d/a$）としてすべて正しいものはどれ？",
+      "choices": [
+        "引力条件は $\\frac{Q}{q} \\lt \\frac{a^3 (2d^2 - a^2)}{d (d^2 - a^2)^2}$。$d \\to a^+$ で右辺 $\\to +\\infty$ のため、どんなに大きな同符号電荷 $Q \\gt 0$ でも十分近づけば必ず引力に反転する（$d \\to \\infty$ は斥力、釣り合い点はただ 1 つの不安定平衡点）。$d = 2a$ では臨界比 $\\frac{Q}{q} = \\frac{7}{18}$、また $Q = q$ では黄金比 $\\frac{d}{a} = \\frac{1+\\sqrt{5}}{2} \\approx 1.618$ で釣り合う",
+        "同符号（$Q \\gt 0, q \\gt 0$）のときは電荷どうしが反発するため、任意の距離 $d \\gt a$ において常に斥力 $F_{C,z} \\gt 0$ のみが働き、引力になることはない",
+        "引力条件は $\\frac{Q}{q} \\lt \\frac{a^2}{d^2}$ であり、$d = 2a$ では $\\frac{Q}{q} \\lt \\frac{1}{4}$ のときに引力が働く",
+        "近接（$d \\to a^+$）で斥力・遠方（$d \\to \\infty$）で引力となるため、釣り合い点は外部振動に対して安定な平衡点になる"
+      ],
+      "answer": 0,
+      "noteLine": "引力条件($Q,q\\gt 0$)：$\\frac{Q}{q} \\lt \\frac{a^3(2d^2-a^2)}{d(d^2-a^2)^2}$（$d\\to a^+$ で必ず引力；$d=2a$ では $\\frac{Q}{q} \\lt \\frac{7}{18}$）",
+      "explanation": "【途中式と重要結論】Step 10 の $F_{C,z} = \\frac{q}{4\\pi\\varepsilon_0}\\left[\\frac{Q}{d^2} - \\frac{q a^3 (2d^2 - a^2)}{d^3 (d^2 - a^2)^2}\\right] \\lt 0$ に $d^2/q$ を掛けて整理すると、$\\frac{Q}{q} \\lt \\frac{a^3(2d^2 - a^2)}{d(d^2 - a^2)^2} = \\frac{2x^2 - 1}{x(x^2 - 1)^2}\\ (x = d/a \\gt 1)$！① 近接極限 $x \\to 1^+$：分母 $(x^2-1)^2 \\to 0$ より右辺 $\\to +\\infty$！よってどれほど強い同符号帯電でも、近づけば静電誘導の集中が勝って引力へ転じます。② 釣り合い点の安定性：内側は引力（$d$ がさらに減る向き）、外側は斥力（$d$ がさらに増える向き）なので、$F_{C,z}=0$ の点は「不安定平衡点」です（アーンショーの定理とも整合！）。③ 具体値検算：$d = 2a\\ (x=2)$ を代入すると $\\frac{2(4)-1}{2(4-1)^2} = \\frac{7}{18}$！また $Q = q$（右辺 $= 1$）のとき $x(x^2-1)^2 = 2x^2 - 1$ ですが、黄金比方程式 $x^2 - x - 1 = 0$（$x^2 - 1 = x,\\; 2x^2 - 1 = 2x + 1 = x + x^2 = x(1+x) = x^3$）を代入すると左辺 $= x\\cdot x^2 = x^3 =$ 右辺 とピタリ成立するため、厳密に $d/a = \\frac{1+\\sqrt{5}}{2}$ が解になります！"
+    },
+    {
+      "id": "em-ims-01-q12",
+      "stepLabel": "Step 12 / 14：【Case C：絶縁⑤】絶縁系の静電エネルギー $U_C(d)$ と $-\\frac{\\partial U_C}{\\partial d} = F_{C,z}$ 検算",
+      "question": "絶縁導体球（総電荷 $Q$ 一定）と点電荷 $q$ の系（点電荷の無限大自己エネルギーを除く）の静電エネルギー $U_C(d)$ [J] を導き、さらに $Q$ 一定の下で $-\\frac{\\partial U_C}{\\partial d} = F_{C,z}$ となることを確認した正しい式はどれ？",
+      "choices": [
+        "$U_C(d) = \\frac{1}{2}Q V_{\\text{sph}} + \\frac{1}{2}q V_{\\text{ind}}(0,0,d) = \\frac{Q^2}{8\\pi\\varepsilon_0 a} + \\frac{q Q}{4\\pi\\varepsilon_0 d} - \\frac{q^2 a^3}{8\\pi\\varepsilon_0 d^2 (d^2 - a^2)}$。これを $Q$ 一定で $d$ 偏微分して符号を反転すると $-\\frac{\\partial U_C}{\\partial d} = \\frac{qQ}{4\\pi\\varepsilon_0 d^2} - \\frac{q^2 a^3 (2d^2 - a^2)}{4\\pi\\varepsilon_0 d^3 (d^2 - a^2)^2} = F_{C,z}$ と厳密に一致する",
+        "$U_C(d) = \\frac{Q^2}{8\\pi\\varepsilon_0 a} + \\frac{q Q}{4\\pi\\varepsilon_0 d} - \\frac{q^2 a}{8\\pi\\varepsilon_0 (d^2 - a^2)}$（接地と同じ誘起項を持つ）である",
+        "$U_C(d) = \\frac{Q^2}{4\\pi\\varepsilon_0 a} + \\frac{q Q}{4\\pi\\varepsilon_0 d}$ のみであり、$Q = 0$ の中性絶縁球では静電エネルギーは常に $U_C = 0$ である",
+        "$U_C(d) = \\frac{Q^2}{8\\pi\\varepsilon_0 a} + \\frac{q Q}{4\\pi\\varepsilon_0 d} - \\frac{q^2 a^3}{4\\pi\\varepsilon_0 d^2 (d^2 - a^2)}$（誘起エネルギーに $\\frac{1}{2}$ 因子を掛けない式）である"
+      ],
+      "answer": 0,
+      "noteLine": "絶縁 エネルギー：$U_C(d) = \\frac{Q^2}{8\\pi\\varepsilon_0 a} + \\frac{qQ}{4\\pi\\varepsilon_0 d} - \\frac{q^2 a^3}{8\\pi\\varepsilon_0 d^2(d^2-a^2)}$、$-\\frac{\\partial U_C}{\\partial d} = F_{C,z}$",
+      "explanation": "【2通り導出と偏微分検算】① $U_C = \\frac{1}{2}Q V_{\\text{sph}} + \\frac{1}{2}q V_{\\text{ind}}(d)$ からの導出：Step 9 より $V_{\\text{sph}} = \\frac{Q}{4\\pi\\varepsilon_0 a} + \\frac{q}{4\\pi\\varepsilon_0 d}$。一方、点電荷位置に 2 個の影像電荷が作る誘導電位は $V_{\\text{ind}}(d) = \\frac{1}{4\\pi\\varepsilon_0}\\left(-\\frac{qa}{d^2-a^2} + \\frac{Q + (a/d)q}{d}\\right) = \\frac{1}{4\\pi\\varepsilon_0}\\left(\\frac{Q}{d} - \\frac{q a^3}{d^2(d^2-a^2)}\\right)$。これらを足し合わせると $\\frac{1}{2}\\frac{qQ}{4\\pi\\varepsilon_0 d}$ が 2 回出て $\\frac{qQ}{4\\pi\\varepsilon_0 d}$ となり、$U_C(d) = \\frac{Q^2}{8\\pi\\varepsilon_0 a} + \\frac{qQ}{4\\pi\\varepsilon_0 d} - \\frac{q^2 a^3}{8\\pi\\varepsilon_0 d^2(d^2-a^2)}$！② 力の積分の検算：$\\int_d^\\infty F_{C,z}(z)\\,dz$ でも、$\\int_d^\\infty \\left(\\frac{qQ}{z^2} + \\frac{q^2 a}{z^3} - \\frac{q^2 a z}{(z^2-a^2)^2}\\right)dz$ を計算すると $\\frac{qQ}{d} + \\frac{q^2 a}{2d^2} - \\frac{q^2 a}{2(d^2-a^2)} = \\frac{qQ}{d} - \\frac{q^2 a^3}{2d^2(d^2-a^2)}$（これに孤立球自己エネルギー $\\frac{Q^2}{8\\pi\\varepsilon_0 a}$ を加えたもの）と 100% 一致します！③ 偏微分検算：$-\\frac{\\partial}{\\partial d}\\left[-\\frac{1}{d^2(d^2-a^2)}\\right] = -\\frac{4d^3 - 2a^2 d}{d^4(d^2-a^2)^2} = -\\frac{2(2d^2 - a^2)}{d^3(d^2-a^2)^2}$ なので、$-\\frac{\\partial U_C}{\\partial d} = F_{C,z}$ も完全に整合します！"
+    },
+    {
+      "id": "em-ims-01-q13",
+      "stepLabel": "Step 13 / 14：【数値計算】$a=0.20\\,\\text{m},\\; d=0.40\\,\\text{m},\\; q=3.6\\,\\text{nC}$ での全数値評価",
+      "question": "クーロン定数 $k_e = \\frac{1}{4\\pi\\varepsilon_0} = 9.0\\times 10^9\\ \\text{N}\\cdot\\text{m}^2/\\text{C}^2$、導体球半径 $a = 0.20\\ \\text{m}$、点電荷の位置 $d = 0.40\\ \\text{m}$、点電荷 $q = 3.6\\ \\text{nC}$ とする。(1)【Case A：接地】$b, q', E_r(a^+, 0), E_r(a^+, \\pi), F_{A,z}, U_A$、(2)【Case B：定電位】臨界電位 $V_{0,\\text{crit}}$、(3)【Case C：絶縁】$Q = 0$（中性）での $V_{\\text{sph}}, F_{C,z}, U_C$、ならびに $Q = 1.00\\ \\text{nC}$・$1.40\\ \\text{nC}$・$2.00\\ \\text{nC}$ 各々での静電力 $F_{C,z}$ としてすべて正しい組はどれ？",
+      "choices": [
+        "(1) 接地：$b = 0.10\\ \\text{m},\\; q' = -1.80\\ \\text{nC},\\; E_r(a^+,0) = -2430\\ \\text{V/m},\\; E_r(a^+,\\pi) = -90.0\\ \\text{V/m},\\; F_{A,z} = -0.648\\ \\mu\\text{N},\\; U_A = -97.2\\ \\text{nJ}$。(2) 定電位：$V_{0,\\text{crit}} = +144\\ \\text{V}$。(3) 絶縁：$Q = 0$ で $V_{\\text{sph}} = +81.0\\ \\text{V},\\; F_{C,z} = -0.2835\\ \\mu\\text{N},\\; U_C = -24.3\\ \\text{nJ}$、同符号 $Q = 1.00\\ \\text{nC}$ で引力 $F_{C,z} = -0.0810\\ \\mu\\text{N}$、$Q = 1.40\\ \\text{nC}$ で釣り合い $F_{C,z} = 0$、$Q = 2.00\\ \\text{nC}$ で斥力 $F_{C,z} = +0.1215\\ \\mu\\text{N}$",
+        "(1) 接地：$b = 0.10\\ \\text{m},\\; q' = -1.80\\ \\text{nC},\\; F_{A,z} = -0.3645\\ \\mu\\text{N},\\; U_A = -194.4\\ \\text{nJ}$。(3) 絶縁：$Q = 1.00\\ \\text{nC}$ で斥力 $F_{C,z} = +0.2025\\ \\mu\\text{N}$",
+        "(1) 接地：$b = 0.10\\ \\text{m},\\; q' = -3.60\\ \\text{nC},\\; E_r(a^+,0) = -4860\\ \\text{V/m},\\; F_{A,z} = -1.296\\ \\mu\\text{N}$。(3) 絶縁：$Q = 0$ で $V_{\\text{sph}} = 0\\ \\text{V},\\; F_{C,z} = 0$",
+        "(1) 接地：$b = 0.05\\ \\text{m},\\; q' = -1.80\\ \\text{nC},\\; F_{A,z} = -0.648\\ \\mu\\text{N}$。(2) 定電位：$V_{0,\\text{crit}} = +81.0\\ \\text{V}$。(3) 絶縁：$Q = 2.00\\ \\text{nC}$ で釣り合い $F_{C,z} = 0$"
+      ],
+      "answer": 0,
+      "noteLine": "数値($q=3.6\\,\\text{nC}$)：接地($b=0.10\\,\\text{m}, q'=-1.8\\,\\text{nC}, F_A=-0.648\\,\\mu\\text{N}, U_A=-97.2\\,\\text{nJ}$)；絶縁($Q_{\\text{eq}}=1.4\\,\\text{nC}, F_{C,Q=0}=-0.2835\\,\\mu\\text{N}$)",
+      "explanation": "【厳密手計算のステップ確認】まず基本積：$k_e q = 9.0\\times 10^9 \\times 3.6\\times 10^{-9} = 32.4\\ \\text{V}\\cdot\\text{m}$、$k_e q^2 = 32.4 \\times 3.6\\times 10^{-9} = 116.64\\times 10^{-9}\\ \\text{N}\\cdot\\text{m}^2$、$d^2 - a^2 = 0.16 - 0.04 = 0.12\\ \\text{m}^2$。■(1) Case A：$b = 0.04/0.40 = 0.10\\ \\text{m}$、$q' = -(0.20/0.40)\\times 3.6 = -1.80\\ \\text{nC}$。$E_r(a^+,0) = -\\frac{32.4(0.60)}{0.20\\times 0.04} = -2430\\ \\text{V/m}$、$E_r(a^+,\\pi) = -\\frac{32.4(0.20)}{0.20\\times 0.36} = -90.0\\ \\text{V/m}$（比は確かに $27 = 3^3$！）。$F_{A,z} = -\\frac{116.64\\times 10^{-9} \\times 0.08}{(0.12)^2} = -648\\ \\text{nN} = -0.648\\ \\mu\\text{N}$、$U_A = -\\frac{116.64\\times 10^{-9} \\times 0.20}{2\\times 0.12} = -97.2\\ \\text{nJ}$。■(2) Case B：$V_{0,\\text{crit}} = \\frac{32.4 \\times 0.064}{0.0144} = 144\\ \\text{V}$（このとき $Q_B = -1.80 + 3.20 = 1.40\\ \\text{nC}$！）。■(3) Case C：$Q=0$ で $V_{\\text{sph}} = 32.4/0.40 = +81.0\\ \\text{V}$。$F_{C,Q=0,z} = -\\frac{116.64\\times 10^{-9} \\times 0.008 \\times (0.32-0.04)}{0.064 \\times 0.0144} = -0.2835\\ \\mu\\text{N}$、$U_{C,Q=0} = -\\frac{116.64\\times 10^{-9} \\times 0.008}{2\\times 0.16\\times 0.12} = -24.3\\ \\text{nJ}$。斥力項 $\\frac{k_e q Q}{d^2} = \\frac{32.4}{0.16} Q = 202.5\\,(\\text{nN/nC})\\times Q$ より、$Q=1.00\\ \\text{nC}$ で $+202.5 - 283.5 = -81.0\\ \\text{nN}$（引力！）、$Q=1.40\\ \\text{nC}$ で $+283.5 - 283.5 = 0$（$=\\frac{7}{18}\\times 3.6$！）、$Q=2.00\\ \\text{nC}$ で $+405.0 - 283.5 = +121.5\\ \\text{nN}$（斥力！）と全数値がピタリ有限小数で一致します！"
+    },
+    {
+      "id": "em-ims-01-q14",
+      "stepLabel": "Step 14 / 14：【総検算】全式の単位・次元と 4 つの極限条件（平面極限・遠方・近接・3ケース整合）",
+      "question": "本大問で導いた導体球電気影像法のすべての式に対する単位・次元チェック、および 4 つの極限条件（① 平面極限 $a \\to \\infty,\\; d - a = h$ 固定、② 遠方極限 $d \\gg a$、③ 近接極限 $d \\to a^+$、④ 接地⇔定電位⇔絶縁の相互整合）の検証結果としてすべて正しいものはどれ？",
+      "choices": [
+        "単位次元：$[\\frac{a}{d}q]=\\text{C}$、$[\\frac{q(d^2-a^2)}{a L^3}]=\\text{C/m}^2$、$[\\frac{q^2 a d}{\\varepsilon_0 L^4}]=\\text{N}$、$[\\frac{q^2 a^3}{\\varepsilon_0 L^4}]=\\text{J}$ で全式整合。極限：① $a \\to \\infty,\\; d = a + h$ 固定で $q' \\to -q$、$a - b = h\\frac{a}{a+h} \\to h$、$\\sigma_A(0) \\to -\\frac{q}{2\\pi h^2}$、$F_{A,z} \\to -\\frac{q^2}{16\\pi\\varepsilon_0 h^2}$、$U_A \\to -\\frac{q^2}{16\\pi\\varepsilon_0 h}$ と無限平面導体の式へ完全帰着する。② $d \\gg a$ で接地は $F_A \\approx -\\frac{q^2 a}{4\\pi\\varepsilon_0 d^3}$（単極子引寄）、絶縁中性は $F_{C,0} \\approx -\\frac{2q^2 a^3}{4\\pi\\varepsilon_0 d^5}$（誘起双極子引力）、絶縁帯電 $Q\\neq 0$ は $F_C \\approx \\frac{qQ}{4\\pi\\varepsilon_0 d^2}$。③ $d \\to a^+$ では $Q$ や $V_0$ によらず誘導項 $\\propto (d-a)^{-2}$ が発散して必ず引力が支配的になる。④ 定電位 $V_0 = V_{\\text{sph}}$ を代入すると Case B の $Q_B, F_{B,z}$ が Case C の $Q, F_{C,z}$ と恒等一致する",
+        "① 球面から隙間 $h = d - a$ を保って半径 $a \\to \\infty$ としても、接地導体球の総誘導電荷は $q' \\to -q$ にはならず $-q/2$ に収束する",
+        "② 遠方極限 $d \\gg a$ では、接地導体球も絶縁中性導体球も同じ $F \\propto -d^{-5}$ で減衰する",
+        "④ 同じ位置 $d$ で比較すると、絶縁中性球（$Q = 0$）のほうが接地導体球（$V = 0$）よりも常に強い引力（$|F_{C,Q=0}| \\gt |F_A|$）を受ける"
+      ],
+      "answer": 0,
+      "noteLine": "総検算OK：全次元整合；$a\\to\\infty(d-a=h)$ で平面結果へ完全帰着、$d\\to a^+$ で常に引力優勢",
+      "explanation": "【極限＆比較検算の総仕上げ】① 平面極限 $a \\to \\infty,\\; d = a + h$：このとき $d^2 - a^2 = (d-a)(d+a) = h(2a+h) \\approx 2ah$、$a/d = a/(a+h) \\to 1$、したがって $q' \\to -q$！位置差は $d - b = (d^2-a^2)/d \\approx 2ah/a = 2h$、導体面から $b$ までの深さは $a - b = a - a^2/(a+h) = ah/(a+h) \\to h$！力も $F_{A,z} = -\\frac{q^2 a(a+h)}{4\\pi\\varepsilon_0 [h(2a+h)]^2} \\to -\\frac{q^2 a^2}{4\\pi\\varepsilon_0 (4 a^2 h^2)} = -\\frac{q^2}{16\\pi\\varepsilon_0 h^2}$、エネルギー $U_A \\to -\\frac{q^2 a}{8\\pi\\varepsilon_0 (2ah)} = -\\frac{q^2}{16\\pi\\varepsilon_0 h}$、直下密度 $\\sigma_A(0) = -\\frac{q(2ah)}{4\\pi a h^3} = -\\frac{q}{2\\pi h^2}$ とすべての式が EM-2-7（無限平面導体）と 100% 一致します！② 接地 vs 絶縁中性（$Q=0$）の引力比較：$|F_{C,Q=0}| = |F_A| - \\frac{q^2 a^2}{4\\pi\\varepsilon_0 d^3} \\lt |F_A|$（接地では常に負電荷だけを大地から引き込めるのに対し、絶縁中性では同量の正電荷を反対側に抱え込むため、遠方での減衰が $d^{-3}$ から $d^{-5}$ へ急減します！）。④ Case B ⇔ Case C の整合：$V_0 = \\frac{Q}{4\\pi\\varepsilon_0 a} + \\frac{q}{4\\pi\\varepsilon_0 d}$ を Case B に代入すると $q_0 = Q + \\frac{a}{d}q = q''$、$Q_B = Q$ となり完全に同一解へ帰着します。これで EM-2-8 完全攻略です！"
+    }
+  ]
+}

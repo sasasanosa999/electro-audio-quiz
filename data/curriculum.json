@@ -318,7 +318,9 @@
       "category": "electromagnetism",
       "topic": "静電界：電気影像法（導体球：接地と絶縁）",
       "detail": "接地導体球に対する影像電荷 q'=-(a/d)q, b=a^2/d と引力、絶縁帯電導体球での追加影像電荷と引力条件",
-      "status": "pending"
+      "status": "done",
+      "setFile": "./data/sets/basic-em-image-method-sphere.json",
+      "completedAt": "2026-12-14"
     },
     {
       "id": "ec-3-1",
