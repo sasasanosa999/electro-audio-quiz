@@ -285,7 +285,9 @@
       "category": "circuits",
       "topic": "交流電力：L型リアクタンス整合回路",
       "detail": "R_s=50Ω と R_L=200Ω を角周波数ωで整合させる無損失L型LC整合回路のL, CとQ値・帯域幅",
-      "status": "pending"
+      "status": "done",
+      "setFile": "./data/sets/basic-circuits-l-matching.json",
+      "completedAt": "2026-12-13"
     },
     {
       "id": "em-2-7",

@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-13T06:06:11.302Z",
-  "setCount": 37,
-  "totalQuestions": 444,
+  "generatedAt": "2026-12-13T09:08:23.780Z",
+  "setCount": 38,
+  "totalQuestions": 458,
   "files": [
     "./data/sets/advanced-amp-01.json",
     "./data/sets/advanced-dac-01.json",
@@ -14,6 +14,7 @@
     "./data/sets/basic-circuits-element-impedance.json",
     "./data/sets/basic-circuits-euler-phasor.json",
     "./data/sets/basic-circuits-instantaneous-active-power.json",
+    "./data/sets/basic-circuits-l-matching.json",
     "./data/sets/basic-circuits-max-power-transfer.json",
     "./data/sets/basic-circuits-parallel-rlc-phasor.json",
     "./data/sets/basic-circuits-pf-improvement.json",

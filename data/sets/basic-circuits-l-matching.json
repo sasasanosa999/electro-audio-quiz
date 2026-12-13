@@ -1,0 +1,242 @@
+{
+  "id": "basic-circuits-l-matching-01",
+  "mode": "basic",
+  "category": "circuits",
+  "title": "EC-2-6：交流電力（L型リアクタンス整合回路）",
+  "createdAt": "2026-12-13",
+  "diagram": "./assets/diagrams/basic-circuits-l-matching.svg",
+  "examPrompt": "定常正弦波交流回路（対象整合角周波数 $\\omega_0 \\gt 0$ [rad/s]、周波数 $f_0 = \\frac{\\omega_0}{2\\pi}$ [Hz]、虚数単位 $j$、$j^2 = -1$、複素共役 $*$）を考える。電源は開放電圧実効値フェーザ $\\dot{E}_s = E_s\\angle 0^\\circ$ [V]（数値例：$E_s = 20.0\\ \\text{V}$）、純抵抗の内部インピーダンス $R_s = 50.0\\ \\Omega$ で表され、これに純抵抗負荷 $R_L = 200\\ \\Omega$（変換比 $m = R_L/R_s = 4 \\gt 1$）を接続したい。数値例では $\\omega_0 = 1.00\\times 10^8\\ \\text{rad/s}$（$f_0 = \\frac{50}{\\pi}\\ \\text{MHz} \\approx 15.92\\ \\text{MHz}$）とする。電源と負荷の間に $2$ 素子の無損失リアクタンス素子（理想インダクタ $L$ と理想キャパシタ $C$）からなる「L型整合回路」を挿入し、$\\omega = \\omega_0$ において電源から見た整合回路＋負荷の入力インピーダンス $\\dot{Z}_{\\text{in}}(\\omega_0)$ を $R_s$ に共役整合（$\\dot{Z}_{\\text{in}}(\\omega_0) = R_s + j0$）させるとき、以下を求めよ。(1) 整合回路なしで直接接続した場合の負荷電力 $P_0$ [W] と最大有能電力 $P_{\\max}$ [W]（不整合損失比）、および無損失 LC 回路を用いる理由。(2) $R_s \\lt R_L$ のとき並列素子と直列素子をどちら側に配置すべきかの鉄則と、実現可能な $2$ 通りの L 型トポロジー（LPF型・HPF型）。(3) 並列・直列等価変換による回路 $Q$ 値（変換 $Q$）、直列リアクタンス $|X_s|$・並列リアクタンス $|X_p|$ と幾何平均則 $\\sqrt{|X_s||X_p|} = \\sqrt{R_s R_L}$。(4) LPF型（$L_1, C_1$）と HPF型（$C_2, L_2$）の一般式および $\\omega_0 = 10^8\\ \\text{rad/s}$ での数値、ならびに $\\frac{1}{\\sqrt{L_1 C_1}} \\neq \\omega_0$ である理由。(5) $\\omega = \\omega_0$ における入力電流・負荷電圧フェーザ（位相差）・平均蓄積磁気/静電エネルギー、および全回路負荷 $Q_{\\text{loaded}} = Q/2$ と狭帯域近似帯域幅 $\\Delta\\omega$。(6) 厳密な通過電力比 $\\frac{P_L(\\omega)}{P_{\\max}}$ の一般式と低 $Q$ 時の真の $-3\\text{ dB}$ 遮断周波数・$\\text{VSWR} \\le 2$ 帯域幅・高調波／DC 遮断特性。(7) $R_s \\gt R_L$ の反転配置・多段広帯域化（$R_{\\text{mid}} = \\sqrt{R_s R_L}$）・コイル有限無負荷 $Q_u$ による挿入損失、ならびに単位・次元・全極限条件（$R_L \\to R_s$、$R_L \\gg R_s$、$\\omega \\to 0,\\infty$）の検算。",
+  "audioTip": "無線ゲームコントローラや Bluetooth オーディオ（$2.4\\text{ GHz}$）、ワイヤレスマイクの RF フロントエンドでは、$50\\,\\Omega$ の電力増幅器（PA）や同軸線路とインピーダンスが異なるアンテナ・増幅素子を L 型 LC 回路で整合させます。特に LPF 型（直列 $L$・並列 $C$）は DC 電源供給をそのまま通しつつ高調波スプリアスを $-40\\text{ dB/dec}$ で強力に減衰させるため、無線送信機の必須回路として大活躍します！",
+  "lesson": {
+    "headline": "L型無損失 LC 整合：大抵抗側に並列・小抵抗側に直列で $Q = \\sqrt{R_L/R_s - 1}$ を攻略",
+    "summary": "インピーダンスの異なる純抵抗 $R_s = 50\\,\\Omega$ と $R_L = 200\\,\\Omega$ を特定の角周波数 $\\omega_0$ で無損失整合するには、変圧器の代わりに $L$ と $C$ を各 $1$ 個ずつ使った「L型リアクタンス整合回路」を用います。最大の鉄則は「並列リアクタンスは等価直列抵抗を下げ、直列リアクタンスは等価並列抵抗を上げる」こと——したがって必ず「大きい抵抗側に並列素子、小さい抵抗側に直列素子」を置きます。2通りの回路（LPF型・HPF型）の設計公式から、見落としがちな「変換 $Q$（$\\sqrt{3}$）と全回路負荷 $Q_{\\text{loaded}}$（$\\sqrt{3}/2$）の違い」、さらに厳密な周波数特性まで一気にマスターしましょう。",
+    "keyPoints": [
+      {
+        "title": "L型配置の絶対鉄則（直並列変換の向き）",
+        "formula": "$\\text{Re}\\left(\\frac{1}{1/R + jB_p}\\right) = \\frac{R}{1 + (B_p R)^2} \\le R \\implies \\text{大抵抗側に並列、小抵抗側に直列}$",
+        "body": "純抵抗に並列リアクタンスを繋ぐと等価直列抵抗は必ず小さくなります。したがって $R_L = 200\\,\\Omega \\to R_s = 50\\,\\Omega$ へ下げるには、まず $R_L$ に並列素子を繋いで実部を $50\\,\\Omega$ に落とし、残った虚部を小抵抗側の直列逆符号素子で打ち消します。"
+      },
+      {
+        "title": "変換 $Q$ 値とリアクタンス・素子値の統一公式",
+        "formula": "$Q = \\sqrt{\\frac{R_L}{R_s} - 1} = \\sqrt{3},\\qquad |X_s| = Q R_s,\\qquad |X_p| = \\frac{R_L}{Q},\\qquad \\sqrt{|X_s||X_p|} = \\sqrt{R_s R_L}$",
+        "body": "回路の変換 $Q$ は $R_L/R_s$ だけで一意に決まります。この $Q$ を使えば、直列リアクタンスは $Q R_s$、並列リアクタンスは $R_L/Q$ となり、LPF型（直列 $L_1$, 並列 $C_1$）と HPF型（直列 $C_2$, 並列 $L_2$）が即座に求まります。"
+      },
+      {
+        "title": "変換 $Q$ vs 負荷 $Q_{\\text{loaded}}$ と狭帯域帯域幅",
+        "formula": "$Q_{\\text{loaded}} = \\frac{Q}{2} = \\frac{1}{2}\\sqrt{\\frac{R_L}{R_s} - 1} = \\frac{\\sqrt{3}}{2},\\qquad \\Delta\\omega_{\\text{approx}} = \\frac{\\omega_0}{Q_{\\text{loaded}}} = \\frac{2\\omega_0}{Q} \\approx 1.155\\,\\omega_0$",
+        "body": "整合時は電源抵抗 $R_s$ と負荷側の等価抵抗 $R_s$ が同じ電力を消費するため、両端終端された共振回路としての負荷 $Q_{\\text{loaded}}$ は変換 $Q$ のちょうど半分（$Q/2$）になり、狭帯域近似の比帯域 $\\Delta\\omega/\\omega_0$ は $2/Q$ となります。"
+      },
+      {
+        "title": "厳密な通過電力特性と $-3\\text{ dB}$ 遮断の真実",
+        "formula": "$\\frac{P_L(\\omega)}{P_{\\max}} = \\frac{1}{1 + \\frac{Q^4}{4m}(u^2 - 1)^2}\\ (\\text{LPF}),\\qquad u = \\frac{\\omega}{\\omega_0},\\ m = \\frac{R_L}{R_s}$",
+        "body": "$m = 4$ の低 $Q$ では未整合時（DC極限）の伝送率自体が $\\frac{4m}{(1+m)^2} = 0.64 \\gt 0.5$ あるため、LPF型は高域側 $u_{\\text{hi}} = \\sqrt{7/3} \\approx 1.53$ のみに $-3\\text{ dB}$ 遮断を持ちます。一方 $m \\gg 1$（高 $Q$）極限では狭帯域近似 $2/Q$ と厳密一致します。"
+      }
+    ],
+    "roadmap": [
+      "Step 1〜2：【整合の原理と配置鉄則】不整合時の電力 $1.28\\,\\text{W}$ と $P_{\\max}=2.00\\,\\text{W}$ を比べ、なぜ大抵抗側に並列・小抵抗側に直列を置くか証明する",
+      "Step 3〜5：【$Q$ 値とリアクタンス導出】共役整合条件から $Q=\\sqrt{R_L/R_s - 1}=\\sqrt{3}$、$|X_s|=50\\sqrt{3}\\,\\Omega$、$|X_p|=200/\\sqrt{3}\\,\\Omega$、幾何平均 $100\\,\\Omega$ を導く",
+      "Step 6〜7：【LPF型・HPF型の $L, C$ 設計】$\\omega_0 = 10^8\\,\\text{rad/s}$ での $(L_1, C_1)$ と $(C_2, L_2)$ を計算し、なぜ $\\frac{1}{\\sqrt{L_1 C_1}} \\neq \\omega_0$ なのかを解明する",
+      "Step 8〜9：【エネルギーと負荷 $Q_{\\text{loaded}}$】$\\omega_0$ での $\\mp 60^\\circ$ 位相差・蓄積エネルギー $\\overline{W}_m = \\overline{W}_e$ を求め、$Q_{\\text{loaded}}=Q/2$ と $\\Delta\\omega_{\\text{approx}}=\\frac{2\\omega_0}{Q}$ を導く",
+      "Step 10〜11：【厳密周波数特性と設計選択】厳密電力式 $[1+\\frac{Q^4}{4m}(u^2-1)^2]^{-1}$ から真の $-3\\text{ dB}$ 点・$\\text{VSWR}\\le 2$ 帯域・$-40\\,\\text{dB/dec}$ 高調波除去を確認する",
+      "Step 12〜14：【発展・損失・総検算】$R_s \\gt R_L$ 反転・2段広帯域化（$R_{\\text{mid}}=100\\,\\Omega$）・有限コイル $Q_u=50$ 損失・次元と全極限条件を検算する"
+    ]
+  },
+  "questions": [
+    {
+      "id": "ec-lmatch-01-q1",
+      "stepLabel": "Step 1 / 14：整合前の不整合電力 $P_0$ vs 最大有能電力 $P_{\\max}$ と無損失 LC 整合の意味",
+      "question": "開放電圧 $E_s = 20.0\\ \\text{V}$（実効値）、内部抵抗 $R_s = 50.0\\ \\Omega$ の電源に負荷 $R_L = 200\\ \\Omega$ を整合回路なしで直接接続した場合の消費電力 $P_0$ [W]、電源から取り出せる最大有能電力 $P_{\\max}$ [W]、および抵抗ではなく無損失リアクタンス（$L, C$）で整合する理由の正しい組はどれ？",
+      "choices": [
+        "直接接続では $I_0 = \\frac{20}{50+200} = 0.080\\ \\text{A}$ より $P_0 = 0.080^2 \\times 200 = 1.28\\ \\text{W}$ である一方、電源の最大有能電力は $P_{\\max} = \\frac{E_s^2}{4R_s} = \\frac{400}{200} = 2.00\\ \\text{W}$（直接比 $\\frac{P_0}{P_{\\max}} = \\frac{4 R_s R_L}{(R_s+R_L)^2} = 0.64$、約 $-1.94\\ \\text{dB}$ の損失）となる。$L, C$ は有効電力を一切消費しないため、$\\dot{Z}_{\\text{in}}(\\omega_0) = R_s$ に変換すれば $2.00\\ \\text{W}$ すべて（効率 $100\\%$）を $R_L$ へ伝達できる",
+        "直接接続でも最大有能電力と同じ $P_0 = 2.00\\ \\text{W}$ が伝わるが、位相を揃えるために LC 回路が必要になる",
+        "直接接続では $P_0 = 1.28\\ \\text{W}$ だが、$R_s$ と $R_L$ の間に $150\\ \\Omega$ の直列抵抗を入れれば $200\\ \\Omega$ 側で $2.00\\ \\text{W}$ 消費できる",
+        "$P_{\\max} = \\frac{E_s^2}{4R_L} = \\frac{400}{800} = 0.50\\ \\text{W}$ なので、直接接続の方が電力が大きい"
+      ],
+      "answer": 0,
+      "noteLine": "目標：$P_0 = 1.28\\ \\text{W}\\ (0.64\\,P_{\\max}) \\xrightarrow{\\text{無損失LC}} \\dot{Z}_{\\text{in}}(\\omega_0)=R_s=50\\,\\Omega,\\ P_{\\max}=\\frac{E_s^2}{4R_s}=2.00\\ \\text{W}$",
+      "explanation": "【方針・途中式】直接接続したときの回路電流は $I_0 = \\frac{E_s}{R_s + R_L} = \\frac{20}{250} = 0.080\\ \\text{A}$ ゆえ、負荷電力は $P_0 = I_0^2 R_L = 0.0064 \\times 200 = 1.28\\ \\text{W}$ です。一方、最大電力供給の定理（EC-2-5）より電源から引き出せる最大有効電力は $\\dot{Z}_{\\text{in}} = R_s^* = 50.0\\ \\Omega$ のとき $P_{\\max} = \\frac{E_s^2}{4 R_s} = \\frac{20^2}{4\\times 50} = 2.00\\ \\text{W}$ です！直接接続はわずか $64\\%$ しか引き出せておらず、無損失の $L, C$ でインピーダンス変換を行えば整合回路内の発熱損 $0\\ \\text{W}$ のまま電力を $1.5625$ 倍（$+1.94\\ \\text{dB}$）の $2.00\\ \\text{W}$ まで高められます。【よくあるミス】$50\\,\\Omega$ と $200\\,\\Omega$ を合わせるために抵抗減衰器（パッド）を入れてしまうと、整合しても抵抗内で電力が熱に消え $R_L$ に届く電力は逆に減ってしまいます！"
+    },
+    {
+      "id": "ec-lmatch-01-q2",
+      "stepLabel": "Step 2 / 14：L型配置の絶対鉄則 — なぜ「大抵抗側に並列・小抵抗側に直列」なのか？",
+      "question": "異なる純抵抗 $R_s = 50.0\\ \\Omega$ と $R_L = 200\\ \\Omega$（$R_s \\lt R_L$）を $2$ 素子の無損失リアクタンス素子（$1$ 個の直列素子 $jX_s$ と $1$ 個の並列素子 $jB_p$）でL型整合する。どちら側に並列素子を配置しなければならないか、その数学的理由として正しいものはどれ？",
+      "choices": [
+        "抵抗 $R$ に並列サセプタンス $jB_p$ を繋ぐと等価直列抵抗が $\\text{Re}\\!\\left(\\frac{1}{1/R + jB_p}\\right) = \\frac{R}{1 + (B_p R)^2} \\le R$ へと必ず減少し、逆に直列リアクタンス $jX_s$ を繋いでも実部は $R$ のまま（等価並列抵抗は $R[1+(X_s/R)^2] \\ge R$ へ増加）となるため、必ず「大きい抵抗側（$R_L = 200\\ \\Omega$）に並列素子」、「小さい抵抗側（$R_s = 50\\ \\Omega$）に直列素子」を配置しなければならない",
+        "直列素子を大きい抵抗側 $R_L = 200\\ \\Omega$ に、並列素子を小さい抵抗側 $R_s = 50\\ \\Omega$ に繋ぐことでインピーダンスの大きさを平均化して整合する",
+        "インダクタ $L$ は常に電源側、キャパシタ $C$ は常に負荷側に置けば $R_s$ と $R_L$ の大小関係によらず必ず整合できる",
+        "どちらの側に並列・直列を置いても素子値の正負を変えれば両方とも常に整合解が存在する"
+      ],
+      "answer": 0,
+      "noteLine": "配置鉄則：並列接続は実部低減 $R/(1+B_p^2 R^2)\\le R$ ゆえ、大抵抗 $R_L$ 側に並列・小抵抗 $R_s$ 側に直列",
+      "explanation": "【方針・背理法での確認】アドミタンス $\\dot{Y}_p = \\frac{1}{R} + jB_p$ をインピーダンスへ逆数変換すると $\\dot{Z}_p = \\frac{1/R - jB_p}{(1/R)^2 + B_p^2} = \\frac{R - j B_p R^2}{1 + (B_p R)^2}$ となり、実部は常に $\\frac{R}{1 + (B_p R)^2} \\le R$ です（$B_p \\neq 0$ なら必ず元より小さくなる！）。逆に、もし誤って $R_L = 200\\,\\Omega$ に直列リアクタンス $jX_s$ を繋ぎ、それに並列サセプタンス $jB_p$ を足して $50\\,\\Omega$ 側から見ると、直列枝の等価並列抵抗は $R_L[1 + (X_s/R_L)^2] \\ge 200\\,\\Omega$ に増えるため、そこに並列 $jB_p$ を足してもコンダクタンス実部は $\\le 1/200\\,\\text{S}$（等価並列抵抗 $\\ge 200\\,\\Omega$）のままとなり、どうあがいても $50\\,\\Omega$ に下げられません！よって「大抵抗側に並列・小抵抗側に直列」は L 型整合の絶対ルールです。"
+    },
+    {
+      "id": "ec-lmatch-01-q3",
+      "stepLabel": "Step 3 / 14：共役整合方程式の立式と $2$ 通りのトポロジー（LPF型 vs HPF型）",
+      "question": "Step 2 の配置（小抵抗 $R_s$ 側に直列リアクタンス $jX_s$、大抵抗 $R_L$ に並列サセプタンス $jB_p$）において、電源から見た入力インピーダンス $\\dot{Z}_{\\text{in}}(\\omega_0) = jX_s + \\frac{1}{\\frac{1}{R_L} + jB_p}$ を $R_s + j0$ に一致させる。このとき $(X_s, B_p)$ の符号と、実現可能な $2$ 通りの無損失 LC トポロジーの正しい組はどれ？",
+      "choices": [
+        "$\\dot{Z}_p = \\frac{R_L - jB_p R_L^2}{1+(B_p R_L)^2}$ の虚部 $-\\frac{B_p R_L^2}{1+(B_p R_L)^2}$ を $jX_s$ で相殺するため $X_s$ と $B_p$ は必ず同符号（リアクタンスの性質としては異種＝一方が $L$ なら他方は $C$）となり、① LPF型（直列 $L_1$・$R_L$ 並列 $C_1$：$X_s = +\\omega_0 L_1 \\gt 0,\\; B_p = +\\omega_0 C_1 \\gt 0$）と ② HPF型（直列 $C_2$・$R_L$ 並列 $L_2$：$X_s = -\\frac{1}{\\omega_0 C_2} \\lt 0,\\; B_p = -\\frac{1}{\\omega_0 L_2} \\lt 0$）の $2$ 通りが存在する",
+        "$X_s$ と $B_p$ は同種の素子である必要があるため、直列 $L_1$＋並列 $L_2$ 型と直列 $C_1$＋並列 $C_2$ 型の $2$ 通りが存在する",
+        "虚部同士を足し算するため $X_s$ と $B_p$ は異符号（例：直列 $L_1$ なら $X_s \\gt 0$ で並列 $L_2$ は $B_p \\lt 0$）になる",
+        "整合条件を満たすトポロジーは直列 $L_1$＋並列 $C_1$ の LPF型ただ $1$ 通りだけである"
+      ],
+      "answer": 0,
+      "noteLine": "整合方程式：$jX_s + \\frac{R_L - jB_p R_L^2}{1+(B_p R_L)^2} = R_s$ ⇒ $X_s, B_p$ 同符号（LとCの異種ペア：LPF型／HPF型の2通り）",
+      "explanation": "【符号の直感チェック（よくあるミス防止！）】並列枝のアドミタンスが $\\dot{Y}_p = G_L + jB_p$ のとき、インピーダンスに直すと分母の複素共役を掛けるため虚部の符号が反転します：$\\dot{Z}_p = \\frac{G_L - jB_p}{G_L^2 + B_p^2}$。例えば並列がキャパシタ $C_1$ なら $B_p = +\\omega_0 C_1 \\gt 0$ ですが、インピーダンス $\\dot{Z}_p$ は容量性（虚部が負：$-j\\frac{B_p R_L^2}{1+(B_p R_L)^2}$）です！これを打ち消して実数 $R_s$ に戻すには、直列枝に誘導性（虚部が正：$+j\\omega_0 L_1$）のインダクタ $L_1$ を足す必要があります。逆に並列がインダクタ $L_2$（$B_p = -\\frac{1}{\\omega_0 L_2} \\lt 0$）なら $\\dot{Z}_p$ は誘導性（虚部が正）となるので、直列にキャパシタ $C_2$（$X_s = -\\frac{1}{\\omega_0 C_2} \\lt 0$）を繋ぎます！つまり同じ $X_s$ と $B_p$ が同符号（$X_s B_p \\gt 0$）＝素子としては必ず「$L$ と $C$ のペア」になります。"
+    },
+    {
+      "id": "ec-lmatch-01-q4",
+      "stepLabel": "Step 4 / 14：並列・直列変換による回路 $Q$ 値（変換 $Q$）の導出",
+      "question": "Step 3 の実部整合条件 $\\text{Re}(\\dot{Z}_p) = \\frac{R_L}{1 + (B_p R_L)^2} = R_s$ において、並列枝の無次元パラメータ（回路の変換 $Q$ 値）を $Q = |B_p| R_L = \\frac{R_L}{|X_p|}$ と定義する。変換比 $m = \\frac{R_L}{R_s}$ に対する $Q$ の一般式と、$R_s = 50.0\\ \\Omega,\\; R_L = 200\\ \\Omega$ での数値として正しいものはどれ？",
+      "choices": [
+        "$\\frac{R_L}{1 + Q^2} = R_s \\iff 1 + Q^2 = \\frac{R_L}{R_s} = m$ より $Q = \\sqrt{\\frac{R_L}{R_s} - 1}$。本問では $m = \\frac{200}{50} = 4$ ゆえ $Q = \\sqrt{4 - 1} = \\sqrt{3} \\approx 1.732$ となる",
+        "$Q = \\sqrt{\\frac{R_L}{R_s}} = \\sqrt{4} = 2.00$ である",
+        "$Q = \\frac{R_L}{R_s} - 1 = 4 - 1 = 3.00$ である",
+        "$Q = \\sqrt{\\frac{R_L}{R_s} + 1} = \\sqrt{5} \\approx 2.236$ である"
+      ],
+      "answer": 0,
+      "noteLine": "実部整合：$\\frac{R_L}{1+Q^2} = R_s \\implies Q = \\sqrt{\\frac{R_L}{R_s} - 1} = \\sqrt{4 - 1} = \\sqrt{3} \\approx 1.732$",
+      "explanation": "【途中式】並列変換公式 $\\text{Re}(\\dot{Z}_p) = \\frac{R_L}{1 + (B_p R_L)^2}$ に $Q = |B_p| R_L$ を代入すると、並列 $(R_L // X_p)$ と直列 $(R_s + jX_{\\text{eq}})$ の等価関係は $\\frac{R_L}{1 + Q^2} = R_s$ と驚くほど簡潔な式になります！これを $Q \\ge 0$ について解くと $Q^2 = \\frac{R_L}{R_s} - 1 \\implies Q = \\sqrt{\\frac{R_L}{R_s} - 1}$ が直ちに導かれます。本問では $R_L / R_s = 200 / 50 = 4$ なので $Q = \\sqrt{3} \\approx 1.732$ という極めて綺麗な値になります！【検算】$1 + Q^2 = 1 + 3 = 4$ より $\\frac{R_L}{1 + Q^2} = \\frac{200}{4} = 50.0\\ \\Omega = R_s$ に厳密一致します。"
+    },
+    {
+      "id": "ec-lmatch-01-q5",
+      "stepLabel": "Step 5 / 14：直列・並列リアクタンス $|X_s|,\\; |X_p|$ と幾何平均則 $\\sqrt{|X_s||X_p|} = \\sqrt{R_s R_L}$",
+      "question": "Step 4 で求めた $Q = \\sqrt{\\frac{R_L}{R_s} - 1} = \\sqrt{3}$ を虚部整合条件 $\\text{Im}(\\dot{Z}_{\\text{in}}) = X_s - \\frac{B_p R_L^2}{1 + Q^2} = 0$ に代入して得られる直列リアクタンスの大きさ $|X_s|$ [$\\Omega$]、並列リアクタンスの大きさ $|X_p| = 1/|B_p|$ [$\\Omega$]、および両者の積 $|X_s||X_p|$ の正しい組はどれ？",
+      "choices": [
+        "$\\frac{R_L}{1+Q^2} = R_s$ を用いると $|X_s| = |B_p| R_L \\cdot R_s = Q R_s = 50\\sqrt{3} \\approx 86.60\\ \\Omega$、$|X_p| = \\frac{R_L}{Q} = \\frac{200}{\\sqrt{3}} \\approx 115.47\\ \\Omega$（直列枝の $Q$ も $\\frac{|X_s|}{R_s} = Q$ で共通！）。また $|X_s||X_p| = (Q R_s)\\left(\\frac{R_L}{Q}\\right) = R_s R_L$ より幾何平均 $\\sqrt{|X_s||X_p|} = \\sqrt{R_s R_L} = 100.0\\ \\Omega$ が成り立つ",
+        "$|X_s| = \\frac{R_s}{Q} = \\frac{50}{\\sqrt{3}} \\approx 28.87\\ \\Omega$、$|X_p| = Q R_L = 200\\sqrt{3} \\approx 346.4\\ \\Omega$ である",
+        "$|X_s| = |X_p| = \\sqrt{R_s R_L} = 100.0\\ \\Omega$ で常に等しい",
+        "$|X_s| = Q R_L = 200\\sqrt{3}\\ \\Omega$、$|X_p| = Q R_s = 50\\sqrt{3}\\ \\Omega$ である"
+      ],
+      "answer": 0,
+      "noteLine": "リアクタンス：$|X_s| = Q R_s = 50\\sqrt{3}\\,\\Omega,\\ |X_p| = \\frac{R_L}{Q} = \\frac{200}{\\sqrt{3}}\\,\\Omega$（幾何平均 $\\sqrt{|X_s||X_p|} = \\sqrt{R_s R_L} = 100\\,\\Omega$）",
+      "explanation": "【途中式と暗記不要の統一則】虚部消去式 $X_s = \\frac{B_p R_L^2}{1 + Q^2} = (B_p R_L)\\left(\\frac{R_L}{1+Q^2}\\right)$ において、第 $1$ 因子は $\\pm Q$、第 $2$ 因子は実部整合条件そのもの $R_s$ です！よって直ちに $|X_s| = Q R_s = 50\\sqrt{3} \\approx 86.60\\ \\Omega$、すなわち「直列枝の $Q$ 値 $|X_s|/R_s$ も並列枝の $Q$ 値 $R_L/|X_p|$ とまったく同じ $Q$ に一致する」という美しい性質が見えます！また $|X_p| = \\frac{R_L}{Q} = \\frac{200}{\\sqrt{3}} \\approx 115.47\\ \\Omega$。さらに両者を掛けると $Q$ が綺麗に約分されて $|X_s||X_p| = R_s R_L = 50\\times 200 = 10000\\,\\Omega^2$、すなわち $\\sqrt{|X_s||X_p|} = \\sqrt{R_s R_L} = 100.0\\ \\Omega$ が成り立ちます！【直感チェック】小さい抵抗 $R_s$ 側ほど $Q R_s$ は小さく、大きい抵抗 $R_L$ 側ほど $R_L/Q$ となります（本問では $86.60\\,\\Omega$ と $115.47\\,\\Omega$、もし $R_L \\gg R_s$ なら両方 $\\sqrt{R_s R_L}$ に近づきます）。"
+    },
+    {
+      "id": "ec-lmatch-01-q6",
+      "stepLabel": "Step 6 / 14：【LPF型（直列 $L_1$・並列 $C_1$）】$L_1, C_1$ の一般式と数値・直接インピーダンス検算",
+      "question": "LPF型整合回路（$R_s$ 側に直列インダクタ $L_1$、$R_L$ に並列キャパシタ $C_1$）について、角周波数 $\\omega_0$ での一般式 $L_1, C_1$、$\\sqrt{L_1/C_1}$ の値、および $\\omega_0 = 1.00\\times 10^8\\ \\text{rad/s}$ における数値と $\\dot{Z}_{\\text{in}}(\\omega_0)$ の直接検算として正しいものはどれ？",
+      "choices": [
+        "$L_1 = \\frac{|X_s|}{\\omega_0} = \\frac{Q R_s}{\\omega_0} = \\frac{50\\sqrt{3}}{\\omega_0}$、$C_1 = \\frac{1}{\\omega_0 |X_p|} = \\frac{Q}{\\omega_0 R_L} = \\frac{\\sqrt{3}}{200\\omega_0}$（特性インピーダンス比 $\\sqrt{\\frac{L_1}{C_1}} = \\sqrt{R_s R_L} = 100\\ \\Omega$）。$\\omega_0 = 10^8\\ \\text{rad/s}$ では $L_1 = \\frac{\\sqrt{3}}{2}\\ \\mu\\text{H} \\approx 0.866\\ \\mu\\text{H}$（$866\\ \\text{nH}$）、$C_1 = 50\\sqrt{3}\\ \\text{pF} \\approx 86.6\\ \\text{pF}$。直接検算すると $\\dot{Z}_{\\text{in}} = j50\\sqrt{3} + \\frac{200}{1+j\\sqrt{3}} = j50\\sqrt{3} + (50 - j50\\sqrt{3}) = 50.0\\ \\Omega$ と厳密一致する",
+        "$L_1 = \\frac{\\sqrt{3}}{2}\\ \\mu\\text{H} \\approx 0.866\\ \\mu\\text{H}$ だが、$C_1 = \\frac{1}{\\omega_0 |X_p|} = \\frac{200}{\\sqrt{3}}\\ \\text{pF} \\approx 115.5\\ \\text{pF}$ である",
+        "$L_1 = \\frac{2}{\\sqrt{3}}\\ \\mu\\text{H} \\approx 1.155\\ \\mu\\text{H}$、$C_1 = 50\\sqrt{3}\\ \\text{pF} \\approx 86.6\\ \\text{pF}$ である",
+        "$\\omega_0 L_1 = \\frac{1}{\\omega_0 C_1}$ が必ず成り立つため、$\\sqrt{\\frac{L_1}{C_1}} = |X_s| = 86.6\\ \\Omega$ となる"
+      ],
+      "answer": 0,
+      "noteLine": "LPF型：$L_1 = \\frac{Q R_s}{\\omega_0} = \\frac{\\sqrt{3}}{2}\\,\\mu\\text{H}\\ (866\\,\\text{nH}),\\ C_1 = \\frac{Q}{\\omega_0 R_L} = 50\\sqrt{3}\\,\\text{pF}\\ (86.6\\,\\text{pF})$；$\\sqrt{\\frac{L_1}{C_1}} = 100\\,\\Omega$",
+      "explanation": "【途中式と直接検算】$\\omega_0 L_1 = |X_s| = 50\\sqrt{3}\\,\\Omega$ より $L_1 = \\frac{50\\sqrt{3}}{10^8} = 0.8660\\times 10^{-6}\\ \\text{H} = \\frac{\\sqrt{3}}{2}\\ \\mu\\text{H} \\approx 866\\ \\text{nH}$。$\\frac{1}{\\omega_0 C_1} = |X_p| = \\frac{200}{\\sqrt{3}}\\,\\Omega$ より $C_1 = \\frac{\\sqrt{3}}{200\\times 10^8} = 86.60\\times 10^{-12}\\ \\text{F} = 50\\sqrt{3}\\ \\text{pF} \\approx 86.6\\ \\text{pF}$。さらに $\\sqrt{\\frac{L_1}{C_1}} = \\sqrt{\\frac{Q R_s / \\omega_0}{Q / (\\omega_0 R_L)}} = \\sqrt{R_s R_L} = 100\\,\\Omega$（まるで $100\\,\\Omega$ の集中定数伝送線路のよう！）。【直接検算】$R_L // C_1$ のインピーダンスは $\\dot{Z}_p = \\frac{1}{\\frac{1}{200} + j\\frac{\\sqrt{3}}{200}} = \\frac{200}{1+j\\sqrt{3}} = \\frac{200(1-j\\sqrt{3})}{1+3} = 50 - j50\\sqrt{3}\\ \\Omega$。直列 $j\\omega_0 L_1 = +j50\\sqrt{3}\\ \\Omega$ を足せば虚部が消えて $\\dot{Z}_{\\text{in}} = 50.0 + j0\\ \\Omega = R_s$ に完璧に一致します！"
+    },
+    {
+      "id": "ec-lmatch-01-q7",
+      "stepLabel": "Step 7 / 14：【HPF型（直列 $C_2$・並列 $L_2$）】の設計値と「なぜ $\\frac{1}{\\sqrt{L_1 C_1}} \\neq \\omega_0$ なのか？」",
+      "question": "HPF型整合回路（$R_s$ 側に直列キャパシタ $C_2$、$R_L$ に並列インダクタ $L_2$）の $\\omega_0 = 1.00\\times 10^8\\ \\text{rad/s}$ における設計値 $(C_2, L_2)$、および LPF型・HPF型ともに「単体 LC 積による共振周波数 $\\frac{1}{\\sqrt{LC}}$ が整合周波数 $\\omega_0$ に一致しない理由」の正しい組はどれ？",
+      "choices": [
+        "$C_2 = \\frac{1}{\\omega_0 Q R_s} = \\frac{200}{\\sqrt{3}}\\ \\text{pF} \\approx 115.5\\ \\text{pF}$、$L_2 = \\frac{R_L}{\\omega_0 Q} = \\frac{2}{\\sqrt{3}}\\ \\mu\\text{H} \\approx 1.155\\ \\mu\\text{H}$（$\\sqrt{\\frac{L_2}{C_2}} = 100\\ \\Omega$）。LPF型の $\\frac{1}{\\sqrt{L_1 C_1}} = \\omega_0\\sqrt{\\frac{1+Q^2}{Q^2}} = \\frac{2}{\\sqrt{3}}\\omega_0 \\approx 1.155\\,\\omega_0$（HPF型では $\\frac{\\sqrt{3}}{2}\\omega_0$）となり $\\omega_0$ と異なるのは、並列素子が $R_L$ と並列に組まれるため直列等価容量が $C_{\\text{eq}} = \\frac{1+Q^2}{Q^2}C_1 = \\frac{4}{3}C_1$（HPFでは $L_{\\text{eq}} = \\frac{Q^2}{1+Q^2}L_2 = \\frac{3}{4}L_2$）へ変換され、この変換後の $C_{\\text{eq}}$（または $L_{\\text{eq}}$）と直列素子がちょうど $\\omega_0$ で共振するからである",
+        "HPF型では $C_2 = C_1 = 86.6\\ \\text{pF}$、$L_2 = L_1 = 0.866\\ \\mu\\text{H}$ であり、両型とも常に $\\frac{1}{\\sqrt{LC}} = \\omega_0$ を満たす",
+        "HPF型では $C_2 = 115.5\\ \\text{pF}$、$L_2 = 1.155\\ \\mu\\text{H}$ だが、$L_2 C_2 = L_1 C_1$ になるためやはり $\\frac{1}{\\sqrt{L_2 C_2}} = \\omega_0$ である",
+        "$C_2 = \\frac{Q}{\\omega_0 R_s} = 346.4\\ \\text{pF}$、$L_2 = \\frac{Q R_L}{\\omega_0} = 3.464\\ \\mu\\text{H}$ である"
+      ],
+      "answer": 0,
+      "noteLine": "HPF型：$C_2 = \\frac{1}{\\omega_0 Q R_s} = 115.5\\,\\text{pF},\\ L_2 = \\frac{R_L}{\\omega_0 Q} = 1.155\\,\\mu\\text{H}$；$\\frac{1}{\\sqrt{L_1 C_1}} = \\frac{2}{\\sqrt{3}}\\omega_0 \\neq \\omega_0$（$C_{\\text{eq}}=\\frac{4}{3}C_1$ と共振）",
+      "explanation": "【途中式と定番の誤解打破】HPF型では直列容量 $C_2 = \\frac{1}{\\omega_0 |X_s|} = \\frac{1}{10^8 \\times 50\\sqrt{3}} = \\frac{200}{\\sqrt{3}}\\ \\text{pF} \\approx 115.5\\ \\text{pF}$、並列インダクタ $L_2 = \\frac{|X_p|}{\\omega_0} = \\frac{200/\\sqrt{3}}{10^8} = \\frac{2}{\\sqrt{3}}\\ \\mu\\text{H} \\approx 1.155\\ \\mu\\text{H}$ となります！ここで「LC整合回路だから $\\omega_0 = 1/\\sqrt{LC}$ だろう」と飛びつくのは典型的な誤りです！実際 $L_1 C_1 = \\left(\\frac{Q R_s}{\\omega_0}\\right)\\left(\\frac{Q}{\\omega_0 R_L}\\right) = \\frac{Q^2}{\\omega_0^2 m} = \\frac{Q^2}{1+Q^2}\\frac{1}{\\omega_0^2} = \\frac{3}{4\\omega_0^2}$ なので、$\\frac{1}{\\sqrt{L_1 C_1}} = \\frac{2}{\\sqrt{3}}\\omega_0 \\approx 1.155\\,\\omega_0$（HPFでは $\\frac{1}{\\sqrt{L_2 C_2}} = \\frac{\\sqrt{3}}{2}\\omega_0$）です。並列枝 $(R_L // C_1)$ の直列等価リアクタンスは $-\\frac{Q^2}{1+Q^2}\\frac{1}{\\omega_0 C_1} = -\\frac{1}{\\omega_0 C_{\\text{eq}}}$ ゆえ $C_{\\text{eq}} = \\frac{4}{3} C_1 = 115.5\\ \\text{pF}$ となり、$L_1 C_{\\text{eq}} = \\frac{\\sqrt{3}}{2}\\mu\\text{H}\\times \\frac{200}{\\sqrt{3}}\\text{pF} = 10^{-16} = \\frac{1}{\\omega_0^2}$ と厳密一致します！"
+    },
+    {
+      "id": "ec-lmatch-01-q8",
+      "stepLabel": "Step 8 / 14：整合点 $\\omega_0$ の各部電流・電圧・位相差（$\\mp 60^\\circ$）と蓄積エネルギー",
+      "question": "電源 $E_s = 20.0\\angle 0^\\circ\\ \\text{V}$（実効値）、$\\omega_0 = 1.00\\times 10^8\\ \\text{rad/s}$ で整合した状態について、入力電流 $\\dot{I}_s$ [A]、整合回路入力電圧 $\\dot{V}_{\\text{in}}$ [V]、負荷端電圧フェーザ $\\dot{V}_L$ [V]（LPF型／HPF型）、および LPF型内の平均蓄積磁気・静電エネルギー $\\overline{W}_m,\\; \\overline{W}_e$ [J] の正しい組はどれ？",
+      "choices": [
+        "$\\dot{I}_s = \\frac{20}{50+50} = 0.200\\angle 0^\\circ\\ \\text{A}$、$\\dot{V}_{\\text{in}} = 10.0\\angle 0^\\circ\\ \\text{V}$。電力保存 $V_L^2/R_L = V_{\\text{in}}^2/R_s = 2.00\\ \\text{W}$ より負荷電圧振幅は $V_L = \\sqrt{\\frac{R_L}{R_s}} V_{\\text{in}} = 20.0\\ \\text{V}$（入力の $2$ 倍に昇圧！）、位相角は $\\mp\\arctan Q = \\mp 60.0^\\circ$（LPF型 $\\dot{V}_L = 20.0\\angle -60^\\circ\\ \\text{V}$、HPF型 $\\dot{V}_L = 20.0\\angle +60^\\circ\\ \\text{V}$）。平均蓄積エネルギーは $\\overline{W}_m = \\frac{1}{2}L_1 I_s^2 = \\sqrt{3}\\times 10^{-8}\\ \\text{J}$、$\\overline{W}_e = \\frac{1}{2}C_1 V_L^2 = \\sqrt{3}\\times 10^{-8}\\ \\text{J}$ と厳密に等しい",
+        "$\\dot{V}_{\\text{in}} = 10.0\\ \\text{V}$ かつ無損失LC回路で昇圧は起きないため、負荷電圧も $V_L = 10.0\\ \\text{V}$ である",
+        "LPF型では直列 $L_1$ によって電流が遅れるため、負荷電圧は $\\dot{V}_L = 20.0\\angle +60^\\circ\\ \\text{V}$（$60^\\circ$ 進み）となる",
+        "平均蓄積エネルギーは常に抵抗の大きい側の素子に偏り、$\\overline{W}_e = 4\\overline{W}_m$ となる"
+      ],
+      "answer": 0,
+      "noteLine": "$\\omega_0$ 動作点：$\\dot{I}_s=0.20\\angle 0^\\circ\\,\\text{A},\\ \\dot{V}_{\\text{in}}=10\\,\\text{V} \\to \\dot{V}_L=20\\angle\\mp 60^\\circ\\,\\text{V}$；平均エネルギー $\\overline{W}_m=\\overline{W}_e=\\sqrt{3}\\times 10^{-8}\\,\\text{J}$",
+      "explanation": "【途中式とエネルギー等分配則】整合時 $\\dot{Z}_{\\text{in}} = 50.0\\ \\Omega$ なので $\\dot{I}_s = \\frac{20.0}{50+50} = 0.200\\angle 0^\\circ\\ \\text{A}$、入力電圧は $\\dot{V}_{\\text{in}} = \\dot{I}_s \\dot{Z}_{\\text{in}} = 10.0\\angle 0^\\circ\\ \\text{V}$。次に負荷端の並列回路インピーダンスは LPF型で $\\dot{Z}_p = 50 - j50\\sqrt{3} = 100\\angle -60^\\circ\\ \\Omega$（HPF型で $100\\angle +60^\\circ\\ \\Omega$）ですから、$\\dot{V}_L = \\dot{I}_s \\dot{Z}_p = 0.200\\angle 0^\\circ \\times 100\\angle\\mp 60^\\circ = 20.0\\angle\\mp 60^\\circ\\ \\text{V}$ となります（まさに共振昇圧により電圧が $2$ 倍に上がり $P_L = 20^2/200 = 2.00\\ \\text{W}$！）。さらに平均蓄積エネルギーを計算すると、$\\overline{W}_m = \\frac{1}{2}L_1 I_s^2 = \\frac{1}{2}\\left(\\frac{\\sqrt{3}}{2}\\times 10^{-6}\\right)(0.20)^2 = \\sqrt{3}\\times 10^{-8}\\ \\text{J}$、$\\overline{W}_e = \\frac{1}{2}C_1 V_L^2 = \\frac{1}{2}(50\\sqrt{3}\\times 10^{-12})(20)^2 = \\sqrt{3}\\times 10^{-8}\\ \\text{J}$ となり、常に $\\overline{W}_m = \\overline{W}_e$ が成り立ちます！"
+    },
+    {
+      "id": "ec-lmatch-01-q9",
+      "stepLabel": "Step 9 / 14：全回路の負荷 $Q_{\\text{loaded}} = Q/2$ と狭帯域近似帯域幅 $\\Delta\\omega$",
+      "question": "電源抵抗 $R_s = 50.0\\ \\Omega$ と負荷抵抗 $R_L = 200\\ \\Omega$ の両方を含めた整合回路全体の「負荷 $Q$（$Q_{\\text{loaded}}$）」をエネルギー定義 $Q_{\\text{loaded}} = \\omega_0 \\frac{\\overline{W}_m + \\overline{W}_e}{P_{\\text{total}}}$ から求めた結果、および共振器近似（高 $Q$ 狭帯域近似）による $-3\\text{ dB}$ 帯域幅 $\\Delta\\omega_{\\text{approx}}$ の正しい組はどれ？",
+      "choices": [
+        "整合時は電源内損 $P_s = 2.00\\ \\text{W}$ と負荷電力 $P_L = 2.00\\ \\text{W}$ の合計 $P_{\\text{total}} = 4.00\\ \\text{W}$（全直列等価抵抗 $2R_s$）が消費されるため、$Q_{\\text{loaded}} = \\omega_0 \\frac{2\\sqrt{3}\\times 10^{-8}}{4.00} = \\frac{\\sqrt{3}}{2} = \\frac{Q}{2} \\approx 0.866$ となる。よって狭帯域近似帯域幅は $\\Delta\\omega_{\\text{approx}} = \\frac{\\omega_0}{Q_{\\text{loaded}}} = \\frac{2\\omega_0}{Q} = \\frac{2}{\\sqrt{3}}\\omega_0 \\approx 1.155\\,\\omega_0$（比帯域約 $115.5\\%$、$f_0 = \\frac{50}{\\pi}\\ \\text{MHz}$ で $\\Delta f_{\\text{approx}} \\approx 18.38\\ \\text{MHz}$）である",
+        "回路の $Q$ 値は変換 $Q$ と同じ $Q_{\\text{loaded}} = Q = \\sqrt{3} \\approx 1.732$ なので、帯域幅は $\\Delta\\omega = \\frac{\\omega_0}{Q} = \\frac{\\omega_0}{\\sqrt{3}} \\approx 0.577\\,\\omega_0$ である",
+        "$Q_{\\text{loaded}} = 2Q = 2\\sqrt{3} \\approx 3.464$ であり、帯域幅は $\\Delta\\omega = \\frac{\\omega_0}{2\\sqrt{3}} \\approx 0.289\\,\\omega_0$ である",
+        "無損失 LC 素子を使っているため全回路の $Q_{\\text{loaded}} = \\infty$ となり、帯域幅は $\\Delta\\omega \\to 0$ である"
+      ],
+      "answer": 0,
+      "noteLine": "負荷Qと近似帯域幅：$Q_{\\text{loaded}} = \\frac{Q}{2} = \\frac{\\sqrt{3}}{2} \\approx 0.866 \\implies \\Delta\\omega_{\\text{approx}} = \\frac{\\omega_0}{Q_{\\text{loaded}}} = \\frac{2\\omega_0}{Q} \\approx 1.155\\,\\omega_0$",
+      "explanation": "【試験最頻出の区別（変換 $Q$ vs 負荷 $Q_{\\text{loaded}}$）】変換 $Q = |X_s|/R_s = R_L/|X_p| = \\sqrt{3}$ は「片側の抵抗だけを見た枝の $Q$」です！しかし実際に電源 $R_s$ を繋いで帯域幅（通過電力の周波数選択性）を考えると、直列ループでは $R_s + \\text{Re}(\\dot{Z}_p) = 2R_s$（並列側では $R_L // R_L = R_L/2$）となり、全損失電力が $2$ 倍（$P_s + P_L = 4.00\\ \\text{W}$）になります。一般式でも $\\overline{W}_m + \\overline{W}_e = L_1 I_s^2 = \\frac{Q R_s}{\\omega_0} I_s^2$、$P_{\\text{total}} = 2 I_s^2 R_s$ なので、$Q_{\\text{loaded}} = \\omega_0 \\frac{(Q R_s/\\omega_0)I_s^2}{2 I_s^2 R_s} = \\frac{Q}{2}$ が厳密に成り立ちます！ゆえに狭帯域共振回路の公式 $\\Delta\\omega \\approx \\frac{\\omega_0}{Q_{\\text{loaded}}}$ を使うと $\\Delta\\omega_{\\text{approx}} = \\frac{2\\omega_0}{Q} = \\frac{2}{\\sqrt{3}}\\omega_0 \\approx 1.155\\,\\omega_0$ となります（※次の Step 10 で、この低 $Q$ 領域における厳密曲線との違いも検証します！）。"
+    },
+    {
+      "id": "ec-lmatch-01-q10",
+      "stepLabel": "Step 10 / 14：厳密な電力伝達関数 $P_L(\\omega)/P_{\\max}$ と低 $Q$ 時の真の $-3\\text{ dB}$・$\\text{VSWR}\\le 2$ 帯域",
+      "question": "正規化角周波数 $u = \\omega/\\omega_0$ および $m = R_L/R_s = 1 + Q^2$ を用いて LPF型・HPF型 L型整合回路の厳密な負荷電力比 $\\frac{P_L(\\omega)}{P_{\\max}}$ を求め、本問（$m = 4,\\; Q = \\sqrt{3}$）における真の $-3\\text{ dB}$ 点（$P_L/P_{\\max} = 0.5$）と $\\text{VSWR} \\le 2$（$|\\Gamma| \\le 1/3 \\iff P_L/P_{\\max} \\ge 8/9$）帯域を調べた結果として正しいものはどれ？",
+      "choices": [
+        "LPF型は $\\frac{P_L(\\omega)}{P_{\\max}} = \\frac{1}{1 + \\frac{Q^4}{4m}(u^2 - 1)^2}$（HPF型は $u \\to 1/u$ 置換）となる。本問では $\\frac{Q^4}{4m} = \\frac{9}{16}$ ゆえ DC 極限（$u\\to 0$）が直接整合値 $\\frac{16}{25} = 0.64 \\gt 0.5$（$-1.94\\ \\text{dB}$）に留まるため、LPF型は低域側に $-3\\text{ dB}$ 遮断を持たず高域側 $u_{\\text{hi}} = \\sqrt{1 + \\frac{4}{3}} = \\sqrt{\\frac{7}{3}} \\approx 1.528$ のみに $-3\\text{ dB}$ 点を持つ（対称に HPF型は低域側 $u_{\\text{lo}} = \\sqrt{\\frac{3}{7}} \\approx 0.655$ のみ）。一方 $\\text{VSWR} \\le 2$ 基準なら両側とも存在し $0.727 \\le u \\le 1.213$（帯域幅 $0.486\\,\\omega_0$）となる",
+        "厳密式でも必ず $\\omega \\to 0$ と $\\omega \\to \\infty$ の両方で $P_L \\to 0$ となるため、LPF型もバンドパスフィルタとして低域と高域の両方に $-3\\text{ dB}$ 遮断点を持つ",
+        "$P_L(\\omega)/P_{\\max} = \\frac{1}{1 + Q^2(u - 1/u)^2}$ が厳密に成り立つため、真の $-3\\text{ dB}$ 帯域幅は常に $\\Delta\\omega = \\omega_0 / Q$ に等しい",
+        "LPF型は低域通過フィルタなので、$u = 0$（DC）で最大電力 $P_L = P_{\\max} = 2.00\\ \\text{W}$ が伝わる"
+      ],
+      "answer": 0,
+      "noteLine": "厳密式：$\\frac{P_L}{P_{\\max}} = \\left[1 + \\frac{Q^4}{4m}(u^2-1)^2\\right]^{-1}$；$m=4$ では DC が $0.64 \\gt 0.5$ ゆえ LPF は $u_{\\text{hi}}=1.528$ のみ $-3\\text{ dB}$、$\\text{VSWR}\\le 2$ 帯域 $0.486\\omega_0$",
+      "explanation": "【厳密導出と物理的驚異】$u = \\omega/\\omega_0$ とおくと LPF 型では $\\dot{Z}_p = \\frac{R_L}{1 + jQu}$、$\\dot{Z}_{\\text{in}} = j Q R_s u + \\frac{R_L}{1 + jQu}$。通分すると $(R_s + \\dot{Z}_{\\text{in}})(1+jQu) = R_s(1+Q^2 - Q^2 u^2 + 1) + j2Q R_s u$ となり、$\\frac{P_L}{P_{\\max}} = \\frac{4 R_s \\text{Re}(\\dot{Z}_p)}{|R_s + \\dot{Z}_{\\text{in}}|^2} = \\frac{4m}{[2+Q^2(1-u^2)]^2 + 4Q^2 u^2} = \\frac{4m}{4(1+Q^2) + Q^4(u^2-1)^2} = \\frac{1}{1 + \\frac{Q^4}{4m}(u^2-1)^2}$ と $1+Q^2=m$ を用いて驚くほど美しく閉じます！この式から① $u=0$ で $\\frac{1}{1+9/16} = 0.64$（Step 1 の $P_0/P_{\\max}$ と一致！）、② $-3\\text{ dB}$ は $(u^2-1)^2 = \\frac{16}{9} \\implies u^2 = 1 \\pm \\frac{4}{3}$ で正の解は $u_{\\text{hi}} = \\sqrt{7/3} \\approx 1.528$ のみ（両側 $-3\\text{ dB}$ を持つのは $0.64$ が $0.5$ を下回る $m \\gt 3+2\\sqrt{2} \\approx 5.83$ の高 $Q$ 時だけ！）、③ $\\text{VSWR}\\le 2$（$|\\Gamma|^2 = 1 - P_L/P_{\\max} \\le 1/9$）なら $\\frac{9}{16}(u^2-1)^2 \\le \\frac{1}{8} \\implies |u^2-1| \\le \\frac{\\sqrt{2}}{3}$ で $u \\in [0.727,\\, 1.213]$（帯域 $0.486\\,\\omega_0$）が厳密に求まります！"
+    },
+    {
+      "id": "ec-lmatch-01-q11",
+      "stepLabel": "Step 11 / 14：LPF型 vs HPF型の実践使い分け（DC バイアス通過と高調波抑圧傾き）",
+      "question": "整合周波数 $\\omega_0$ では同じ電力 $P_{\\max} = 2.00\\ \\text{W}$ を伝える LPF型と HPF型だが、実務の回路設計で「LPF型（直列 $L_1$・並列 $C_1$）」と「HPF型（直列 $C_2$・並列 $L_2$）」を使い分ける理由として正しいものはどれ？",
+      "choices": [
+        "LPF型は直流（$u \\to 0$）を通過させるため DC バイアス電流の供給経路を兼ねられ、高周波側（$u \\gg 1$）では $P_L/P_{\\max} \\sim \\frac{4m}{Q^4} u^{-4}$（$-40\\ \\text{dB/dec}$、$2$ 次ローパス減衰）で第 $2$・第 $3$ 高調波を強く抑圧する。一方 HPF型は直列 $C_2$ で直流を完全に遮断（DC ブロック兼務）でき、低周波側（$u \\ll 1$）のハム・妨害波を $+40\\ \\text{dB/dec}$（$u^4$ 比例）で抑圧する",
+        "LPF型・HPF型とも $2$ 素子なので高周波側・低周波側の減衰傾きはともに $1$ 次と同じ $\\pm 20\\ \\text{dB/dec}$ である",
+        "HPF型は直流をそのまま通すが、高周波ノイズを $-40\\ \\text{dB/dec}$ で遮断する",
+        "LPF型の方が HPF型よりも整合点 $\\omega_0$ での伝送効率が常に $2$ 倍高い"
+      ],
+      "answer": 0,
+      "noteLine": "使い分け：LPF型は DC 通過＋高域 $-40\\,\\text{dB/dec}$（高調波除去）、HPF型は DC ブロック＋低域 $+40\\,\\text{dB/dec}$",
+      "explanation": "【高周波・オーディオ電源設計の勘所】Step 10 の厳密式 $\\frac{P_L}{P_{\\max}} = \\left[1 + \\frac{Q^4}{4m}(u^2-1)^2\\right]^{-1}$ に極限を入れると減衰傾きが一目でわかります！① LPF 型で $u \\gg 1$ とすると分母の $u^4$ が支配し $P_L/P_{\\max} \\propto u^{-4}$、すなわち周波数が $10$ 倍になると電力は $10^{-4}$ 倍（$10\\log_{10}(10^{-4}) = -40\\ \\text{dB/dec}$）に急減します！（たとえば第 $2$ 高調波 $u=2$ では $P_L/P_{\\max} = 1/(1+\\frac{9}{16}\\times 9) = 16/97 \\approx 0.165$ すなわち $-7.8\\ \\text{dB}$ 減衰し、第 $3$ 高調波 $u=3$ では $16/592 \\approx 0.027$ すなわち $-15.7\\ \\text{dB}$ 減衰します！）さらに直列がコイル $L_1$ なのでトランジスタへの DC バイアス供給（RF チョーク的役割）を邪魔しません。② 逆に HPF 型は直列 $C_2$ が DC を遮断するカップリングコンデンサを兼ね、低周波ノイズを $u^4$（$+40\\ \\text{dB/dec}$）で切り捨てます。"
+    },
+    {
+      "id": "ec-lmatch-01-q12",
+      "stepLabel": "Step 12 / 14：$R_s \\gt R_L$ の反転配置と、L型の限界（固定 $Q$）→ 多段・$\\Pi$/T型への拡張",
+      "question": "① 仮に電源と負荷を入れ替えて $R_s = 200\\ \\Omega,\\; R_L = 50.0\\ \\Omega$ を整合したい場合の正しい配置変更、および ② 単一 L 型整合回路の設計自由度（$Q$ 値や帯域幅を自由に変えられるか？）と $\\Pi$ 型／T 型／2 段 L 型への拡張についての正しい記述はどれ？",
+      "choices": [
+        "① 大抵抗側が電源 $R_s = 200\\ \\Omega$ に移るため、並列素子を $R_s$ 側・直列素子を $R_L$ 側へ左右反転して配置すれば同じ $L, C$ 値で整合できる。② 単一 L 型は $2$ 素子で複素整合の $2$ 条件を満たすため $Q = \\sqrt{R_{\\text{high}}/R_{\\text{low}} - 1}$ が一意に固定され自由度がない。広帯域化（低 $Q$ 化）するには仮想中間抵抗 $R_{\\text{mid}} = \\sqrt{R_s R_L} = 100\\ \\Omega$ を経由する $2$ 段 L 型（各段 $Q_{\\text{stage}} = \\sqrt{2-1} = 1.0 \\lt \\sqrt{3}$）を用い、逆に高 $Q$（狭帯域）化するには $3$ 素子の $\\Pi$ 型または T 型整合回路を用いる",
+        "① $R_s \\gt R_L$ の場合は $Q = \\sqrt{50/200 - 1}$ が虚数になるため L 型リアクタンス回路では整合不可能である",
+        "② 単一 L 型でも $L$ と $C$ の比を比例拡大すれば $Q$ 値だけを $\\sqrt{3}$ から $10$ へ自由に大きくできる",
+        "② $2$ 段 L 型にすると段数が増えるため帯域幅は必ず単一 L 型より狭くなる"
+      ],
+      "answer": 0,
+      "noteLine": "拡張設計：$R_s\\gt R_L$ は並列を電源側へ反転；L型は $Q$ 固定、広帯域化は $R_{\\text{mid}}=\\sqrt{R_s R_L}=100\\,\\Omega$ の2段L（$Q=1$）、高$Q$化は $\\Pi$/T型",
+      "explanation": "【システム設計の全体像】① $R_s$ と $R_L$ が逆転して $R_s = 200\\,\\Omega,\\; R_L = 50\\,\\Omega$ になったら、やはり「大きい抵抗側（今度は $R_s$ 側！）に並列、小さい抵抗側（$R_L$ 側！）に直列」を置くだけ（受動回路の可逆性により回路を左右反転すれば整合します！）。② 単一 L 型は未知数 $(X_s, B_p)$ が $2$ 個で整合条件 $(\\text{Re}\\,\\dot{Z}_{\\text{in}}=R_s,\\; \\text{Im}\\,\\dot{Z}_{\\text{in}}=0)$ も $2$ 本なので、$Q$ は比 $R_{\\text{high}}/R_{\\text{low}}$ でロックされます。もし帯域を広げたいときは $2$ 段縦続 L 型を使い、最適中間抵抗 $R_{\\text{mid}} = \\sqrt{R_s R_L} = \\sqrt{50\\times 200} = 100\\,\\Omega$ を挟むと、各段の比が $200/100 = 2$ と $100/50 = 2$ に半減し、$Q$ を $\\sqrt{3} \\approx 1.73$ から $\\sqrt{2-1} = 1.00$ へ下げて広帯域化できます（さらに $3$ 素子の $\\Pi$ 型や T 型にすれば自由度が $1$ つ増え、任意の $Q \\gt \\sqrt{R_L/R_s - 1}$ を選べます！）。"
+    },
+    {
+      "id": "ec-lmatch-01-q13",
+      "stepLabel": "Step 13 / 14：現実の素子損失 — インダクタの有限無負荷 $Q_u$ による挿入損失の計算",
+      "question": "実際の LPF 型 L 整合回路（$R_s = 50.0\\ \\Omega,\\; R_L = 200\\ \\Omega,\\; Q = \\sqrt{3}$）において、キャパシタ $C_1$ はほぼ理想（無損失）だが、直列インダクタ $L_1$ が $\\omega_0$ で有限の無負荷 $Q_u = \\frac{\\omega_0 L_1}{r_L} = 50.0$（寄生直列抵抗 $r_L = \\frac{|X_s|}{Q_u}$）を持つとする。このとき整合回路の電力伝送効率 $\\eta_{\\text{net}} = \\frac{P_L}{P_{\\text{in}}}$ と負荷へ届く電力比 $\\frac{P_L}{P_{\\max}}$ として正しいものはどれ？",
+      "choices": [
+        "$r_L = \\frac{50\\sqrt{3}}{50} = \\sqrt{3} \\approx 1.732\\ \\Omega$ が $\\dot{Z}_p(\\omega_0) = 50 - j50\\sqrt{3}\\ \\Omega$（実部 $R_s$）と直列に入るため、回路網効率は $\\eta_{\\text{net}} = \\frac{R_s}{R_s + r_L} = \\frac{1}{1 + Q/Q_u} = \\frac{50}{50 + \\sqrt{3}} \\approx 96.65\\%$（近似 $1 - \\frac{Q}{Q_u} \\approx 96.54\\%$）となり、負荷電力比は $\\frac{P_L}{P_{\\max}} = \\frac{4 R_s^2}{(2R_s + r_L)^2} = \\frac{1}{(1 + Q/(2Q_u))^2} \\approx 96.62\\%$（約 $1.93\\ \\text{W}$）となる",
+        "無負荷 $Q_u = 50$ が変換 $Q = \\sqrt{3}$ より大きいため、回路網効率は $\\eta_{\\text{net}} = 1 - \\frac{Q_u}{Q}$ となる",
+        "インダクタの寄生抵抗 $r_L$ は並列に入るため、回路網効率は $\\eta_{\\text{net}} = \\frac{R_L}{R_L + r_L} = \\frac{200}{201.73} \\approx 99.14\\%$ である",
+        "$r_L = 1.732\\ \\Omega$ により電力が半分になり $\\eta_{\\text{net}} \\approx 50\\%$ になる"
+      ],
+      "answer": 0,
+      "noteLine": "素子損失：直列 $r_L=\\frac{Q}{Q_u}R_s$ より $\\eta_{\\text{net}}=\\frac{1}{1+Q/Q_u}\\approx 1-\\frac{Q}{Q_u}$；$Q_u=50$ で $\\eta_{\\text{net}}\\approx 96.65\\%$（$Q\\ll Q_u$ 必須）",
+      "explanation": "【途中式と高 $Q$ 整合の罠】直列インダクタ $L_1$ の損失を等価直列抵抗 $r_L = \\frac{\\omega_0 L_1}{Q_u} = \\frac{Q R_s}{Q_u}$ で表すと、入力端子からは $r_L + j\\omega_0 L_1 + \\dot{Z}_p(\\omega_0) = (r_L + R_s) + j0$ と見えます（$C_1$ 無損失ゆえ $\\text{Re}(\\dot{Z}_p) = R_s$ がそのまま $R_L$ に届く抵抗分！）。よって電流 $I_s$ が $r_L$ と実効負荷 $R_s$ に共通に流れるため、整合回路の電力伝送効率は厳密に $\\eta_{\\text{net}} = \\frac{I_s^2 R_s}{I_s^2(R_s + r_L)} = \\frac{R_s}{R_s + (Q/Q_u)R_s} = \\frac{1}{1 + Q/Q_u} \\approx 1 - \\frac{Q}{Q_u}$ となります！数値では $r_L = \\sqrt{3} \\approx 1.732\\ \\Omega$、$\\eta_{\\text{net}} = \\frac{50}{50+\\sqrt{3}} \\approx 96.65\\%$、負荷到達電力は $\\frac{4\\times 50^2}{(100+\\sqrt{3})^2}\\times 2.00 \\approx 1.932\\ \\text{W}$ です。この式 $\\eta_{\\text{net}} = \\frac{1}{1 + Q/Q_u}$ は「変換 $Q$ を上げすぎるとコイルの抵抗で電力が燃えてしまう（$Q_u \\gg Q$ が必須！）」という RF 設計の大原則を端的に示しています。"
+    },
+    {
+      "id": "ec-lmatch-01-q14",
+      "stepLabel": "Step 14 / 14：単位・次元および全境界極限条件（$R_L\\to R_s$, $R_L\\gg R_s$, 高 $Q$ 極限, $\\omega\\to 0,\\infty$）の総検算",
+      "question": "本セットで導出した全公式（$Q = \\sqrt{\\frac{R_L}{R_s}-1}$、$L_1 = \\frac{Q R_s}{\\omega_0}$、$C_1 = \\frac{Q}{\\omega_0 R_L}$、$\\Delta\\omega_{\\text{approx}} = \\frac{2\\omega_0}{Q}$、$\\frac{P_L}{P_{\\max}} = \\left[1 + \\frac{Q^4}{4m}(u^2-1)^2\\right]^{-1}$）に対する単位・次元および全極限条件の総検算としてすべて正しいものはどれ？",
+      "choices": [
+        "① 次元：$[Q]$ は無次元、$[L_1] = \\frac{\\Omega}{\\text{rad}\\cdot\\text{s}^{-1}} = \\text{H}$、$[C_1] = \\frac{1}{\\text{rad}\\cdot\\text{s}^{-1}\\cdot\\Omega} = \\text{F}$、$[\\sqrt{L_1/C_1}] = \\sqrt{\\text{H}/\\text{F}} = \\Omega$ で整合。② $R_L \\to R_s^+$（$m \\to 1^+$）極限：$Q \\to 0$ より $L_1 \\to 0$（短絡）、$C_1 \\to 0$（開放）、$L_2 \\to \\infty$（開放）、$C_2 \\to \\infty$（短絡）となり整合回路が消えて直接接続（$P_0/P_{\\max} \\to 1,\\; \\Delta\\omega \\to \\infty$）に一致する。③ 高変成比極限 $R_L \\gg R_s$（$m \\gg 1$）：$Q \\approx \\sqrt{m} \\gg 1$ となり、$|X_s| \\approx |X_p| \\approx \\sqrt{R_s R_L}$、厳密 $-3\\text{ dB}$ 比帯域幅も $\\frac{2\\sqrt{m}}{Q^2} \\to \\frac{2}{Q} = \\frac{1}{Q_{\\text{loaded}}}$ へと狭帯域近似と厳密一致する。④ $\\omega \\to 0$・$\\omega \\to \\infty$ 極限：LPF は DC で $P_L/P_{\\max} \\to \\frac{4m}{(1+m)^2} = 0.64$、$\\omega \\to \\infty$ で $\\propto \\omega^{-4}$ 遮断；HPF はその逆となる",
+        "$R_L \\to R_s^+$ の極限では $Q \\to 1$ に収束し、$L_1$ と $C_1$ は有限値 $R_s/\\omega_0$ と $1/(\\omega_0 R_s)$ に残る",
+        "$R_L \\gg R_s$（$Q \\gg 1$）の極限では、狭帯域近似 $\\frac{2}{Q}$ と厳密式は $2$ 倍食い違い一致しない",
+        "HPF型で $\\omega \\to 0$ にすると直列 $C_2$ が短絡、並列 $L_2$ が開放となるため、HPF型も DC 通過 $0.64$ となる"
+      ],
+      "answer": 0,
+      "noteLine": "総検算：次元 OK；$R_L\\to R_s \\Rightarrow Q\\to 0$（直結へ）；$m\\gg 1 \\Rightarrow$ 厳密比帯域 $\\to 2/Q$ 一致；LPF/HPF極限整合",
+      "explanation": "【完璧な検算チェックリスト】① 次元：$[\\omega_0 L] = \\text{s}^{-1}\\cdot\\text{H} = \\Omega$、$[1/(\\omega_0 C)] = (\\text{s}^{-1}\\cdot\\text{F})^{-1} = \\Omega$、$[\\sqrt{L/C}] = \\sqrt{\\frac{\\Omega\\cdot\\text{s}}{\\text{s}/\\Omega}} = \\Omega$ で無矛盾。② $R_L \\to R_s^+$ 極限：そもそも整合済みなので $Q = \\sqrt{1-1} = 0$。すると LPF 型では直列 $L_1 \\to 0$（導線で直結）・並列 $C_1 \\to 0$（切り離し）、HPF 型でも直列 $C_2 \\to \\infty$（DC まで完全短絡）・並列 $L_2 \\to \\infty$（開放）となり、両型とも「何もない直接接続」に滑らかに移行します！③ 高変成比 $m \\gg 1$ 極限：$Q^2 = m-1 \\approx m$ ゆえ厳密式の $(u^2-1)^2 = \\frac{4m}{Q^4} \\approx \\frac{4}{Q^2} \\implies |u^2-1| \\approx 2|u-1| = \\frac{2}{Q} \\implies \\Delta u = u_{\\text{hi}}-u_{\\text{lo}} = \\frac{2}{Q} = \\frac{1}{Q_{\\text{loaded}}}$ と狭帯域近似に完全一致！④ $\\omega \\to 0, \\infty$ 極限も回路素子の物理的挙動（$L$ は DC 短絡・高周波開放、$C$ は DC 開放・高周波短絡）と寸分違わず一致します！"
+    }
+  ]
+}
