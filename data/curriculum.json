@@ -252,7 +252,9 @@
       "category": "electromagnetism",
       "topic": "静電界：ポアソン方程式・ラプラス方程式の境界値問題",
       "detail": "同軸円筒・同心球のラプラス方程式 ∇^2V=0、平行平板間一様空間電荷のポアソン方程式 d^2V/dx^2=-ρ0/ε0",
-      "status": "pending"
+      "status": "done",
+      "setFile": "./data/sets/basic-em-poisson-laplace.json",
+      "completedAt": "2026-12-13"
     },
     {
       "id": "ec-2-5",

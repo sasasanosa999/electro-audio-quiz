@@ -1,0 +1,242 @@
+{
+  "id": "basic-em-poisson-laplace-01",
+  "mode": "basic",
+  "category": "electromagnetism",
+  "title": "EM-2-5：静電界（ポアソン・ラプラス方程式の境界値問題）",
+  "createdAt": "2026-12-13",
+  "diagram": "./assets/diagrams/basic-em-poisson-laplace.svg",
+  "examPrompt": "真空中（真空の誘電率 $\\varepsilon_0$ [F/m]、$k_e = \\frac{1}{4\\pi\\varepsilon_0}$ [$\\text{N}\\cdot\\text{m}^2/\\text{C}^2$]）における静電電位 $V$ [V] と静電界 $\\mathbf{E} = -\\nabla V$ [V/m] の境界値問題を考える。以下の各系についてポアソン方程式 $\\nabla^2 V = -\\frac{\\rho}{\\varepsilon_0}$ またはラプラス方程式 $\\nabla^2 V = 0$ を解き、電界・誘導面電荷密度・極値・最適形状を求めよ。(1)【Part 1：同軸円筒のラプラス方程式】円筒座標系 $(r, \\varphi, z)$（$z$ 軸からの距離 $r \\gt 0$ [m]、動径単位ベクトル $\\mathbf{e}_r$）において、半径 $a$ の内導体円柱（$V(a) = V_0 \\gt 0$ [V]）と内半径 $b$ の同軸外導体円筒（$0 \\lt a \\lt b$、接地 $V(b) = 0$ [V]）の間の無電荷真空領域（$a \\lt r \\lt b,\\; \\rho = 0$、長さ $L \\gg b$ として端効果無視・軸対称 $V = V(r)$）において、$\\nabla^2 V = 0$ を解いて $V_{\\text{cyl}}(r)$・$\\mathbf{E}_{\\text{cyl}}(r)$、両導体表面の誘導面電荷密度 $\\sigma_a, \\sigma_b$ [C/m$^2$]、単位長さ静電容量 $C_{\\text{cyl}}/L$ [F/m]、および $b, V_0$ 固定時に最大電界 $E_{\\text{cyl}}(a)$ を最小化する最適半径比 $b/a$ を求めよ。(2)【Part 2：同心球のラプラス方程式】球座標系 $(r, \\theta, \\varphi)$（原点からの距離 $r \\gt 0$ [m]、動径単位ベクトル $\\mathbf{e}_r$）において、半径 $a$ の内導体球（$V(a) = V_0 \\gt 0$ [V]）と内半径 $b$ の同心外導体球殻（$0 \\lt a \\lt b$、接地 $V(b) = 0$ [V]）の間の真空領域（$a \\lt r \\lt b,\\; \\rho = 0$、球対称 $V = V(r)$）において、$\\nabla^2 V = 0$ を解いて $V_{\\text{sph}}(r)$・$\\mathbf{E}_{\\text{sph}}(r)$・$\\sigma_a, \\sigma_b$・静電容量 $C_{\\text{sph}}$ [F]・最適半径比 $b/a$ を求め、狭隙極限 $b = a + d$（$d \\ll a$）で同軸円筒・同心球ともに平行平板モデルへ帰着することを示せ。(3)【Part 3：平行平板間一様空間電荷のポアソン方程式】右手系直交座標系 $(x, y, z)$ [m]（単位ベクトル $\\mathbf{e}_x$）において、$x = 0$ の接地平板電極（$V(0) = 0$ [V]）と $x = d$（$d \\gt 0$ [m]）の平板電極（$V(d) = V_d$ [V]）に挟まれた真空領域 $0 \\lt x \\lt d$（面積 $S \\gg d^2$ として 1 次元 $V = V(x)$）に一様な空間電荷密度 $\\rho_0 \\gt 0$ [C/m$^3$] が分布するとき、$\\frac{d^2 V}{dx^2} = -\\frac{\\rho_0}{\\varepsilon_0}$ を解いて $V(x)$・$E_x(x)$・両電極面電荷密度 $\\sigma_0, \\sigma_d$（中性条件 $\\sigma_0 + \\sigma_d + \\rho_0 d = 0$）、領域内極大 $x_m \\in (0, d)$ の存在条件と極大値 $V_{\\max}$、ならびに両端接地 $V_d = 0$・片端電界ゼロ条件を導出せよ。(4)【応用・数値検算・総検証】半領域空間電荷（$0 \\le x \\le d/2$ に $\\rho_0$、$d/2 \\lt x \\le d$ は真空、$V(0) = V(d) = 0$）の界面接続解、$a = 2.0\\ \\text{cm},\\; b = 4.0\\ \\text{cm},\\; V_0 = 600\\ \\text{V}$ でのラプラス数値比較、$k_e = 9.0\\times 10^9\\ \\text{N}\\cdot\\text{m}^2/\\text{C}^2$・$d = 2.0\\ \\text{cm}$・$\\rho_0 = \\frac{100}{9\\pi}\\ \\mu\\text{C/m}^3$・$V_d = 40\\ \\text{V}$ でのポアソン数値計算、および単位・次元・全極限条件を検証せよ。",
+  "audioTip": "S/PDIF やアナログ同軸ケーブルの耐圧・インピーダンス設計はまさに「同軸円筒ラプラス方程式」から導かれる最適比 $b/a = e$ や対数電位に基づいており、コンデンサマイクのギャップや静電型（コンデンサ型）スピーカーの振動膜の電界解析も境界値問題の応用そのものです。またギターアンプ用真空管（三極管・五極管）のカソード〜プレート間で電子の空間電荷が電位障壁（極小・仮想陰極）を作り電流が制限される「空間電荷制限効果（チャイルド・ラングミュア則）」の出発点は、この平行平板ポアソン方程式 $d^2V/dx^2 = -\\rho/\\varepsilon_0$ にあります！",
+  "lesson": {
+    "headline": "ラプラス（$\\nabla^2 V=0$）とポアソン（$V''=-\\rho_0/\\varepsilon_0$）を「対称性→2回積分→2境界条件→検算」で一網打尽",
+    "summary": "境界値問題では「電荷分布から直接クーロン積分する」代わりに、空間の対称性で 1 変数の常微分方程式（ODE）へ落とし込み、2 回積分して 2 つの境界条件から定数を決めるのが王道です。無電荷領域（$\\nabla^2 V = 0$）では円筒なら $\\ln r$ 型、球なら $1/r$ 型、平板なら直線になり、曲率が大きいほど内導体表面の電界集中（最適比：円筒 $b/a = e$、球 $b/a = 2$）が強まります。一方、平行平板間に一様空間電荷 $\\rho_0$ が入ると電位は放物線へ曲がり、「ラプラス直線解＋両端接地ポアソン解」の線形重ね合わせで一発理解できます。",
+    "keyPoints": [
+      {
+        "title": "静電界の基本 PDE とディリクレ一意性定理",
+        "formula": "$\\nabla^2 V = -\\frac{\\rho}{\\varepsilon_0}\\ (\\text{ポアソン}),\\qquad \\nabla^2 V = 0\\ (\\text{ラプラス}: \\rho=0)$",
+        "body": "静電界の回転ゼロ（$\\nabla\\times\\mathbf{E}=\\mathbf{0} \\implies \\mathbf{E}=-\\nabla V$）とガウス微分形（$\\nabla\\cdot\\mathbf{E}=\\rho/\\varepsilon_0$）を合体した式です。閉領域の境界表面で電位 $V|_S$ を指定すれば（ディリクレ条件）、内部の解 $V$ はただ 1 つに一意決定されます。"
+      },
+      {
+        "title": "同軸円筒・同心球のラプラス解と耐圧最適比",
+        "formula": "円筒: $V_{\\text{cyl}}=V_0\\frac{\\ln(b/r)}{\\ln(b/a)}\\ (\\text{最適 }\\frac{b}{a}=e)$ ／ 球: $V_{\\text{sph}}=V_0\\frac{a}{r}\\frac{b-r}{b-a}\\ (\\text{最適 }\\frac{b}{a}=2)$",
+        "body": "どちらも一般解を 2 回積分で出し（円筒は $C_1\\ln r + C_2$、球は $C_1/r + C_2$）、$V(a)=V_0,\\; V(b)=0$ を代入するだけです。外径 $b$ と電圧 $V_0$ を固定して内導体表面電界 $E(a)$ を最小にすると、高電圧ケーブルで有名な $b/a = e \\approx 2.718$（球は $b/a = 2$）が現れます！"
+      },
+      {
+        "title": "平行平板空間電荷：ラプラス解＋同次ポアソン解の重ね合わせ",
+        "formula": "$\\frac{d^2 V}{dx^2}=-\\frac{\\rho_0}{\\varepsilon_0} \\implies V(x) = \\frac{V_d}{d}x + \\frac{\\rho_0}{2\\varepsilon_0}x(d-x)$",
+        "body": "右辺の線形性より、境界値 $V(0)=0, V(d)=V_d$ を担う「ラプラス直線」に、両端 $0$ の「放物線バンプ $\\frac{\\rho_0}{2\\varepsilon_0}x(d-x)$」を足すだけで厳密解になります。$\\rho_0 \\gt 0$ なら上に凸になり、$|V_d| \\lt \\frac{\\rho_0 d^2}{2\\varepsilon_0}$ のとき内部に電位極大（$E_x = 0$）が出現します。"
+      },
+      {
+        "title": "面電荷符号・総電荷中性・狭隙極限の 3 点検算",
+        "formula": "$\\sigma = \\varepsilon_0\\mathbf{E}\\cdot\\mathbf{n}_{\\text{out}},\\qquad \\sigma_0 + \\sigma_d + \\rho_0 d = 0,\\qquad \\lim_{d/a\\to 0}V_{\\text{cyl,sph}} = V_0\\left(1-\\frac{x}{d}\\right)$",
+        "body": "導体表面の法線 $\\mathbf{n}_{\\text{out}}$ は必ず「導体から真空空間へ向かう向き」にとります（$x=0$ は $+\\mathbf{e}_x$、$x=d$ は $-\\mathbf{e}_x$）。さらに全誘導電荷＋空間電荷 $= 0$、および $b-a = d \\ll a$ で平行平板へ戻ることを確かめれば完璧です。"
+      }
+    ],
+    "roadmap": [
+      "Step 1：【基盤】$\\nabla\\cdot\\mathbf{E}=\\rho/\\varepsilon_0$ と $\\mathbf{E}=-\\nabla V$ からポアソン・ラプラス方程式と一意性定理を確立する",
+      "Step 2〜4：【Part 1：同軸円筒】$\\frac{1}{r}(rV')'=0$ の一般解から $V_{\\text{cyl}}(r)$・$\\mathbf{E}_{\\text{cyl}}(r)$・面電荷・静電容量・最適比 $b/a=e$ を導く",
+      "Step 5〜7：【Part 2：同心球＆狭隙極限】$\\frac{1}{r}(rV)''=0$ から $V_{\\text{sph}}(r)$・$C_{\\text{sph}}$・最適比 $b/a=2$ を導き、$d\\ll a$ で平行平板と統一比較する",
+      "Step 8〜10：【Part 3：平行平板空間電荷】$V''=-\\rho_0/\\varepsilon_0$ を積分し、重ね合わせ解・誘導面電荷 $\\sigma_0, \\sigma_d$・極大条件 $|V_d|\\lt\\frac{\\rho_0 d^2}{2\\varepsilon_0}$ を導く",
+      "Step 11：【応用：区分空間電荷】半領域のみ空間電荷がある場合の $x=d/2$ 連続接続条件（$V, V'$ 連続）を攻略する",
+      "Step 12〜14：【数値＆総検算】具体数値（$600\\,\\text{V}$ ラプラス比較／$40\\,\\text{V}$ ポアソン比較）を計算し、単位次元・全極限・最大最小原理を検証する"
+    ]
+  },
+  "questions": [
+    {
+      "id": "em-pl-01-q1",
+      "stepLabel": "Step 1 / 14：【基盤】ポアソン・ラプラス方程式の導出とディリクレ境界値の一意性定理",
+      "question": "誘電率 $\\varepsilon_0$ [F/m] の真空中に体積電荷密度 $\\rho(\\mathbf{r})$ [C/m$^3$] が分布する静電界について、マクスウェル方程式から導かれる電位 $V(\\mathbf{r})$ [V] の偏微分方程式、および閉領域 $\\Omega$ の境界 $\\partial\\Omega$ 上で電位 $V|_{\\partial\\Omega}$ を与えたとき（ディリクレ境界条件）の解の性質として正しいものはどれ？",
+      "choices": [
+        "$\\nabla\\times\\mathbf{E}=\\mathbf{0}$ より $\\mathbf{E}=-\\nabla V$ とおけ、ガウスの法則 $\\nabla\\cdot\\mathbf{E}=\\frac{\\rho}{\\varepsilon_0}$ に代入してポアソン方程式 $\\nabla^2 V = -\\frac{\\rho}{\\varepsilon_0}$（$\\rho=0$ ならラプラス方程式 $\\nabla^2 V = 0$）を得る。ディリクレ境界値問題の解は、与えられた $\\rho$ と境界電位 $V|_{\\partial\\Omega}$ に対して領域 $\\Omega$ 内で**ただ 1 つに一意に定まる**",
+        "$\\nabla\\cdot\\mathbf{E}=\\frac{\\rho}{\\varepsilon_0}$ に $\\mathbf{E}=+\\nabla V$ を代入するため、ポアソン方程式は符号が正の $\\nabla^2 V = +\\frac{\\rho}{\\varepsilon_0}$ となる",
+        "ラプラス方程式 $\\nabla^2 V = 0$ は「空間の電荷がゼロ」の式なので、どんな境界電位 $V|_{\\partial\\Omega}$ を与えても内部の電位は必ず $V \\equiv 0$（定数）にしかならない",
+        "境界 $\\partial\\Omega$ 上の電位 $V|_{\\partial\\Omega}$ を指定しただけでは定数差の自由度が残るため、内部の電界 $\\mathbf{E} = -\\nabla V$ すら一意に決まらない"
+      ],
+      "answer": 0,
+      "noteLine": "基本式：$\\nabla^2 V = -\\frac{\\rho}{\\varepsilon_0}$（$\\rho=0$ で $\\nabla^2 V = 0$）、ディリクレ境界値で解は一意",
+      "explanation": "【方針・途中式】静電界では時間変化 $\\partial\\mathbf{B}/\\partial t = \\mathbf{0}$ よりファラデーの法則は $\\nabla\\times\\mathbf{E} = \\mathbf{0}$ となり、スカラーポテンシャル $V$ を用いて $\\mathbf{E} = -\\nabla V$（マイナス符号は「電界は高電位から低電位へ向かう」定義！）と表せます。これをガウスの法則の微分形 $\\nabla\\cdot\\mathbf{E} = \\frac{\\rho}{\\varepsilon_0}$ に代入すると $\\nabla\\cdot(-\\nabla V) = -\\nabla^2 V = \\frac{\\rho}{\\varepsilon_0}$ すなわちポアソン方程式 $\\nabla^2 V = -\\frac{\\rho}{\\varepsilon_0}$ が得られ、無電荷領域（$\\rho = 0$）ではラプラス方程式 $\\nabla^2 V = 0$ になります。【一意性定理の証明のキモ】同じ $\\rho$ と同じ境界値 $V|_{\\partial\\Omega}$ を満たす 2 解 $V_1, V_2$ があるとすると、差 $W = V_1 - V_2$ は $\\nabla^2 W = 0$ かつ $W|_{\\partial\\Omega} = 0$ を満たします。発散定理を $\\nabla\\cdot(W\\nabla W) = |\\nabla W|^2 + W\\nabla^2 W$ に適用すると $\\int_\\Omega |\\nabla W|^2\\,d\\tau = \\oint_{\\partial\\Omega} W\\nabla W\\cdot d\\mathbf{S} = 0$ となり、$\\nabla W \\equiv \\mathbf{0}$ かつ境界で $W=0$ ゆえ $\\Omega$ 全域で $W \\equiv 0$（$V_1 = V_2$）が証明されます！これが「どんな手法（当てずっぽうでも変数分離でも！）で見つけても境界条件を満たせばそれが唯一の正解」という最強の保証です。"
+    },
+    {
+      "id": "em-pl-01-q2",
+      "stepLabel": "Step 2 / 14：【Part 1：同軸円筒】軸対称ラプラス方程式 $\\nabla^2 V = 0$ の一般解",
+      "question": "同軸円筒導体間（$a \\lt r \\lt b$、$\\rho = 0$）において、長さが十分長く軸対称であるため電位が動径距離 $r$ のみの関数 $V_{\\text{cyl}}(r)$ であるとする。円筒座標 $(r, \\varphi, z)$ のラプラス方程式 $\\nabla^2 V_{\\text{cyl}} = 0$ の具体的な常微分方程式と、積分定数 $C_1, C_2$ を用いた一般解として正しいものはどれ？",
+      "choices": [
+        "$\\frac{1}{r}\\frac{d}{dr}\\left(r\\frac{dV_{\\text{cyl}}}{dr}\\right) = 0$ となり、両辺に $r\\ (\\gt 0)$ を掛けて 1 回積分すると $r\\frac{dV_{\\text{cyl}}}{dr} = C_1$、さらに $\\frac{dV_{\\text{cyl}}}{dr} = \\frac{C_1}{r}$ を積分して一般解 $V_{\\text{cyl}}(r) = C_1\\ln r + C_2$ を得る",
+        "$\\frac{d^2 V_{\\text{cyl}}}{dr^2} = 0$ となるため、一般解は直交座標と同じ 1 次関数 $V_{\\text{cyl}}(r) = C_1 r + C_2$ である",
+        "$\\frac{1}{r^2}\\frac{d}{dr}\\left(r^2\\frac{dV_{\\text{cyl}}}{dr}\\right) = 0$ となるため、一般解は $V_{\\text{cyl}}(r) = \\frac{C_1}{r} + C_2$ である",
+        "$\\frac{1}{r}\\frac{d}{dr}\\left(r\\frac{dV_{\\text{cyl}}}{dr}\\right) = 0$ から $\\frac{dV_{\\text{cyl}}}{dr} = \\frac{C_1}{r^2}$ となり、一般解は $V_{\\text{cyl}}(r) = -\\frac{C_1}{r} + C_2$ である"
+      ],
+      "answer": 0,
+      "noteLine": "円筒ラプラス：$\\frac{1}{r}\\frac{d}{dr}\\left(r\\frac{dV}{dr}\\right)=0 \\implies V_{\\text{cyl}}(r) = C_1\\ln r + C_2$",
+      "explanation": "【途中式】円筒座標 $(r, \\varphi, z)$ のラプラシアン（EM-1-7 で導出！）は $\\nabla^2 V = \\frac{1}{r}\\frac{\\partial}{\\partial r}\\left(r\\frac{\\partial V}{\\partial r}\\right) + \\frac{1}{r^2}\\frac{\\partial^2 V}{\\partial\\varphi^2} + \\frac{\\partial^2 V}{\\partial z^2}$ です。軸対称性・一様性より $\\partial_\\varphi V = 0,\\; \\partial_z V = 0$ なので、$a \\lt r \\lt b$ では常微分方程式 $\\frac{1}{r}\\frac{d}{dr}\\left(r\\frac{dV_{\\text{cyl}}}{dr}\\right) = 0$ に帰着します。$r \\gt 0$ ゆえ $r$ を掛けて $\\frac{d}{dr}\\left(r\\frac{dV_{\\text{cyl}}}{dr}\\right) = 0 \\implies r\\frac{dV_{\\text{cyl}}}{dr} = C_1$（定数）。よって $\\frac{dV_{\\text{cyl}}}{dr} = \\frac{C_1}{r}$ を再び $r$ で積分すると $V_{\\text{cyl}}(r) = C_1\\ln r + C_2$ となります（ここで $C_1$ は [V]、$C_2$ も対数の引数を基準長さで割って書けば $C_1\\ln(r/a) + \\tilde{C}_2$ となり次元が揃います）。【よくあるミス】円筒のラプラシアンを展開した $\\frac{d^2 V}{dr^2} + \\frac{1}{r}\\frac{dV}{dr} = 0$ の $\\frac{1}{r}\\frac{dV}{dr}$ 項を落として $V''=0$ としてしまうミスに注意しましょう！"
+    },
+    {
+      "id": "em-pl-01-q3",
+      "stepLabel": "Step 3 / 14：【Part 1：同軸円筒】境界条件 $V(a)=V_0,\\; V(b)=0$ からの電位 $V_{\\text{cyl}}(r)$ と電界 $\\mathbf{E}_{\\text{cyl}}(r)$",
+      "question": "Step 2 の一般解 $V_{\\text{cyl}}(r) = C_1\\ln r + C_2$ に境界条件 $V_{\\text{cyl}}(a) = V_0 \\gt 0$ [V] および $V_{\\text{cyl}}(b) = 0$ [V]（$0 \\lt a \\lt b$）を代入して $C_1, C_2$ を決定したとき、厳密解 $V_{\\text{cyl}}(r)$ [V]、電界 $\\mathbf{E}_{\\text{cyl}}(r) = -\\nabla V_{\\text{cyl}}$ [V/m]、および電位がちょうど半値 $V_0/2$ になる半径 $r_{1/2}$ の正しい組はどれ？",
+      "choices": [
+        "$C_1 = -\\frac{V_0}{\\ln(b/a)},\\; C_2 = \\frac{V_0\\ln b}{\\ln(b/a)}$ より $V_{\\text{cyl}}(r) = V_0\\frac{\\ln(b/r)}{\\ln(b/a)} = V_0\\left(1 - \\frac{\\ln(r/a)}{\\ln(b/a)}\\right)$、$\\mathbf{E}_{\\text{cyl}}(r) = \\frac{V_0}{r\\ln(b/a)}\\mathbf{e}_r$（$+\\mathbf{e}_r$ 向き・$1/r$ に比例）。半値電位半径は相乗平均 $r_{1/2} = \\sqrt{ab}$ である",
+        "$V_{\\text{cyl}}(r) = V_0\\frac{\\ln(r/a)}{\\ln(b/a)}$、$\\mathbf{E}_{\\text{cyl}}(r) = -\\frac{V_0}{r\\ln(b/a)}\\mathbf{e}_r$（境界条件の値が逆転している）",
+        "$V_{\\text{cyl}}(r) = V_0\\frac{\\ln(b/r)}{\\ln(b/a)}$、$\\mathbf{E}_{\\text{cyl}}(r) = \\frac{V_0}{r\\ln(b/a)}\\mathbf{e}_r$、半値電位半径は相加平均 $r_{1/2} = \\frac{a+b}{2}$ である",
+        "$V_{\\text{cyl}}(r) = V_0\\frac{b - r}{b - a}$、$\\mathbf{E}_{\\text{cyl}}(r) = \\frac{V_0}{b - a}\\mathbf{e}_r$"
+      ],
+      "answer": 0,
+      "noteLine": "同軸解：$V_{\\text{cyl}}(r) = V_0\\frac{\\ln(b/r)}{\\ln(b/a)}$、$\\mathbf{E}_{\\text{cyl}}(r) = \\frac{V_0}{r\\ln(b/a)}\\mathbf{e}_r$（$r=\\sqrt{ab}$ で $V_0/2$）",
+      "explanation": "【途中式】$V(b) = C_1\\ln b + C_2 = 0 \\implies C_2 = -C_1\\ln b$ なので $V_{\\text{cyl}}(r) = C_1\\ln(r/b)$ と書けます。次に $V(a) = C_1\\ln(a/b) = -C_1\\ln(b/a) = V_0 \\implies C_1 = -\\frac{V_0}{\\ln(b/a)}$。よって $V_{\\text{cyl}}(r) = V_0\\frac{\\ln(b/r)}{\\ln(b/a)}$ が得られます（端点確認：$r=a$ で $V_0$、$r=b$ で $\\ln 1 = 0$）。次に電界は $\\mathbf{E}_{\\text{cyl}}(r) = -\\frac{dV_{\\text{cyl}}}{dr}\\mathbf{e}_r = -\\frac{V_0}{\\ln(b/a)}\\left(-\\frac{1}{r}\\right)\\mathbf{e}_r = \\frac{V_0}{r\\ln(b/a)}\\mathbf{e}_r$ です。内導体が正電位 $V_0 \\gt 0$ で外導体が $0$ なので、電界は必ず外向き（$+\\mathbf{e}_r$ 方向）になり物理と一致します！また $V_{\\text{cyl}}(r_{1/2}) = \\frac{V_0}{2} \\iff \\ln(b/r_{1/2}) = \\frac{1}{2}\\ln(b/a) = \\ln\\sqrt{b/a} \\implies r_{1/2} = \\sqrt{ab}$（幾何平均 $\\lt \\frac{a+b}{2}$）です！【次元検算】$\\ln(b/r), \\ln(b/a)$ は無次元ゆえ $[V_{\\text{cyl}}] = \\text{V}$、$[E_{\\text{cyl}}] = \\text{V/m}$ で一致。"
+    },
+    {
+      "id": "em-pl-01-q4",
+      "stepLabel": "Step 4 / 14：【Part 1：同軸円筒】電極面電荷密度 $\\sigma_a, \\sigma_b$・単位長容量・耐圧最適比 $b/a = e$",
+      "question": "Step 3 の $\\mathbf{E}_{\\text{cyl}}(r) = \\frac{V_0}{r\\ln(b/a)}\\mathbf{e}_r$ から、内導体表面（$r = a$）と外導体内面（$r = b$）の誘導面電荷密度 $\\sigma_a, \\sigma_b$ [C/m$^2$]、長さ $L$ あたりの静電容量 $C_{\\text{cyl}}/L$ [F/m]、および外半径 $b$ と電圧 $V_0$ を固定したとき電界の最大値 $E_{\\max} = E_{\\text{cyl}}(a)$ を最小にする最適半径比 $b/a$ を求めた正しい組はどれ？",
+      "choices": [
+        "$\\sigma_a = +\\frac{\\varepsilon_0 V_0}{a\\ln(b/a)}$、$\\sigma_b = -\\frac{\\varepsilon_0 V_0}{b\\ln(b/a)}$（$2\\pi a\\sigma_a + 2\\pi b\\sigma_b = 0$）、$\\lambda = \\frac{2\\pi\\varepsilon_0 V_0}{\\ln(b/a)}$ より $\\frac{C_{\\text{cyl}}}{L} = \\frac{2\\pi\\varepsilon_0}{\\ln(b/a)}$。$f(a) = a\\ln(b/a)$ を最大化する $\\frac{df}{da} = \\ln(b/a) - 1 = 0$ より最適半径比は $\\frac{b}{a} = e \\approx 2.718$（最小電界 $E_{\\min} = \\frac{e V_0}{b}$）",
+        "$\\sigma_a = +\\frac{\\varepsilon_0 V_0}{a\\ln(b/a)}$、$\\sigma_b = +\\frac{\\varepsilon_0 V_0}{b\\ln(b/a)}$（同符号）、$E_{\\max}$ を最小にする最適半径比は $\\frac{b}{a} = 2$ である",
+        "$\\frac{C_{\\text{cyl}}}{L} = \\frac{2\\pi\\varepsilon_0}{b - a}$ であり、$E_{\\max}$ を最小にするには内導体をできる限り太く（$a \\to b$）すればよい",
+        "$\\frac{C_{\\text{cyl}}}{L} = \\frac{\\varepsilon_0\\ln(b/a)}{2\\pi}$ であり、最適半径比は $\\frac{b}{a} = \\sqrt{e}$ である"
+      ],
+      "answer": 0,
+      "noteLine": "同軸電極：$\\sigma_a=\\frac{\\varepsilon_0 V_0}{a\\ln(b/a)},\\ \\frac{C_{\\text{cyl}}}{L}=\\frac{2\\pi\\varepsilon_0}{\\ln(b/a)}$、耐圧最適 $\\frac{b}{a}=e$",
+      "explanation": "【途中式と法線方向】導体内部の電界は $0$ なので、境界条件 $\\sigma = \\varepsilon_0\\mathbf{E}\\cdot\\mathbf{n}_{\\text{out}}$（$\\mathbf{n}_{\\text{out}}$ は導体から空間への外向き法線）を適用します。内導体（$r = a$）では $\\mathbf{n}_{\\text{out}} = +\\mathbf{e}_r$ ゆえ $\\sigma_a = +\\varepsilon_0 E_{\\text{cyl}}(a) = +\\frac{\\varepsilon_0 V_0}{a\\ln(b/a)} \\gt 0$。外導体（$r = b$）では空間へ向かう法線が $-\\mathbf{e}_r$ ゆえ $\\sigma_b = -\\varepsilon_0 E_{\\text{cyl}}(b) = -\\frac{\\varepsilon_0 V_0}{b\\ln(b/a)} \\lt 0$。単位長さあたりの電荷は $\\lambda = 2\\pi a\\sigma_a = -2\\pi b\\sigma_b = \\frac{2\\pi\\varepsilon_0 V_0}{\\ln(b/a)}$ となり、$C_{\\text{cyl}}/L = \\lambda / V_0 = \\frac{2\\pi\\varepsilon_0}{\\ln(b/a)}$ を得ます（ガウスの法則から求めた式と完全一致！）。【最大電界最小化（高圧同軸ケーブル設計の鉄則）】電界は $r = a$ で最大値 $E_{\\max}(a) = \\frac{V_0}{a\\ln(b/a)}$ をとります。$a \\to 0$ だと先端集中（$1/a$）で発散し、$a \\to b$ だとギャップが狭くなりすぎて（$1/\\ln(b/a)$）発散するため、ちょうど中間で最小になります！分母 $f(a) = a(\\ln b - \\ln a)$ を微分すると $f'(a) = (\\ln b - \\ln a) - 1 = \\ln(b/a) - 1 = 0 \\implies b/a = e$、このとき $f_{\\max} = b/e$ ゆえ $E_{\\min} = \\frac{e V_0}{b}$ です！"
+    },
+    {
+      "id": "em-pl-01-q5",
+      "stepLabel": "Step 5 / 14：【Part 2：同心球】球対称ラプラス方程式 $\\nabla^2 V = 0$ の一般解と電位 $V_{\\text{sph}}(r)$",
+      "question": "ここからは Part 2（半径 $a$ と $b$ の同心球導体間 $a \\lt r \\lt b$、$\\rho = 0$、境界条件 $V_{\\text{sph}}(a) = V_0 \\gt 0$、$V_{\\text{sph}}(b) = 0$）を解く。球対称 $V_{\\text{sph}}(r)$ に対するラプラス方程式 $\\nabla^2 V_{\\text{sph}} = \\frac{1}{r^2}\\frac{d}{dr}\\left(r^2\\frac{dV_{\\text{sph}}}{dr}\\right) = \\frac{1}{r}\\frac{d^2(r V_{\\text{sph}})}{dr^2} = 0$ の一般解および境界条件を満たす厳密解 $V_{\\text{sph}}(r)$ [V] の正しい組はどれ？",
+      "choices": [
+        "$\\frac{d^2(rV_{\\text{sph}})}{dr^2} = 0 \\implies rV_{\\text{sph}}(r) = C_1 + C_2 r \\implies V_{\\text{sph}}(r) = \\frac{C_1}{r} + C_2$。$V(a)=V_0,\\; V(b)=0$ を解くと $C_1 = \\frac{V_0 ab}{b - a},\\; C_2 = -\\frac{V_0 a}{b - a}$ となり、$V_{\\text{sph}}(r) = \\frac{V_0 ab}{b - a}\\left(\\frac{1}{r} - \\frac{1}{b}\\right) = V_0\\frac{a}{r}\\frac{b - r}{b - a}$（調和平均 $r_{1/2} = \\frac{2ab}{a + b}$ で $V_0/2$）",
+        "一般解は $V_{\\text{sph}}(r) = \\frac{C_1}{r^2} + C_2$ であり、境界条件より $V_{\\text{sph}}(r) = V_0\\frac{a^2}{r^2}\\frac{b^2 - r^2}{b^2 - a^2}$ である",
+        "一般解は $V_{\\text{sph}}(r) = \\frac{C_1}{r} + C_2$ だが、境界条件 $V(a)=V_0,\\; V(b)=0$ を入れると $V_{\\text{sph}}(r) = V_0\\frac{b}{r}\\frac{r - a}{b - a}$ となる",
+        "一般解は同軸円筒と同じく $V_{\\text{sph}}(r) = C_1\\ln r + C_2$ となる"
+      ],
+      "answer": 0,
+      "noteLine": "同心球解：$\\frac{1}{r}(rV)''=0 \\implies V_{\\text{sph}}(r) = V_0\\frac{a}{r}\\frac{b-r}{b-a} = \\frac{V_0 ab}{b-a}(\\frac{1}{r}-\\frac{1}{b})$",
+      "explanation": "【途中式】球対称ラプラシアンは $\\frac{1}{r^2}\\frac{d}{dr}\\left(r^2\\frac{dV}{dr}\\right) = \\frac{1}{r}\\frac{d^2(rV)}{dr^2} = 0$ と変形できるのが超強力です（実際に $(rV)'' = (V + rV')' = 2V' + rV'' = r(V'' + \\frac{2}{r}V')$ で一致！）。よって $rV_{\\text{sph}} = C_2 r + C_1$ すなわち一般解 $V_{\\text{sph}}(r) = \\frac{C_1}{r} + C_2$（クーロン電位型＋定数）が一発で出ます！次に $V(b) = \\frac{C_1}{b} + C_2 = 0 \\implies C_2 = -\\frac{C_1}{b}$ ゆえ $V_{\\text{sph}}(r) = C_1\\left(\\frac{1}{r} - \\frac{1}{b}\\right)$。ここに $V(a) = C_1\\left(\\frac{1}{a} - \\frac{1}{b}\\right) = C_1\\frac{b - a}{ab} = V_0 \\implies C_1 = \\frac{V_0 ab}{b - a}$。整理すれば $V_{\\text{sph}}(r) = \\frac{V_0 ab}{b - a}\\left(\\frac{1}{r} - \\frac{1}{b}\\right) = V_0\\frac{a}{r}\\frac{b - r}{b - a}$ となります（$r=a$ で $V_0$、$r=b$ で $0$ を即座に確認！）。さらに $V_{\\text{sph}}(r_{1/2}) = \\frac{V_0}{2} \\iff \\frac{1}{r_{1/2}} - \\frac{1}{b} = \\frac{1}{2}\\left(\\frac{1}{a} - \\frac{1}{b}\\right) \\implies \\frac{1}{r_{1/2}} = \\frac{1}{2}\\left(\\frac{1}{a} + \\frac{1}{b}\\right) \\implies r_{1/2} = \\frac{2ab}{a + b}$（調和平均 $\\lt \\sqrt{ab} \\lt \\frac{a+b}{2}$！）になります！"
+    },
+    {
+      "id": "em-pl-01-q6",
+      "stepLabel": "Step 6 / 14：【Part 2：同心球】電界 $\\mathbf{E}_{\\text{sph}}(r)$・静電容量 $C_{\\text{sph}}$・$b\\to\\infty$ 極限と最適比 $b/a=2$",
+      "question": "Step 5 の $V_{\\text{sph}}(r) = \\frac{V_0 ab}{b - a}\\left(\\frac{1}{r} - \\frac{1}{b}\\right)$ から導かれる電界 $\\mathbf{E}_{\\text{sph}}(r)$ [V/m]、内・外導体の面電荷密度 $\\sigma_a, \\sigma_b$、静電容量 $C_{\\text{sph}}$ [F]、外球無限大極限 $b \\to \\infty$、および $b, V_0$ 固定時に最大電界 $E_{\\text{sph}}(a)$ を最小にする最適半径比 $b/a$ のすべてが正しいものはどれ？",
+      "choices": [
+        "$\\mathbf{E}_{\\text{sph}}(r) = \\frac{V_0 ab}{(b - a)r^2}\\mathbf{e}_r$（$1/r^2$ に比例）。$\\sigma_a = +\\frac{\\varepsilon_0 V_0 b}{(b - a)a},\\; \\sigma_b = -\\frac{\\varepsilon_0 V_0 a}{(b - a)b}$（総電荷 $Q = 4\\pi a^2\\sigma_a = -4\\pi b^2\\sigma_b$）。$C_{\\text{sph}} = \\frac{Q}{V_0} = \\frac{4\\pi\\varepsilon_0 ab}{b - a}$ となり $b \\to \\infty$ で孤立導体球 $C_{\\infty} = 4\\pi\\varepsilon_0 a$ に一致。また $E_{\\text{sph}}(a) = \\frac{V_0 b}{a(b - a)}$ の分母 $a(b - a)$ を最大化する最適半径比は $\\frac{b}{a} = 2$（最小電界 $E_{\\min} = \\frac{4 V_0}{b}$）",
+        "$\\mathbf{E}_{\\text{sph}}(r) = \\frac{V_0 ab}{(b - a)r}\\mathbf{e}_r$ であり、$C_{\\text{sph}} = \\frac{4\\pi\\varepsilon_0 (b - a)}{ab}$ である",
+        "$C_{\\text{sph}} = \\frac{4\\pi\\varepsilon_0 ab}{b - a}$ だが、$b \\to \\infty$ にすると $C_{\\text{sph}} \\to 0$ に消滅する",
+        "$E_{\\text{sph}}(a)$ を最小にする最適半径比は同軸円筒と同じく $\\frac{b}{a} = e$ である"
+      ],
+      "answer": 0,
+      "noteLine": "同心球電極：$\\mathbf{E}_{\\text{sph}}=\\frac{V_0 ab}{(b-a)r^2}\\mathbf{e}_r$、$C_{\\text{sph}}=\\frac{4\\pi\\varepsilon_0 ab}{b-a}$（$b\\to\\infty$ で $4\\pi\\varepsilon_0 a$）、耐圧最適 $\\frac{b}{a}=2$",
+      "explanation": "【途中式】① 電界：$\\mathbf{E}_{\\text{sph}}(r) = -\\frac{dV_{\\text{sph}}}{dr}\\mathbf{e}_r = -\\frac{V_0 ab}{b - a}\\left(-\\frac{1}{r^2}\\right)\\mathbf{e}_r = \\frac{V_0 ab}{(b - a)r^2}\\mathbf{e}_r$。② 面電荷と静電容量：$\\sigma_a = \\varepsilon_0 E_{\\text{sph}}(a) = \\frac{\\varepsilon_0 V_0 b}{(b - a)a}$、$\\sigma_b = -\\varepsilon_0 E_{\\text{sph}}(b) = -\\frac{\\varepsilon_0 V_0 a}{(b - a)b}$。総電荷は $Q = 4\\pi a^2 \\sigma_a = \\frac{4\\pi\\varepsilon_0 ab}{b - a} V_0$（外球総電荷は $-4\\pi b^2 \\sigma_b = -Q$ で保存！）。よって $C_{\\text{sph}} = \\frac{Q}{V_0} = \\frac{4\\pi\\varepsilon_0 ab}{b - a} = \\frac{4\\pi\\varepsilon_0 a}{1 - a/b}$ となり、$b \\to \\infty$（$a/b \\to 0$）で孤立導体球の静電容量 $4\\pi\\varepsilon_0 a$ に厳密一致します！③ 耐圧最適比：$E_{\\text{sph}}(a) = \\frac{V_0 b}{a(b - a)}$ において分母の 2 次式 $g(a) = a(b - a) = -a^2 + ba$ は $g'(a) = b - 2a = 0 \\implies a = b/2$（すなわち $b/a = 2$）で最大値 $b^2/4$ をとり、最小電界 $E_{\\min} = \\frac{4 V_0}{b}$ を与えます（円筒の $e \\approx 2.718$、球の $2$ と次元が上がるほど最適比が小さくなります！）。"
+    },
+    {
+      "id": "em-pl-01-q7",
+      "stepLabel": "Step 7 / 14：【対比＆狭隙極限】同軸円筒・同心球の $d = b - a \\ll a$ 極限と電位の大小関係",
+      "question": "同軸円筒・同心球と平行平板（間隔 $d = b - a$、$V_{\\text{pl}}(x) = V_0(1 - \\frac{x}{d})$、極板面積 $S$）を比較する。$b = a + d$、$r = a + x$（$0 \\le x \\le d$）とおき、狭隙極限 $d \\ll a$（$\\frac{d}{a} \\ll 1,\\; \\frac{x}{a} \\ll 1$）をとったときの結果、および任意の $b \\gt a$（同ギャップ区間 $a \\lt r \\lt b$）における 3 系の電位の大小関係として正しいものはどれ？",
+      "choices": [
+        "$\\ln(1+\\delta) = \\delta + O(\\delta^2)$ および $(1+\\delta)^{-1} = 1 - \\delta + O(\\delta^2)$ より、$d \\ll a$ では円筒 $V_{\\text{cyl}} = V_0\\frac{\\ln\\frac{1+d/a}{1+x/a}}{\\ln(1+d/a)} \\to V_0(1-\\frac{x}{d})$、球 $V_{\\text{sph}} = V_0\\frac{d-x}{(1+x/a)d} \\to V_0(1-\\frac{x}{d})$ となり、電界は $E \\to \\frac{V_0}{d}$、静電容量もそれぞれ $C_{\\text{cyl}} \\to \\frac{\\varepsilon_0(2\\pi a L)}{d}$・$C_{\\text{sph}} \\to \\frac{\\varepsilon_0(4\\pi a^2)}{d}$ と平行平板 $\\frac{\\varepsilon_0 S}{d}$ に一致する。また任意の $a \\lt r \\lt b$ では調和平均 $\\lt$ 相乗平均 $\\lt$ 相加平均に対応して $V_{\\text{sph}}(r) \\lt V_{\\text{cyl}}(r) \\lt V_{\\text{pl}}(r)$ となる",
+        "狭隙極限 $d \\ll a$ をとっても、円筒と球ではそれぞれ対数と $1/r$ の影響が残るため平行平板 $V_0(1-\\frac{x}{d})$ には一致しない",
+        "任意の $a \\lt r \\lt b$ では、球のほうが外側に近づくほど電位が高く保たれるため $V_{\\text{pl}}(r) \\lt V_{\\text{cyl}}(r) \\lt V_{\\text{sph}}(r)$ の順になる",
+        "$d \\ll a$ で球の容量は $C_{\\text{sph}} \\to \\frac{4\\pi\\varepsilon_0 a^2}{2d}$ となり平行平板の半分になる"
+      ],
+      "answer": 0,
+      "noteLine": "狭隙極限 ($b-a=d\\ll a$)：円筒・球とも $V\\to V_0(1-\\frac{x}{d}),\\ E\\to\\frac{V_0}{d},\\ C\\to\\frac{\\varepsilon_0 S}{d}$；一般には $V_{\\text{sph}} \\lt V_{\\text{cyl}} \\lt V_{\\text{pl}}$",
+      "explanation": "【極限展開の検算】① 同軸円筒：$V_{\\text{cyl}} = V_0\\left(1 - \\frac{\\ln(1+x/a)}{\\ln(1+d/a)}\\right) \\approx V_0\\left(1 - \\frac{x/a}{d/a}\\right) = V_0\\left(1 - \\frac{x}{d}\\right)$。また $C_{\\text{cyl}} = \\frac{2\\pi\\varepsilon_0 L}{\\ln(1+d/a)} \\approx \\frac{2\\pi\\varepsilon_0 a L}{d} = \\frac{\\varepsilon_0 S_{\\text{cyl}}}{d}$（$S_{\\text{cyl}} = 2\\pi a L$）。② 同心球：$V_{\\text{sph}} = V_0\\frac{a}{a+x}\\frac{d-x}{d} \\approx V_0(1 - \\frac{x}{a})(1 - \\frac{x}{d}) \\to V_0(1 - \\frac{x}{d})$、$C_{\\text{sph}} = \\frac{4\\pi\\varepsilon_0 a(a+d)}{d} \\approx \\frac{\\varepsilon_0(4\\pi a^2)}{d} = \\frac{\\varepsilon_0 S_{\\text{sph}}}{d}$。曲率半径 $a$ に比べて隙間 $d$ が極小なら局所的に完全な平面に見えるという幾何学的直観と 100% 整合します！③ 大小関係：電界が内導体付近に集中するほど（球 $\\propto 1/r^2$ ＞ 円筒 $\\propto 1/r$ ＞ 平板 $\\propto 1$）、内導体 $r=a$ 直後で電位が急降下するため、同じ中間位置では常に $V_{\\text{sph}} \\lt V_{\\text{cyl}} \\lt V_{\\text{pl}}$ になり、内面電界は逆に $E_{\\text{pl}} \\lt E_{\\text{cyl}}(a) \\lt E_{\\text{sph}}(a)$ となります！"
+    },
+    {
+      "id": "em-pl-01-q8",
+      "stepLabel": "Step 8 / 14：【Part 3：平行平板空間電荷】1 次元ポアソン方程式の積分と重ね合わせ解 $V(x)$",
+      "question": "ここからは Part 3（$x = 0$ で $V(0) = 0$ [V]、$x = d$ で $V(d) = V_d$ [V]、間隙 $0 \\lt x \\lt d$ に一様空間電荷密度 $\\rho_0 \\gt 0$ [C/m$^3$]）を解く。1 次元ポアソン方程式 $\\frac{d^2 V}{dx^2} = -\\frac{\\rho_0}{\\varepsilon_0}$ を 2 回積分し、境界条件から積分定数 $C_1, C_2$ を決定した厳密解 $V(x)$ [V] はどれ？",
+      "choices": [
+        "$\\frac{dV}{dx} = -\\frac{\\rho_0}{\\varepsilon_0}x + C_1$、$V(x) = -\\frac{\\rho_0}{2\\varepsilon_0}x^2 + C_1 x + C_2$。$V(0)=0 \\implies C_2 = 0$、$V(d) = -\\frac{\\rho_0 d^2}{2\\varepsilon_0} + C_1 d = V_d \\implies C_1 = \\frac{V_d}{d} + \\frac{\\rho_0 d}{2\\varepsilon_0}$。整理すると $V(x) = \\frac{V_d}{d}x + \\frac{\\rho_0}{2\\varepsilon_0}x(d - x)$（ラプラス直線解＋両端 $0$ のポアソン解の重ね合わせ）を得る",
+        "$V(x) = \\frac{V_d}{d}x - \\frac{\\rho_0}{2\\varepsilon_0}x(d - x)$（符号が逆で下に凸の放物線になる）",
+        "$V(x) = \\frac{V_d}{d}x + \\frac{\\rho_0}{\\varepsilon_0}x(d - x)$（2 回積分の係数 $1/2$ が抜けている）",
+        "$V(x) = -\\frac{\\rho_0}{2\\varepsilon_0}x^2 + \\frac{V_d}{d}x$（境界 $x = d$ での整合項 $\\frac{\\rho_0 d}{2\\varepsilon_0}x$ が抜けている）"
+      ],
+      "answer": 0,
+      "noteLine": "平行平板ポアソン：$V''=-\\frac{\\rho_0}{\\varepsilon_0} \\implies V(x) = \\frac{V_d}{d}x + \\frac{\\rho_0}{2\\varepsilon_0}x(d - x)$",
+      "explanation": "【途中式】① 1 回積分：$\\frac{dV}{dx} = -\\frac{\\rho_0}{\\varepsilon_0}x + C_1$。② 2 回積分：$V(x) = -\\frac{\\rho_0}{2\\varepsilon_0}x^2 + C_1 x + C_2$。③ 境界条件適用：$x = 0$ で $V(0) = C_2 = 0$。$x = d$ で $V(d) = -\\frac{\\rho_0 d^2}{2\\varepsilon_0} + C_1 d = V_d \\implies C_1 = \\frac{V_d}{d} + \\frac{\\rho_0 d}{2\\varepsilon_0}$。④ 整理：$V(x) = \\left(\\frac{V_d}{d} + \\frac{\\rho_0 d}{2\\varepsilon_0}\\right)x - \\frac{\\rho_0}{2\\varepsilon_0}x^2 = \\frac{V_d}{d}x + \\frac{\\rho_0}{2\\varepsilon_0}x(d - x)$。【物理的意味（重ね合わせの美）】第 1 項 $V_{\\text{Lap}}(x) = \\frac{V_d}{d}x$ は「$\\rho_0 = 0$ かつ $V(0)=0, V(d)=V_d$」の解、第 2 項 $V_{\\text{Poi}}(x) = \\frac{\\rho_0}{2\\varepsilon_0}x(d - x) \\ge 0$ は「正の空間電荷 $\\rho_0 \\gt 0$ があり両端接地 $V(0)=V(d)=0$」の解です！正電荷が存在するため空間の電位が必ず上に膨らみます（$\\frac{d^2V}{dx^2} = -\\frac{\\rho_0}{\\varepsilon_0} \\lt 0$ ゆえ上に凸）。【よくあるミス】$C_1$ を単に $V_d/d$ にしてしまい $x=d$ で $V(d) = V_d - \\frac{\\rho_0 d^2}{2\\varepsilon_0} \\neq V_d$ と境界条件を破るミスに要注意！"
+    },
+    {
+      "id": "em-pl-01-q9",
+      "stepLabel": "Step 9 / 14：【Part 3：平行平板空間電荷】電界 $E_x(x)$・誘導面電荷 $\\sigma_0, \\sigma_d$ と総電荷保存",
+      "question": "Step 8 の $V(x) = \\frac{V_d}{d}x + \\frac{\\rho_0}{2\\varepsilon_0}x(d - x)$ から求められる電界 $\\mathbf{E}(x) = E_x(x)\\mathbf{e}_x$ [V/m]、$x = 0$ の電極表面に誘導される面電荷密度 $\\sigma_0$ [C/m$^2$]、および $x = d$ の電極表面に誘導される面電荷密度 $\\sigma_d$ [C/m$^2$] の正しい組はどれ？",
+      "choices": [
+        "$E_x(x) = -\\frac{dV}{dx} = -\\frac{V_d}{d} + \\frac{\\rho_0}{\\varepsilon_0}\\left(x - \\frac{d}{2}\\right)$（傾き $\\frac{dE_x}{dx} = \\frac{\\rho_0}{\\varepsilon_0}$、直線増加）。外向き法線が $x=0$ で $+\\mathbf{e}_x$、$x=d$ で $-\\mathbf{e}_x$ ゆえ $\\sigma_0 = +\\varepsilon_0 E_x(0^+) = -\\frac{\\varepsilon_0 V_d}{d} - \\frac{\\rho_0 d}{2}$、$\\sigma_d = -\\varepsilon_0 E_x(d^-) = +\\frac{\\varepsilon_0 V_d}{d} - \\frac{\\rho_0 d}{2}$。よって $\\sigma_0 + \\sigma_d + \\rho_0 d = 0$（電気的中性）が厳密に成り立つ",
+        "$E_x(x) = +\\frac{V_d}{d} - \\frac{\\rho_0}{\\varepsilon_0}\\left(x - \\frac{d}{2}\\right)$、$\\sigma_0 = +\\frac{\\varepsilon_0 V_d}{d} + \\frac{\\rho_0 d}{2}$",
+        "$E_x(x) = -\\frac{V_d}{d} + \\frac{\\rho_0}{\\varepsilon_0}\\left(x - \\frac{d}{2}\\right)$、両電極とも $\\mathbf{n} = +\\mathbf{e}_x$ として計算するため $\\sigma_d = +\\varepsilon_0 E_x(d^-) = -\\frac{\\varepsilon_0 V_d}{d} + \\frac{\\rho_0 d}{2}$",
+        "$\\sigma_0 + \\sigma_d = 0$ となり、空間電荷 $\\rho_0 d$ は電極の誘導電荷には影響しない"
+      ],
+      "answer": 0,
+      "noteLine": "空間電荷電界：$E_x(x) = -\\frac{V_d}{d} + \\frac{\\rho_0}{\\varepsilon_0}(x - \\frac{d}{2})$；$\\sigma_0 = -\\frac{\\varepsilon_0 V_d}{d}-\\frac{\\rho_0 d}{2},\\ \\sigma_d = \\frac{\\varepsilon_0 V_d}{d}-\\frac{\\rho_0 d}{2}$（$\\sigma_0+\\sigma_d+\\rho_0 d=0$）",
+      "explanation": "【途中式とガウス検算】① 電界：$V(x) = \\frac{V_d}{d}x + \\frac{\\rho_0 d}{2\\varepsilon_0}x - \\frac{\\rho_0}{2\\varepsilon_0}x^2$ を微分しマイナスを掛けると $E_x(x) = -\\frac{dV}{dx} = -\\frac{V_d}{d} - \\frac{\\rho_0 d}{2\\varepsilon_0} + \\frac{\\rho_0}{\\varepsilon_0}x = -\\frac{V_d}{d} + \\frac{\\rho_0}{\\varepsilon_0}\\left(x - \\frac{d}{2}\\right)$。微分検算 $\\frac{dE_x}{dx} = \\frac{\\rho_0}{\\varepsilon_0}$ であり、両端の差 $E_x(d) - E_x(0) = \\frac{\\rho_0 d}{\\varepsilon_0}$ は空間内の総電荷（単位面積あたり $\\rho_0 d$）が電気力線を湧き出させるガウスの法則そのものです！② 誘導面電荷：導体 $x \\lt 0$ 側・$x \\gt d$ 側の電界はともに $0$ です。$x = 0$ 電極から真空側へ向かう法線は $+\\mathbf{e}_x$ なので $\\sigma_0 = \\varepsilon_0 E_x(0^+) = -\\frac{\\varepsilon_0 V_d}{d} - \\frac{\\rho_0 d}{2}$。一方 $x = d$ 電極から真空側へ向かう法線は $-\\mathbf{e}_x$ なので $\\sigma_d = \\varepsilon_0\\mathbf{E}(d^-)\\cdot(-\\mathbf{e}_x) = -\\varepsilon_0 E_x(d^-) = +\\frac{\\varepsilon_0 V_d}{d} - \\frac{\\rho_0 d}{2}$。③ 総和：$\\sigma_0 + \\sigma_d = -\\rho_0 d$ すなわち $\\sigma_0 + \\sigma_d + \\rho_0 d = 0$！正の空間電荷 $+\\rho_0 d$ の電気力線をすべて両電極の負の誘導電荷（それぞれ半分ずつ $-\\frac{\\rho_0 d}{2}$）が受け止めていることが鮮やかに見えます！"
+    },
+    {
+      "id": "em-pl-01-q10",
+      "stepLabel": "Step 10 / 14：【Part 3：電位極大と臨界条件】極大位置 $x_m$・$V_{\\max}$ と片端電界ゼロ（空間電荷制限）条件",
+      "question": "一様正空間電荷 $\\rho_0 \\gt 0$ を挟む平行平板（$V(0)=0,\\; V(d)=V_d$）において、(A) 電極間の内部 $0 \\lt x_m \\lt d$ に電界ゼロ点 $E_x(x_m) = 0$（電位極大）が現れる印加電圧 $V_d$ の条件、その位置 $x_m$ と極大電位 $V_{\\max} = V(x_m)$、ならびに (B) $V_d = 0$（両端接地）と片端電界ゼロ条件 $E_x(d) = 0$（または $E_x(0) = 0$）となる臨界電圧 $V_{\\text{crit}}$ の正しい組はどれ？",
+      "choices": [
+        "(A) $E_x(x_m) = 0$ より $x_m = \\frac{d}{2} + \\frac{\\varepsilon_0 V_d}{\\rho_0 d}$。これが $0 \\lt x_m \\lt d$ に存在する条件は $|V_d| \\lt V_{\\text{crit}} = \\frac{\\rho_0 d^2}{2\\varepsilon_0}$ であり、このとき $V_{\\max} = \\frac{\\rho_0}{2\\varepsilon_0}x_m^2 = \\frac{\\rho_0 d^2}{8\\varepsilon_0} + \\frac{V_d}{2} + \\frac{\\varepsilon_0 V_d^2}{2\\rho_0 d^2}$。(B) 両端接地 $V_d = 0$ では中央 $x_m = \\frac{d}{2}$ で $V_{\\max} = \\frac{\\rho_0 d^2}{8\\varepsilon_0}$；また $V_d = +V_{\\text{crit}} = +\\frac{\\rho_0 d^2}{2\\varepsilon_0}$ で $E_x(d) = 0$（$\\sigma_d = 0$）、$V_d = -V_{\\text{crit}}$ で $E_x(0) = 0$（$\\sigma_0 = 0$）となる",
+        "(A) $x_m = \\frac{d}{2} - \\frac{\\varepsilon_0 V_d}{\\rho_0 d}$ であり、$V_d$ がどんなに大きくても必ず極板間内部に極大点が存在する",
+        "(B) 両端接地 $V_d = 0$ のとき電位は恒等的に $V(x) \\equiv 0$ となり、極大値は $0$ である",
+        "(A) 極大となるのは常に中央 $x_m = \\frac{d}{2}$ のみであり、$V_d$ を変えても極大位置は動かない"
+      ],
+      "answer": 0,
+      "noteLine": "極大条件 ($|V_d|\\lt V_{\\text{crit}}=\\frac{\\rho_0 d^2}{2\\varepsilon_0}$)：$x_m=\\frac{d}{2}+\\frac{\\varepsilon_0 V_d}{\\rho_0 d}$、$V_{\\max}=\\frac{\\rho_0}{2\\varepsilon_0}x_m^2$（$V_d=0$ で $\\frac{\\rho_0 d^2}{8\\varepsilon_0}$）",
+      "explanation": "【途中式】① 極値位置：$E_x(x_m) = -\\frac{V_d}{d} + \\frac{\\rho_0}{\\varepsilon_0}(x_m - \\frac{d}{2}) = 0 \\implies x_m = \\frac{d}{2} + \\frac{\\varepsilon_0 V_d}{\\rho_0 d}$。なお $\\frac{d^2 V}{dx^2} = -\\frac{\\rho_0}{\\varepsilon_0} \\lt 0$ なのでこれは必ず極大です！② 内部存在条件：$0 \\lt \\frac{d}{2} + \\frac{\\varepsilon_0 V_d}{\\rho_0 d} \\lt d \\iff -\\frac{d}{2} \\lt \\frac{\\varepsilon_0 V_d}{\\rho_0 d} \\lt \\frac{d}{2} \\iff |V_d| \\lt \\frac{\\rho_0 d^2}{2\\varepsilon_0} \\equiv V_{\\text{crit}}$。③ 極大値：$V(x) = -\\frac{\\rho_0}{2\\varepsilon_0}x^2 + C_1 x$ で $V'(x_m) = -\\frac{\\rho_0}{\\varepsilon_0}x_m + C_1 = 0$ すなわち $C_1 = \\frac{\\rho_0}{\\varepsilon_0}x_m$ を代入すると、$V(x_m) = -\\frac{\\rho_0}{2\\varepsilon_0}x_m^2 + \\frac{\\rho_0}{\\varepsilon_0}x_m^2 = \\frac{\\rho_0}{2\\varepsilon_0}x_m^2$ という驚くほどシンプルな式になります！展開すれば $\\frac{\\rho_0 d^2}{8\\varepsilon_0} + \\frac{V_d}{2} + \\frac{\\varepsilon_0 V_d^2}{2\\rho_0 d^2}$ です。④ 臨界状態：$V_d = +V_{\\text{crit}}$ では $x_m = d$ となり $E_x(d) = 0,\\; \\sigma_d = 0$（全空間電荷を $x=0$ 電極だけで支える限界！）；$V_d = -V_{\\text{crit}}$ では $x_m = 0$ で $E_x(0) = 0,\\; \\sigma_0 = 0$（負電子雲 $\\rho = -\\rho_0$ に置換すると $V_d = +V_{\\text{crit}}$ でエミッタ面 $x=0$ の電界がゼロになり空間電荷制限状態になります！）。"
+    },
+    {
+      "id": "em-pl-01-q11",
+      "stepLabel": "Step 11 / 14：【応用：区分空間電荷】半領域のみ空間電荷（$0\\le x\\le d/2$ に $\\rho_0$、他は真空）の境界接続",
+      "question": "応用問題として、両端接地 $V(0) = V(d) = 0$ [V] の平行平板間で、左半分（領域 I：$0 \\le x \\le d/2$）にのみ一様空間電荷密度 $\\rho_0 \\gt 0$ [C/m$^3$] が分布し、右半分（領域 II：$d/2 \\lt x \\le d$）は真空（$\\rho = 0$）である場合を考える。界面 $x = d/2$ に面電荷が存在しないことによる接続条件（$V_1 = V_2$ かつ $\\frac{dV_1}{dx} = \\frac{dV_2}{dx}$）から求まる界面電位 $V(d/2)$、電位極大位置 $x_m$・極大値 $V_{\\max}$、および両電極の誘導面電荷密度 $\\sigma_0, \\sigma_d$ の正しい組はどれ？",
+      "choices": [
+        "領域 I で $V_1(x) = -\\frac{\\rho_0}{2\\varepsilon_0}x^2 + A_1 x$、領域 II で $V_2(x) = B_1(x - d)$。$x = \\frac{d}{2}$ の $V, V'$ 連続条件より $A_1 = \\frac{3\\rho_0 d}{8\\varepsilon_0},\\; B_1 = -\\frac{\\rho_0 d}{8\\varepsilon_0}$ を得る。よって界面電位 $V\\left(\\frac{d}{2}\\right) = \\frac{\\rho_0 d^2}{16\\varepsilon_0}$、極大位置 $x_m = \\frac{3}{8}d$（$V_{\\max} = \\frac{9\\rho_0 d^2}{128\\varepsilon_0}$）、誘導面電荷は $\\sigma_0 = -\\frac{3}{8}\\rho_0 d,\\; \\sigma_d = -\\frac{1}{8}\\rho_0 d$（和は $-\\frac{\\rho_0 d}{2}$ で総空間電荷と相殺）",
+        "界面 $x = \\frac{d}{2}$ では電位が左右対称になり $V\\left(\\frac{d}{2}\\right) = \\frac{\\rho_0 d^2}{8\\varepsilon_0}$、極大位置は $x_m = \\frac{d}{2}$ である",
+        "領域 II は無電荷なので領域 II 全域で $V_2(x) \\equiv 0$ となり、界面電位も $V\\left(\\frac{d}{2}\\right) = 0$ である",
+        "界面電位は $V\\left(\\frac{d}{2}\\right) = \\frac{\\rho_0 d^2}{16\\varepsilon_0}$ だが、両電極の面電荷は等しく $\\sigma_0 = \\sigma_d = -\\frac{1}{4}\\rho_0 d$ となる"
+      ],
+      "answer": 0,
+      "noteLine": "半領域空間電荷 ($V(0)=V(d)=0$)：$x=\\frac{d}{2}$ で $V,V'$ 連続 $\\implies V(\\frac{d}{2})=\\frac{\\rho_0 d^2}{16\\varepsilon_0},\\ x_m=\\frac{3}{8}d,\\ \\sigma_0=-\\frac{3}{8}\\rho_0 d,\\ \\sigma_d=-\\frac{1}{8}\\rho_0 d$",
+      "explanation": "【途中式と接続条件】① 領域 I（$0 \\le x \\le d/2$）：$V_1'' = -\\frac{\\rho_0}{\\varepsilon_0}$ と $V_1(0)=0$ より $V_1(x) = -\\frac{\\rho_0}{2\\varepsilon_0}x^2 + A_1 x$、$V_1'(x) = -\\frac{\\rho_0}{\\varepsilon_0}x + A_1$。② 領域 II（$d/2 \\le x \\le d$）：$V_2'' = 0$ と $V_2(d)=0$ より $V_2(x) = B_1(x - d)$、$V_2'(x) = B_1$。③ $x = d/2$ での接続：面電荷ゼロより $E_x$ 連続（$= V'$ 連続）ゆえ $-\\frac{\\rho_0 d}{2\\varepsilon_0} + A_1 = B_1 \\iff A_1 - B_1 = \\frac{\\rho_0 d}{2\\varepsilon_0}$。電位連続 $V_1(d/2) = V_2(d/2)$ より $-\\frac{\\rho_0 d^2}{8\\varepsilon_0} + A_1\\frac{d}{2} = -B_1\\frac{d}{2} \\iff A_1 + B_1 = \\frac{\\rho_0 d}{4\\varepsilon_0}$。足し引きして $A_1 = \\frac{3\\rho_0 d}{8\\varepsilon_0},\\; B_1 = -\\frac{\\rho_0 d}{8\\varepsilon_0}$！④ 諸量：$V(d/2) = B_1(-d/2) = \\frac{\\rho_0 d^2}{16\\varepsilon_0}$（全面充填時のちょうど半分！）、極大は $V_1'(x_m)=0 \\implies x_m = \\frac{3}{8}d \\in (0, d/2)$ で $V_{\\max} = \\frac{\\rho_0}{2\\varepsilon_0}\\left(\\frac{3d}{8}\\right)^2 = \\frac{9\\rho_0 d^2}{128\\varepsilon_0}$。さらに $\\sigma_0 = -\\varepsilon_0 A_1 = -\\frac{3}{8}\\rho_0 d,\\; \\sigma_d = \\varepsilon_0 B_1 = -\\frac{1}{8}\\rho_0 d$（重心 $x=d/4$ にある電荷 $+\\frac{\\rho_0 d}{2}$ の $3/4$ が近い方の $x=0$ へ、$1/4$ が遠い方の $x=d$ へ誘導され、総和 $-\\frac{\\rho_0 d}{2}$ で完全保存！）。"
+    },
+    {
+      "id": "em-pl-01-q12",
+      "stepLabel": "Step 12 / 14：【数値検算①：ラプラス方程式】$a=2.0\\,\\text{cm},\\; b=4.0\\,\\text{cm},\\; V_0=600\\,\\text{V}$ の比較",
+      "question": "数値検証 Part 1・2 として、$a = 2.0\\ \\text{cm} = 0.020\\ \\text{m}$、$b = 4.0\\ \\text{cm} = 0.040\\ \\text{m}$（$b/a = 2$）、$V_0 = 600\\ \\text{V}$、$V(b) = 0\\ \\text{V}$ とする（$\\ln 2 \\approx 0.693,\\; \\ln(4/3) \\approx 0.288,\\; e \\approx 2.718$）。(1) ギャップの中点 $r = 3.0\\ \\text{cm}$ における同心球電位 $V_{\\text{sph}}$・同軸円筒電位 $V_{\\text{cyl}}$・同間隔平行平板電位 $V_{\\text{pl}}$、(2) 内導体表面 $r = a = 2.0\\ \\text{cm}$ での電界 $E_{\\text{pl}}$・$E_{\\text{cyl}}(a)$・$E_{\\text{sph}}(a)$、および (3) $b = 4.0\\ \\text{cm},\\; V_0 = 600\\ \\text{V}$ 固定での円筒最小電界 $E_{\\min,\\text{cyl}}$ の正しい組はどれ？",
+      "choices": [
+        "(1) 中点（$3.0\\ \\text{cm}$）：$V_{\\text{sph}} = 200\\ \\text{V}$、$V_{\\text{cyl}} = 600\\frac{\\ln(4/3)}{\\ln 2} \\approx 249\\ \\text{V}$、$V_{\\text{pl}} = 300\\ \\text{V}$（$V_{\\text{sph}} \\lt V_{\\text{cyl}} \\lt V_{\\text{pl}}$）。(2) 内面電界（$2.0\\ \\text{cm}$）：$E_{\\text{pl}} = 30.0\\ \\text{kV/m}$、$E_{\\text{cyl}}(a) = \\frac{30.0}{\\ln 2} \\approx 43.3\\ \\text{kV/m}$、$E_{\\text{sph}}(a) = 60.0\\ \\text{kV/m}$（このとき $b/a = 2$ は球の最適値に一致！）。(3) $b=4.0\\ \\text{cm}$ の円筒最小電界は $a_{\\text{opt}} = \\frac{b}{e} \\approx 1.47\\ \\text{cm}$ で $E_{\\min,\\text{cyl}} = \\frac{e V_0}{b} \\approx 40.8\\ \\text{kV/m}$ となる",
+        "(1) 中点：$V_{\\text{sph}} = 300\\ \\text{V}$、$V_{\\text{cyl}} = 249\\ \\text{V}$、$V_{\\text{pl}} = 200\\ \\text{V}$。(2) $E_{\\text{sph}}(a) = 30.0\\ \\text{kV/m}$",
+        "(1) 中点：$V_{\\text{sph}} = 400\\ \\text{V}$。(2) $E_{\\text{sph}}(a) = 120\\ \\text{kV/m}$、$E_{\\text{sph}}(b) = 30.0\\ \\text{kV/m}$",
+        "(2) $E_{\\text{cyl}}(a) = 600 / (0.040 \\times \\ln 2) \\approx 21.6\\ \\text{kV/m}$、$E_{\\text{sph}}(a) = 15.0\\ \\text{kV/m}$"
+      ],
+      "answer": 0,
+      "noteLine": "数値① ($a=2,b=4\\text{cm},600\\text{V}$)：$V(3\\text{cm})=$[球 $200$, 筒 $\\approx 249$, 板 $300$]$\\text{V}$；$E(a)=$[板 $30$, 筒 $\\approx 43.3$, 球 $60$]$\\text{kV/m}$",
+      "explanation": "【途中計算】① 中点 $r = 3.0\\ \\text{cm}$ の電位：平行平板（$d = b-a = 2.0\\ \\text{cm}$ の半分 $x = 1.0\\ \\text{cm}$）では $V_{\\text{pl}} = 600\\times\\frac{1}{2} = 300\\ \\text{V}$。同軸円筒では $V_{\\text{cyl}}(3.0) = 600\\frac{\\ln(4/3)}{\\ln 2} \\approx 600\\times\\frac{0.2877}{0.6931} \\approx 249\\ \\text{V}$。同心球では $V_{\\text{sph}}(3.0) = 600\\times\\frac{2}{3}\\times\\frac{4-3}{4-2} = 200\\ \\text{V}$（厳密整数！）。② 内面電界 $r = a = 0.020\\ \\text{m}$：$E_{\\text{pl}} = \\frac{600}{0.020} = 30{,}000\\ \\text{V/m} = 30.0\\ \\text{kV/m}$。$E_{\\text{cyl}}(a) = \\frac{600}{0.020\\ln 2} = \\frac{30.0}{0.6931} \\approx 43.3\\ \\text{kV/m}$（外径 $b$ では半分の $21.6\\ \\text{kV/m}$）。$E_{\\text{sph}}(a) = \\frac{600\\times 0.020\\times 0.040}{(0.020)(0.020)^2} = \\frac{24}{4.0\\times 10^{-4}} = 60{,}000\\ \\text{V/m} = 60.0\\ \\text{kV/m}$（外球内面 $b$ では $(a/b)^2 = 1/4$ 倍の $15.0\\ \\text{kV/m}$ で、$\\sqrt{60\\times 15} = 30.0\\ \\text{kV/m}$！）。③ 最適比検算：球は $b/a = 2$ が既に最小値 $\\frac{4 V_0}{b} = \\frac{2400}{0.040} = 60.0\\ \\text{kV/m}$；円筒は $a_{\\text{opt}} = \\frac{4.0}{e} \\approx 1.47\\ \\text{cm}$ に細くすると $E_{\\min,\\text{cyl}} = \\frac{2.7183\\times 600}{0.040} \\approx 40.8\\ \\text{kV/m} \\lt 43.3\\ \\text{kV/m}$ に下がります！"
+    },
+    {
+      "id": "em-pl-01-q13",
+      "stepLabel": "Step 13 / 14：【数値検算②：ポアソン方程式】$d=2.0\\,\\text{cm},\\; \\rho_0=\\frac{100}{9\\pi}\\,\\mu\\text{C/m}^3,\\; V_d=40\\,\\text{V}$",
+      "question": "$k_e = \\frac{1}{4\\pi\\varepsilon_0} = 9.0\\times 10^9\\ \\text{N}\\cdot\\text{m}^2/\\text{C}^2$（$\\frac{1}{\\varepsilon_0} = 36\\pi\\times 10^9\\ \\text{m/F}$）のもと、平行平板（$V(0)=0\\ \\text{V}$、間隔 $d = 2.0\\ \\text{cm} = 0.020\\ \\text{m}$）の内部に一様空間電荷 $\\rho_0 = \\frac{100}{9\\pi}\\ \\mu\\text{C/m}^3$（すなわち $\\frac{\\rho_0}{\\varepsilon_0} = 4.0\\times 10^5\\ \\text{V/m}^2$）が存在する。(1) 臨界電圧 $V_{\\text{crit}} = \\frac{\\rho_0 d^2}{2\\varepsilon_0}$ と両端接地（$V_d = 0$）での最大電位 $V_{\\max}(V_d=0)$、(2) $V_d = 40\\ \\text{V}$ 印加時の極大位置 $x_m$・極大電位 $V_{\\max}$・両電極電界 $E_x(0), E_x(d)$、および (3) 同条件下で左半分のみ $\\rho_0$（Step 11、$V_d=0$）の界面電位 $V(d/2)$ としてすべて正しい組はどれ？",
+      "choices": [
+        "(1) $V_{\\text{crit}} = 80\\ \\text{V}$、$V_{\\max}(V_d=0) = 20\\ \\text{V}$（$x = 1.0\\ \\text{cm}$）。(2) $V_d = 40\\ \\text{V}$ のとき $x_m = 1.5\\ \\text{cm}$（$= \\frac{3}{4}d$）、$V_{\\max} = 45\\ \\text{V}$、$E_x(0) = -6.0\\ \\text{kV/m}$、$E_x(d) = +2.0\\ \\text{kV/m}$（差 $E_x(d)-E_x(0) = 8.0\\ \\text{kV/m} = \\frac{\\rho_0 d}{\\varepsilon_0}$ で一致！）。(3) 半領域充填では $V(d/2) = 10\\ \\text{V}$（$x_m = 0.75\\ \\text{cm}$ で $V_{\\max} = 11.25\\ \\text{V}$）となる",
+        "(1) $V_{\\text{crit}} = 40\\ \\text{V}$、$V_{\\max}(V_d=0) = 10\\ \\text{V}$。(2) $V_d = 40\\ \\text{V}$ のとき極大は内部になく $x_m = 2.0\\ \\text{cm}$ で $V_{\\max} = 40\\ \\text{V}$",
+        "(2) $V_d = 40\\ \\text{V}$ のとき $x_m = 0.5\\ \\text{cm}$、$V_{\\max} = 25\\ \\text{V}$、$E_x(0) = -2.0\\ \\text{kV/m}$、$E_x(d) = +6.0\\ \\text{kV/m}$",
+        "(1) $V_{\\text{crit}} = 160\\ \\text{V}$、$V_{\\max}(V_d=0) = 40\\ \\text{V}$。(2) $V_{\\max} = 50\\ \\text{V}$"
+      ],
+      "answer": 0,
+      "noteLine": "数値② ($d=2\\text{cm},\\ \\frac{\\rho_0}{\\varepsilon_0}=4\\times 10^5$)：$V_{\\text{crit}}=80\\text{V}$；$V_d=40\\text{V}$ で $x_m=1.5\\text{cm},\\ V_{\\max}=45\\text{V},\\ E_x(0)=-6\\text{kV/m},\\ E_x(d)=+2\\text{kV/m}$",
+      "explanation": "【途中計算（すべて厳密整数＆有理数！）】まず $\\frac{\\rho_0}{\\varepsilon_0} = \\left(\\frac{100}{9\\pi}\\times 10^{-6}\\right)(36\\pi\\times 10^9) = 4.0\\times 10^5\\ \\text{V/m}^2$ です。① 臨界電圧と $V_d=0$：$V_{\\text{crit}} = \\frac{1}{2}(4.0\\times 10^5)(0.020)^2 = 2.0\\times 10^5\\times 4.0\\times 10^{-4} = 80\\ \\text{V}$。$V_d = 0$ の中心極大は $\\frac{\\rho_0 d^2}{8\\varepsilon_0} = \\frac{V_{\\text{crit}}}{4} = 20\\ \\text{V}$！② $V_d = 40\\ \\text{V}$（$\\lt 80\\ \\text{V}$ なので内部に極大あり！）：$x_m = \\frac{d}{2} + \\frac{V_d}{(\\rho_0/\\varepsilon_0)d} = 0.010 + \\frac{40}{4.0\\times 10^5\\times 0.020} = 0.010 + \\frac{40}{8000} = 0.015\\ \\text{m} = 1.5\\ \\text{cm}$。極大電位は $V_{\\max} = \\frac{\\rho_0}{2\\varepsilon_0}x_m^2 = (2.0\\times 10^5)(0.015)^2 = 45\\ \\text{V}$（別検算：重ね合わせ式 $40\\times\\frac{3}{4} + 2.0\\times 10^5(0.015)(0.005) = 30 + 15 = 45\\ \\text{V}$ で一致！）。電界は $E_x(0) = -\\frac{40}{0.020} - 4000 = -6000\\ \\text{V/m} = -6.0\\ \\text{kV/m}$、$E_x(d) = -2000 + 4000 = +2.0\\ \\text{kV/m}$、そして $E_x(1.5\\ \\text{cm}) = -6000 + 4.0\\times 10^5\\times 0.015 = 0$！③ 半領域空間電荷（Step 11）：$V(d/2) = \\frac{80}{8} = 10\\ \\text{V}$、$x_m = \\frac{3}{8}(2.0) = 0.75\\ \\text{cm}$、$V_{\\max} = \\frac{9}{128}(160) = 11.25\\ \\text{V}$ です！"
+    },
+    {
+      "id": "em-pl-01-q14",
+      "stepLabel": "Step 14 / 14：【総検算】単位・次元・全極限条件（$\\rho_0\\to 0,\\; d\\ll a,\\; b\\to\\infty,\\; a\\to 0$）と調和関数の最大最小原理",
+      "question": "本問で導出したラプラス・ポアソン方程式の境界値問題全体について、単位・次元、各種極限条件、および偏微分方程式の本質的性質（最大最小原理）に関する総検算としてすべて正しいものはどれ？",
+      "choices": [
+        "① 次元：$[\\frac{\\rho_0 d^2}{\\varepsilon_0}] = \\frac{(\\text{C/m}^3)\\cdot\\text{m}^2}{\\text{C}/(\\text{V}\\cdot\\text{m})} = \\text{V}$、$[\\frac{V_0}{r\\ln(b/a)}] = \\text{V/m}$、$[\\frac{\\varepsilon_0 V_0}{a}] = \\text{C/m}^2$ で全式整合。② 極限：空間電荷 $\\rho_0 \\to 0$ で $V(x) \\to \\frac{V_d}{d}x$（ラプラス直線解）に一致；狭隙 $b-a = d \\ll a$ で円筒・球ともに平行平板に帰着；細線極限 $a \\to 0$（$V_0$ 固定）では円筒容量 $C_{\\text{cyl}} \\to 0$（対数発散のため線上に有限電位を保てない）かつ球容量 $C_{\\text{sph}} \\to 0$ となる。③ 最大最小原理：ラプラス方程式 $\\nabla^2 V = 0$ の解は領域内部に極大・極小を一切持たず（最大値・最小値は必ず境界導体上に現れる）、一方 $\\rho_0 \\gt 0$ のポアソン解 $\\nabla^2 V = -\\frac{\\rho_0}{\\varepsilon_0} \\lt 0$ だけが領域内部に電位極大（$|V_d| \\lt V_{\\text{crit}}$ のとき）を作れる",
+        "③ ラプラス方程式 $\\nabla^2 V = 0$ の解でも、同軸円筒や同心球のように曲率がある場合は領域内部 $a \\lt r \\lt b$ に電位の極大点または極小点が現れる",
+        "② 空間電荷極限 $\\rho_0 \\to 0$ をとると、平行平板の電位分布は恒等的に $V(x) \\to 0$ になり、印加電圧 $V_d$ の項も消える",
+        "① $[\\frac{\\rho_0 d^2}{\\varepsilon_0}]$ の次元は電界の強さ [V/m] であり、$[\\frac{\\rho_0 d}{\\varepsilon_0}]$ が電位 [V] である"
+      ],
+      "answer": 0,
+      "noteLine": "総検算OK：全式次元一致；$\\rho_0\\to 0$・$d\\ll a$・$b\\to\\infty$・$a\\to 0$ 整合；調和関数は内部極値なし（$\\rho_0\\gt 0$ で極大可）",
+      "explanation": "【総検算完了】① 「単位・次元」：$[\\varepsilon_0] = \\text{F/m} = \\text{C}/(\\text{V}\\cdot\\text{m})$ から $[\\rho_0 d^2/\\varepsilon_0] = \\text{V}$、$[\\rho_0 d/\\varepsilon_0] = \\text{V/m}$、$[\\varepsilon_0 V_0/d] = \\text{C/m}^2$、$[\\varepsilon_0 L / \\ln(b/a)] = \\text{F}$ と、導出した全式の単位が完璧に整合します。② 「全極限」：$\\rho_0 \\to 0$ で $V(x) \\to \\frac{V_d}{d}x,\\; E_x \\to -\\frac{V_d}{d},\\; V_{\\text{crit}} \\to \\infty$（$x_m = \\frac{d}{2}+\\infty$ で内部極値消滅！）。$d \\ll a$ で円筒・球ともに平行平板へ一致。$b \\to \\infty$ で $C_{\\text{sph}} \\to 4\\pi\\varepsilon_0 a$、一方 $C_{\\text{cyl}}/L \\to 0$（2次元無限遠の対数発散を反映）。$a \\to 0$（$V_0$ 固定）では無限細い針に有限電位をかけると電界が無限大に発散する代わりに蓄積電荷と容量がゼロに潰れます。③ 「最大最小原理（極値判定）」：無電荷の調和関数（$\\nabla^2 V = 0$）は必ず境界上でのみ最大・最小をとり（単なる導体だけでは空間の途中に電位極大のポケットを作って荷電粒子を 3 次元的に静止トラップすることはできない：アーンショーの定理！）、空間の内部に極大山（$\\rho_0 \\gt 0$）や極小谷（$\\rho_0 \\lt 0$）を作れるのはポアソン方程式の電荷源 $\\rho \\neq 0$ があるときだけです。これで EM-2-5 完全制覇です！"
+    }
+  ]
+}

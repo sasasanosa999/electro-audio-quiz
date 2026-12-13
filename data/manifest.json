@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-12T21:07:09.457Z",
-  "setCount": 34,
-  "totalQuestions": 402,
+  "generatedAt": "2026-12-13T00:06:10.200Z",
+  "setCount": 35,
+  "totalQuestions": 416,
   "files": [
     "./data/sets/advanced-amp-01.json",
     "./data/sets/advanced-dac-01.json",
@@ -32,6 +32,7 @@
     "./data/sets/basic-em-gauss-spherical.json",
     "./data/sets/basic-em-line-integral-potential.json",
     "./data/sets/basic-em-maxwell-wave.json",
+    "./data/sets/basic-em-poisson-laplace.json",
     "./data/sets/basic-em-position-delta.json",
     "./data/sets/basic-em-stokes-theorem.json",
     "./data/sets/basic-em-vector-calculus.json",
