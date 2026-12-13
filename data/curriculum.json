@@ -296,7 +296,9 @@
       "category": "electromagnetism",
       "topic": "静電界：電気影像法（無限平面導体と直交2平面）",
       "detail": "接地平面導体上の点電荷qの電位・誘導面電荷密度σ(ρ)・総誘導電荷-q・静電力、および直交2平面導体の影像電荷",
-      "status": "pending"
+      "status": "done",
+      "setFile": "./data/sets/basic-em-image-method-plane.json",
+      "completedAt": "2026-12-13"
     },
     {
       "id": "ec-2-7",

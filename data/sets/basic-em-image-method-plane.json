@@ -1,0 +1,242 @@
+{
+  "id": "basic-em-image-method-plane-01",
+  "mode": "basic",
+  "category": "electromagnetism",
+  "title": "EM-2-7：静電界（電気影像法：無限平面導体と直交2平面）",
+  "createdAt": "2026-12-13",
+  "diagram": "./assets/diagrams/basic-em-image-method-plane.svg",
+  "examPrompt": "真空中（真空の誘電率 $\\varepsilon_0$ [F/m]、クーロン定数 $k_e = \\frac{1}{4\\pi\\varepsilon_0}$ [$\\text{N}\\cdot\\text{m}^2/\\text{C}^2$]）において、直交座標系 $(x, y, z)$（正規直交基底 $\\mathbf{e}_x, \\mathbf{e}_y, \\mathbf{e}_z$）を定め、無限遠の電位基準を $V(\\infty) = 0$ [V]、接地されたすべての導体表面の電位を $V = 0$ [V] とする。(1)【単一無限平面導体】$z = 0$ の無限平面導体（実体領域 $z \\le 0$）が接地されているとき、上空間 $z \\gt 0$ の点 $(0, 0, d)$（$d \\gt 0$ [m]）に正の点電荷 $q \\gt 0$ [C] を置いた。一意性定理に基づく影像電荷を定め、上空間 $z \\ge 0$ の電位 $V(x,y,z)$ [V]・電界 $\\mathbf{E}(x,y,z)$ [V/m]・導体表面直上 $z = 0^+$ の垂直電界 $\\mathbf{E}(\\rho, 0^+)$（ただし平面極座標動径 $\\rho = \\sqrt{x^2+y^2} \\ge 0$ [m]）を求めよ。(2)【誘導電荷・静電力・エネルギー】$z = 0$ 上の誘導面電荷密度 $\\sigma(\\rho)$ [C/m$^2$]、半径 $R$ の円板内の誘導電荷 $Q_{\\text{ind}}(R)$ と全平面の総誘導電荷 $Q_{\\text{ind}}(\\infty)$ [C]、点電荷 $q$ に働く静電力 $\\mathbf{F}$ [N]（影像電荷および $\\sigma(\\rho)$ 直接積分の 2 通りで確認）、ならびに $q$ を $z = d$ から無限遠へ準静的に引き離す外力の仕事 $W_{\\text{ext}}$ [J] と系の静電エネルギー $U$ [J] を導け。(3)【直交 2 平面導体】半無限平面導体 $y = 0\\ (x \\ge 0)$ と $x = 0\\ (y \\ge 0)$ が原点軸（$z$ 軸）で直交して接地されている。第 1 象限空間（$x \\gt 0, y \\gt 0, -\\infty \\lt z \\lt \\infty$）の点 $(a, b, 0)$（$a, b \\gt 0$ [m]）に点電荷 $q \\gt 0$ [C] を置いたとき、必要な影像電荷すべての位置・大きさ・符号、空間 $(x \\ge 0, y \\ge 0)$ の電位 $V(x,y,z)$、各平面の誘導面電荷密度 $\\sigma_{y=0}(x,z)$ と総誘導電荷配分 $Q_{y=0}, Q_{x=0}$、点電荷 $q$ に働く静電力 $\\mathbf{F} = F_x\\mathbf{e}_x + F_y\\mathbf{e}_y$、および系の静電エネルギー $U(a,b)$ を求めよ。(4)【数値＆極限検算】$k_e = 9.0\\times 10^9\\ \\text{N}\\cdot\\text{m}^2/\\text{C}^2$、$q = 6.0\\ \\text{nC}$ に対し、単一平面（$d = 0.30\\ \\text{m}$）および直交 2 平面（$a = 0.30\\ \\text{m},\\; b = 0.40\\ \\text{m}$）の全物理量を算出し、単位・次元および全極限条件（$b \\to \\infty,\\; b \\to 0^+,\\; \\rho \\gg d,\\; d \\to \\infty$）を検証せよ。",
+  "audioTip": "オーディオ機器やゲーム機のプリント基板における「ベタ GND プレーン」上の配線や、90° に折り曲げられた金属シールドケースの内側コーナー近傍では、まさに本問の「無限平面・直交 2 平面の電気影像法」で誘導電荷と電界分布が決まります。また、コンデンサマイクや静電型ヘッドホンの振動膜が接地バックプレート（平面導体）から受ける静電引力 $F = q^2/(16\\pi\\varepsilon_0 d^2)$ や、直交シールド角での電界ゼロ（$\\sigma = 0$）によるノイズ遮蔽の設計にも直結します。",
+  "lesson": {
+    "headline": "「物理領域の外」に鏡像電荷を置き、境界 $V=0$ と一意性定理で複雑積分を一瞬で解く",
+    "summary": "接地平面導体上の点電荷は、表面に非一様な誘導面電荷 $\\sigma(\\rho)$ を引き寄せるため、直接クーロンの法則を積分して電界や力を求めるのは大変です。電気影像法（鏡像法）では、「解きたい物理領域（例：$z \\ge 0$ や第 1 象限）の外側」に仮想の影像電荷を配置して境界上の電位 $V = 0$ を再現します。ポアソン方程式の解の一意性定理により、領域内の電荷分布と境界電位が一致すれば電位 $V$ はただ 1 つに決まるため、誘導面電荷密度 $\\sigma$・総誘導電荷 $-q$・静電力 $\\mathbf{F}$・エネルギー $U$ をすべて初等計算で導けます。",
+    "keyPoints": [
+      {
+        "title": "一意性定理と単一平面の影像電荷（適用範囲に注意！）",
+        "formula": "実電荷 $+q$ at $(0,0,+d)$ ＋ 影像 $q' = -q$ at $(0,0,-d) \\implies V(x,y,0) = 0\\quad (z \\ge 0)$",
+        "body": "影像電荷は必ず「解きたい物理領域の外側（導体側 $z \\lt 0$）」に置きます。物理領域 $z \\gt 0$ に余計な電荷を足してはポアソン方程式が変わるため絶対 NG！また導体側 $z \\lt 0$ の真の値は影像電位ではなく常に $V \\equiv 0,\\; \\mathbf{E} \\equiv \\mathbf{0}$ です。"
+      },
+      {
+        "title": "導体表面の垂直電界・誘導面電荷密度 $\\sigma(\\rho)$・総電荷",
+        "formula": "$\\sigma(\\rho) = \\varepsilon_0 E_z(0^+) = -\\frac{qd}{2\\pi(\\rho^2+d^2)^{3/2}},\\qquad Q_{\\text{ind}}(\\infty) = \\int_0^\\infty \\sigma(\\rho)\\cdot 2\\pi\\rho\\,d\\rho = -q$",
+        "body": "接線電界 $E_x, E_y$ は必ず $0$ になり、電界は表面に垂直に入ります。誘導密度は直下 $\\rho=0$ で最大値 $|\\sigma(0)| = \\frac{q}{2\\pi d^2}$ をとり、遠方では $\\rho^{-3}$ で減衰します。全面積分すると距離 $d$ によらず必ず $-q$ に一致します。"
+      },
+      {
+        "title": "静電力と仕事・エネルギーの「距離 $2d$」と「$\\frac{1}{2}$ 因子」",
+        "formula": "$F_z = -\\frac{q^2}{16\\pi\\varepsilon_0 d^2},\\qquad W_{\\text{ext}} = \\frac{q^2}{16\\pi\\varepsilon_0 d},\\qquad U = \\frac{1}{2}qV_{\\text{ind}} = -\\frac{q^2}{16\\pi\\varepsilon_0 d}$",
+        "body": "電荷と影像電荷の距離は $2d$ なので、力の分母は $4\\pi\\varepsilon_0(2d)^2 = 16\\pi\\varepsilon_0 d^2$（$4$ を落とすミス多発！）。またエネルギーは「実空間 $z \\gt 0$ の半空間のみ」に存在するため、2 点電荷系の相互作用エネルギー $-\\frac{q^2}{8\\pi\\varepsilon_0 d}$ のちょうど半分になります。"
+      },
+      {
+        "title": "直交 2 平面導体：3 個の影像電荷と一般角 $\\pi/n$ のルール",
+        "formula": "第 1 象限 $+q(a,b)$ $\\to$ 影像 $-q(a,-b),\\; -q(-a,b),\\; +q(-a,-b)$ の計 3 個",
+        "body": "2 枚の鏡で鏡像のさらに鏡像ができるように、$-q$ 同士の反射を打ち消す第 3 の影像電荷 $+q(-a,-b)$ が不可欠です。一般になす角 $\\alpha = \\pi/n$（$n$ は整数）の 2 導体平面では $2n - 1$ 個の影像電荷が現れます。"
+      }
+    ],
+    "roadmap": [
+      "Step 1〜3：【単一平面の基本】一意性定理による影像電荷 $q'=-q$ の根拠、上空間の電位 $V$・電界 $\\mathbf{E}$、および表面直上での接線成分ゼロ・垂直電界 $E_z(\\rho,0^+)$ を導く",
+      "Step 4〜5：【誘導電荷】境界条件 $\\sigma = \\varepsilon_0 E_z(0^+)$ から $\\sigma(\\rho)$ を求め、円板積分 $Q_{\\text{ind}}(R)$ と $R \\to \\infty$ の総誘導電荷 $-q$ を厳密計算する",
+      "Step 6〜7：【力とエネルギー】距離 $2d$ の静電力 $\\mathbf{F}$（$\\sigma(\\rho)$ 直接積分との一致も確認）、無限遠へ引く外力の仕事 $W_{\\text{ext}}$、半空間エネルギーの $\\frac{1}{2}$ 因子を攻略する",
+      "Step 8〜10：【直交 2 平面の電位・誘導電荷】3 個の影像電荷の配置、4 項電位と遠方四重極減衰、各面の誘導電荷密度（凹角 $\\sigma=0$）と $\\arctan$ 配分則 $Q_{y=0}+Q_{x=0}=-q$ を求める",
+      "Step 11〜12：【直交 2 平面の力・エネルギー】3 影像からの静電力ベクトル $\\mathbf{F}=(F_x, F_y)$、エネルギー $U(a,b)$ と $-\\nabla U = \\mathbf{F}$ の整合を確認する",
+      "Step 13〜14：【数値＆総検算】$q=6.0\\,\\text{nC}$ での全数値計算と単位・次元・4 つの極限条件（$b\\to\\infty, b\\to 0^+, \\rho\\gg d, d\\to\\infty$）を最終チェックする"
+    ]
+  },
+  "questions": [
+    {
+      "id": "em-imp-01-q1",
+      "stepLabel": "Step 1 / 14：【基本原理】ディリクレ境界値問題の一意性定理と単一平面の影像電荷",
+      "question": "接地された無限平面導体 $z = 0$（$V|_{z=0} = 0$、実体領域は $z \\le 0$）の上方 $z \\gt 0$ の点 $(0, 0, d)$（$d \\gt 0$）に点電荷 $q \\gt 0$ を置く。上空間 $z \\ge 0$ の静電場を求めるための電気影像法の原理と、配置する影像電荷 $q'$ および適用領域の正しい組み合わせはどれ？",
+      "choices": [
+        "物理領域（$z \\gt 0$）の電荷分布（点電荷 $+q$ のみ）と境界条件（$V|_{z=0}=0$、$V|_{r\\to\\infty}=0$）を完全に再現するため、物理領域の外側 $(0, 0, -d)$ に影像電荷 $q' = -q$ を置く。一意性定理より $z \\ge 0$ の解はこれと厳密に一致する（ただし導体領域 $z \\lt 0$ の真の場は常に $V \\equiv 0,\\; \\mathbf{E} \\equiv \\mathbf{0}$ である）",
+        "導体表面 $z = 0$ の真上の位置 $(0, 0, 0)$ に影像電荷 $q' = -q$ を置き、全空間 $-\\infty \\lt z \\lt \\infty$ の電位と電界をそのまま影像法で求める",
+        "点電荷 $+q$ と同じ符号の影像電荷 $q' = +q$ を $(0, 0, -d)$ に置けば、$z = 0$ での電位が打ち消し合って $V|_{z=0} = 0$ になる",
+        "影像電荷 $q' = -q$ を $(0, 0, -d)$ に置いたとき、上空間 $z \\ge 0$ だけでなく導体内部 $z \\lt 0$ の電界も点電荷 $-q$ による発散電界と一致する"
+      ],
+      "answer": 0,
+      "noteLine": "原理(一意性定理)：$z \\ge 0$ に対し非物理領域 $(0,0,-d)$ に影像電荷 $q'=-q$ を配置（$z \\lt 0$ は $V=0,\\; \\mathbf{E}=\\mathbf{0}$）",
+      "explanation": "【方針：ポアソン方程式の一意性定理】物理領域 $z \\gt 0$ において電位 $V$ はポアソン方程式 $\\nabla^2 V = -\\frac{q}{\\varepsilon_0}\\delta(x)\\delta(y)\\delta(z-d)$ を満たし、境界条件 $V(x,y,0) = 0$（接地）および $V(\\infty) = 0$ に従います。ディリクレ境界値問題の一意性定理により、この方程式と境界条件を満たす解はただ 1 つしか存在しません！そこで「解きたい領域 $z \\gt 0$ の外側（非物理領域 $z \\lt 0$）」に点電荷 $q' = -q$ を鏡像位置 $(0, 0, -d)$ に置くと、① $z \\gt 0$ 内の $\\nabla^2 V$（真電荷分布）は一切変えず、② 対称性より $z = 0$ 上のあらゆる点で $V = 0$、無限遠で $V \\to 0$ を満たすため、$z \\ge 0$ において真の電位と完全に一致します。【よくあるミス】影像電荷はあくまで「上空間の場を作るための数学的等価電荷」なので、$z \\lt 0$（導体内部）の電界は $-q$ の場ではなく必ず $\\mathbf{E} = \\mathbf{0},\\; V = 0$ です！"
+    },
+    {
+      "id": "em-imp-01-q2",
+      "stepLabel": "Step 2 / 14：【単一平面①】上空間 $z \\ge 0$ の電位 $V(x,y,z)$・境界確認・遠方双極子近似",
+      "question": "Step 1 の影像電荷配置を用いて求まる、上空間 $z \\ge 0$ における電位 $V(x, y, z)$ [V]（ただし $\\rho = \\sqrt{x^2 + y^2}$）の表式と、導体面 $z = 0$ および遠方 $r = \\sqrt{x^2+y^2+z^2} \\gg d$（$z = r\\cos\\theta \\ge 0$）での極限挙動として正しいものはどれ？",
+      "choices": [
+        "$V(x, y, z) = \\frac{q}{4\\pi\\varepsilon_0}\\left[\\frac{1}{\\sqrt{\\rho^2 + (z - d)^2}} - \\frac{1}{\\sqrt{\\rho^2 + (z + d)^2}}\\right]\\ (z \\ge 0)$。$z = 0$ では両項の分母が $\\sqrt{\\rho^2 + d^2}$ で一致して $V(x,y,0) = 0$ を満たし、遠方 $r \\gg d$ では双極子モーメント $p_z = 2qd$ の電気双極子電位 $V(r,\\theta) \\approx \\frac{2qd\\cos\\theta}{4\\pi\\varepsilon_0 r^2}$ として $\\propto r^{-2}$ で減衰する",
+        "$V(x, y, z) = \\frac{q}{4\\pi\\varepsilon_0}\\left[\\frac{1}{\\sqrt{\\rho^2 + (z - d)^2}} + \\frac{1}{\\sqrt{\\rho^2 + (z + d)^2}}\\right]$ であり、遠方 $r \\gg d$ では単極子電位 $V \\approx \\frac{2q}{4\\pi\\varepsilon_0 r}$ となる",
+        "$V(x, y, z) = \\frac{q}{4\\pi\\varepsilon_0}\\left[\\frac{1}{\\sqrt{\\rho^2 + (z - d)^2}} - \\frac{1}{\\sqrt{\\rho^2 + (z + d)^2}}\\right]$ であり、遠方 $r \\gg d$ では全誘導電荷が $0$ のため単一の点電荷電位 $V \\approx \\frac{q}{4\\pi\\varepsilon_0 r}$ となる",
+        "$V(x, y, z) = \\frac{q}{4\\pi\\varepsilon_0}\\frac{1}{\\sqrt{\\rho^2 + (z - d)^2}} - \\frac{q}{4\\pi\\varepsilon_0 d}$ であり、$z \\to \\infty$ でも定数 $-\\frac{q}{4\\pi\\varepsilon_0 d}$ に収束する"
+      ],
+      "answer": 0,
+      "noteLine": "単一平面 電位：$V(x,y,z) = \\frac{q}{4\\pi\\varepsilon_0}\\left[\\frac{1}{\\sqrt{\\rho^2+(z-d)^2}} - \\frac{1}{\\sqrt{\\rho^2+(z+d)^2}}\\right]\\ (z\\ge 0)$",
+      "explanation": "【途中式と遠方双極子検算】① $+q$（$(0,0,d)$）からの距離は $R_+ = \\sqrt{\\rho^2 + (z-d)^2}$、影像電荷 $-q$（$(0,0,-d)$）からの距離は $R_- = \\sqrt{\\rho^2 + (z+d)^2}$ なので、重ね合わせの理より $V(x,y,z) = \\frac{q}{4\\pi\\varepsilon_0}\\left(\\frac{1}{R_+} - \\frac{1}{R_-}\\right)$（$z \\ge 0$）です。② 境界検算：$z = 0$ を代入すると $R_+ = R_- = \\sqrt{\\rho^2 + d^2}$ となり厳密に $V = 0$！ ③ 遠方極限検算：$r = \\sqrt{\\rho^2+z^2} \\gg d$、$z = r\\cos\\theta$ とおくと、$R_{\\mp}^{-1} = (r^2 \\mp 2zd + d^2)^{-1/2} = \\frac{1}{r}\\left(1 \\pm \\frac{d\\cos\\theta}{r} + O(d^2/r^2)\\right)$ より、$\\frac{1}{R_+} - \\frac{1}{R_-} \\approx \\frac{2d\\cos\\theta}{r^2}$！よって $V \\approx \\frac{2qd\\cos\\theta}{4\\pi\\varepsilon_0 r^2}$ となり、間隔 $2d$・モーメント $p_z = q(2d)$ の電気双極子の電位と一致します（だから $E \\propto r^{-3}$ で減衰します！）。"
+    },
+    {
+      "id": "em-imp-01-q3",
+      "stepLabel": "Step 3 / 14：【単一平面②】上空間の電界 $\\mathbf{E}(x,y,z)$ と導体表面直上 $z = 0^+$ の電界 $\\mathbf{E}(\\rho, 0^+)$",
+      "question": "Step 2 の電位 $V(x,y,z)$ に $\\mathbf{E} = -\\nabla V$ を適用して上空間 $z \\gt 0$ の電界を求め、さらに導体表面直上 $z \\to 0^+$ の極限をとったときの電界ベクトル $\\mathbf{E}(\\rho, 0^+)$ [V/m] として正しいものはどれ？",
+      "choices": [
+        "$\\mathbf{E}(x,y,z) = \\frac{q}{4\\pi\\varepsilon_0}\\left[\\frac{x\\mathbf{e}_x + y\\mathbf{e}_y + (z-d)\\mathbf{e}_z}{[\\rho^2 + (z-d)^2]^{3/2}} - \\frac{x\\mathbf{e}_x + y\\mathbf{e}_y + (z+d)\\mathbf{e}_z}{[\\rho^2 + (z+d)^2]^{3/2}}\\right]$。$z \\to 0^+$ で接線成分 $E_x = E_y = 0$ が消滅し、$\\mathbf{E}(\\rho, 0^+) = -\\frac{qd}{2\\pi\\varepsilon_0 (\\rho^2 + d^2)^{3/2}}\\mathbf{e}_z$（導体面に垂直に吸い込まれる下向き）となる",
+        "$z \\to 0^+$ でも点電荷からの半径方向成分が残るため $E_x(0^+) = \\frac{qx}{2\\pi\\varepsilon_0(\\rho^2+d^2)^{3/2}}$ となり、電界は導体面に対して斜めに入る",
+        "$z \\to 0^+$ で $z$ 成分は $(z-d) - (z+d)$ ではなく $(z-d) + (z+d) = 0$ で打ち消し合うため $\\mathbf{E}(\\rho, 0^+) = \\mathbf{0}$ となる",
+        "$\\mathbf{E}(\\rho, 0^+) = -\\frac{qd}{4\\pi\\varepsilon_0 (\\rho^2 + d^2)^{3/2}}\\mathbf{e}_z$（係数の分母は $4\\pi\\varepsilon_0$ のままで 2 倍にならない）"
+      ],
+      "answer": 0,
+      "noteLine": "表面直上電界：$E_x(0^+)=E_y(0^+)=0$、$E_z(\\rho, 0^+) = -\\frac{qd}{2\\pi\\varepsilon_0(\\rho^2+d^2)^{3/2}}$（常に垂直下向き）",
+      "explanation": "【途中式と物理的整合性】① $\\frac{\\partial}{\\partial x}(\\rho^2 + (z\\mp d)^2)^{-1/2} = -\\frac{x}{[\\rho^2 + (z\\mp d)^2]^{3/2}}$ より、$\\mathbf{E} = -\\nabla V$ は実電荷 $+q$ のクーロン電界と影像電荷 $-q$ のクーロン電界のベクトル和になります。② $z \\to 0^+$ を代入すると、両方の分母が $(\\rho^2 + d^2)^{3/2}$ で等しくなるため、水平（接線）成分は $x - x = 0,\\; y - y = 0$ と綺麗に相殺して $E_x(0^+) = E_y(0^+) = 0$！これは等電位面（導体表面）に電気力線が必ず垂直交差する性質の直接証明です。③ 一方 $z$ 成分の分子は $(0 - d) - (0 + d) = -2d$ となって強め合い、$\\frac{q(-2d)}{4\\pi\\varepsilon_0(\\rho^2+d^2)^{3/2}} = -\\frac{qd}{2\\pi\\varepsilon_0(\\rho^2+d^2)^{3/2}}$ となります（$4\\pi$ と $2$ が約分されて分母が $2\\pi\\varepsilon_0$ になるのが超重要！）。"
+    },
+    {
+      "id": "em-imp-01-q4",
+      "stepLabel": "Step 4 / 14：【単一平面③】導体表面 $z = 0$ の誘導面電荷密度 $\\sigma(\\rho)$ とピーク値・減衰則",
+      "question": "導体表面 $z = 0$ における静電界の法線境界条件から決まる誘導面電荷密度 $\\sigma(\\rho)$ [C/m$^2$] と、その直下 $\\rho = 0$ における値 $\\sigma(0)$、ならびに $\\rho = d$ および遠方 $\\rho \\gg d$ での振る舞いとしてすべて正しいものはどれ？",
+      "choices": [
+        "$\\sigma(\\rho) = \\varepsilon_0\\left(E_z(0^+) - E_z(0^-)\\right) = \\varepsilon_0 E_z(0^+) = -\\frac{qd}{2\\pi (\\rho^2 + d^2)^{3/2}}$。直下 $\\rho = 0$ で負の最大密度 $\\sigma(0) = -\\frac{q}{2\\pi d^2}$ をとり、$\\rho = d$ では $\\sigma(d) = 2^{-3/2}\\sigma(0) \\approx 0.354\\sigma(0)$、遠方 $\\rho \\gg d$ では $\\sigma(\\rho) \\approx -\\frac{qd}{2\\pi \\rho^3} \\propto \\rho^{-3}$ で減衰する",
+        "$\\sigma(\\rho) = -\\frac{qd}{4\\pi (\\rho^2 + d^2)^{3/2}}$ であり、直下 $\\rho = 0$ での面電荷密度は $\\sigma(0) = -\\frac{q}{4\\pi d^2}$ である",
+        "$\\sigma(\\rho) = +\\frac{qd}{2\\pi (\\rho^2 + d^2)^{3/2}}$（正の点電荷の近くに同符号の正電荷が集まる）であり、遠方では $\\propto \\rho^{-2}$ で減衰する",
+        "$\\sigma(\\rho) = -\\frac{q}{2\\pi (\\rho^2 + d^2)}$ であり、遠方 $\\rho \\gg d$ では $\\propto \\rho^{-2}$ で減衰する"
+      ],
+      "answer": 0,
+      "noteLine": "誘導面電荷密度：$\\sigma(\\rho) = \\varepsilon_0 E_z(0^+) = -\\frac{qd}{2\\pi(\\rho^2+d^2)^{3/2}}$（$\\rho=0$ で最大 $|\\sigma(0)|=\\frac{q}{2\\pi d^2}$）",
+      "explanation": "【方針：ガウスの法則の面境界条件】導体表面 $z = 0$ の外向き単位法線ベクトル（物理空間側）は $\\mathbf{n} = +\\mathbf{e}_z$ であり、導体内部は $\\mathbf{E}(0^-) = \\mathbf{0}$ なので、境界条件 $(\\mathbf{D}_+ - \\mathbf{D}_-)\\cdot\\mathbf{n} = \\sigma$ より $\\sigma(\\rho) = \\varepsilon_0 E_z(0^+)$ です。Step 3 の $E_z(\\rho,0^+) = -\\frac{qd}{2\\pi\\varepsilon_0(\\rho^2+d^2)^{3/2}}$ を掛けると $\\varepsilon_0$ が消えて $\\sigma(\\rho) = -\\frac{qd}{2\\pi(\\rho^2+d^2)^{3/2}}$ となります（単位チェック：$[\\frac{q\\cdot d}{(\\rho^2+d^2)^{3/2}}] = \\frac{\\text{C}\\cdot\\text{m}}{\\text{m}^3} = \\text{C/m}^2$ で厳密一致！）。また $q \\gt 0$ が負の自由電子を引き寄せるため全域で $\\sigma(\\rho) \\lt 0$ となり、直下 $\\rho = 0$ で $|\\sigma|$ が最大 $\\frac{q}{2\\pi d^2}$、遠方 $\\rho \\gg d$ では $(\\rho^2+d^2)^{3/2} \\approx \\rho^3$ ゆえ $\\sigma \\propto \\rho^{-3}$ と急速に減衰します（もし $\\rho^{-2}$ だと無限平面の面積分で対数発散してしまいます！）。"
+    },
+    {
+      "id": "em-imp-01-q5",
+      "stepLabel": "Step 5 / 14：【単一平面④】半径 $R$ 円板内の誘導電荷 $Q_{\\text{ind}}(R)$ と総誘導電荷 $Q_{\\text{ind}}(\\infty) = -q$",
+      "question": "導体面 $z = 0$ 上で中心 $\\rho = 0$ から半径 $R$ 以内の円板領域（$0 \\le \\rho \\le R$）に誘導される電荷 $Q_{\\text{ind}}(R) = \\int_0^R \\sigma(\\rho)\\cdot 2\\pi\\rho\\,d\\rho$ [C]、および無限大極限 $R \\to \\infty$ の総誘導電荷 $Q_{\\text{ind}}(\\infty)$ として正しいものはどれ？",
+      "choices": [
+        "$u = \\rho^2 + d^2$（$du = 2\\rho\\,d\\rho$）の置換積分より、$Q_{\\text{ind}}(R) = -q\\left(1 - \\frac{d}{\\sqrt{R^2 + d^2}}\\right)$ となり（例：$R = \\sqrt{3}d$ の円板内に半分の $-q/2$ が集中）、$R \\to \\infty$ で総誘導電荷は $Q_{\\text{ind}}(\\infty) = -q$ に厳密一致する",
+        "$Q_{\\text{ind}}(R) = -q\\left(1 - \\frac{d^2}{R^2 + d^2}\\right)$ となり、$R = d$ でちょうど半分の $-q/2$ が集まる",
+        "無限平面全体で積分すると面積が無限大になるため発散し、$Q_{\\text{ind}}(\\infty) = -\\infty$ となる",
+        "距離 $d$ が大きくなると電界が弱まるため、総誘導電荷は $d$ に反比例して $Q_{\\text{ind}}(\\infty) = -\\frac{q}{d}$ のように減少する"
+      ],
+      "answer": 0,
+      "noteLine": "総誘導電荷：$Q_{\\text{ind}}(R) = -q\\left(1 - \\frac{d}{\\sqrt{R^2+d^2}}\\right)$、$R \\to \\infty$ で $Q_{\\text{ind}}(\\infty) = -q$",
+      "explanation": "【途中式とガウス面積分の別検算】① 微小円環面積 $dS = 2\\pi\\rho\\,d\\rho$ を用いて、$Q_{\\text{ind}}(R) = \\int_0^R \\left(-\\frac{qd}{2\\pi(\\rho^2+d^2)^{3/2}}\\right) 2\\pi\\rho\\,d\\rho = -qd\\int_0^R \\frac{\\rho\\,d\\rho}{(\\rho^2+d^2)^{3/2}}$。ここで $u = \\rho^2+d^2,\\; du = 2\\rho\\,d\\rho$ と置換すると、$Q_{\\text{ind}}(R) = -\\frac{qd}{2}\\int_{d^2}^{R^2+d^2} u^{-3/2}\\,du = -\\frac{qd}{2}\\left[-2u^{-1/2}\\right]_{d^2}^{R^2+d^2} = -qd\\left(\\frac{1}{d} - \\frac{1}{\\sqrt{R^2+d^2}}\\right) = -q\\left(1 - \\frac{d}{\\sqrt{R^2+d^2}}\\right)$！② 検算：$R = 0$ で $Q_{\\text{ind}}(0) = 0$、$R = \\sqrt{3}d$ で $\\sqrt{R^2+d^2}=2d$ ゆえ $-q/2$、$R \\to \\infty$ で $d/\\sqrt{R^2+d^2} \\to 0$ より $Q_{\\text{ind}}(\\infty) = -q$！③ ガウス面による直観確認：上空間の遠方半球 $r = R_0 \\to \\infty$ で双極子電界は $E \\propto R_0^{-3}$ なので半球を通る電束は $\\propto R_0^{-3}\\cdot R_0^2 = R_0^{-1} \\to 0$。よって $+q$ から出た電気力線は（$z$ 軸正方向の測度ゼロの 1 本を除き）すべて接地平面 $z = 0$ に終端するため、総誘導電荷は $d$ に依らず必ず $-q$ になります！"
+    },
+    {
+      "id": "em-imp-01-q6",
+      "stepLabel": "Step 6 / 14：【単一平面⑤】点電荷 $q$ に働く静電力 $\\mathbf{F}$ と誘導面電荷 $\\sigma(\\rho)$ からの直接積分検算",
+      "question": "上空間 $(0, 0, d)$ の点電荷 $q$ に働く静電力 $\\mathbf{F}$ [N] を影像電荷 $q' = -q$（位置 $(0, 0, -d)$）とのクーロン力から求め、さらに導いた面電荷密度 $\\sigma(\\rho)$ からの直接積分でも一致するか検証したい。正しい静電力 $\\mathbf{F}$ と直接積分の式はどれ？",
+      "choices": [
+        "点電荷 $+q$ と影像電荷 $-q$ の距離は $2d$ なので $\\mathbf{F} = \\frac{q(-q)}{4\\pi\\varepsilon_0 (2d)^2}\\mathbf{e}_z = -\\frac{q^2}{16\\pi\\varepsilon_0 d^2}\\mathbf{e}_z$（導体面へ向かう引力）。誘導面電荷からの直接積分 $F_z = \\int_0^\\infty \\frac{q\\,\\sigma(\\rho)\\cdot 2\\pi\\rho\\,d\\rho}{4\\pi\\varepsilon_0(\\rho^2+d^2)}\\frac{d}{\\sqrt{\\rho^2+d^2}} = -\\frac{q^2 d^2}{4\\pi\\varepsilon_0}\\int_0^\\infty \\frac{\\rho\\,d\\rho}{(\\rho^2+d^2)^3}$ を計算しても $-\\frac{q^2}{16\\pi\\varepsilon_0 d^2}$ と完全に一致する",
+        "$\\mathbf{F} = -\\frac{q^2}{4\\pi\\varepsilon_0 d^2}\\mathbf{e}_z$（点電荷から導体面までの距離 $d$ をそのまま 2 乗する）",
+        "$\\mathbf{F} = -\\frac{q^2}{8\\pi\\varepsilon_0 d^2}\\mathbf{e}_z$（導体面との距離 $d$ の 2 乗に対し面積効果で 2 倍になる）",
+        "総誘導電荷は $-q$ なので引力は働くが、誘導電荷が導体面に張り付いているため実電荷に作用する力はゼロ $\\mathbf{F} = \\mathbf{0}$ である"
+      ],
+      "answer": 0,
+      "noteLine": "静電力(単一平面)：$\\mathbf{F} = \\frac{q(-q)}{4\\pi\\varepsilon_0 (2d)^2}\\mathbf{e}_z = -\\frac{q^2}{16\\pi\\varepsilon_0 d^2}\\mathbf{e}_z$（距離 $2d$ ゆえ分母 $16\\pi\\varepsilon_0 d^2$）",
+      "explanation": "【方針と 2 通り完全検算】① 影像電荷法：$(0,0,+d)$ の実空間の電界は「$+q$ の自己場」と「$-q$ at $(0,0,-d)$ が作る誘導電界 $\\mathbf{E}_{\\text{ind}}$」の和です。$+q$ に力を及ぼすのは他者（誘導電荷）が作る場 $\\mathbf{E}_{\\text{ind}}(0,0,d) = \\frac{-q}{4\\pi\\varepsilon_0 (2d)^2}\\mathbf{e}_z$ なので、$\\mathbf{F} = q\\mathbf{E}_{\\text{ind}} = -\\frac{q^2}{16\\pi\\varepsilon_0 d^2}\\mathbf{e}_z$！距離が $d$ ではなく $2d$ ゆえ $(2d)^2 = 4d^2$ となり、分母に $4\\times 4 = 16$ が現れます（分母を $4\\pi\\varepsilon_0 d^2$ と書くのが定期試験ワースト 1 のミス！）。② 面電荷直接積分の検算：半径 $\\rho$ の円環電荷 $dq = \\sigma(\\rho)\\cdot 2\\pi\\rho\\,d\\rho$ から $q$ への $z$ 方向引力は距離 $\\sqrt{\\rho^2+d^2}$・余弦 $\\frac{d}{\\sqrt{\\rho^2+d^2}}$ より $dF_z = \\frac{q\\,dq}{4\\pi\\varepsilon_0(\\rho^2+d^2)}\\frac{d}{\\sqrt{\\rho^2+d^2}} = -\\frac{q^2 d^2}{4\\pi\\varepsilon_0}\\frac{\\rho\\,d\\rho}{(\\rho^2+d^2)^3}$。$u=\\rho^2+d^2$ で積分すると $-\\frac{q^2 d^2}{8\\pi\\varepsilon_0}\\left[-\\frac{1}{2u^2}\\right]_{d^2}^\\infty = -\\frac{q^2 d^2}{8\\pi\\varepsilon_0}\\cdot\\frac{1}{2d^4} = -\\frac{q^2}{16\\pi\\varepsilon_0 d^2}$ と 100% 一致します！"
+    },
+    {
+      "id": "em-imp-01-q7",
+      "stepLabel": "Step 7 / 14：【単一平面⑥】無限遠へ引き離す外力の仕事 $W_{\\text{ext}}$ と静電エネルギー $U$（$\\frac{1}{2}$ 因子）",
+      "question": "点電荷 $q$ を位置 $z = d$ から無限遠 $z = \\infty$ まで準静的に引き離すのに外力がなす仕事 $W_{\\text{ext}}$ [J]、およびこの物理系（実空間 $z \\gt 0$ と接地平面導体 $z = 0$）の静電エネルギー $U$ [J]（$z = \\infty$ をエネルギー基準 $0$ とする）について、なぜ 2 点電荷系（$+q$ と $-q$ 固定）の相互作用エネルギー $-\\frac{q^2}{8\\pi\\varepsilon_0 d}$ と異なるのかを含めて正しいものはどれ？",
+      "choices": [
+        "$W_{\\text{ext}} = \\int_d^\\infty (-F_z(z))\\,dz = \\int_d^\\infty \\frac{q^2}{16\\pi\\varepsilon_0 z^2}\\,dz = \\frac{q^2}{16\\pi\\varepsilon_0 d} \\gt 0$。よってエネルギー保存より系の静電エネルギーは $U = -W_{\\text{ext}} = -\\frac{q^2}{16\\pi\\varepsilon_0 d} = \\frac{1}{2}qV_{\\text{ind}}(0,0,d)$ となる（実空間 $z \\gt 0$ の半空間にしか電界エネルギーが存在しないため、全空間に電界を持つ 2 点電荷系のエネルギー $-\\frac{q^2}{8\\pi\\varepsilon_0 d}$ のちょうど $\\frac{1}{2}$ 倍になる）",
+        "$+q$ と影像電荷 $-q$ の距離が $2d$ なので、系の静電エネルギーは $U = \\frac{q(-q)}{4\\pi\\varepsilon_0 (2d)} = -\\frac{q^2}{8\\pi\\varepsilon_0 d}$ であり、外力の仕事は $W_{\\text{ext}} = \\frac{q^2}{8\\pi\\varepsilon_0 d}$ である",
+        "実電荷 $q$ を動かすとき影像電荷 $-q$ も同時に同じ距離だけ遠ざかるため、外力の仕事は 2 倍の $W_{\\text{ext}} = \\frac{q^2}{8\\pi\\varepsilon_0 d}$ になる",
+        "導体面が $V = 0$ に接地されているため、系全体の静電エネルギーは常に $U = 0$ となり、引き離す仕事も $W_{\\text{ext}} = 0$ である"
+      ],
+      "answer": 0,
+      "noteLine": "仕事とエネルギー：$W_{\\text{ext}} = \\frac{q^2}{16\\pi\\varepsilon_0 d}$、実空間 $z\\gt 0$ のみのエネルギー $U = -\\frac{q^2}{16\\pi\\varepsilon_0 d} = \\frac{1}{2}qV_{\\text{ind}}$",
+      "explanation": "【試験で差がつく $\\frac{1}{2}$ 因子の本質！】① 仕事の直接積分：$q$ を $z$ にあるとき引力 $F_z(z) = -\\frac{q^2}{16\\pi\\varepsilon_0 z^2}$ に逆らう外力は $F_{\\text{ext}} = -F_z(z) = +\\frac{q^2}{16\\pi\\varepsilon_0 z^2}$。これを $d$ から $\\infty$ まで積分すると $W_{\\text{ext}} = \\frac{q^2}{16\\pi\\varepsilon_0}\\left[-\\frac{1}{z}\\right]_d^\\infty = +\\frac{q^2}{16\\pi\\varepsilon_0 d}$！② なぜ $-\\frac{q^2}{8\\pi\\varepsilon_0 d}$ の半分なのか？ 2 つの明快な理由があります：(A) 空間エネルギー視点：実空間の電界エネルギーは $z \\gt 0$ の半空間積分 $\\frac{\\varepsilon_0}{2}\\int_{z\\gt 0} E^2\\,d\\tau$ のみ（導体内 $z \\lt 0$ は $\\mathbf{E}=\\mathbf{0}$ ゆえ寄与ゼロ！）。一方、真空中の 2 点電荷系では $z \\gt 0$ と $z \\lt 0$ に対称に同じエネルギーがあるため、実空間はその半分になります。(B) 外力仕事視点：$q$ を動かすとき影像電荷 $-q$ に仕事をする外力は存在せず（導体上の誘導電荷は $V=0$ 面上で再配置するだけ！）、仕事をするのは $+q$ を引く外力だけです。そのため公式 $U = \\frac{1}{2}q V_{\\text{ind}}(0,0,d) = \\frac{1}{2}q\\left(-\\frac{q}{8\\pi\\varepsilon_0 d}\\right) = -\\frac{q^2}{16\\pi\\varepsilon_0 d}$ が厳密成立します！"
+    },
+    {
+      "id": "em-imp-01-q8",
+      "stepLabel": "Step 8 / 14：【直交2平面導体①】境界 $x=0, y=0$ に対する 3 個の影像電荷の配置と符号",
+      "question": "ここからは直交 2 平面導体に移る。接地された半無限平面導体 $y = 0\\ (x \\ge 0)$ と $x = 0\\ (y \\ge 0)$ が $z$ 軸に沿って直交している。第 1 象限空間（$x \\gt 0, y \\gt 0$）の点 $(a, b, 0)$（$a, b \\gt 0$）に点電荷 $+q$ を置いたとき、両導体表面で $V = 0$ を同時に満たすために物理領域外に配置すべきすべての影像電荷の位置・電荷、および一般のなす角 $\\alpha = \\pi/n$（$n$ は整数）の 2 平面導体での影像電荷の個数として正しいものはどれ？",
+      "choices": [
+        "計 3 個の影像電荷：$q_2 = -q$ at $(a, -b, 0)$、$q_3 = -q$ at $(-a, b, 0)$、および $q_4 = +q$ at $(-a, -b, 0)$ が必要（2 個だけでは互いに他方の平面の $V=0$ を壊すため、鏡像の鏡像である第 3 影像 $+q$ が不可欠）。また一般角 $\\alpha = \\pi/n$ の場合は $2n - 1$ 個の影像電荷が必要になる",
+        "計 2 個の影像電荷：$q_2 = -q$ at $(a, -b, 0)$ と $q_3 = -q$ at $(-a, b, 0)$ のみで両平面 $x=0, y=0$ の電位が同時に $0$ になる",
+        "計 3 個の影像電荷：$q_2 = -q$ at $(a, -b, 0)$、$q_3 = -q$ at $(-a, b, 0)$、および $q_4 = -q$ at $(-a, -b, 0)$（第 3 象限の影像も負符号 $-q$）が必要である",
+        "計 4 個の影像電荷が対称配置され、一般角 $\\alpha = \\pi/n$ の場合は $2n$ 個の影像電荷が必要になる"
+      ],
+      "answer": 0,
+      "noteLine": "直交2平面 影像電荷：$q_2=-q(a,-b,0)$、$q_3=-q(-a,b,0)$、$q_4=+q(-a,-b,0)$ の計 3 個（一般角 $\\pi/n$ は $2n-1$ 個）",
+      "explanation": "【鏡像の連鎖による構成法】① まず $y = 0$ 面を $V = 0$ にするため $+q(a,b,0)$ を $y = 0$ で折り返した $q_2 = -q(a,-b,0)$ を置きます。同様に $x = 0$ 面のために $q_3 = -q(-a,b,0)$ を置きます。② ところが、この 2 個だけだと $y = 0$ 面上では $q_3 = -q(-a,b,0)$ の負電位が打ち消されず残り、$x = 0$ 面上では $q_2 = -q(a,-b,0)$ の負電位が残ってしまいます！③ そこで $q_2$ を $x = 0$ で折り返す（同時に $q_3$ を $y = 0$ で折り返す）と、ちょうど同じ点 $(-a, -b, 0)$ に正電荷 $q_4 = +q$ が現れます（負を折り返すので符号が反転して $+q$！）。すると全 4 電荷はすべて物理領域 $x \\gt 0, y \\gt 0$ に対する 3 つの非物理象限に 1 個ずつ収まり、両境界面で完全に打ち消し合います！④ 一般に角度 $\\alpha = \\pi/n$ のくさび型導体では円周 $2\\pi$ を $2n$ 個の扇形に分割するため、実空間 1 個を除く $2n - 1$ 個の影像電荷が必要です（$n=1\\ (\\alpha=\\pi)$ で 1 個、$n=2\\ (\\alpha=\\pi/2)$ で 3 個、$n=3\\ (\\alpha=60^\\circ)$ で 5 個）。"
+    },
+    {
+      "id": "em-imp-01-q9",
+      "stepLabel": "Step 9 / 14：【直交2平面②】第 1 象限の電位 $V(x,y,z)$ の境界確認と遠方四重極（$r^{-3}$）減衰",
+      "question": "第 1 象限空間（$x \\ge 0, y \\ge 0$）における電位 $V(x,y,z)$ を、4 つの電荷からの距離 $r_1 = \\sqrt{(x-a)^2+(y-b)^2+z^2},\\; r_2 = \\sqrt{(x-a)^2+(y+b)^2+z^2},\\; r_3 = \\sqrt{(x+a)^2+(y-b)^2+z^2},\\; r_4 = \\sqrt{(x+a)^2+(y+b)^2+z^2}$ を用いて表したときの式と、境界条件・遠方（$r = \\sqrt{x^2+y^2+z^2} \\gg a, b$）の多重極の性質として正しいものはどれ？",
+      "choices": [
+        "$V(x,y,z) = \\frac{q}{4\\pi\\varepsilon_0}\\left(\\frac{1}{r_1} - \\frac{1}{r_2} - \\frac{1}{r_3} + \\frac{1}{r_4}\\right)$（$x \\ge 0, y \\ge 0$）。$x = 0$ では $r_1 = r_3$ かつ $r_2 = r_4$ により、$y = 0$ では $r_1 = r_2$ かつ $r_3 = r_4$ によりそれぞれ対消滅して $V = 0$ となる。また 4 電荷系の総電荷も電気双極子モーメントもゼロであるため、遠方電位は電気四重極（$V \\propto r^{-3}$、電界 $E \\propto r^{-4}$）として減衰する",
+        "$V(x,y,z) = \\frac{q}{4\\pi\\varepsilon_0}\\left(\\frac{1}{r_1} - \\frac{1}{r_2} - \\frac{1}{r_3} - \\frac{1}{r_4}\\right)$ であり、遠方では電気双極子と同じく $V \\propto r^{-2}$ で減衰する",
+        "$V(x,y,z) = \\frac{q}{4\\pi\\varepsilon_0}\\left(\\frac{1}{r_1} - \\frac{1}{r_2} - \\frac{1}{r_3} + \\frac{1}{r_4}\\right)$ だが、遠方では実電荷 $+q$ の影響が支配的となり $V \\propto r^{-1}$ で減衰する",
+        "$x = 0$ 上では $r_1 = r_2$ で打ち消し合い、原点 $(0,0,0)$ でのみ $V(0,0,0) \\neq 0$ となる"
+      ],
+      "answer": 0,
+      "noteLine": "直交2平面 電位：$V=\\frac{q}{4\\pi\\varepsilon_0}(\\frac{1}{r_1}-\\frac{1}{r_2}-\\frac{1}{r_3}+\\frac{1}{r_4})$；$x=0,y=0$ で対消滅し遠方は四重極 $V\\propto r^{-3}$",
+      "explanation": "【途中式と多重極チェック】① 境界条件の代数確認：平面 $x = 0$ を代入すると $(0-a)^2 = (0+a)^2 = a^2$ なので $r_1 = r_3$ かつ $r_2 = r_4$、よって $\\frac{1}{r_1} - \\frac{1}{r_3} = 0$ かつ $-\\frac{1}{r_2} + \\frac{1}{r_4} = 0 \\implies V(0, y, z) \\equiv 0$！同様に $y = 0$ では $r_1 = r_2$ かつ $r_3 = r_4$ となり $V(x, 0, z) \\equiv 0$！ ② 遠方多重極の検算：4 電荷の総和は $+q - q - q + q = 0$（単極子 $0$）。双極子モーメントも $\\mathbf{p} = q[(a,b) - (a,-b) - (-a,b) + (-a,-b)] = (0, 0)$（双極子も $0$！）。残る最低次の項は $Q_{xy} \\neq 0$ の電気四重極なので、遠方で電位は $V \\propto r^{-3}$、電界は $E \\propto r^{-4}$ と急激に減衰します（角の 2 壁に挟まれることで単一平面の $E \\propto r^{-3}$ よりも速く遮蔽されます！）。"
+    },
+    {
+      "id": "em-imp-01-q10",
+      "stepLabel": "Step 10 / 14：【直交2平面③】各面の誘導面電荷密度 $\\sigma_{y=0}(x,z)$ と総誘導電荷配分 $Q_{y=0}, Q_{x=0}$",
+      "question": "直交 2 平面導体において、平面 $y = 0\\ (x \\ge 0, -\\infty \\lt z \\lt \\infty)$ 上の誘導面電荷密度 $\\sigma_{y=0}(x, z) = \\varepsilon_0 E_y(x, 0^+, z)$ [C/m$^2$]、および平面 $y = 0$ と平面 $x = 0$ それぞれに誘導される総電荷 $Q_{y=0}, Q_{x=0}$ の和 $Q_{y=0} + Q_{x=0}$（および配分比）として正しいものはどれ？",
+      "choices": [
+        "$\\sigma_{y=0}(x, z) = -\\frac{qb}{2\\pi}\\left[\\frac{1}{[(x-a)^2 + b^2 + z^2]^{3/2}} - \\frac{1}{[(x+a)^2 + b^2 + z^2]^{3/2}}\\right] \\le 0$（凹角線 $x = 0$ 上で $\\sigma_{y=0}(0,z) = 0$）。各面での面積分を実行すると $Q_{y=0} = -\\frac{2q}{\\pi}\\arctan\\left(\\frac{a}{b}\\right)$、$Q_{x=0} = -\\frac{2q}{\\pi}\\arctan\\left(\\frac{b}{a}\\right)$ となり、$\\arctan(\\frac{a}{b})+\\arctan(\\frac{b}{a})=\\frac{\\pi}{2}$ より総誘導電荷は $Q_{y=0} + Q_{x=0} = -q$ となる",
+        "$\\sigma_{y=0}(x, z)$ は角線 $x = 0$ 上で最大値（発散）をとり、2 平面の総誘導電荷の和は 2 枚あるため $Q_{y=0} + Q_{x=0} = -2q$ になる",
+        "影像電荷の総和 $+q_2 + q_3 + q_4 = -q - q + q = -q$ に等しいが、各面の電荷は位置 $a, b$ によらず常に均等に $Q_{y=0} = Q_{x=0} = -q/2$ となる",
+        "$\\sigma_{y=0}(x,z) = -\\frac{qb}{2\\pi[(x-a)^2+b^2+z^2]^{3/2}}$ であり、第 2・第 3 象限の影像電荷は面電荷密度には寄与しない"
+      ],
+      "answer": 0,
+      "noteLine": "直交2平面 誘導電荷：$\\sigma_{y=0}(0,z)=0$（凹角ゼロ）、$Q_{y=0}=-\\frac{2q}{\\pi}\\arctan\\frac{a}{b}$、$Q_{x=0}=-\\frac{2q}{\\pi}\\arctan\\frac{b}{a}$、和 $= -q$",
+      "explanation": "【途中式とガウスの法則の 2 通り確認】① 表面電界：$y \\to 0^+$ で $\\frac{\\partial}{\\partial y}(\\frac{1}{r_1} - \\frac{1}{r_2})$ は $-\\frac{-2b}{[(x-a)^2+b^2+z^2]^{3/2}}$（下向き）、$-\\frac{1}{r_3}+\\frac{1}{r_4}$ の項は符号が逆なので $+\\frac{-2b}{[(x+a)^2+b^2+z^2]^{3/2}}$ の逆符号となり、$\\sigma_{y=0}(x,z) = \\varepsilon_0 E_y(x,0^+,z) = -\\frac{qb}{2\\pi}\\left[[(x-a)^2+b^2+z^2]^{-3/2} - [(x+a)^2+b^2+z^2]^{-3/2}\\right]$。ここで $x \\gt 0$ では $(x-a)^2 \\lt (x+a)^2$ ゆえ常に $\\sigma_{y=0} \\lt 0$、角線 $x=0$ では両項一致して $\\sigma_{y=0}(0,z)=0$（凹角の電界ゼロ）！② 総誘導電荷の厳密積分：まず $\\int_{-\\infty}^\\infty (A^2+z^2)^{-3/2}dz = \\frac{2}{A^2}$ で $z$ を積分し、次に $\\int_0^\\infty \\left(\\frac{1}{(x-a)^2+b^2} - \\frac{1}{(x+a)^2+b^2}\\right)dx = \\frac{1}{b}\\left[(\\frac{\\pi}{2}+\\arctan\\frac{a}{b}) - (\\frac{\\pi}{2}-\\arctan\\frac{a}{b})\\right] = \\frac{2}{b}\\arctan\\frac{a}{b}$。よって $Q_{y=0} = -\\frac{2q}{\\pi}\\arctan\\frac{a}{b}$、対称性より $Q_{x=0} = -\\frac{2q}{\\pi}\\arctan\\frac{b}{a}$、和は $-q$！第 1 象限を囲む半径 $R \\to \\infty$ の 1/4 球面での電束も $E \\propto R^{-4}$ ゆえ $R^{-4}\\cdot R^2 \\to 0$ となり、ガウスの法則からも $Q_{y=0}+Q_{x=0}=-q$ が直ちに証明されます！"
+    },
+    {
+      "id": "em-imp-01-q11",
+      "stepLabel": "Step 11 / 14：【直交2平面④】点電荷 $+q$ に働く静電力 $\\mathbf{F} = F_x\\mathbf{e}_x + F_y\\mathbf{e}_y$ と対称配置 $a=b=d$",
+      "question": "第 1 象限の点 $(a, b, 0)$（$a, b \\gt 0$）にある点電荷 $+q$ が 3 個の影像電荷（$-q$ at $(a,-b,0)$、$-q$ at $(-a,b,0)$、$+q$ at $(-a,-b,0)$）から受ける静電力ベクトル $\\mathbf{F} = F_x\\mathbf{e}_x + F_y\\mathbf{e}_y$ [N]、および対称配置 $a = b = d$ のときの合力大きさ $|\\mathbf{F}|$ として正しい組はどれ？",
+      "choices": [
+        "$F_x = -\\frac{q^2}{16\\pi\\varepsilon_0}\\left[\\frac{1}{a^2} - \\frac{a}{(a^2 + b^2)^{3/2}}\\right] \\lt 0$、$F_y = -\\frac{q^2}{16\\pi\\varepsilon_0}\\left[\\frac{1}{b^2} - \\frac{b}{(a^2 + b^2)^{3/2}}\\right] \\lt 0$（両成分とも負であり、常に両壁に引き寄せられる）。$a = b = d$ では $F_x = F_y = -\\frac{q^2}{16\\pi\\varepsilon_0 d^2}\\left(1 - \\frac{1}{2\\sqrt{2}}\\right)$ となり、合力大きさは $|\\mathbf{F}| = \\frac{q^2}{16\\pi\\varepsilon_0 d^2}\\left(\\sqrt{2} - \\frac{1}{2}\\right)$（原点方向）となる",
+        "$F_x = -\\frac{q^2}{16\\pi\\varepsilon_0}\\left[\\frac{1}{a^2} + \\frac{a}{(a^2 + b^2)^{3/2}}\\right]$、$F_y = -\\frac{q^2}{16\\pi\\varepsilon_0}\\left[\\frac{1}{b^2} + \\frac{b}{(a^2 + b^2)^{3/2}}\\right]$（第 3 影像 $+q$ からも引力が働く）",
+        "$F_x = -\\frac{q^2}{16\\pi\\varepsilon_0}\\left[\\frac{1}{a^2} - \\frac{1}{a^2 + b^2}\\right]$（距離ベクトルの単位ベクトル $\\frac{a}{\\sqrt{a^2+b^2}}$ を掛け忘れた式）",
+        "$a = b = d$ のとき、対称性により 3 つの影像電荷からの力が完全に釣り合って $|\\mathbf{F}| = 0$ となる"
+      ],
+      "answer": 0,
+      "noteLine": "直交2平面 静電力：$F_x = -\\frac{q^2}{16\\pi\\varepsilon_0}\\left(\\frac{1}{a^2}-\\frac{a}{(a^2+b^2)^{3/2}}\\right)$（$F_y$ は $a\\leftrightarrow b$）、$a=b=d$ で $|\\mathbf{F}|=\\frac{q^2}{16\\pi\\varepsilon_0 d^2}(\\sqrt{2}-\\frac{1}{2})$",
+      "explanation": "【各影像からのベクトル分解】$+q(a,b,0)$ に働く力を 3 つ足し合わせます。① $q_3 = -q(-a,b,0)$ からの引力：距離 $2a$、$-x$ 向きゆえ $\\mathbf{F}_3 = -\\frac{q^2}{4\\pi\\varepsilon_0(2a)^2}\\mathbf{e}_x = -\\frac{q^2}{16\\pi\\varepsilon_0 a^2}\\mathbf{e}_x$。② $q_2 = -q(a,-b,0)$ からの引力：距離 $2b$、$-y$ 向きゆえ $\\mathbf{F}_2 = -\\frac{q^2}{16\\pi\\varepsilon_0 b^2}\\mathbf{e}_y$。③ $q_4 = +q(-a,-b,0)$ からの斥力：変位ベクトルは $(2a, 2b, 0)$、距離は $2\\sqrt{a^2+b^2}$ ゆえ $\\mathbf{F}_4 = \\frac{q^2}{4\\pi\\varepsilon_0}\\frac{2a\\mathbf{e}_x + 2b\\mathbf{e}_y}{[2\\sqrt{a^2+b^2}]^3} = +\\frac{q^2}{16\\pi\\varepsilon_0}\\frac{a\\mathbf{e}_x + b\\mathbf{e}_y}{(a^2+b^2)^{3/2}}$（符号がプラス、斥力！）。和をとると $F_x = -\\frac{q^2}{16\\pi\\varepsilon_0}\\left(\\frac{1}{a^2} - \\frac{a}{(a^2+b^2)^{3/2}}\\right)$ となります。ここで $(a^2+b^2)^{3/2} \\gt a^3 \\implies \\frac{a}{(a^2+b^2)^{3/2}} \\lt \\frac{1}{a^2}$ なので必ず $F_x \\lt 0,\\; F_y \\lt 0$！$a = b = d$ では $(2d^2)^{3/2} = 2\\sqrt{2}d^3$ より $F_x = F_y = -\\frac{q^2}{16\\pi\\varepsilon_0 d^2}\\left(1 - \\frac{1}{2\\sqrt{2}}\\right)$、大きさは $\\sqrt{2}|F_x| = \\frac{q^2}{16\\pi\\varepsilon_0 d^2}(\\sqrt{2} - \\frac{1}{2})$ です。"
+    },
+    {
+      "id": "em-imp-01-q12",
+      "stepLabel": "Step 12 / 14：【直交2平面⑤】系の静電エネルギー $U(a,b)$ と力 $\\mathbf{F} = -\\nabla_{(a,b)} U$ の整合検算",
+      "question": "直交 2 平面導体内の点 $(a, b, 0)$ に点電荷 $+q$ があるときの物理領域（第 1 象限 $x \\gt 0, y \\gt 0$）の静電エネルギー $U(a, b)$ [J] を「誘導電位 $V_{\\text{ind}}(a,b,0)$ による公式 $U = \\frac{1}{2}qV_{\\text{ind}}(a,b,0)$」から導き、さらに $\\mathbf{F} = -\\left(\\frac{\\partial U}{\\partial a}\\mathbf{e}_x + \\frac{\\partial U}{\\partial b}\\mathbf{e}_y\\right)$ で Step 11 の力と一致するか検算した正しい結果どれ？",
+      "choices": [
+        "$V_{\\text{ind}}(a,b,0) = \\frac{q}{4\\pi\\varepsilon_0}\\left(-\\frac{1}{2a} - \\frac{1}{2b} + \\frac{1}{2\\sqrt{a^2+b^2}}\\right)$ より、系の静電エネルギーは $U(a,b) = \\frac{1}{2}qV_{\\text{ind}} = -\\frac{q^2}{16\\pi\\varepsilon_0}\\left(\\frac{1}{a} + \\frac{1}{b} - \\frac{1}{\\sqrt{a^2 + b^2}}\\right) \\lt 0$ となる。これを $a, b$ で偏微分すると $-\\frac{\\partial U}{\\partial a} = -\\frac{q^2}{16\\pi\\varepsilon_0}\\left(\\frac{1}{a^2} - \\frac{a}{(a^2+b^2)^{3/2}}\\right) = F_x$ となり Step 11 の静電力と完全に一致する",
+        "$U(a,b) = qV_{\\text{ind}}(a,b,0) = -\\frac{q^2}{8\\pi\\varepsilon_0}\\left(\\frac{1}{a} + \\frac{1}{b} - \\frac{1}{\\sqrt{a^2 + b^2}}\\right)$（$\\frac{1}{2}$ 因子を掛けない式）であり、その偏微分が力と一致する",
+        "$U(a,b) = -\\frac{q^2}{16\\pi\\varepsilon_0}\\left(\\frac{1}{a} + \\frac{1}{b} + \\frac{1}{\\sqrt{a^2 + b^2}}\\right)$（第 3 影像 $+q$ の項の符号が負になって引力的になる）",
+        "4 電荷系の全静電エネルギーの $\\frac{1}{2}$ 倍になるため、$U(a,b) = -\\frac{q^2}{8\\pi\\varepsilon_0}\\left(\\frac{1}{a} + \\frac{1}{b} - \\frac{1}{\\sqrt{a^2+b^2}}\\right)$ である"
+      ],
+      "answer": 0,
+      "noteLine": "直交2平面 エネルギー：$U(a,b) = \\frac{1}{2}qV_{\\text{ind}} = -\\frac{q^2}{16\\pi\\varepsilon_0}\\left(\\frac{1}{a}+\\frac{1}{b}-\\frac{1}{\\sqrt{a^2+b^2}}\\right)$、$-\\nabla_{(a,b)}U = \\mathbf{F}$",
+      "explanation": "【途中式と 4 象限エネルギー検算】① 実電荷位置 $(a,b,0)$ に 3 つの影像電荷が作る誘導電位は $V_{\\text{ind}}(a,b,0) = \\frac{1}{4\\pi\\varepsilon_0}\\left(\\frac{-q}{2a} + \\frac{-q}{2b} + \\frac{+q}{2\\sqrt{a^2+b^2}}\\right)$。② 導体表面は $V=0$ ゆえ空間（第 1 象限）の静電エネルギーは $U(a,b) = \\frac{1}{2}qV_{\\text{ind}} = -\\frac{q^2}{16\\pi\\varepsilon_0}\\left(\\frac{1}{a} + \\frac{1}{b} - \\frac{1}{\\sqrt{a^2+b^2}}\\right)$ です！（別検算：もし全空間 4 象限に 4 個の電荷が実在したとみなすと 4 電荷系の総エネルギーは $U_{4\\text{-chg}} = \\frac{1}{2}\\sum_{i=1}^4 q_i V_{\\text{other}, i} = 2 q V_{\\text{ind}}$。電界は 4 つの象限に完全に同じ形で分布しているため、1 つの象限（実空間）のエネルギーはその $1/4$ 倍、すなわち $\\frac{1}{4}(2 q V_{\\text{ind}}) = \\frac{1}{2} q V_{\\text{ind}}$ で厳密一致します！）。③ 偏微分検算：$-\\frac{\\partial U}{\\partial a} = \\frac{q^2}{16\\pi\\varepsilon_0}\\frac{\\partial}{\\partial a}\\left(a^{-1} + b^{-1} - (a^2+b^2)^{-1/2}\\right) = -\\frac{q^2}{16\\pi\\varepsilon_0}\\left(\\frac{1}{a^2} - \\frac{a}{(a^2+b^2)^{3/2}}\\right) = F_x$ と 100% 整合します！"
+    },
+    {
+      "id": "em-imp-01-q13",
+      "stepLabel": "Step 13 / 14：【数値検算】$k_e = 9.0\\times 10^9,\\; q = 6.0\\,\\text{nC}$ における単一平面・直交 2 平面の全数値計算",
+      "question": "クーロン定数 $k_e = \\frac{1}{4\\pi\\varepsilon_0} = 9.0\\times 10^9\\ \\text{N}\\cdot\\text{m}^2/\\text{C}^2$、点電荷 $q = 6.0\\ \\text{nC}$ とする。(1)【単一平面 $d = 0.30\\ \\text{m}$】点 $(0, 0, 0.90\\ \\text{m})$ の電位 $V$、表面直上 $\\rho=0$ と $\\rho=0.40\\ \\text{m}$ での電界 $E_z(\\rho, 0^+)$、半径 $R = 0.40\\ \\text{m}$ 円板内の誘導電荷 $Q_{\\text{ind}}(R)$、静電力 $F_z$、引き離す仕事 $W_{\\text{ext}}$、および (2)【直交 2 平面 $a = 0.30\\ \\text{m},\\; b = 0.40\\ \\text{m}$】の静電力成分 $(F_x, F_y)$ と静電エネルギー $U$ としてすべて正しい組はどれ？",
+      "choices": [
+        "(1) 単一平面：$V(0,0,0.90\\,\\text{m}) = +45.0\\ \\text{V}$、$E_z(0, 0^+) = -1200\\ \\text{V/m}$、$E_z(0.40\\,\\text{m}, 0^+) = -259.2\\ \\text{V/m}$、$Q_{\\text{ind}}(0.40\\,\\text{m}) = -2.40\\ \\text{nC}$（全体の $40\\%$）、$F_z = -0.900\\ \\mu\\text{N}$、$W_{\\text{ext}} = 270\\ \\text{nJ}$。(2) 直交 2 平面：$F_x = -0.7056\\ \\mu\\text{N}$、$F_y = -0.24705\\ \\mu\\text{N}$、$U = -310.5\\ \\text{nJ}$",
+        "(1) 単一平面：$V(0,0,0.90\\,\\text{m}) = +90.0\\ \\text{V}$、$E_z(0, 0^+) = -600\\ \\text{V/m}$、$F_z = -3.60\\ \\mu\\text{N}$、$W_{\\text{ext}} = 540\\ \\text{nJ}$。(2) 直交 2 平面：$U = -621.0\\ \\text{nJ}$",
+        "(1) 単一平面：$E_z(0, 0^+) = -1200\\ \\text{V/m}$、$Q_{\\text{ind}}(0.40\\,\\text{m}) = -3.60\\ \\text{nC}$、$F_z = -0.900\\ \\mu\\text{N}$、$W_{\\text{ext}} = 540\\ \\text{nJ}$。(2) 直交 2 平面：$F_x = -1.0944\\ \\mu\\text{N}$、$F_y = -0.50625\\ \\mu\\text{N}$",
+        "(1) 単一平面：$V(0,0,0.90\\,\\text{m}) = +45.0\\ \\text{V}$、$E_z(0.40\\,\\text{m}, 0^+) = -432\\ \\text{V/m}$、$F_z = -1.80\\ \\mu\\text{N}$。(2) 直交 2 平面：$U = -270\\ \\text{nJ}$"
+      ],
+      "answer": 0,
+      "noteLine": "数値検算：単一($E_z(0,0^+)=-1200\\,\\text{V/m}, F_z=-0.90\\,\\mu\\text{N}, W=270\\,\\text{nJ}$)；直交($F_x=-0.7056\\,\\mu\\text{N}, F_y=-0.24705\\,\\mu\\text{N}, U=-310.5\\,\\text{nJ}$)",
+      "explanation": "【厳密手計算（3-4-5 直角三角形の妙技！）】まず $k_e q = 9.0\\times 10^9 \\times 6.0\\times 10^{-9} = 54\\ \\text{V}\\cdot\\text{m}$、$\\frac{k_e q^2}{4} = \\frac{9.0\\times 10^9\\times 36\\times 10^{-18}}{4} = 81\\times 10^{-9}\\ \\text{N}\\cdot\\text{m}^2$。■(1) 単一平面（$d=0.30\\,\\text{m}$）：① $V(0,0,0.90) = 54\\left(\\frac{1}{0.60} - \\frac{1}{1.20}\\right) = 54\\times\\frac{5}{6} = +45.0\\ \\text{V}$。② $E_z(0,0^+) = -\\frac{2 k_e q}{d^2} = -\\frac{108}{0.09} = -1200\\ \\text{V/m}$。③ $\\rho=0.40\\,\\text{m}$ で $\\sqrt{\\rho^2+d^2} = 0.50\\,\\text{m}$ ゆえ $E_z(0.40, 0^+) = -\\frac{2 k_e q d}{0.50^3} = -\\frac{108\\times 0.30}{0.125} = -32.4\\times 8 = -259.2\\ \\text{V/m}$。④ $Q_{\\text{ind}}(0.40) = -6.0\\left(1 - \\frac{0.30}{0.50}\\right) = -2.40\\ \\text{nC}$。⑤ $F_z = -\\frac{81\\times 10^{-9}}{0.09} = -0.900\\ \\mu\\text{N}$、$W_{\\text{ext}} = \\frac{81\\times 10^{-9}}{0.30} = 270\\ \\text{nJ}$。■(2) 直交 2 平面（$a=0.30, b=0.40 \\implies \\sqrt{a^2+b^2}=0.50\\,\\text{m}$）：① $F_x = -81\\times 10^{-9}\\left(\\frac{1}{0.09} - \\frac{0.30}{0.125}\\right) = -(900 - 194.4)\\,\\text{nN} = -0.7056\\ \\mu\\text{N}$。② $F_y = -81\\times 10^{-9}\\left(\\frac{1}{0.16} - \\frac{0.40}{0.125}\\right) = -81\\times(6.25 - 3.2)\\,\\text{nN} = -0.24705\\ \\mu\\text{N}$。③ $U = -81\\times 10^{-9}\\left(\\frac{10}{3} + \\frac{10}{4} - 2\\right) = -81\\times\\frac{23}{6}\\,\\text{nJ} = -310.5\\ \\text{nJ}$（単一平面のみ $-270\\,\\text{nJ}$ より角に近いぶん深く束縛されています！）。"
+    },
+    {
+      "id": "em-imp-01-q14",
+      "stepLabel": "Step 14 / 14：【総検算】全式の単位・次元および 4 つの極限条件（$b\\to\\infty,\\; b\\to 0^+,\\; \\rho\\gg d,\\; d\\to\\infty$）",
+      "question": "本大問で導いた単一平面・直交 2 平面の全結果に対する単位・次元チェックおよび 4 つの極限条件（① $b \\to \\infty$ で $a$ 固定、② $b \\to 0^+$ で $a \\gt 0$ 固定、③ 単一平面の遠方 $\\rho \\gg d$、④ 単一平面の遠ざけ極限 $d \\to \\infty$）の検証結果としてすべて正しいものはどれ？",
+      "choices": [
+        "単位次元：$[\\frac{q}{\\varepsilon_0 d}]=\\text{V}$、$[\\frac{q}{\\varepsilon_0 d^2}]=\\text{V/m}$、$[\\frac{qd}{(\\rho^2+d^2)^{3/2}}]=\\text{C/m}^2$、$[\\frac{q^2}{\\varepsilon_0 d^2}]=\\text{N}$、$[\\frac{q^2}{\\varepsilon_0 d}]=\\text{J}$ で全式整合。極限：① $b \\to \\infty$（$y=0$ 面除去）で $F_x \\to -\\frac{q^2}{16\\pi\\varepsilon_0 a^2},\\; F_y \\to 0,\\; U \\to -\\frac{q^2}{16\\pi\\varepsilon_0 a},\\; Q_{x=0} \\to -q,\\; Q_{y=0} \\to 0$ と単一平面（$x=0$）へ完全帰着する。② $b \\to 0^+$（$y=0$ 面に極接近）では $Q_{y=0} \\to -q,\\; Q_{x=0} \\to 0$ となり、$(a,b)$ と $(a,-b)$ が密着双極子を作るため $F_x \\approx -\\frac{q^2}{16\\pi\\varepsilon_0}\\frac{3b^2}{2a^4} \\to 0$ と消え、$F_y \\approx -\\frac{q^2}{16\\pi\\varepsilon_0 b^2}$ が支配的になる。③ $\\rho \\gg d$ で $\\sigma(\\rho) \\sim -\\frac{qd}{2\\pi\\rho^3}$。④ $d \\to \\infty$ では各点の $\\sigma(\\rho) \\to 0,\\; F_z \\to 0$ だが、全平面総誘導電荷 $Q_{\\text{ind}}(\\infty) = -q$ は $d$ に依らず不変に保たれる",
+        "① $b \\to \\infty$ をとっても直交 2 平面の $Q_{y=0} + Q_{x=0} = -q$ は単一平面に帰着せず、常に $Q_{x=0} = Q_{y=0} = -q/2$ のまま残る",
+        "② $b \\to 0^+$ をとると $y=0$ 平面による遮蔽がなくなるため、遠方の $x=0$ 平面から受ける力 $F_x$ はむしろ増大して $-\\frac{q^2}{16\\pi\\varepsilon_0 a^2}$ に近づく",
+        "④ 単一平面で点電荷を $d \\to \\infty$ に遠ざけると、平面上に誘起される総誘導電荷も $Q_{\\text{ind}}(\\infty) \\to 0$ に減少する"
+      ],
+      "answer": 0,
+      "noteLine": "総検算OK：全次元整合；$b\\to\\infty$ で単一平面帰着、$b\\to 0^+$ で $Q_{y=0}\\to -q, F_x\\to 0$、$d\\to\\infty$ でも $Q_{\\text{ind}}=-q$ 不変",
+      "explanation": "【物理直観と極限検算の総仕上げ】① $b \\to \\infty$ 極限：$y=0$ 面が無限に遠ざかると残るのは $x=0$ の単一平面だけ！実際、式中の $b$ 依存項 $1/b, 1/b^2, 1/(a^2+b^2)^{3/2}$ はすべて $0$ になり、$\\arctan(b/a) \\to \\pi/2 \\implies Q_{x=0} \\to -q$、$F_x \\to -\\frac{q^2}{16\\pi\\varepsilon_0 a^2}$ と完璧に単一平面へ戻ります。② $b \\to 0^+$ 極限：$+q$ が $y=0$ 面に張り付くと、すぐ真下の $-q(a,-b)$ と極小双極子を形成して電界を局所相殺するため、離れた $x=0$ 面への影響 $Q_{x=0}$ も水平引力 $F_x \\propto b^2/a^4$ も $0$ に消えます！③ $\\rho \\gg d$ の $-3$ 乗減衰が収束面積分 $Q_{\\text{ind}}(\\infty) = -q$ を保証します。④ $d \\to \\infty$ で点電荷が遠ざかると、面の中心付近の密度 $|\\sigma(0)| = \\frac{q}{2\\pi d^2}$ は $0$ に薄まりますが、分布の広がり半径 $\\sim d$ が比例して拡大するため、面積分 $Q_{\\text{ind}}(\\infty) = -q$ は厳密に保存されます（$1/d^2 \\times d^2 = 1$！）。これで EM-2-7 完全攻略です！"
+    }
+  ]
+}
