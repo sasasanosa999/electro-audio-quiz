@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 252" width="100%" height="auto">
+  <defs>
+    <marker id="arr-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.0" markerHeight="5.0" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#22c55e"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fb7185"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.4" markerHeight="4.4" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="640" height="252" rx="14" fill="#0f172a"/>
+  <text x="16" y="21" fill="#38bdf8" font-family="sans-serif" font-size="11.0" font-weight="bold">静電界：導体球殻の誘導電荷・接地・静電遮蔽（内球半径 a・外球殻 内半径 b / 外半径 c）</text>
+
+  <!-- ==================== Panel 1: Case 1 (Insulated Shell) ==================== -->
+  <rect x="14" y="30" width="196" height="168" rx="10" fill="#111b2e" stroke="#334155"/>
+  <text x="112" y="44" text-anchor="middle" fill="#fbbf24" font-family="sans-serif" font-size="8.6" font-weight="bold">① Case 1：外球殻 絶縁（総電荷 Q₂）</text>
+
+  <!-- Concentric geometry (cx=86, cy=97) -->
+  <!-- Outer conductor shell B (b=30..c=39) -->
+  <circle cx="86" cy="97" r="39" fill="#1e293b" stroke="#38bdf8" stroke-width="1.6"/>
+  <!-- Vacuum gap (a=12..b=30) -->
+  <circle cx="86" cy="97" r="30" fill="#0f172a" stroke="#fb7185" stroke-width="1.3" stroke-dasharray="2.5,1.8"/>
+  <!-- Inner conductor sphere A (r=12) -->
+  <circle cx="86" cy="97" r="12" fill="rgba(251,191,36,0.28)" stroke="#fbbf24" stroke-width="1.7"/>
+  <text x="86" y="99.5" text-anchor="middle" fill="#fef3c7" font-family="serif" font-size="6.8" font-weight="bold">+Q<tspan dy="1.2" font-size="4.8">1</tspan></text>
+
+  <!-- Gap E arrows (outward green) -->
+  <line x1="86" y1="84" x2="86" y2="70" stroke="#22c55e" stroke-width="1.4" marker-end="url(#arr-green)"/>
+  <line x1="86" y1="110" x2="86" y2="124" stroke="#22c55e" stroke-width="1.4" marker-end="url(#arr-green)"/>
+  <line x1="73" y1="97" x2="59" y2="97" stroke="#22c55e" stroke-width="1.4" marker-end="url(#arr-green)"/>
+  <line x1="99" y1="97" x2="113" y2="97" stroke="#22c55e" stroke-width="1.4" marker-end="url(#arr-green)"/>
+
+  <!-- Exterior E arrows (outward cyan, avoiding right text) -->
+  <line x1="86" y1="57" x2="86" y2="48" stroke="#38bdf8" stroke-width="1.4" marker-end="url(#arr-cyan)"/>
+  <line x1="86" y1="137" x2="86" y2="147" stroke="#38bdf8" stroke-width="1.4" marker-end="url(#arr-cyan)"/>
+  <line x1="46" y1="97" x2="34" y2="97" stroke="#38bdf8" stroke-width="1.4" marker-end="url(#arr-cyan)"/>
+  <line x1="58" y1="69" x2="50" y2="61" stroke="#38bdf8" stroke-width="1.4" marker-end="url(#arr-cyan)"/>
+  <line x1="58" y1="125" x2="50" y2="133" stroke="#38bdf8" stroke-width="1.4" marker-end="url(#arr-cyan)"/>
+
+  <!-- Radius labels (clean 45-deg diagonal) -->
+  <line x1="86" y1="97" x2="94.5" y2="88.5" stroke="#fbbf24" stroke-width="0.9" stroke-dasharray="1.5,1.2"/>
+  <text x="97" y="87" fill="#fbbf24" font-family="serif" font-size="6.7" font-style="italic" font-weight="bold">a</text>
+  <text x="108" y="76" fill="#fb7185" font-family="serif" font-size="6.7" font-style="italic" font-weight="bold">b</text>
+  <text x="117" y="67" fill="#38bdf8" font-family="serif" font-size="6.7" font-style="italic" font-weight="bold">c</text>
+
+  <!-- Right annotations inside Panel 1 -->
+  <text x="134" y="64" fill="#cbd5e1" font-family="sans-serif" font-size="6.1" font-weight="bold">肉厚内 E=0</text>
+  <text x="134" y="77" fill="#fb7185" font-family="sans-serif" font-size="6.1" font-weight="bold">内面: q<tspan dy="1.1" font-size="4.5">b</tspan><tspan dy="-1.1">=−Q₁</tspan></text>
+  <text x="134" y="91" fill="#38bdf8" font-family="sans-serif" font-size="6.0" font-weight="bold">外面: q<tspan dy="1.1" font-size="4.4">c</tspan><tspan dy="-1.1">=Q₁+Q₂</tspan></text>
+  <text x="134" y="106" fill="#22c55e" font-family="sans-serif" font-size="6.0" font-weight="bold">外 E<tspan dy="1.1" font-size="4.5">out</tspan><tspan dy="-1.1"> ≠ 0</tspan></text>
+  <text x="134" y="119" fill="#94a3b8" font-family="sans-serif" font-size="5.8">(内部の電荷が</text>
+  <text x="134" y="129" fill="#94a3b8" font-family="sans-serif" font-size="5.8"> 外部へ漏洩)</text>
+
+  <!-- Panel 1 formula box -->
+  <rect x="20" y="152" width="184" height="40" rx="6" fill="#0f172a" stroke="#1e293b"/>
+  <text x="112" y="167" text-anchor="middle" fill="#38bdf8" font-family="serif" font-size="7.1" font-weight="bold">q<tspan dy="1.2" font-size="5">b</tspan><tspan dy="-1.2"> = −Q</tspan><tspan dy="1.2" font-size="5">1</tspan><tspan dy="-1.2">,  q</tspan><tspan dy="1.2" font-size="5">c</tspan><tspan dy="-1.2"> = Q</tspan><tspan dy="1.2" font-size="5">1</tspan><tspan dy="-1.2"> + Q</tspan><tspan dy="1.2" font-size="5">2</tspan></text>
+  <text x="112" y="183" text-anchor="middle" fill="#fbbf24" font-family="serif" font-size="7.1" font-weight="bold">V<tspan dy="1.2" font-size="5">A</tspan><tspan dy="-1.2"> − V</tspan><tspan dy="1.2" font-size="5">B</tspan><tspan dy="-1.2"> = k</tspan><tspan dy="1.2" font-size="5">e</tspan><tspan dy="-1.2">Q</tspan><tspan dy="1.2" font-size="5">1</tspan><tspan dy="-1.2">(1/a − 1/b)</tspan></text>
+
+  <!-- ==================== Panel 2: Case 2 (Outer Shell Grounded) ==================== -->
+  <rect x="218" y="30" width="204" height="168" rx="10" fill="#111b2e" stroke="#334155"/>
+  <text x="320" y="44" text-anchor="middle" fill="#22c55e" font-family="sans-serif" font-size="8.6" font-weight="bold">② Case 2：外球接地（V<tspan dy="1.2" font-size="6.0">B</tspan><tspan dy="-1.2"> = 0）</tspan></text>
+
+  <!-- Concentric geometry (cx=294, cy=97) -->
+  <!-- Zero-field exterior ring hint -->
+  <circle cx="294" cy="97" r="45" fill="none" stroke="#334155" stroke-width="0.9" stroke-dasharray="2.5,2.5"/>
+  <!-- Outer shell B -->
+  <circle cx="294" cy="97" r="39" fill="#1e293b" stroke="#22c55e" stroke-width="1.8"/>
+  <!-- Vacuum gap -->
+  <circle cx="294" cy="97" r="30" fill="#0f172a" stroke="#fb7185" stroke-width="1.3" stroke-dasharray="2.5,1.8"/>
+  <!-- Inner sphere A -->
+  <circle cx="294" cy="97" r="12" fill="rgba(251,191,36,0.28)" stroke="#fbbf24" stroke-width="1.7"/>
+  <text x="294" y="99.5" text-anchor="middle" fill="#fef3c7" font-family="serif" font-size="6.8" font-weight="bold">+Q<tspan dy="1.2" font-size="4.8">1</tspan></text>
+
+  <!-- Gap E arrows (unchanged!) -->
+  <line x1="294" y1="84" x2="294" y2="70" stroke="#22c55e" stroke-width="1.4" marker-end="url(#arr-green)"/>
+  <line x1="294" y1="110" x2="294" y2="124" stroke="#22c55e" stroke-width="1.4" marker-end="url(#arr-green)"/>
+  <line x1="281" y1="97" x2="267" y2="97" stroke="#22c55e" stroke-width="1.4" marker-end="url(#arr-green)"/>
+  <line x1="307" y1="97" x2="321" y2="97" stroke="#22c55e" stroke-width="1.4" marker-end="url(#arr-green)"/>
+
+  <!-- Grounding wire on outer shell left (x=255 -> 238, down to ground symbol) -->
+  <line x1="255" y1="97" x2="236" y2="97" stroke="#22c55e" stroke-width="1.5"/>
+  <line x1="236" y1="97" x2="236" y2="113" stroke="#22c55e" stroke-width="1.5"/>
+  <line x1="229" y1="113" x2="243" y2="113" stroke="#22c55e" stroke-width="1.4"/>
+  <line x1="231.5" y1="116.5" x2="240.5" y2="116.5" stroke="#22c55e" stroke-width="1.2"/>
+  <line x1="234" y1="120" x2="238" y2="120" stroke="#22c55e" stroke-width="1.1"/>
+  <text x="236" y="90" text-anchor="middle" fill="#22c55e" font-family="sans-serif" font-size="6.0" font-weight="bold">接地</text>
+
+  <!-- Right annotations inside Panel 2 -->
+  <text x="342" y="64" fill="#22c55e" font-family="sans-serif" font-size="6.2" font-weight="bold">V<tspan dy="1.1" font-size="4.6">B</tspan><tspan dy="-1.1"> = V(c) = 0</tspan></text>
+  <text x="342" y="77" fill="#fb7185" font-family="sans-serif" font-size="6.2" font-weight="bold">内面: q<tspan dy="1.1" font-size="4.6">b</tspan><tspan dy="-1.1"> = −Q₁ (不変)</tspan></text>
+  <text x="342" y="91" fill="#e2e8f0" font-family="sans-serif" font-size="6.2" font-weight="bold">外面: q<tspan dy="1.1" font-size="4.6">c</tspan><tspan dy="-1.1"> = 0 (流出)</tspan></text>
+  <text x="342" y="105" fill="#38bdf8" font-family="sans-serif" font-size="6.2" font-weight="bold">外部: E = 0, V = 0</text>
+  <text x="342" y="119" fill="#fbbf24" font-family="sans-serif" font-size="6.0" font-weight="bold">間隙 E は不変!</text>
+  <text x="342" y="132" fill="#22c55e" font-family="sans-serif" font-size="6.1" font-weight="bold">★双方向 完全遮蔽</text>
+
+  <!-- Panel 2 formula box -->
+  <rect x="224" y="152" width="192" height="40" rx="6" fill="#0f172a" stroke="#1e293b"/>
+  <text x="320" y="167" text-anchor="middle" fill="#22c55e" font-family="serif" font-size="7.1" font-weight="bold">q<tspan dy="1.2" font-size="5">c</tspan><tspan dy="-1.2"> = 0 ⇒ E(r≥c) = 0,  V(r≥c) = 0</tspan></text>
+  <text x="320" y="183" text-anchor="middle" fill="#e2e8f0" font-family="serif" font-size="7.0" font-weight="bold">V<tspan dy="1.2" font-size="5">A</tspan><tspan dy="-1.2">' = k</tspan><tspan dy="1.2" font-size="5">e</tspan><tspan dy="-1.2">Q</tspan><tspan dy="1.2" font-size="5">1</tspan><tspan dy="-1.2">(1/a − 1/b),  ΔU = −k</tspan><tspan dy="1.2" font-size="5">e</tspan><tspan dy="-1.2">Q</tspan><tspan dy="1.2" font-size="5">1</tspan><tspan dy="-2.2" font-size="5">2</tspan><tspan dy="2.2">/(2c)</tspan></text>
+
+  <!-- ==================== Panel 3: Case 3 (Inner Sphere Grounded) ==================== -->
+  <rect x="430" y="30" width="196" height="168" rx="10" fill="#111b2e" stroke="#334155"/>
+  <text x="528" y="44" text-anchor="middle" fill="#c084fc" font-family="sans-serif" font-size="8.5" font-weight="bold">③ Case 3：内球接地（V<tspan dy="1.2" font-size="5.9">A</tspan><tspan dy="-1.2">=0, 外殻 Q₂）</tspan></text>
+
+  <!-- Concentric geometry (cx=502, cy=97) -->
+  <!-- Outer shell B (with insulated pass-through slit on the left at y=97) -->
+  <circle cx="502" cy="97" r="39" fill="#1e293b" stroke="#c084fc" stroke-width="1.6"/>
+  <circle cx="502" cy="97" r="30" fill="#0f172a" stroke="#38bdf8" stroke-width="1.3" stroke-dasharray="2.5,1.8"/>
+  <!-- Insulated pass-through channel through left wall of shell B -->
+  <rect x="461" y="93" width="13" height="8" fill="#0f172a" stroke="none"/>
+  <line x1="463" y1="93" x2="472" y2="93" stroke="#64748b" stroke-width="0.9"/>
+  <line x1="463" y1="101" x2="472" y2="101" stroke="#64748b" stroke-width="0.9"/>
+
+  <!-- Inner sphere A (negative induced charge q_a' < 0) -->
+  <circle cx="502" cy="97" r="12" fill="rgba(244,63,94,0.25)" stroke="#fb7185" stroke-width="1.7"/>
+  <text x="502" y="99" text-anchor="middle" fill="#fecdd3" font-family="serif" font-size="6.2" font-weight="bold">q<tspan dy="1.1" font-size="4.4">a</tspan><tspan dy="-1.1">'&lt;0</tspan></text>
+
+  <!-- Inner sphere grounding wire through insulated hole -->
+  <line x1="490" y1="97" x2="447" y2="97" stroke="#fb7185" stroke-width="1.4"/>
+  <line x1="447" y1="97" x2="447" y2="113" stroke="#fb7185" stroke-width="1.4"/>
+  <line x1="440" y1="113" x2="454" y2="113" stroke="#fb7185" stroke-width="1.3"/>
+  <line x1="442.5" y1="116.5" x2="451.5" y2="116.5" stroke="#fb7185" stroke-width="1.2"/>
+  <line x1="445" y1="120" x2="449" y2="120" stroke="#fb7185" stroke-width="1.0"/>
+  <text x="447" y="88.5" text-anchor="middle" fill="#fb7185" font-family="sans-serif" font-size="5.5" font-weight="bold">非接触接地</text>
+
+  <!-- Gap E arrows (INWARD toward inner sphere!) -->
+  <line x1="502" y1="70" x2="502" y2="83" stroke="#fb7185" stroke-width="1.4" marker-end="url(#arr-rose)"/>
+  <line x1="502" y1="124" x2="502" y2="111" stroke="#fb7185" stroke-width="1.4" marker-end="url(#arr-rose)"/>
+  <line x1="529" y1="97" x2="516" y2="97" stroke="#fb7185" stroke-width="1.4" marker-end="url(#arr-rose)"/>
+
+  <!-- Exterior E arrows (outward cyan, q_c' > 0) -->
+  <line x1="502" y1="57" x2="502" y2="48" stroke="#38bdf8" stroke-width="1.4" marker-end="url(#arr-cyan)"/>
+  <line x1="502" y1="137" x2="502" y2="147" stroke="#38bdf8" stroke-width="1.4" marker-end="url(#arr-cyan)"/>
+  <line x1="474" y1="69" x2="466" y2="61" stroke="#38bdf8" stroke-width="1.4" marker-end="url(#arr-cyan)"/>
+  <line x1="474" y1="125" x2="466" y2="133" stroke="#38bdf8" stroke-width="1.4" marker-end="url(#arr-cyan)"/>
+
+  <!-- Right annotations inside Panel 3 -->
+  <text x="548" y="64" fill="#fb7185" font-family="sans-serif" font-size="6.1" font-weight="bold">V<tspan dy="1.1" font-size="4.6">A</tspan><tspan dy="-1.1"> = 0 (内球接地)</tspan></text>
+  <text x="548" y="77" fill="#c084fc" font-family="sans-serif" font-size="6.1" font-weight="bold">外殻 絶縁 (総Q₂)</text>
+  <text x="548" y="91" fill="#fecdd3" font-family="sans-serif" font-size="6.1" font-weight="bold">q<tspan dy="1.1" font-size="4.6">a</tspan><tspan dy="-1.1">' &lt; 0 (≠ 0!)</tspan></text>
+  <text x="548" y="104" fill="#38bdf8" font-family="sans-serif" font-size="6.1" font-weight="bold">q<tspan dy="1.1" font-size="4.6">b</tspan><tspan dy="-1.1">' = −q</tspan><tspan dy="1.1" font-size="4.6">a</tspan><tspan dy="-1.1">' &gt; 0</tspan></text>
+  <text x="548" y="117" fill="#38bdf8" font-family="sans-serif" font-size="6.1" font-weight="bold">q<tspan dy="1.1" font-size="4.6">c</tspan><tspan dy="-1.1">' = Q₂+q</tspan><tspan dy="1.1" font-size="4.6">a</tspan><tspan dy="-1.1">' &gt; 0</tspan></text>
+  <text x="548" y="131" fill="#fb7185" font-family="sans-serif" font-size="6.0" font-weight="bold">内隙 E は内向き!</text>
+
+  <!-- Panel 3 formula box -->
+  <rect x="436" y="152" width="184" height="40" rx="6" fill="#0f172a" stroke="#1e293b"/>
+  <text x="528" y="167" text-anchor="middle" fill="#fb7185" font-family="serif" font-size="6.9" font-weight="bold">q<tspan dy="1.2" font-size="4.8">a</tspan><tspan dy="-1.2">' = −(Q</tspan><tspan dy="1.2" font-size="4.8">2</tspan><tspan dy="-1.2">/c) / (1/a − 1/b + 1/c)</tspan></text>
+  <text x="528" y="183" text-anchor="middle" fill="#c084fc" font-family="serif" font-size="7.0" font-weight="bold">V<tspan dy="1.2" font-size="5">B</tspan><tspan dy="-1.2">'' = Q</tspan><tspan dy="1.2" font-size="5">2</tspan><tspan dy="-1.2"> / (C</tspan><tspan dy="1.2" font-size="5">ab</tspan><tspan dy="-1.2"> + C</tspan><tspan dy="1.2" font-size="5">c</tspan><tspan dy="-1.2">)  [並列容量!]</tspan></text>
+
+  <!-- ==================== Bottom Verification Strip ==================== -->
+  <rect x="14" y="205" width="612" height="41" rx="8" fill="#111b2e" stroke="#334155"/>
+  <text x="320" y="220" text-anchor="middle" fill="#fbbf24" font-family="sans-serif" font-size="7.5" font-weight="bold">静電遮蔽の非対称性：外→内は絶縁でも電界遮蔽（接地で電位もゼロ固定） ｜ 内→外は「外球接地」のみ完全遮蔽（偏心でも外表面σ<tspan dy="1.1" font-size="5.3">c</tspan><tspan dy="-1.1">は一様）</tspan></text>
+  <text x="320" y="236" text-anchor="middle" fill="#22c55e" font-family="sans-serif" font-size="7.5" font-weight="bold">数値検算(a=10, b=20, c=30cm, Q₁=6nC, Q₂=3nC)：絶縁(V<tspan dy="1.1" font-size="5.3">A</tspan><tspan dy="-1.1">=540V, V</tspan><tspan dy="1.1" font-size="5.3">B</tspan><tspan dy="-1.1">=270V) ｜ 外接地(V</tspan><tspan dy="1.1" font-size="5.3">A</tspan><tspan dy="-1.1">'=270V, q</tspan><tspan dy="1.1" font-size="5.3">c</tspan><tspan dy="-1.1">=0) ｜ 内接地(q</tspan><tspan dy="1.1" font-size="5.3">a</tspan><tspan dy="-1.1">'=−1.2nC, V</tspan><tspan dy="1.1" font-size="5.3">B</tspan><tspan dy="-1.1">''=54V)</tspan></text>
+</svg>

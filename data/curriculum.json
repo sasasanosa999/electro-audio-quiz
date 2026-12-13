@@ -274,7 +274,9 @@
       "category": "electromagnetism",
       "topic": "静電界：導体球殻の誘導電荷・接地・静電遮蔽",
       "detail": "電荷Q1の導体球を囲む同心導体球殻の絶縁・外球接地・内球接地時の表面電荷・電界・電位と静電遮蔽",
-      "status": "pending"
+      "status": "done",
+      "setFile": "./data/sets/basic-em-conductor-shell-shielding.json",
+      "completedAt": "2026-12-13"
     },
     {
       "id": "ec-2-6",

@@ -1,0 +1,242 @@
+{
+  "id": "basic-em-conductor-shell-shielding-01",
+  "mode": "basic",
+  "category": "electromagnetism",
+  "title": "EM-2-6：静電界（導体球殻の誘導電荷・接地・静電遮蔽）",
+  "createdAt": "2026-12-13",
+  "diagram": "./assets/diagrams/basic-em-conductor-shell-shielding.svg",
+  "examPrompt": "真空中（真空の誘電率 $\\varepsilon_0$ [F/m]、クーロン定数 $k_e = \\frac{1}{4\\pi\\varepsilon_0}$ [$\\text{N}\\cdot\\text{m}^2/\\text{C}^2$]）において、原点 $O$ を中心とする球座標系 $(r, \\theta, \\varphi)$（動径距離 $r \\ge 0$ [m]、外向き動径単位ベクトル $\\mathbf{e}_r$）を定め、無限遠を電位の基準 $V(\\infty) = 0$ [V] とする。半径 $a$ の導体球（内球 A：$0 \\le r \\le a$）と、これを同心に囲む内半径 $b$・外半径 $c$ の導体球殻（外球殻 B：$b \\le r \\le c$、ただし $0 \\lt a \\lt b \\lt c$）がある。間隙 $a \\lt r \\lt b$ および外部 $r \\gt c$ は真空である。以下の各条件について表面電荷、電界 $\\mathbf{E}(r) = E_r(r)\\mathbf{e}_r$ [V/m]、電位 $V(r)$ [V]、静電エネルギー、および静電遮蔽の性質を導け。(1)【Case 1：絶縁状態】内球 A に総電荷 $Q_1 \\gt 0$ [C] を与え、外球殻 B は絶縁して総電荷 $Q_2$ [C]（特に初期中性 $Q_2 = 0$ を含む）を与えたときの表面電荷 $q_a, q_b, q_c$・面電荷密度 $\\sigma_a, \\sigma_b, \\sigma_c$ [C/m$^2$]、全 4 領域の電界 $E_r(r)$ と境界跳躍、電位 $V(r)$・電位差 $V_A - V_B$・間隙静電容量 $C_{ab}$ [F] を求めよ。(2)【Case 2：外球接地】Case 1 の状態から内球 A を絶縁したまま（電荷 $Q_1$ 保存）外球殻 B を接地（$V_B = 0$）したときの表面電荷 $q_a', q_b', q_c'$、アースへ移動する電荷、内外の電界と内球電位 $V_A'$、および接地に伴う静電エネルギー変化 $\\Delta U$ を求めよ。(3)【Case 3：内球接地・外球絶縁】外球殻 B を絶縁して正の総電荷 $Q_2 \\gt 0$ を与えた状態で、内球 A を外球殻と非接触の絶縁貫通細線により接地（$V_A'' = 0$）したときの誘導電荷 $q_a'', q_b'', q_c''$、外球電位 $V_B''$、全領域の電界の向き、および並列合成容量 $C_{\\text{total}}$ による解釈を示せ。(4)【静電遮蔽・偏心・短絡・数値＆極限検算】外部電荷からの遮蔽と内部偏心電荷に対する内・外表面電荷の一様性（および外部遮蔽に接地が必須である理由）、電位係数行列 $P$ と A-B 短絡操作、$k_e = 9.0\\times 10^9\\ \\text{N}\\cdot\\text{m}^2/\\text{C}^2$・$a=0.10\\ \\text{m}$・$b=0.20\\ \\text{m}$・$c=0.30\\ \\text{m}$・$Q_1=6.0\\ \\text{nC}$・$Q_2=3.0\\ \\text{nC}$ における全数値計算、ならびに単位・次元・全極限条件を検証せよ。",
+  "audioTip": "ハイエンド DAC やフォノイコライザの「静電シールド缶」、マイクケーブルの編組シールド、エレキギターのキャビティ導電塗料がすべて「アース（GND）への一点接地」を必須とする理由がまさに本問の Case 1 と Case 2 の対比です。導体殻を絶縁（浮いた状態）にしておくと外部ノイズから内部の電界差は守れても絶対電位が揺さぶられ、さらに内部回路の電界は外表面電荷 $q_c$ を通じて外部へ漏れてしまいます（クロストーク）。外殻を GND 接地して初めて $q_c = 0,\\; V_B = 0$ の双方向完全静電遮蔽が成立し、ハムノイズを根絶できます！",
+  "lesson": {
+    "headline": "「肉厚内 E=0」と「3つの境界条件」で絶縁・外球接地・内球接地・静電遮蔽を一撃で整理",
+    "summary": "同心導体球殻の問題は「導体肉厚内（$b \\lt r \\lt c$）では静電平衡より常に $\\mathbf{E} = \\mathbf{0}$」という鉄則から始まります。肉厚内に球状ガウス面をとれば球殻内面の誘導電荷は必ず $q_b = -q_a$ に決まり、あとは「絶縁なら電荷保存 $q_b + q_c = Q_{\\text{shell}}$」「接地なら電位条件 $V = 0$」を連立するだけで全パターンが機械的に解けます。特に「内球を接地しても $q_a'' \\neq 0$（負電荷が誘導される）」こと、そして「外→内の遮蔽は絶縁でも起きるが、内→外の完全遮蔽は外球接地でのみ成立する」という非対称性が最大のポイントです。",
+    "keyPoints": [
+      {
+        "title": "導体肉厚のガウスの法則：内面誘導電荷の普遍則",
+        "formula": "$b \\lt r \\lt c \\text{ で } \\mathbf{E} = \\mathbf{0} \\implies \\oint_{S(r)} \\mathbf{E}\\cdot d\\mathbf{S} = 0 \\implies q_b = -q_a$",
+        "body": "外球殻が絶縁されていても接地されていても、さらに内球や内部点電荷が中心からずれて（偏心して）いても、導体肉厚内を貫く閉曲面ガウス面上の電界がゼロなので、空洞内壁に誘導される総電荷は常に内部電荷のちょうど負符号 $-q_a$ になります。"
+      },
+      {
+        "title": "Case 1（絶縁）vs Case 2（外球接地）の決定的違い",
+        "formula": "絶縁: $q_c = Q_1+Q_2,\\; V_B = \\frac{Q_1+Q_2}{4\\pi\\varepsilon_0 c}$ ／ 外接地: $q_c' = 0,\\; V_B' = 0,\\; E_{\\text{out}} = 0$",
+        "body": "外球を接地すると外表面電荷 $q_c$ が大地へ逃げ（$q_c'=0$）、外部の電界・電位は完全に消滅します。しかし内面電荷 $q_b = -Q_1$ と間隙の電界 $E_r(a\\lt r\\lt b)$・電位差 $V_A - V_B = \\frac{Q_1}{4\\pi\\varepsilon_0}(\\frac{1}{a}-\\frac{1}{b})$ は一切変わりません！"
+      },
+      {
+        "title": "Case 3（内球接地・外球絶縁）：誘起される負電荷と並列容量",
+        "formula": "$V_A'' = 0 \\implies q_a'' = -\\frac{Q_2 / c}{\\frac{1}{a}-\\frac{1}{b}+\\frac{1}{c}} \\lt 0,\\qquad C_{\\text{total}} = C_{ab} + C_c$",
+        "body": "「接地＝電荷ゼロ」は最大の誤解です！外球が正電位 $V_B'' \\gt 0$ にあるとき、内球の電位を $0$ に引き下げるため大地から負電荷 $q_a'' \\lt 0$ が流れ込みます。外球は内側コンデンサ $C_{ab}$ と外側孤立球 $C_c$ の並列接続とみなせます。"
+      },
+      {
+        "title": "静電遮蔽の非対称性と偏心電荷の振る舞い",
+        "formula": "外→内：絶縁でも $\\mathbf{E}_{\\text{in}}$ 遮蔽（接地で $V$ も固定） ／ 内→外：外球接地（$q_c=0$）が必須",
+        "body": "外部電荷は外表面に誘導電荷を作って打ち消すため、絶縁球殻でも内部空間の電界を遮蔽します。逆に内部電荷が偏心すると内面密度 $\\sigma_b$ は偏りますが、肉厚内 $\\mathbf{E}=\\mathbf{0}$ によって偏心情報は消され、外表面密度 $\\sigma_c$ は球対称に一様のままとなります。"
+      }
+    ],
+    "roadmap": [
+      "Step 1：【基盤】導体の静電平衡条件と肉厚内ガウス面から、不変法則 $q_b = -Q_1$ を導く",
+      "Step 2〜4：【Case 1：絶縁状態】電荷保存 $q_c = Q_1 + Q_2$・4領域の電界 $E_r(r)$ と境界跳躍・区間分割積分による $V(r)$ と $V_A - V_B$ を求める",
+      "Step 5〜6：【Case 2：外球接地】$V_B'=0 \\implies q_c'=0$ による外部電界消滅、間隙不変性、内球電位変化 $\\Delta V_A$ と散逸エネルギー $\\Delta U$ を 2 通り検算する",
+      "Step 7〜9：【Case 3：内球接地】電荷連鎖 $q_b''=-q_a'',\\; q_c''=Q_2+q_a''$ から $V_A''=0$ を解き、$q_a'' \\lt 0$・内向き間隙電界・並列容量 $C_{ab}+C_c$ を理解する",
+      "Step 10〜12：【遮蔽＆発展】外→内と内→外の静電遮蔽の非対称性・偏心配置・2導体電位係数行列 $P$ と A-B 短絡操作（ファラデーの氷桶）を攻略する",
+      "Step 13〜14：【数値＆総検算】$a=10\\,\\text{cm}, b=20\\,\\text{cm}, c=30\\,\\text{cm}, Q_1=6\\,\\text{nC}, Q_2=3\\,\\text{nC}$ の厳密整数・有限小数検算と単位・極限条件を最終確認する"
+    ]
+  },
+  "questions": [
+    {
+      "id": "em-css-01-q1",
+      "stepLabel": "Step 1 / 14：【基盤】導体の静電平衡条件と球殻内面の誘導電荷 $q_b = -Q_1$",
+      "question": "半径 $a$ の導体球 A（総電荷 $Q_1 \\gt 0$ [C]）を、内半径 $b$・外半径 $c$（$0 \\lt a \\lt b \\lt c$）の同心導体球殻 B が囲んでいる。導体が静電平衡にあるとき、導体内部の性質および外球殻 B の肉厚内部（$b \\lt r \\lt c$）に中心 $O$ と同心の半径 $r$ の球面ガウス面 $S$ をとって導かれる球殻内面（$r = b$）の総誘導電荷 $q_b$ [C] として正しいものはどれ？",
+      "choices": [
+        "静電平衡の導体内部（$0 \\le r \\lt a$ および $b \\lt r \\lt c$）では自由電子の再配置により電界 $\\mathbf{E} = \\mathbf{0}$・電位は各導体内で一定であり、過剰電荷は表面にのみ分布する。$b \\lt r \\lt c$ のガウス面 $S$ 上で $\\mathbf{E} = \\mathbf{0}$ ゆえ $\\oint_S \\mathbf{E}\\cdot d\\mathbf{S} = \\frac{Q_1 + q_b}{\\varepsilon_0} = 0$ となり、球殻の絶縁・接地の別によらず常に $q_b = -Q_1$ である",
+        "静電平衡でも球殻肉厚内（$b \\lt r \\lt c$）には内球からの電界 $E_r = \\frac{Q_1}{4\\pi\\varepsilon_0 r^2}$ がそのまま貫通するため、内面に電荷は誘導されず $q_b = 0$ である",
+        "外球殻 B が絶縁されているときは $q_b = -Q_1/2$ となり、接地されたときのみ $q_b = -Q_1$ になる",
+        "外球殻 B に正味電荷 $Q_2$ を与えると内面の誘導電荷も $q_b = -(Q_1 + Q_2)$ に変化する"
+      ],
+      "answer": 0,
+      "noteLine": "基盤法則：導体内 $\\mathbf{E}=\\mathbf{0}$（等電位）、$b\\lt r\\lt c$ のガウス面より常に $q_b = -Q_1$",
+      "explanation": "【方針・途中式】静電平衡では導体内の自由電荷が移動を終えて静止しているため、導体内部の電界は必ず $\\mathbf{E} = \\mathbf{0}$ です（もし電界が残っていれば自由電子に力が働いて電流が流れ続け、静電平衡に反します）。また $\\mathbf{E} = -\\nabla V = \\mathbf{0}$ より導体内部および表面はすべて等電位となり、さらに任意の微小領域で $\\nabla\\cdot\\mathbf{E} = \\rho/\\varepsilon_0 = 0$ なので過剰電荷は表面にしか存在できません。そこで球殻 B の肉厚内（$b \\lt r \\lt c$）に同心球ガウス面 $S$ をとると、$S$ 上いたるところで $\\mathbf{E} = \\mathbf{0}$ なので電束は $0$ です。ガウスの法則より $0 = \\oint_S \\mathbf{E}\\cdot d\\mathbf{S} = \\frac{Q_{\\text{enc}}}{\\varepsilon_0} = \\frac{Q_1 + q_b}{\\varepsilon_0}$ が成立し、よって $q_b = -Q_1$ が確定します！【重要】この式には外球殻の総電荷 $Q_2$ も接地・絶縁の条件も一切入っていないため、内球電荷が $Q_1$ である限り $q_b = -Q_1$ は絶対不変の法則です！"
+    },
+    {
+      "id": "em-css-01-q2",
+      "stepLabel": "Step 2 / 14：【Case 1：絶縁】外球殻の電荷保存則と外表面電荷 $q_c$・各面の面電荷密度",
+      "question": "ここからは Case 1 として、内球 A に総電荷 $Q_1 \\gt 0$ [C] があり、外球殻 B は大地および他から絶縁された状態で正味総電荷 $Q_2$ [C]（特に初期中性なら $Q_2 = 0$）を持つとする。電荷保存則から決まる外球殻の外表面（$r = c$）の総電荷 $q_c$ [C] および 3 つの導体表面（$r = a, b, c$）における面電荷密度 $\\sigma_a, \\sigma_b, \\sigma_c$ [C/m$^2$] の正しい組はどれ？",
+      "choices": [
+        "外球殻は絶縁されており総電荷 $q_b + q_c = Q_2$ が保存されるため、$q_b = -Q_1$ より $q_c = Q_2 - q_b = Q_1 + Q_2$（中性 $Q_2 = 0$ のときは $q_c = +Q_1$）。球対称性より各表面は一様帯電し、$\\sigma_a = \\frac{Q_1}{4\\pi a^2}$、$\\sigma_b = -\\frac{Q_1}{4\\pi b^2}$、$\\sigma_c = \\frac{Q_1 + Q_2}{4\\pi c^2}$ となる",
+        "内面で $-Q_1$ が打ち消されるため外表面には外球殻自身の電荷のみが残り $q_c = Q_2$、よって $\\sigma_c = \\frac{Q_2}{4\\pi c^2}$ となる",
+        "外球殻が中性（$Q_2 = 0$）なら、内面に $-Q_1$ が集まった残りは存在しないため $q_c = 0,\\; \\sigma_c = 0$ となる",
+        "外表面の総電荷は $q_c = Q_1 + Q_2$ だが、面電荷密度の大きさは内外で等しく $|\\sigma_b| = \\sigma_a = \\frac{Q_1}{4\\pi a^2}$ である"
+      ],
+      "answer": 0,
+      "noteLine": "Case 1（絶縁）：$q_a = Q_1,\\ q_b = -Q_1,\\ q_c = Q_1 + Q_2$；面電荷密度 $\\sigma_k = q_k / (4\\pi r_k^2)$",
+      "explanation": "【途中式】外球殻 B は他と導線でつながっていない「絶縁導体」なので、元から持っていた総電荷 $Q_2$ は外へ逃げられず、内面（$r=b$）と外面（$r=c$）の電荷の和 $q_b + q_c = Q_2$ が厳密に保存されます。Step 1 より内面に $q_b = -Q_1$ の負電荷が引き寄せられたため、元々あった正電荷（$Q_2 = 0$ なら中性の自由電子が内面へ引き抜かれた残り、あるいは正電荷の押し出し分 $+Q_1$）が外表面 $r = c$ へ押し出され、$q_c = Q_2 - (-Q_1) = Q_1 + Q_2$ となります。球対称配置なので各導体表面上で電荷密度は一様となり、それぞれ球面積 $4\\pi r^2$ で割って $\\sigma_a = \\frac{Q_1}{4\\pi a^2}$、$\\sigma_b = -\\frac{Q_1}{4\\pi b^2}$、$\\sigma_c = \\frac{Q_1 + Q_2}{4\\pi c^2}$ です。【よくあるミス】同じ総電荷の大きさ $Q_1$ を持ちますが、半径が異なるため $|\\sigma_b| = (a/b)^2 \\sigma_a \\lt \\sigma_a$ となる点に注意しましょう！"
+    },
+    {
+      "id": "em-css-01-q3",
+      "stepLabel": "Step 3 / 14：【Case 1：絶縁】全 4 領域の電界 $E_r(r)$ と 3 境界面での電界不連続跳躍",
+      "question": "Case 1（絶縁状態：内球 $Q_1$、外球殻総電荷 $Q_2$）において、ガウスの法則 $4\\pi r^2 E_r(r) = \\frac{Q_{\\text{enc}}(r)}{\\varepsilon_0}$ から求まる全 4 領域（I: $0 \\le r \\lt a$、II: $a \\lt r \\lt b$、III: $b \\lt r \\lt c$、IV: $r \\gt c$）の電界 $\\mathbf{E}(r) = E_r(r)\\mathbf{e}_r$ [V/m] および各境界 $r = a, b, c$ での不連続跳躍 $\\Delta E_r = E_r(r^+) - E_r(r^-)$ として正しい組はどれ？",
+      "choices": [
+        "領域 I（$0 \\le r \\lt a$）：$E_r = 0$。領域 II（$a \\lt r \\lt b$）：$E_r(r) = \\frac{Q_1}{4\\pi\\varepsilon_0 r^2}$（$Q_2$ に無関係）。領域 III（$b \\lt r \\lt c$）：$E_r = 0$。領域 IV（$r \\gt c$）：$E_r(r) = \\frac{Q_1 + Q_2}{4\\pi\\varepsilon_0 r^2}$。各境界では $\\Delta E_r(a) = \\frac{\\sigma_a}{\\varepsilon_0}$、$\\Delta E_r(b) = \\frac{\\sigma_b}{\\varepsilon_0} = -\\frac{Q_1}{4\\pi\\varepsilon_0 b^2}$、$\\Delta E_r(c) = \\frac{\\sigma_c}{\\varepsilon_0}$ と面電荷境界条件に厳密一致する",
+        "領域 II（$a \\lt r \\lt b$）でも外球殻電荷 $Q_2$ が効くため $E_r(r) = \\frac{Q_1 + Q_2}{4\\pi\\varepsilon_0 r^2}$ となる",
+        "領域 IV（$r \\gt c$）の電界は外球殻によって常に遮蔽されるため、絶縁状態でも $E_r(r) = 0$ となる",
+        "境界 $r = b$ で内面の負電荷 $q_b = -Q_1$ があるため、領域 III（$b \\lt r \\lt c$）の電界は負の値 $E_r = -\\frac{Q_1}{4\\pi\\varepsilon_0 r^2}$ になる"
+      ],
+      "answer": 0,
+      "noteLine": "Case 1 電界：$E_r = 0\\ (r\\lt a,\\ b\\lt r\\lt c)$、$\\frac{Q_1}{4\\pi\\varepsilon_0 r^2}\\ (a\\lt r\\lt b)$、$\\frac{Q_1+Q_2}{4\\pi\\varepsilon_0 r^2}\\ (r\\gt c)$",
+      "explanation": "【途中式と境界検算】半径 $r$ の同心球ガウス面内の総電荷 $Q_{\\text{enc}}(r)$ を順に調べます。① 領域 I（$0 \\le r \\lt a$）：導体内部ゆえ $E_r = 0$。② 領域 II（$a \\lt r \\lt b$）：内球電荷 $Q_1$ のみが含まれるため $E_r(r) = \\frac{Q_1}{4\\pi\\varepsilon_0 r^2}$（外球殻の電荷 $Q_2$ や $q_b, q_c$ は球対称殻の外側なのでガウスの法則により内部に一切電界を作らない！）。③ 領域 III（$b \\lt r \\lt c$）：$Q_{\\text{enc}} = Q_1 + q_b = Q_1 - Q_1 = 0 \\implies E_r = 0$。④ 領域 IV（$r \\gt c$）：$Q_{\\text{enc}} = Q_1 + q_b + q_c = Q_1 + Q_2$ ゆえ $E_r(r) = \\frac{Q_1 + Q_2}{4\\pi\\varepsilon_0 r^2}$。⑤ 境界跳躍の検算：ガウスの法則の面境界条件 $E_r(r^+) - E_r(r^-) = \\sigma/\\varepsilon_0$ より、$r=a$ で $\\frac{Q_1}{4\\pi\\varepsilon_0 a^2} - 0 = \\frac{\\sigma_a}{\\varepsilon_0}$、$r=b$ で $0 - \\frac{Q_1}{4\\pi\\varepsilon_0 b^2} = \\frac{\\sigma_b}{\\varepsilon_0}$、$r=c$ で $\\frac{Q_1+Q_2}{4\\pi\\varepsilon_0 c^2} - 0 = \\frac{\\sigma_c}{\\varepsilon_0}$ となり全境界で完璧に整合します！"
+    },
+    {
+      "id": "em-css-01-q4",
+      "stepLabel": "Step 4 / 14：【Case 1：絶縁】無限遠基準電位 $V(r)$ の区間分割積分・電位差 $V_A - V_B$ と静電容量 $C_{ab}$",
+      "question": "無限遠電位基準 $V(\\infty) = 0$ [V] のもとで $V(r) = \\int_r^\\infty E_r(r')\\,dr'$ を計算する。Case 1（絶縁：内球 $Q_1$、外球殻総電荷 $Q_2$）における外球殻電位 $V_B$ [V]、間隙（$a \\le r \\le b$）の電位 $V(r)$ [V]、内球電位 $V_A$ [V]、および電位差 $V_A - V_B$ と間隙静電容量 $C_{ab} = \\frac{Q_1}{V_A - V_B}$ の正しい組はどれ？",
+      "choices": [
+        "外球殻（$b \\le r \\le c$）：$V(r) = V_B = \\frac{Q_1 + Q_2}{4\\pi\\varepsilon_0 c}$。間隙（$a \\le r \\le b$）：$V(r) = \\frac{Q_1}{4\\pi\\varepsilon_0}\\left(\\frac{1}{r} - \\frac{1}{b}\\right) + \\frac{Q_1 + Q_2}{4\\pi\\varepsilon_0 c}$。内球（$0 \\le r \\le a$）：$V_A = \\frac{Q_1}{4\\pi\\varepsilon_0}\\left(\\frac{1}{a} - \\frac{1}{b}\\right) + \\frac{Q_1 + Q_2}{4\\pi\\varepsilon_0 c}$。よって電位差 $V_A - V_B = \\frac{Q_1}{4\\pi\\varepsilon_0}\\left(\\frac{1}{a} - \\frac{1}{b}\\right)$ は $Q_2, c$ に依らず、間隙容量は $C_{ab} = \\frac{4\\pi\\varepsilon_0 ab}{b - a}$ である",
+        "外球殻の電位は $V_B = \\frac{Q_2}{4\\pi\\varepsilon_0 c}$ であり、内球の電位は $V_A = \\frac{Q_1}{4\\pi\\varepsilon_0 a}$ である（両者の式が独立に決まる）",
+        "内球電位は $V_A = \\frac{Q_1}{4\\pi\\varepsilon_0}\\left(\\frac{1}{a} - \\frac{1}{b} + \\frac{1}{c}\\right)$ となり、外球殻の電荷 $Q_2$ は内球電位 $V_A$ には影響しない",
+        "間隙の電位は $b \\le r \\le c$ で $E_r=0$ なので不連続に跳び、$V_A - V_B = \\frac{Q_1}{4\\pi\\varepsilon_0 a} - \\frac{Q_1 + Q_2}{4\\pi\\varepsilon_0 c}$ である"
+      ],
+      "answer": 0,
+      "noteLine": "Case 1 電位：$V_B = \\frac{Q_1+Q_2}{4\\pi\\varepsilon_0 c}$、$V_A = \\frac{Q_1}{4\\pi\\varepsilon_0}(\\frac{1}{a}-\\frac{1}{b}) + V_B$；$V_A - V_B = \\frac{Q_1}{C_{ab}}$（$Q_2, c$ に無関係）",
+      "explanation": "【途中式（外から内へ区間積分！）】① $r \\ge c$：$V(r) = \\int_r^\\infty \\frac{Q_1 + Q_2}{4\\pi\\varepsilon_0 r'^2}\\,dr' = \\frac{Q_1 + Q_2}{4\\pi\\varepsilon_0 r}$。② $b \\le r \\le c$：肉厚内 $E_r = 0$ より電位は不変（等電位）なので $V(r) = V_B = V(c) = \\frac{Q_1 + Q_2}{4\\pi\\varepsilon_0 c}$。③ $a \\le r \\le b$：$V(r) = V_B + \\int_r^b \\frac{Q_1}{4\\pi\\varepsilon_0 r'^2}\\,dr' = \\frac{Q_1 + Q_2}{4\\pi\\varepsilon_0 c} + \\frac{Q_1}{4\\pi\\varepsilon_0}\\left(\\frac{1}{r} - \\frac{1}{b}\\right)$。④ $0 \\le r \\le a$：内球も等電位ゆえ $V_A = V(a) = \\frac{Q_1}{4\\pi\\varepsilon_0}\\left(\\frac{1}{a} - \\frac{1}{b}\\right) + \\frac{Q_1 + Q_2}{4\\pi\\varepsilon_0 c}$。【物理的意味】外球の電荷 $Q_2$ を変えても $V_A$ と $V_B$ の両方が同じ量 $\\frac{Q_2}{4\\pi\\varepsilon_0 c}$ だけ一様に上下するため、電位差 $V_A - V_B = \\frac{Q_1(b-a)}{4\\pi\\varepsilon_0 ab}$ は一切変わりません！また $C_{ab} = \\frac{Q_1}{V_A - V_B} = \\frac{4\\pi\\varepsilon_0 ab}{b - a}$ は同心球コンデンサの公式そのものです（点電荷・面電荷の電位 $\\frac{Q}{4\\pi\\varepsilon_0 r}$ は連続関数ゆえ電界が不連続でも電位は必ず全空間で連続になります！）。"
+    },
+    {
+      "id": "em-css-01-q5",
+      "stepLabel": "Step 5 / 14：【Case 2：外球接地】接地条件 $V_B'=0$ による外表面電荷消滅・アース移動電荷・間隙不変性",
+      "question": "ここからは Case 2 に移る。Case 1 の状態（内球電荷 $Q_1 \\gt 0$ は絶縁して保存、外球殻には $Q_2$ があった状態）から、外球殻 B をアース線で大地に接地して $V_B' = V(c) = 0$ [V] にした。接地後の 3 表面の電荷 $q_a', q_b', q_c'$、外球殻からアース線を通じて大地へ流出する電荷 $\\Delta q_{\\text{to earth}}$、および外部領域（$r \\ge c$）と間隙（$a \\lt r \\lt b$）の電界として正しい組はどれ？",
+      "choices": [
+        "内球は絶縁されているため $q_a' = Q_1$（不変）、肉厚内 $E=0$ ゆえ $q_b' = -Q_1$（不変）。外部電界による $V_B' = \\frac{Q_1 + q_b' + q_c'}{4\\pi\\varepsilon_0 c} = 0$ より $q_c' = 0$（$\\sigma_c' = 0$）となる。よって外球殻の総電荷は $Q_2 \\to -Q_1$ に変化し、差 $\\Delta q_{\\text{to earth}} = Q_2 - (-Q_1) = Q_1 + Q_2$ が大地へ流出する（$Q_2 = 0$ なら $+Q_1$ が流出）。その結果、外部（$r \\ge c$）の電界・電位は完全に $E_r = 0,\\; V = 0$ に消滅するが、間隙（$a \\lt r \\lt b$）の電界 $E_r(r) = \\frac{Q_1}{4\\pi\\varepsilon_0 r^2}$ は接地前と全く変わらない",
+        "外球殻を接地すると球殻上の全電荷がすべて大地に逃げるため $q_b' = 0,\\; q_c' = 0$ となり、間隙の電界も外部と同じくゼロになる",
+        "内面電荷 $q_b' = -Q_1$ は不変だが、外球殻全体が接地されたため内球の電荷も半分 $Q_1/2$ へ減少する",
+        "外球殻接地後も外表面の電荷は $q_c' = Q_1$ のまま残り、大地からは $-Q_1$ が内面へ流入して合計ゼロになる"
+      ],
+      "answer": 0,
+      "noteLine": "Case 2（外球接地）：$q_a'=Q_1,\\ q_b'=-Q_1,\\ q_c'=0$；外部 $E=0,\\ V=0$ へ消滅、間隙 $E_r$ は完全不変",
+      "explanation": "【途中式と物理的メカニズム】① 接地とは「無限遠基準（大地）と同じ電位 $V_B' = 0$ に保つこと」であり、電荷がゼロになることではありません！外球殻の電位は $r \\ge c$ の電界の積分で決まり、ガウスの法則より外部電界は系の総電荷 $q_{\\text{tot}}' = q_a' + q_b' + q_c'$ に比例するので、$V_B' = V(c) = \\frac{q_{\\text{tot}}'}{4\\pi\\varepsilon_0 c} = 0 \\iff q_{\\text{tot}}' = 0$。② 一方、内球 A は絶縁されているので $q_a' = Q_1$ が保存され、肉厚内 $\\mathbf{E} = \\mathbf{0}$ より $q_b' = -Q_1$ も不変です（内面の $-Q_1$ は内球の $+Q_1$ に静電引力で強く束縛されているためアースへ逃げられません！）。③ したがって $Q_1 + (-Q_1) + q_c' = 0 \\implies q_c' = 0$ となります。つまり外表面に浮いていた $q_c = Q_1 + Q_2$ だけがアース線を通って大地へ流れ去り（正電荷の流出 $\\Delta q_{\\text{to earth}} = Q_1 + Q_2$、物理的には大地から電子が流入して外表面電荷を中和）、外部領域 $r \\ge c$ の電界・電位は完全にゼロに消滅します。一方、間隙 $a \\lt r \\lt b$ は $q_a' = Q_1$ が不変ゆえ電界 $E_r(r) = \\frac{Q_1}{4\\pi\\varepsilon_0 r^2}$ は 1 ミリも変化しません！"
+    },
+    {
+      "id": "em-css-01-q6",
+      "stepLabel": "Step 6 / 14：【Case 2：外球接地】接地後の内球電位 $V_A'$・電位降下 $\\Delta V_A$ と散逸静電エネルギー $\\Delta U$（2通り検算）",
+      "question": "Case 2（外球接地：$V_B' = 0,\\; q_a' = Q_1$）における接地後の内球電位 $V_A'$ [V]、Case 1（絶縁：$Q_1, Q_2$）から接地した際の内球電位変化 $\\Delta V_A = V_A' - V_A$ [V]、および静電エネルギー変化 $\\Delta U = U_2 - U_1$ [J]（導体のエネルギー公式 $U = \\frac{1}{2}\\sum Q_i V_i$ と空間電界エネルギー $\\int \\frac{\\varepsilon_0}{2}E^2 d\\tau$ の 2 通りで確認）として正しい組はどれ？",
+      "choices": [
+        "$V_A' = \\frac{Q_1}{4\\pi\\varepsilon_0}\\left(\\frac{1}{a} - \\frac{1}{b}\\right) \\gt 0$、電位変化 $\\Delta V_A = V_A' - V_A = -\\frac{Q_1 + Q_2}{4\\pi\\varepsilon_0 c}$（$Q_2 = 0$ なら $-\\frac{Q_1}{4\\pi\\varepsilon_0 c}$ だけ低下）。エネルギーは $U_1 = \\frac{1}{8\\pi\\varepsilon_0}\\left[Q_1^2\\left(\\frac{1}{a}-\\frac{1}{b}\\right) + \\frac{(Q_1+Q_2)^2}{c}\\right]$、$U_2 = \\frac{Q_1^2}{8\\pi\\varepsilon_0}\\left(\\frac{1}{a}-\\frac{1}{b}\\right)$ より $\\Delta U = -\\frac{(Q_1 + Q_2)^2}{8\\pi\\varepsilon_0 c} \\lt 0$ となり、これは Case 1 の外部空間（$r \\gt c$）の電界エネルギー $\\int_c^\\infty \\frac{\\varepsilon_0}{2}E^2\\cdot 4\\pi r^2\\,dr$ の消滅分と厳密一致する",
+        "外球殻を接地したので内球の電位も引きずられて必ず $V_A' = 0$ になり、エネルギーもすべて消えて $U_2 = 0$ になる",
+        "$V_A' = \\frac{Q_1}{4\\pi\\varepsilon_0}\\left(\\frac{1}{a} - \\frac{1}{b}\\right)$ だが、間隙の電界が変わらないため内球の電位も変化せず $\\Delta V_A = 0$、よって $\\Delta U = 0$ である",
+        "$V_A' = \\frac{Q_1}{4\\pi\\varepsilon_0 a}$ となり、接地前に比べて内球の電位は $\\frac{Q_1}{4\\pi\\varepsilon_0 b}$ だけ上昇する"
+      ],
+      "answer": 0,
+      "noteLine": "Case 2 電位・エネルギー：$V_A' = \\frac{Q_1}{4\\pi\\varepsilon_0}(\\frac{1}{a}-\\frac{1}{b})$、$\\Delta U = -\\frac{(Q_1+Q_2)^2}{8\\pi\\varepsilon_0 c}$（外部電界エネルギー散逸に一致）",
+      "explanation": "【2通り検算】① 電位：$V_B' = 0$ ゆえ $V_A' = V_B' + (V_A' - V_B') = 0 + \\frac{Q_1}{4\\pi\\varepsilon_0}(\\frac{1}{a}-\\frac{1}{b})$。Step 4 の $V_A$ と比べると、外部（$r \\ge c$）の積分項 $\\frac{Q_1+Q_2}{4\\pi\\varepsilon_0 c}$ だけが丸ごと消えたため $\\Delta V_A = -\\frac{Q_1+Q_2}{4\\pi\\varepsilon_0 c}$ だけ電位が下がります（$Q_1 + Q_2 \\gt 0$ なら低下！）。② 導体公式によるエネルギー検算：絶縁時は $U_1 = \\frac{1}{2}Q_1 V_A + \\frac{1}{2}Q_2 V_B = \\frac{Q_1^2}{8\\pi\\varepsilon_0}(\\frac{1}{a}-\\frac{1}{b}) + \\frac{Q_1(Q_1+Q_2) + Q_2(Q_1+Q_2)}{8\\pi\\varepsilon_0 c} = \\frac{1}{8\\pi\\varepsilon_0}\\left[Q_1^2(\\frac{1}{a}-\\frac{1}{b}) + \\frac{(Q_1+Q_2)^2}{c}\\right]$。接地後は $V_B'=0$ なので $U_2 = \\frac{1}{2}Q_1 V_A' + \\frac{1}{2}(-Q_1)(0) = \\frac{Q_1^2}{8\\pi\\varepsilon_0}(\\frac{1}{a}-\\frac{1}{b})$。差は $\\Delta U = -\\frac{(Q_1+Q_2)^2}{8\\pi\\varepsilon_0 c}$！③ 空間エネルギー検算：接地前後で間隙（$a \\lt r \\lt b$）の電界は完全同一なので間隙エネルギーは変化せず、外部（$r \\gt c$）のエネルギー $\\int_c^\\infty \\frac{\\varepsilon_0}{2}\\left(\\frac{Q_1+Q_2}{4\\pi\\varepsilon_0 r^2}\\right)^2 4\\pi r^2\\,dr = \\frac{(Q_1+Q_2)^2}{8\\pi\\varepsilon_0 c}$ だけがアース線の抵抗や放電スパーク・電磁波として散逸し、両者が 100% 一致します！"
+    },
+    {
+      "id": "em-css-01-q7",
+      "stepLabel": "Step 7 / 14：【Case 3：内球接地】外球絶縁（総電荷 $Q_2 \\gt 0$）・内球接地（$V_A''=0$）における電荷の連鎖関係",
+      "question": "ここからは試験で最も間違えやすい Case 3（内球接地・外球絶縁）を扱う。外球殻 B を絶縁して正の総電荷 $Q_2 \\gt 0$ [C] を保ったまま、内球 A を外球殻と非接触の絶縁貫通細線を通して大地に接地した（$V_A'' = 0$ [V]）。定常状態における内球の未知表面電荷を $q_a''$ とおくとき、$q_a''$ の有無と外球殻の内面・外表面の電荷 $q_b'', q_c''$ の関係式として正しいものはどれ？",
+      "choices": [
+        "外球殻の電位 $V_B'' \\neq 0$ の影響を受けるため、内球が接地（$V_A'' = 0$）されていても電荷は $q_a'' \\neq 0$ となり、大地から反対符号の電荷が流入する。肉厚内（$b \\lt r \\lt c$）の $\\mathbf{E} = \\mathbf{0}$ より $q_b'' = -q_a''$、外球殻の電荷保存則（$q_b'' + q_c'' = Q_2$）より $q_c'' = Q_2 - q_b'' = Q_2 + q_a''$ の連鎖関係が成り立つ",
+        "内球 A を接地するとアースにつながる導体球の電荷は必ずゼロになるため $q_a'' = 0$ となり、よって $q_b'' = 0,\\; q_c'' = Q_2$ である",
+        "外球殻の正味電荷 $Q_2$ により外球殻内面に $-Q_2$ が集まるため、内球には $q_a'' = +Q_2$ の正電荷が誘導される",
+        "細い接地線が外球殻を貫通するため、外球殻の電荷 $Q_2$ も自動的に大地へ逃げて $q_c'' = 0$ になる"
+      ],
+      "answer": 0,
+      "noteLine": "Case 3 電荷連鎖：$V_A''=0$ でも $q_a'' \\neq 0$；肉厚 $E=0 \\implies q_b''=-q_a''$、絶縁保存 $\\implies q_c''=Q_2+q_a''$",
+      "explanation": "【最大の罠を回避する思考法】「接地 $= Q = 0$」という思い込みは電磁気試験で最大の失点源です！接地が規定するのは「電荷 $= 0$」ではなく「電位 $V = 0$」です。正電荷 $Q_2 \\gt 0$ を持つ外球殻の内側は正電位 $V_B'' \\gt 0$ に持ち上げられているため、もし仮に $q_a'' = 0$ だとすると内球と外球の間の電界がゼロで $V_A'' = V_B'' \\gt 0 \\neq 0$ となり接地条件に矛盾します！そのため、大地から負の誘導電荷 $q_a'' \\lt 0$ が内球へ流れ込み、外球殻内面に $+|q_a''| = -q_a''$ を誘導して内向きの電界を作ることで、外球から内球へ向かって電位をちょうど $0$ [V] まで引き下げます。あとは絶縁保存則 $q_b'' + q_c'' = Q_2$ から機械的に $q_c'' = Q_2 + q_a''$ と表せます！"
+    },
+    {
+      "id": "em-css-01-q8",
+      "stepLabel": "Step 8 / 14：【Case 3：内球接地】電位方程式 $V_A'' = 0$ からの誘導電荷 $q_a''$ と外表面電荷 $q_c''$ の導出",
+      "question": "Step 7 の電荷関係 $q_b'' = -q_a'',\\; q_c'' = Q_2 + q_a''$ を Step 4 の電位公式に当てはめ、内球の接地条件 $V_A'' = \\frac{1}{4\\pi\\varepsilon_0}\\left[q_a''\\left(\\frac{1}{a} - \\frac{1}{b}\\right) + \\frac{Q_2 + q_a''}{c}\\right] = 0$ を解く。誘導電荷 $q_a''$ [C]、外球殻内面電荷 $q_b''$ [C]、および外表面電荷 $q_c''$ [C] の正しい組はどれ？",
+      "choices": [
+        "$q_a''\\left(\\frac{1}{a} - \\frac{1}{b} + \\frac{1}{c}\\right) = -\\frac{Q_2}{c}$ より、$q_a'' = -\\frac{Q_2 / c}{\\frac{1}{a} - \\frac{1}{b} + \\frac{1}{c}} = -\\frac{ab}{bc - ac + ab}Q_2 \\lt 0$。したがって $q_b'' = -q_a'' = +\\frac{ab}{bc - ac + ab}Q_2 \\gt 0$、$q_c'' = Q_2 + q_a'' = \\frac{c(b - a)}{bc - ac + ab}Q_2 \\gt 0$（すべての面で $0 \\lt |q_a''| \\lt Q_2$ が成り立つ）",
+        "$q_a'' = -\\frac{a}{c}Q_2$ であり、内半径 $b$ には全く依存しない",
+        "$q_a'' = -\\frac{Q_2 / c}{\\frac{1}{a} + \\frac{1}{b} + \\frac{1}{c}} = -\\frac{ab}{bc + ac + ab}Q_2$ である",
+        "外球殻の電位から負電荷が引き寄せられるため $q_a'' = -Q_2$ となり、外表面電荷は $q_c'' = 0$ になる"
+      ],
+      "answer": 0,
+      "noteLine": "Case 3 誘導電荷：$q_a'' = -\\frac{Q_2/c}{1/a - 1/b + 1/c} = -\\frac{ab}{bc-ac+ab}Q_2 \\lt 0$、$q_c'' = \\frac{c(b-a)}{bc-ac+ab}Q_2 \\gt 0$",
+      "explanation": "【途中式と符号・極限確認】① 電位条件：$V_A'' = V_B'' + (V_A'' - V_B'') = \\frac{q_c''}{4\\pi\\varepsilon_0 c} + \\frac{q_a''}{4\\pi\\varepsilon_0}(\\frac{1}{a}-\\frac{1}{b}) = 0$ に $q_c'' = Q_2 + q_a''$ を代入して整理すると、$q_a''\\left(\\frac{1}{a} - \\frac{1}{b} + \\frac{1}{c}\\right) = -\\frac{Q_2}{c}$。② 通分：$\\frac{1}{a} - \\frac{1}{b} + \\frac{1}{c} = \\frac{bc - ac + ab}{abc}$。ここで $0 \\lt a \\lt b \\lt c$ より $bc - ac = c(b - a) \\gt 0$ なので分母は必ず正です！よって $q_a'' = -\\frac{Q_2/c}{(bc - ac + ab)/(abc)} = -\\frac{ab}{bc - ac + ab}Q_2 \\lt 0$。③ $q_c'' = Q_2\\left(1 - \\frac{ab}{bc - ac + ab}\\right) = \\frac{c(b - a)}{bc - ac + ab}Q_2 \\gt 0$。④ 検算（薄肉極限 $c \\to b^+$）：$q_a'' \\to -\\frac{ab}{b^2 - ab + ab}Q_2 = -\\frac{a}{b}Q_2$ となり、半径 $a$ の接地導体球と半径 $b$ の点電荷（あるいは薄殻 $Q_2$）による電気影像法の公式 $q' = -(a/b)q$ と完璧に一致します！"
+    },
+    {
+      "id": "em-css-01-q9",
+      "stepLabel": "Step 9 / 14：【Case 3：内球接地】外球電位 $V_B''$・間隙の内向き電界・並列容量等価回路 $C_{\\text{total}} = C_{ab} + C_c$",
+      "question": "Step 8 で求めた Case 3（内球接地 $V_A'' = 0$、外球絶縁・総電荷 $Q_2 \\gt 0$）において、外球殻の電位 $V_B''$ [V]、間隙（$a \\lt r \\lt b$）と外部（$r \\gt c$）の電界 $\\mathbf{E}(r) = E_r(r)\\mathbf{e}_r$ の向き、および「外球殻 B の実効静電容量 $C_{\\text{total}} = Q_2 / V_B''$」の回路的解釈としてすべて正しいものはどれ？",
+      "choices": [
+        "外球電位は $V_B'' = \\frac{q_c''}{4\\pi\\varepsilon_0 c} = \\frac{Q_2}{4\\pi\\varepsilon_0}\\frac{b - a}{bc - ac + ab} \\gt 0$。間隙（$a \\lt r \\lt b$）の電界は $E_r = \\frac{q_a''}{4\\pi\\varepsilon_0 r^2} \\lt 0$（高電位の外球内面から $V_A''=0$ の内球へ向かう内向き）、外部（$r \\gt c$）は $E_r = \\frac{q_c''}{4\\pi\\varepsilon_0 r^2} \\gt 0$（外向き）。内球・無限遠ともに基準電位 $0$ V ゆえ、外球 B は内側容量 $C_{ab} = \\frac{4\\pi\\varepsilon_0 ab}{b - a}$ と外側孤立球容量 $C_c = 4\\pi\\varepsilon_0 c$ の「並列接続」と等価になり、$C_{\\text{total}} = C_{ab} + C_c = 4\\pi\\varepsilon_0\\frac{bc - ac + ab}{b - a}$、電荷比は $q_b'' : q_c'' = C_{ab} : C_c$ となる",
+        "内側コンデンサ $C_{ab}$ と外側孤立球 $C_c$ は「直列接続」と等価になるため、合成容量は $\\frac{1}{C_{\\text{total}}} = \\frac{1}{C_{ab}} + \\frac{1}{C_c}$ である",
+        "間隙（$a \\lt r \\lt b$）の電界は、外球殻の正電荷 $Q_2 \\gt 0$ による遮蔽が効くため必ず $E_r = 0$ となり、電位も $V_B'' = \\frac{Q_2}{4\\pi\\varepsilon_0 c}$ で変わらない",
+        "間隙の電界は外向き（$E_r \\gt 0$）であり、$V_B'' \\lt V_A'' = 0$（外球電位は負）となる"
+      ],
+      "answer": 0,
+      "noteLine": "Case 3 並列容量：$V_B'' = \\frac{Q_2}{C_{ab}+C_c} = \\frac{Q_2(b-a)}{4\\pi\\varepsilon_0(bc-ac+ab)}$；間隙 $E_r \\lt 0$（内向き）、$q_b'':q_c''=C_{ab}:C_c$",
+      "explanation": "【回路等価モデルによる鮮やかすぎる検算！】内球接地（$V_A'' = 0$）かつ無限遠基準（$V(\\infty) = 0$）ということは、外球殻 B（電位 $V_B''$）から見て「内側の $r=a$（0 V）との間の同心球コンデンサ $C_{ab} = \\frac{4\\pi\\varepsilon_0 ab}{b-a}$」と「外側の $r=\\infty$（0 V）との間の孤立球コンデンサ $C_c = 4\\pi\\varepsilon_0 c$」が同じ電位差 $V_B'' - 0$ を共有する「並列接続」そのものです！したがって合成容量は足し算 $C_{\\text{total}} = C_{ab} + C_c = 4\\pi\\varepsilon_0\\left(\\frac{ab}{b-a} + c\\right) = 4\\pi\\varepsilon_0\\frac{ab + bc - ac}{b - a}$。すると $V_B'' = \\frac{Q_2}{C_{\\text{total}}} = \\frac{Q_2}{4\\pi\\varepsilon_0}\\frac{b-a}{bc-ac+ab}$ が 1 行で出ます！さらに各容量の蓄える電荷は $q_b'' = C_{ab} V_B'' = \\frac{ab}{bc-ac+ab}Q_2$、$q_c'' = C_c V_B'' = \\frac{c(b-a)}{bc-ac+ab}Q_2$ となり Step 8 の解と完全一致！また内面 $q_b'' \\gt 0$・内球 $q_a'' \\lt 0$ より間隙電界は必ず内向き（$E_r \\lt 0$）になります。"
+    },
+    {
+      "id": "em-css-01-q10",
+      "stepLabel": "Step 10 / 14：【静電遮蔽①：外→内】外部電荷・外部電界から内部空間が守られる機構（絶縁 vs 外球接地）",
+      "question": "同心導体球殻 B（外半径 $c$）の外側空間（$r \\gt c$）に任意の外部電荷（例えば点電荷 $Q_{\\text{ext}}$ や一様外部電界 $\\mathbf{E}_0$）を近づけたときの「外部から内部への静電遮蔽（外→内）」について、外球殻が「絶縁」の場合と「外球接地」の場合の正しい比較はどれ？",
+      "choices": [
+        "外球殻が絶縁でも接地でも、外表面（$r = c$）の自由電荷が外部電界を打ち消すように非一様再配置し、肉厚内 $\\mathbf{E} = \\mathbf{0}$・内壁（$r = b$）は等電位 $V_B$ に保たれる。一意性定理より内部空間（$r \\lt b$）の電界 $\\mathbf{E}(\\mathbf{r})$・電位差 $V_A - V_B$・内球および内面の電荷分布は外部電荷に一切影響されない（完全遮蔽）。ただし絶縁では外部電荷に応じて系全体の絶対電位 $V_B$ と内部電位 $V(r)$ が一様にシフトするのに対し、外球接地では $V_B = 0$ に固定され絶対電位も外部から完全独立になる",
+        "外球殻を絶縁した状態では外部電界がそのまま導体殻を通過するため、内部の電界 $\\mathbf{E}(\\mathbf{r})$ を遮蔽するには必ず外球殻を接地しなければならない",
+        "外球殻を接地すると外部電荷 $Q_{\\text{ext}}$ からの誘導電荷が球殻内面（$r = b$）にも染み出すため、内部電界 $\\mathbf{E}(a \\lt r \\lt b)$ が乱れる",
+        "外部に一様電界 $\\mathbf{E}_0$ をかけても、球殻の外表面（$r = c$）上の電荷密度 $\\sigma_c$ は常に球対称で一様なまま変化しない"
+      ],
+      "answer": 0,
+      "noteLine": "遮蔽(外→内)：絶縁・接地とも内壁等電位ゆえ内部電界 $\\mathbf{E}_{\\text{in}}$ は完全不変（接地で絶対電位も固定）",
+      "explanation": "【一意性定理による厳密証明】外部に点電荷 $Q_{\\text{ext}}$ や外部電界 $\\mathbf{E}_0$ を置くと、球殻の外表面（$r = c$）の自由電子が移動して表面電荷分布 $\\sigma_c(\\theta, \\varphi)$ が非一様（外部の正電荷に近い側が負、遠い側が正）になり、球殻肉厚内および内側からの外部電界をちょうど 0 に打ち消します。すると内壁面 $r = b$ 上の電位は至るところ一定値 $V_B$ となります。閉領域 $r \\lt b$ において、内部の電荷配置と境界電位 $V|_{r=b} = V_B$（定数）が同じなら、ディリクレ境界値問題の一意性定理より内部の電界 $\\mathbf{E} = -\\nabla V$ はただ 1 つに決まり、外部がどう変わろうと微動だにしません！絶縁と接地の違いは「その境界定数 $V_B$ 自体が外部電荷の作る電位でシフトするか（絶縁）、$V_B = 0$ に釘付けされるか（接地）」のみです。"
+    },
+    {
+      "id": "em-css-01-q11",
+      "stepLabel": "Step 11 / 14：【静電遮蔽②：内→外＆偏心配置】内・外表面電荷の対称性と「外球接地必須」の非対称性",
+      "question": "次に内球 A（電荷 $Q_1 \\gt 0$）を球殻の中心 $O$ からずれた位置（偏心位置、ただし球殻内壁に接触しない）に動かしたときの「内部から外部への静電遮蔽（内→外）」と表面電荷分布について、すべて正しい記述はどれ？",
+      "choices": [
+        "内球を偏心させると、球殻内面（$r = b$）の総誘導電荷は $q_b = -Q_1$ のままだが面電荷密度 $\\sigma_b(\\theta, \\varphi)$ は内球に近い側で濃く非一様になる。しかし肉厚内 $\\mathbf{E} = \\mathbf{0}$ により内部の非対称情報が遮断され、外表面（$r = c$）は電位一定 $V_B$ の球対称境界条件に従うため、外表面の面電荷密度 $\\sigma_c$ は厳密に一様なままとなる。また絶縁（$Q_2$）では $q_c = Q_1 + Q_2$ が外部へ電界 $E_r = \\frac{Q_1 + Q_2}{4\\pi\\varepsilon_0 r^2}$ を漏洩させるため内→外の電界遮蔽はできず、外球接地（$V_B = 0 \\implies \\sigma_c \\equiv 0$）によってのみ内→外の完全遮蔽が成立する",
+        "内球を偏心させると外表面の面電荷密度 $\\sigma_c(\\theta, \\varphi)$ も内球に近い側へ偏って濃くなるため、外部空間の電界から内球のずれの位置を特定できる",
+        "内球を偏心させると、ガウス面の対称性が崩れるため球殻内面の総誘導電荷 $q_b$ は $-Q_1$ からずれてしまう",
+        "内→外の遮蔽でも絶縁状態の球殻だけで外部電界をゼロにでき、外球を接地する必要はない"
+      ],
+      "answer": 0,
+      "noteLine": "遮蔽(内→外＆偏心)：偏心で内面 $\\sigma_b$ 非一様でも外面 $\\sigma_c$ は一様；内→外の電界遮蔽は「外球接地($q_c=0$)」のみ可能",
+      "explanation": "【試験最頻出の偏心＆非対称性！】① ガウス面は任意の閉曲面で成立するため、内球が偏心しても肉厚内に閉曲面 $S$ をとれば常に $q_b = -Q_1$ です。ただし内球に近い内壁部分ほど電気力線が集中するため $\\sigma_b(\\theta, \\varphi)$ は偏在します。② 一方、肉厚内は $\\mathbf{E} = \\mathbf{0}$ で内部と外部の電界が完全に断絶しているため、外部領域（$r \\gt c$）の電位 $V$ は「$r = c$ で等電位 $V_B$、$r \\to \\infty$ で $0$（他の外部電荷なし）」という完全球対称なラプラス問題になり、外表面電荷密度 $\\sigma_c = -\\varepsilon_0 \\left.\\frac{\\partial V}{\\partial r}\\right|_{c^+} = \\frac{q_c}{4\\pi c^2}$ は偏心に一切依らず完璧に一様分布になります！（外部の観測者には中心に点電荷があるのと区別不能＝角度情報が消滅！）。③ ただし、外球が絶縁だと総量 $q_c = Q_1 + Q_2$ の分だけ外部へ電界が漏れてしまうため、内部の変化（$Q_1$ の増減）を外部に一切漏らさない「完全静電遮蔽」には外球接地（$q_c = 0$）が絶対不可欠です！"
+    },
+    {
+      "id": "em-css-01-q12",
+      "stepLabel": "Step 12 / 14：【発展・統合】2 導体系の電位係数行列 $P$ と導線による A-B 短絡スイッチ操作",
+      "question": "内球 A（総電荷 $Q_A = q_a$）と外球殻 B（総電荷 $Q_B = q_b + q_c$）からなる 2 導体系の電位を、電位係数 $p_{ij}$ を用いて $V_A = p_{11} Q_A + p_{12} Q_B,\\; V_B = p_{21} Q_A + p_{22} Q_B$ と表す。Step 4 の結果から決まる電位係数 $p_{ij}$ の値、および Case 1（$Q_A = Q_1,\\; Q_B = Q_2$）の状態で「スイッチを閉じて内球 A と外球殻 B を細い導線で短絡（$V_A = V_B$）」した後の最終電荷配分（ファラデーの氷桶の原理）として正しい組はどれ？",
+      "choices": [
+        "$p_{11} = \\frac{1}{4\\pi\\varepsilon_0}\\left(\\frac{1}{a} - \\frac{1}{b} + \\frac{1}{c}\\right)$、$p_{12} = p_{21} = p_{22} = \\frac{1}{4\\pi\\varepsilon_0 c}$（外球が内球を包むため $p_{12} = p_{22}$ が成立）。A と B を短絡すると $V_A - V_B = \\frac{q_a^{\\text{fin}}}{4\\pi\\varepsilon_0}\\left(\\frac{1}{a} - \\frac{1}{b}\\right) = 0$ より $q_a^{\\text{fin}} = 0,\\; q_b^{\\text{fin}} = 0$ となり、内球の電荷 $Q_1$ は 100% すべて外球殻の外表面へ移動して $q_c^{\\text{fin}} = Q_1 + Q_2$ となる（さらに「Case 2 で外球接地 $\\to$ 接地解除し絶縁 $\\to$ A-B 短絡」と操作すると系全体が完全に中和し $q_a = q_b = q_c = 0$ になる）",
+        "$p_{11} = \\frac{1}{4\\pi\\varepsilon_0 a}$、$p_{12} = \\frac{1}{4\\pi\\varepsilon_0 b}$、$p_{22} = \\frac{1}{4\\pi\\varepsilon_0 c}$ であり、A と B を短絡すると内球と外球に容量比で半分ずつ電荷が残る",
+        "A と B を短絡しても、内球の半径 $a$ と外球の外半径 $c$ に比例して $q_a^{\\text{fin}} = \\frac{a}{a + c}(Q_1 + Q_2)$ が内球に残る",
+        "$p_{12} \\neq p_{21}$ となり、内球から外球への影響と外球から内球への影響は非対称になる"
+      ],
+      "answer": 0,
+      "noteLine": "電位係数＆短絡：$p_{11}=k_e(\\frac{1}{a}-\\frac{1}{b}+\\frac{1}{c}),\\ p_{12}=p_{21}=p_{22}=\\frac{k_e}{c}$；A-B 短絡で内球電荷は 100% 外面へ移行（$q_a=q_b=0$）",
+      "explanation": "【途中式と物理の美しさ】Step 4 の式 $V_A = \\frac{1}{4\\pi\\varepsilon_0}(\\frac{1}{a}-\\frac{1}{b}+\\frac{1}{c})Q_1 + \\frac{1}{4\\pi\\varepsilon_0 c}Q_2$、$V_B = \\frac{1}{4\\pi\\varepsilon_0 c}Q_1 + \\frac{1}{4\\pi\\varepsilon_0 c}Q_2$ の係数をそのまま読み取れば、電位係数行列の相反性 $p_{12} = p_{21}$ に加え「一方が他方を完全に囲む系では $p_{12} = p_{22}$」という一般法則まで見えます！そして A と B を導線で結ぶと 1 つの連結した閉導体になるため内部の空洞壁（$r = a, b$）には電荷が存在できず、$V_A = V_B \\implies q_a^{\\text{fin}} = 0,\\; q_b^{\\text{fin}} = 0$ となり、A にあった電荷 $Q_1$ はいくら大きかろうと、外球にすでにどれほど同符号の巨大な正電荷 $Q_2$ が溜まっていようと（電位差で決まるため！）、100% 外球外表面へ吸い上げられます。これが何百万ボルトも発生できるヴァンデグラフ起電機の動作原理そのものです！"
+    },
+    {
+      "id": "em-css-01-q13",
+      "stepLabel": "Step 13 / 14：【数値検算】$a=0.10\\,\\text{m}, b=0.20\\,\\text{m}, c=0.30\\,\\text{m}, Q_1=6.0\\,\\text{nC}, Q_2=3.0\\,\\text{nC}$ での全ケース比較",
+      "question": "クーロン定数 $k_e = \\frac{1}{4\\pi\\varepsilon_0} = 9.0\\times 10^9\\ \\text{N}\\cdot\\text{m}^2/\\text{C}^2$ とし、$a = 0.10\\ \\text{m}$、$b = 0.20\\ \\text{m}$、$c = 0.30\\ \\text{m}$、$Q_1 = 6.0\\ \\text{nC}$、$Q_2 = 3.0\\ \\text{nC}$ とする。(1) Case 1（絶縁：$Q_1, Q_2$）における $q_c, V_B, V_A$ と間隙電界 $E_r(0.15\\ \\text{m})$・外部電界 $E_r(0.60\\ \\text{m})$、(2) Case 2（外球接地：$Q_1$ 保存, $V_B'=0$）における $V_A'$ とエネルギー減少 $|\\Delta U|$、および (3) Case 3（内球接地 $V_A''=0$, 外球絶縁・総電荷 $Q_2=3.0\\ \\text{nC}$）における $q_a'', q_c'', V_B''$ と $E_r(0.15\\ \\text{m})$ としてすべて正しい組はどれ？",
+      "choices": [
+        "(1) Case 1：$q_c = +9.0\\ \\text{nC},\\; V_B = 270\\ \\text{V},\\; V_A = 540\\ \\text{V},\\; E_r(0.15\\ \\text{m}) = +2400\\ \\text{V/m},\\; E_r(0.60\\ \\text{m}) = +225\\ \\text{V/m}$。(2) Case 2：$q_c' = 0,\\; V_A' = 270\\ \\text{V},\\; |\\Delta U| = 1.215\\ \\mu\\text{J}$（$E_r(0.15\\ \\text{m}) = +2400\\ \\text{V/m}$ 不変、$E_r(0.60\\ \\text{m}) = 0$）。(3) Case 3：$q_a'' = -1.2\\ \\text{nC},\\; q_c'' = +1.8\\ \\text{nC},\\; V_B'' = 54\\ \\text{V},\\; E_r(0.15\\ \\text{m}) = -480\\ \\text{V/m}$（内向き）",
+        "(1) Case 1：$V_B = 270\\ \\text{V},\\; V_A = 810\\ \\text{V}$。(2) Case 2：$V_A' = 540\\ \\text{V}$。(3) Case 3：$q_a'' = 0\\ \\text{nC},\\; V_B'' = 90\\ \\text{V}$",
+        "(1) Case 1：$V_B = 90\\ \\text{V},\\; V_A = 540\\ \\text{V}$。(2) Case 2：$V_A' = 450\\ \\text{V},\\; |\\Delta U| = 0.405\\ \\mu\\text{J}$。(3) Case 3：$q_a'' = -1.5\\ \\text{nC},\\; V_B'' = 45\\ \\text{V}$",
+        "(1) Case 1：$q_c = +3.0\\ \\text{nC},\\; V_B = 90\\ \\text{V}$。(3) Case 3：$q_a'' = -1.2\\ \\text{nC},\\; q_c'' = +3.0\\ \\text{nC},\\; V_B'' = 90\\ \\text{V}$"
+      ],
+      "answer": 0,
+      "noteLine": "数値検算：Case1($V_B=270\\text{V},V_A=540\\text{V}$)、Case2($V_A'=270\\text{V},\\Delta U=-1.215\\mu\\text{J}$)、Case3($q_a''=-1.2\\text{nC},V_B''=54\\text{V},E=-480\\text{V/m}$)",
+      "explanation": "【途中計算（すべて厳密計算！）】まず逆数差は $\\frac{1}{a}-\\frac{1}{b} = 10 - 5 = 5\\ \\text{m}^{-1}$、$\\frac{1}{c} = \\frac{10}{3}\\ \\text{m}^{-1}$、$\\frac{1}{a}-\\frac{1}{b}+\\frac{1}{c} = \\frac{25}{3}\\ \\text{m}^{-1}$。また $k_e Q_1 = 9.0\\times 6.0 = 54\\ \\text{V}\\cdot\\text{m}$、$k_e Q_2 = 9.0\\times 3.0 = 27\\ \\text{V}\\cdot\\text{m}$、$k_e(Q_1+Q_2) = 81\\ \\text{V}\\cdot\\text{m}$。① Case 1：$q_c = 6.0 + 3.0 = 9.0\\ \\text{nC}$、$V_B = \\frac{81}{0.30} = 270\\ \\text{V}$、$V_A - V_B = 54\\times 5 = 270\\ \\text{V}$ ゆえ $V_A = 270 + 270 = 540\\ \\text{V}$。$E_r(0.15) = \\frac{54}{0.15^2} = \\frac{54}{0.0225} = 2400\\ \\text{V/m}$、$E_r(0.60) = \\frac{81}{0.36} = 225\\ \\text{V/m}$。② Case 2：$V_B'=0,\\; V_A'=270\\ \\text{V}$、$U_1 = \\frac{1}{2}(6.0\\times 540 + 3.0\\times 270)\\times 10^{-9} = (1.620 + 0.405)\\ \\mu\\text{J} = 2.025\\ \\mu\\text{J}$、$U_2 = \\frac{1}{2}(6.0\\times 270)\\times 10^{-9} = 0.810\\ \\mu\\text{J}$ ゆえ $|\\Delta U| = 1.215\\ \\mu\\text{J} = \\frac{81\\times 9.0\\times 10^{-9}}{2\\times 0.30}$ と厳密一致！③ Case 3：比 $\\frac{1/c}{1/a - 1/b + 1/c} = \\frac{10/3}{25/3} = \\frac{2}{5} = 0.40$ ゆえ $q_a'' = -0.40\\times 3.0 = -1.2\\ \\text{nC}$、$q_c'' = 3.0 - 1.2 = +1.8\\ \\text{nC}$、$V_B'' = \\frac{9.0\\times 1.8}{0.30} = 54\\ \\text{V}$（別検算：$V_A'' = 54 + 9.0(-1.2)(5) = 54 - 54 = 0\\ \\text{V}$！）、$E_r(0.15) = \\frac{9.0\\times(-1.2)}{0.0225} = -480\\ \\text{V/m}$ です！"
+    },
+    {
+      "id": "em-css-01-q14",
+      "stepLabel": "Step 14 / 14：【総検算】全公式の単位・次元および 4 つの極限条件（$c\\to b^+,\\; c\\to\\infty,\\; b\\to a^+,\\; a\\to 0$）",
+      "question": "本問で導いたすべての結果について、単位・次元および 4 つの極限条件（① 薄肉極限 $c \\to b^+$、② 外球無限遠極限 $b, c \\to \\infty$ または $c \\to \\infty$、③ 内外球接触極限 $b \\to a^+$、④ 点電荷極限 $a \\to 0$）での妥当性検算としてすべて正しいものはどれ？",
+      "choices": [
+        "単位次元：$[\\frac{Q}{4\\pi\\varepsilon_0 r}] = \\text{V}$、$[\\frac{Q}{4\\pi\\varepsilon_0 r^2}] = \\text{V/m}$、$[4\\pi\\varepsilon_0 a] = \\text{F}$、および Case 3 の比 $\\frac{ab}{bc - ac + ab}$ は無次元（かつ $0 \\lt \\frac{ab}{bc - ac + ab} \\lt 1$）で全式整合。極限：① 薄肉 $c \\to b^+$ で Case 1 の $V_A \\to \\frac{Q_1}{4\\pi\\varepsilon_0 a} + \\frac{Q_2}{4\\pi\\varepsilon_0 b}$、Case 3 の $q_a'' \\to -\\frac{a}{b}Q_2$（接地導体球の影像誘導比に一致）。② $b, c \\to \\infty$ で Case 1・2 は孤立導体球 $V_A \\to \\frac{Q_1}{4\\pi\\varepsilon_0 a}$ に帰着；Case 3 で $c \\to \\infty$ なら $V_B'' \\to 0,\\; q_a'' \\to 0$。③ $b \\to a^+$ で Case 1 の $V_A - V_B \\to 0$、Case 3 は外球ごと接地されたのと同値となり $q_a'' \\to -Q_2,\\; q_c'' \\to 0,\\; V_B'' \\to 0$。④ $a \\to 0$ では Case 3 の $q_a'' \\to 0$（点には有限電位用の電荷を誘起できない）かつ $V_B'' \\to \\frac{Q_2}{4\\pi\\varepsilon_0 c}$ となる",
+        "③ 内外球接触極限 $b \\to a^+$ をとると、Case 3 の誘導電荷は $q_a'' \\to 0$ になり外球の電位は $V_B'' \\to \\frac{Q_2}{4\\pi\\varepsilon_0 c}$ に保たれる",
+        "① 薄肉極限 $c \\to b^+$ をとると、Case 3 の誘導電荷は球殻の厚みが消えるため $q_a'' \\to 0$ となる",
+        "② Case 2（外球接地）において $b \\to \\infty$（$a$ 有限）としても、内球電位 $V_A'$ は孤立導体球電位 $\\frac{Q_1}{4\\pi\\varepsilon_0 a}$ に一致せず常に $0$ に近づく"
+      ],
+      "answer": 0,
+      "noteLine": "総検算OK：全次元整合；$c\\to b^+$（$q_a''\\to -\\frac{a}{b}Q_2$）、$c\\to\\infty$、$b\\to a^+$（$q_a''\\to -Q_2, V_B''\\to 0$）、$a\\to 0$ 全極限一致",
+      "explanation": "【極限チェックの破壊力】複雑な記号式 $q_a'' = -\\frac{ab}{bc - ac + ab}Q_2$ や $V_B'' = \\frac{Q_2(b-a)}{4\\pi\\varepsilon_0(bc - ac + ab)}$ が本当に正しいか一発で見抜くのが極限チェックです！① 薄肉 $c = b$ なら $bc - ac + ab = b^2$ ゆえ $q_a'' = -\\frac{a}{b}Q_2$（半径 $a$ の接地導体球を外半径 $b$ の薄殻で囲んだ系）。② $b, c \\to \\infty$ の外球除去極限では Case 1・2 ともに孤立球 $V_A = \\frac{Q_1}{4\\pi\\varepsilon_0 a},\\; C = 4\\pi\\varepsilon_0 a$ を再現し、Case 3 では $c \\to \\infty$ で外球がゼロ電位になって内球への誘導 $q_a'' \\to 0$。③ $b \\to a^+$ で内球と外球が接触すると、Case 3 では外球が直接アースにつながるのと同じなので $V_B'' \\to 0$ となり、外球の全電荷 $Q_2$ が内球経由でアースへ逃げる（つまり $q_a'' = -Q_2$ を受け取って $q_c'' = 0$ にする！）という物理と 100% 合致します。④ $a \\to 0$ では $C_{ab} \\to 0$ なので内球は外球から絶縁されたのと同じになり $q_a'' \\to 0,\\; V_B'' \\to \\frac{Q_2}{4\\pi\\varepsilon_0 c}$。これで EM-2-6 完全攻略です！"
+    }
+  ]
+}
