@@ -307,7 +307,9 @@
       "category": "circuits",
       "topic": "交流電力：三電圧計法・三電流計法による電力測定",
       "detail": "V, V_R, V_L, R の実効値測定から余弦定理とフェーザ図で負荷有効電力 P と力率 cosθ を導出",
-      "status": "pending"
+      "status": "done",
+      "setFile": "./data/sets/basic-circuits-three-meter-power.json",
+      "completedAt": "2026-12-14"
     },
     {
       "id": "em-2-8",

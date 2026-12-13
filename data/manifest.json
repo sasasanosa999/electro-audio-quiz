@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-13T12:05:08.532Z",
-  "setCount": 39,
-  "totalQuestions": 472,
+  "generatedAt": "2026-12-13T15:08:44.495Z",
+  "setCount": 40,
+  "totalQuestions": 486,
   "files": [
     "./data/sets/advanced-amp-01.json",
     "./data/sets/advanced-dac-01.json",
@@ -23,6 +23,7 @@
     "./data/sets/basic-circuits-rc-transient.json",
     "./data/sets/basic-circuits-rlc-phasor.json",
     "./data/sets/basic-circuits-series-rlc-phasor.json",
+    "./data/sets/basic-circuits-three-meter-power.json",
     "./data/sets/basic-circuits-transmission-line.json",
     "./data/sets/basic-circuits-waveform-params.json",
     "./data/sets/basic-em-ampere-line.json",

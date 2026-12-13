@@ -1,0 +1,241 @@
+{
+  "id": "basic-circuits-three-meter-power-01",
+  "mode": "basic",
+  "category": "circuits",
+  "title": "EC-2-7：交流電力（三電圧計法・三電流計法による電力測定）",
+  "createdAt": "2026-12-14",
+  "diagram": "./assets/diagrams/basic-circuits-three-meter-power.svg",
+  "examPrompt": "定常正弦波単相交流回路（周波数 $f = 50.0\\ \\text{Hz}$、角周波数 $\\omega = 2\\pi f = 100\\pi\\ \\text{rad/s}$、虚数単位 $j$、$j^2 = -1$、複素共役 $*$、遅れ無効電力を正とする標準複素電力 $\\dot{S} = \\dot{V}\\dot{I}^* = P + jQ$）における電力計を使わない 2 種類の電力測定法を考える。測定器は特に断らない限り理想（電圧計内部抵抗 $r_V \\to \\infty$、電流計内部抵抗 $r_A \\to 0$）、標準抵抗 $R$ は純粋な無誘導抵抗とする。(A)【三電圧計法】既知抵抗 $R = 18.0\\ \\Omega$ と未知の誘導性負荷 $\\dot{Z}_L = R_L + jX_L$（$R_L \\gt 0,\\; X_L \\gt 0$、遅れ力率角 $\\theta \\in (0,\\, \\pi/2)$）を直列に接続し、$3$ 個の電圧計で $R$ の端子間電圧実効値 $V_R = 90.0\\ \\text{V}$、負荷端子間電圧実効値 $V_L = 100\\ \\text{V}$（添字 $L$ は負荷 Load を表す）、直列全体の電源電圧実効値 $V = 170\\ \\text{V}$ を同時測定した。(1) 電流フェーザ $\\dot{I} = I\\angle 0^\\circ$ を基準にフェーザ図と余弦定理から $\\cos\\theta$・負荷有効電力 $P$・電源供給電力 $P_{\\text{total}}$ を導出し数値を求めよ。(2) 皮相電力 $S$、ヘロンの公式も用いた無効電力 $|Q|$、遅れ／進み符号が単独では判別できない理由、および負荷等価定数 $Z_L, R_L, X_L, L_L$ を求めよ。(B)【三電流計法】別の未知誘導性負荷 $\\dot{Z}_L'$ に既知抵抗 $R' = 25.0\\ \\Omega$ を並列接続して交流電源に繋ぎ、$3$ 個の電流計で $R'$ 枝電流 $I_R = 8.00\\ \\text{A}$、負荷枝電流 $I_L = 12.5\\ \\text{A}$、全電流 $I = 19.5\\ \\text{A}$ を同時測定した。(3) 電圧基準 $\\dot{V} = V\\angle 0^\\circ$ と KCL から $P, \\cos\\theta, V, S, |Q|, \\dot{Y}_L', \\dot{Z}_L'$ を求め、三電圧計法との完全双対性を示せ。(C)【測定精度・補正・一般波形・検算】(4) 実在条件（三角不等式）、相対誤差最小化条件（最適抵抗 $R$）、計器の有限内部抵抗 $r_V, r_A$ による厳密補正式、非正弦波（高調波・DC 重畳）における真の実効値計での成立条件、ならびに単位・次元と全極限条件（$\\theta\\to 0,\\, \\pm 90^\\circ,\\, Z_L\\to 0,\\, \\infty,\\, \\omega\\to 0$）を検算せよ。",
+  "audioTip": "Class-AB/D オーディオアンプや電子楽器用パワーアンプでリアクタンス成分を持つスピーカ（ボイスコイル）や高周波スイッチング電源を駆動する際、通常の電力計では高周波・歪み波で位相誤差が出ることがあります。無誘導シャント抵抗 $R$ と広帯域「真の実効値（True-RMS）電圧計」3 点による三電圧計法（または三電流計法）は、時間領域の恒等式により歪み波でも真の消費電力を正確に測定できる実務上の強力なベンチ測定手法です！",
+  "lesson": {
+    "headline": "余弦定理の「内角 $\\pi-\\theta$」を攻略し、三電圧計法・三電流計法の完全双対をマスター",
+    "summary": "有効電力計（ワットメータ）が手元にないときでも、既知の無誘導標準抵抗 $R$ と $3$ 台の電圧計（直列接続＝三電圧計法）または $3$ 台の電流計（並列接続＝三電流計法）だけで、未知負荷の有効電力 $P$ と力率 $\\cos\\theta$ を厳密に測定できます。最大の引っ掛けはフェーザ三角形の余弦定理の符号（$\\pi - \\theta$ のため $+2V_R V_L\\cos\\theta$ になる！）と、単独測定では遅れ／進み符号が判別できない点、そして実務で重要な最適抵抗条件 $V_R = V_L$・計器抵抗補正・非正弦波対応まで一気に習得しましょう。",
+    "keyPoints": [
+      {
+        "title": "三電圧計法（直列）：電流基準と余弦定理の符号",
+        "formula": "$V^2 = V_R^2 + V_L^2 + 2 V_R V_L\\cos\\theta \\implies \\cos\\theta = \\frac{V^2 - V_R^2 - V_L^2}{2 V_R V_L},\\quad P = \\frac{V^2 - V_R^2 - V_L^2}{2R}$",
+        "body": "直列接続では共通電流 $\\dot{I}$ と同相の $\\dot{V}_R = R\\dot{I}$ を基準にとります。頭尾接続した $\\dot{V}_R + \\dot{V}_L = \\dot{V}$ の三角形で挟角は $\\pi - \\theta$ なので、余弦定理は $-2V_R V_L\\cos(\\pi-\\theta) = +2V_R V_L\\cos\\theta$ となります。"
+      },
+      {
+        "title": "三電流計法（並列）：電圧計不要と直並列の完全双対",
+        "formula": "$\\cos\\theta = \\frac{I^2 - I_R^2 - I_L^2}{2 I_R I_L},\\quad P = \\frac{R}{2}(I^2 - I_R^2 - I_L^2)\\qquad \\bigl((V,V_R,V_L,R) \\leftrightarrow (I,I_R,I_L,G=1/R)\\bigr)$",
+        "body": "並列接続では共通電圧が $V = I_R R$ で自動取得できるため電圧計が一切不要です！三電圧計法の式の $V \\to I,\\; R \\to G=1/R$ を入れ替えると三電流計法の公式が一発で得られます。"
+      },
+      {
+        "title": "ヘロン面積による $|Q|$ 算出と「遅れ／進み」判定不能",
+        "formula": "$|Q| = \\sqrt{S^2 - P^2} = \\frac{2\\Delta}{R}\\ (\\text{3V法})\\quad /\\quad |Q| = 2R\\Delta\\ (\\text{3A法}),\\qquad \\cos(-\\theta) = \\cos(\\theta)$",
+        "body": "無効電力の大きさ $|Q|$ はフェーザ三角形の面積 $\\Delta$ に比例して求まりますが、誘導性（$+Q$）と容量性（$-Q$）は実軸に関して鏡像対称で $3$ 辺の長さ $V, V_R, V_L$ が完全に同じになるため、単独では符号を判定できません。"
+      },
+      {
+        "title": "誤差最小化（$V_R = V_L$）・計器抵抗補正・非正弦波成立",
+        "formula": "$\\frac{|\\delta P|}{P} \\le 2\\varepsilon\\!\\left(\\frac{x + 1/x}{\\cos\\theta} + 1\\right)\\ (x=\\frac{V_R}{V_L}=1\\text{で最小}),\\qquad P_{\\text{corr,3V}} = \\frac{V^2-V_R^2-V_L^2}{2(R//r_V)} - \\frac{V_L^2}{r_V}$",
+        "body": "引き算 $V^2 - V_R^2 - V_L^2$ による桁落ち誤差は $V_R = V_L$（$R = Z_L$）かつ高力率のとき最小になります。また $v^2 = v_R^2 + v_L^2 + 2Rv_L i$ の時間平均から、真の実効値計を用いれば歪み波・DC 重畳でも $P$ の公式は厳密に成り立ちます。"
+      }
+    ],
+    "roadmap": [
+      "Step 1〜3：【三電圧計法の理論導出】基準フェーザ $\\dot{I}=I\\angle 0^\\circ$・余弦定理の挟角 $\\pi-\\theta$・$\\cos\\theta$ と $P=(V^2-V_R^2-V_L^2)/(2R)$ を導く",
+      "Step 4〜6：【三電圧計法の数値演習】$V=170\\,\\text{V}, V_R=90\\,\\text{V}, V_L=100\\,\\text{V}, R=18\\,\\Omega$ から $P=300\\,\\text{W}, \\cos\\theta=0.6, |Q|=400\\,\\text{var}, \\dot{Z}_L=12+j16\\,\\Omega$ を求める",
+      "Step 7〜9：【三電流計法と完全双対】並列回路 $I=19.5\\,\\text{A}, I_R=8\\,\\text{A}, I_L=12.5\\,\\text{A}, R=25\\,\\Omega$ から電圧不要で $P=2.00\\,\\text{kW}, \\cos\\theta=0.8$ を求める",
+      "Step 10〜11：【手法比較・実在条件・誤差最小化】三角不等式・受動負荷条件を確認し、誤差倍率最小が $x=V_R/V_L=1$（$R=Z_L$）であることを証明する",
+      "Step 12〜14：【計器抵抗補正・非正弦波・総検算】$r_V, r_A$ による厳密補正、時間領域での非正弦波成立条件、次元・全極限条件を検算する"
+    ]
+  },
+  "questions": [
+    {
+      "id": "ec-3m-01-q1",
+      "stepLabel": "Step 1 / 14：【三電圧計法】回路設定・基準フェーザ $\\dot{I}$ と KVL の立式",
+      "question": "三電圧計法において、既知の純抵抗 $R$（無誘導抵抗）と未知の誘導性負荷 $\\dot{Z}_L = R_L + jX_L$（$R_L \\gt 0,\\; X_L \\gt 0$、遅れ力率角 $\\theta \\in (0,\\, \\pi/2)$）を直列に接続し、各実効値電圧 $V_R, V_L, V$ を同時測定する。直列共通の負荷電流フェーザを位相基準 $\\dot{I} = I\\angle 0^\\circ$ [A]（$I \\gt 0$）にとるとき、$I$・$\\dot{V}_R$・$\\dot{V}_L$・$\\dot{V}$ の正しい関係はどれ？",
+      "choices": [
+        "共通電流は $I = \\frac{V_R}{R}$ であり、純抵抗電圧は電流と同相の $\\dot{V}_R = R\\dot{I} = V_R\\angle 0^\\circ$、負荷電圧は電流より $\\theta$ 進む $\\dot{V}_L = V_L\\angle (+\\theta) = V_L(\\cos\\theta + j\\sin\\theta)$、電源電圧は KVL より $\\dot{V} = \\dot{V}_R + \\dot{V}_L$ となる",
+        "共通電流は $I = \\frac{V}{R}$ であり、誘導性負荷の電圧 $\\dot{V}_L$ は電流より $\\theta$ 遅れて $\\dot{V}_L = V_L\\angle (-\\theta)$ となる",
+        "電源電圧はスカラの和で $V = V_R + V_L$ が常に成り立つため、負荷電圧は $\\dot{V}_L = (V - V_R)\\angle 0^\\circ$ である",
+        "未知負荷 $\\dot{Z}_L$ は純インダクタ $j\\omega L$ でなければならないため、$\\dot{V}_L$ は必ず $\\dot{V}_R$ よりちょうど $90^\\circ$ 進む"
+      ],
+      "answer": 0,
+      "noteLine": "基準設定：$\\dot{I}=I\\angle 0^\\circ,\\ I=\\frac{V_R}{R},\\ \\dot{V}_R=V_R\\angle 0^\\circ,\\ \\dot{V}_L=V_L\\angle (+\\theta),\\ \\dot{V}=\\dot{V}_R+\\dot{V}_L$",
+      "explanation": "【方針・基準設定】直列回路ではすべての素子を流れる電流 $\\dot{I}$ が共通なので、電流フェーザを位相基準 $\\dot{I} = I\\angle 0^\\circ$ に固定するのが鉄則です。標準抵抗 $R$ は純粋な無誘導抵抗であるため、電圧 $\\dot{V}_R = R\\dot{I}$ は電流と完全に同相（偏角 $0^\\circ$）になり、電流の大きさは既知の $R$ だけで直ちに $I = \\frac{V_R}{R}$ と決まります！一方、負荷 $\\dot{Z}_L = R_L + jX_L$（$L$ は Load の略で純インダクタとは限りません！）は遅れ力率角 $\\theta$（電流が負荷電圧より $\\theta$ 遅れる $\\iff$ 負荷電圧が電流より $+\\theta$ 進む）をもつため $\\dot{V}_L = V_L\\angle (+\\theta)$ となり、KVL から複素数の和 $\\dot{V} = \\dot{V}_R + \\dot{V}_L$ が成り立ちます。【よくあるミス】「$V_L$」を純インダクタンス $L$ の電圧と思い込んで $\\theta = 90^\\circ$ 固定と勘違いするケースや、実効値をそのまま足して $V = V_R + V_L$ としてしまう誤りが頻出します。"
+    },
+    {
+      "id": "ec-3m-01-q2",
+      "stepLabel": "Step 2 / 14：フェーザ三角形の余弦定理（内角 $\\pi - \\theta$ と $+2V_R V_L\\cos\\theta$ の符号）",
+      "question": "Step 1 の KVL 式 $\\dot{V} = \\dot{V}_R + \\dot{V}_L$（$\\dot{V}_R = V_R\\angle 0^\\circ,\\; \\dot{V}_L = V_L\\angle\\theta$）から電源電圧実効値の $2$ 乗 $V^2 = |\\dot{V}|^2$ を求める。フェーザ三角形における内角の取り方と展開式として正しいものはどれ？",
+      "choices": [
+        "$\\dot{V}_R$ の終点に $\\dot{V}_L$ の始点を繋いだ三角形で、長さ $V_R$ と $V_L$ の辺が作る内角は $\\pi - \\theta$ になるため、余弦定理は $V^2 = V_R^2 + V_L^2 - 2 V_R V_L\\cos(\\pi - \\theta) = V_R^2 + V_L^2 + 2 V_R V_L\\cos\\theta$ となる（複素数計算 $|\\dot{V}_R + \\dot{V}_L|^2 = (V_R + V_L\\cos\\theta)^2 + (V_L\\sin\\theta)^2$ でも一致）",
+        "余弦定理をそのまま当てはめるため $V^2 = V_R^2 + V_L^2 - 2 V_R V_L\\cos\\theta$ となる",
+        "$\\dot{V}_R$ と $\\dot{V}_L$ は直交するとみなせるため常に $V^2 = V_R^2 + V_L^2$ が成り立つ",
+        "内角は $\\pi/2 - \\theta$ になるため $V^2 = V_R^2 + V_L^2 + 2 V_R V_L\\sin\\theta$ となる"
+      ],
+      "answer": 0,
+      "noteLine": "余弦定理：$V^2 = V_R^2 + V_L^2 - 2 V_R V_L\\cos(\\pi-\\theta) = V_R^2 + V_L^2 + 2 V_R V_L\\cos\\theta$",
+      "explanation": "【試験最大の罠と二重検証】ここが三電圧計法で最も符号ミスが多いポイントです！$\\dot{V}_R$ を右向き（$+x$ 軸方向）に描き、その先端から偏角 $+\\theta$ の方向へ $\\dot{V}_L$ を継ぎ足すと、$V_R$ の辺と $V_L$ の辺が三角形の内側に作る角は $\\theta$ ではなく補角 $\\pi - \\theta$（外角が $\\theta$！）になります。余弦定理 $c^2 = a^2 + b^2 - 2ab\\cos(\\text{内角})$ に $\\cos(\\pi - \\theta) = -\\cos\\theta$ を代入すると、マイナス同士が打ち消し合って $+2 V_R V_L\\cos\\theta$ になります！フェーザ成分で検算しても $\\dot{V} = (V_R + V_L\\cos\\theta) + j(V_L\\sin\\theta)$ より $V^2 = (V_R + V_L\\cos\\theta)^2 + (V_L\\sin\\theta)^2 = V_R^2 + 2V_R V_L\\cos\\theta + V_L^2(\\cos^2\\theta + \\sin^2\\theta) = V_R^2 + V_L^2 + 2 V_R V_L\\cos\\theta$ となり、符号の誤りを 100% 防げます！"
+    },
+    {
+      "id": "ec-3m-01-q3",
+      "stepLabel": "Step 3 / 14：負荷力率 $\\cos\\theta$・負荷有効電力 $P$・電源供給電力 $P_{\\text{total}}$ の導出",
+      "question": "Step 2 の $V^2 = V_R^2 + V_L^2 + 2 V_R V_L\\cos\\theta$ と $I = \\frac{V_R}{R}$ を用いて導かれる、負荷力率 $\\cos\\theta$、負荷有効電力 $P = V_L I\\cos\\theta$、標準抵抗 $R$ の消費電力 $P_R$、および電源全体の供給有効電力 $P_{\\text{total}} = P + P_R$ の正しい一般公式の組はどれ？",
+      "choices": [
+        "$\\cos\\theta = \\frac{V^2 - V_R^2 - V_L^2}{2 V_R V_L}$、$P = \\frac{V^2 - V_R^2 - V_L^2}{2R}$、$P_R = \\frac{V_R^2}{R}$、$P_{\\text{total}} = \\frac{V^2 + V_R^2 - V_L^2}{2R}$",
+        "$\\cos\\theta = \\frac{V_R^2 + V_L^2 - V^2}{2 V_R V_L}$、$P = \\frac{V_R^2 + V_L^2 - V^2}{2R}$、$P_R = \\frac{V_R^2}{R}$、$P_{\\text{total}} = \\frac{V^2 - V_R^2 + V_L^2}{2R}$",
+        "$\\cos\\theta = \\frac{V^2 - V_R^2 - V_L^2}{2 V_R V_L}$、$P = \\frac{V^2 - V_R^2 - V_L^2}{R}$、$P_R = \\frac{V_R^2}{2R}$、$P_{\\text{total}} = \\frac{V^2 - V_L^2}{R}$",
+        "$\\cos\\theta = \\frac{V^2 - V_R^2 - V_L^2}{2 V V_R}$、$P = \\frac{V_L(V^2 - V_R^2 - V_L^2)}{2 R V}$、$P_R = \\frac{V_R^2}{R}$、$P_{\\text{total}} = \\frac{V^2}{R}$"
+      ],
+      "answer": 0,
+      "noteLine": "一般公式：$\\cos\\theta = \\frac{V^2 - V_R^2 - V_L^2}{2 V_R V_L},\\quad P = \\frac{V^2 - V_R^2 - V_L^2}{2R},\\quad P_{\\text{total}} = \\frac{V^2 + V_R^2 - V_L^2}{2R}$",
+      "explanation": "【途中式を省略しない導出】Step 2 より直ちに $\\cos\\theta = \\frac{V^2 - V_R^2 - V_L^2}{2 V_R V_L}$ が得られます。これを負荷有効電力 $P = V_L I\\cos\\theta$ に代入し、さらに $I = \\frac{V_R}{R}$ を用いると：$P = V_L \\cdot \\frac{V_R}{R} \\cdot \\frac{V^2 - V_R^2 - V_L^2}{2 V_R V_L} = \\frac{V^2 - V_R^2 - V_L^2}{2R}$！ここで分子と分母の $V_R V_L$ が見事に約分されて消えるのが最大のポイントです。また $R$ のジュール損は $P_R = I^2 R = \\frac{V_R^2}{R}$ なので、電源全体の供給電力は $P_{\\text{total}} = P + P_R = \\frac{V^2 - V_R^2 - V_L^2}{2R} + \\frac{2 V_R^2}{2R} = \\frac{V^2 + V_R^2 - V_L^2}{2R}$ となります（もちろん $P_{\\text{total}} = V I\\cos\\phi = \\frac{V_R}{R}(V_R + V_L\\cos\\theta) = \\frac{V_R^2}{R} + \\frac{V^2 - V_R^2 - V_L^2}{2R}$ とも一致します！）。"
+    },
+    {
+      "id": "ec-3m-01-q4",
+      "stepLabel": "Step 4 / 14：【数値演習・三電圧計法】$V, V_R, V_L, R$ からの電力・力率計算",
+      "question": "既知抵抗 $R = 18.0\\ \\Omega$ と未知負荷 $\\dot{Z}_L$ の直列測定で、$V_R = 90.0\\ \\text{V}$、$V_L = 100\\ \\text{V}$、$V = 170\\ \\text{V}$ が得られた。回路電流 $I$ [A]、負荷力率 $\\cos\\theta$、負荷有効電力 $P$ [W]、抵抗消費電力 $P_R$ [W]、および電源全有効電力 $P_{\\text{total}}$ [W] の正しい組はどれ？",
+      "choices": [
+        "$I = 5.00\\ \\text{A}$、$\\cos\\theta = 0.600$（$\\theta \\approx 53.13^\\circ$）、$P = 300\\ \\text{W}$、$P_R = 450\\ \\text{W}$、$P_{\\text{total}} = 750\\ \\text{W}$",
+        "$I = 5.00\\ \\text{A}$、$\\cos\\theta = 0.800$（$\\theta \\approx 36.87^\\circ$）、$P = 400\\ \\text{W}$、$P_R = 450\\ \\text{W}$、$P_{\\text{total}} = 850\\ \\text{W}$",
+        "$I = 5.56\\ \\text{A}$、$\\cos\\theta = 0.600$、$P = 600\\ \\text{W}$、$P_R = 450\\ \\text{W}$、$P_{\\text{total}} = 1050\\ \\text{W}$",
+        "$I = 9.44\\ \\text{A}$、$\\cos\\theta = 0.500$、$P = 300\\ \\text{W}$、$P_R = 1606\\ \\text{W}$、$P_{\\text{total}} = 1906\\ \\text{W}$"
+      ],
+      "answer": 0,
+      "noteLine": "3V数値：$I=5.00\\,\\text{A},\\ \\cos\\theta=0.600,\\ P=300\\,\\text{W},\\ P_R=450\\,\\text{W},\\ P_{\\text{total}}=750\\,\\text{W}$",
+      "explanation": "【途中式と検算】まず電流は $I = \\frac{V_R}{R} = \\frac{90.0}{18.0} = 5.00\\ \\text{A}$ です。次に共通項 $V^2 - V_R^2 - V_L^2 = 170^2 - 90^2 - 100^2 = 28900 - 8100 - 10000 = 10800\\ \\text{V}^2$ を計算します。これより ① 負荷力率は $\\cos\\theta = \\frac{10800}{2 \\times 90.0 \\times 100} = \\frac{10800}{18000} = 0.600$（$\\theta = \\arccos(0.6) \\approx 53.13^\\circ$）、② 負荷有効電力は $P = \\frac{10800}{2 \\times 18.0} = \\frac{10800}{36.0} = 300\\ \\text{W}$、③ 抵抗損は $P_R = \\frac{90.0^2}{18.0} = 450\\ \\text{W}$、④ 電源全体は $P_{\\text{total}} = 300 + 450 = 750\\ \\text{W}$ です。【別ルート検算】$P = V_L I\\cos\\theta = 100 \\times 5.00 \\times 0.600 = 300\\ \\text{W}$、また $P_{\\text{total}} = \\frac{170^2 + 90^2 - 100^2}{36.0} = \\frac{27000}{36.0} = 750\\ \\text{W}$ で完全に一致します！（なお $P_R = 450\\ \\text{W} \\gt P = 300\\ \\text{W}$ から、三電圧計法は標準抵抗 $R$ での電力損失が大きくなりやすい弱点も読み取れます。）"
+    },
+    {
+      "id": "ec-3m-01-q5",
+      "stepLabel": "Step 5 / 14：皮相電力 $S$・無効電力 $|Q|$（ヘロンの面積公式）と「遅れ／進み符号」の限界",
+      "question": "Step 4 の測定結果（$R = 18.0\\ \\Omega,\\; V_R = 90.0\\ \\text{V},\\; V_L = 100\\ \\text{V},\\; V = 170\\ \\text{V}$）に対する負荷の皮相電力 $S$ [VA]、無効電力の大きさ $|Q|$ [var]（フェーザ三角形の面積 $\\Delta$ との関係含む）、および「電圧実効値 $(V, V_R, V_L)$ のみから遅れ（$Q\\gt 0$）か進み（$Q\\lt 0$）かを判定できるか」の正しい組はどれ？",
+      "choices": [
+        "$S = V_L I = \\frac{V_R V_L}{R} = 500\\ \\text{VA}$、$|Q| = \\sqrt{S^2 - P^2} = \\frac{2\\Delta}{R} = 400\\ \\text{var}$（面積 $\\Delta = \\frac{1}{2}V_R V_L|\\sin\\theta| = 3600\\ \\text{V}^2$）。しかし $\\cos(-\\theta) = \\cos(+\\theta)$ で容量性負荷 $\\dot{Z}_L^*$ のフェーザ三角形は実軸対称の鏡像となり $3$ 辺 $(V, V_R, V_L)$ が完全に不変なため、三電圧計法単独では遅れ・進みの符号は判別できない",
+        "$S = 500\\ \\text{VA}$、$|Q| = 400\\ \\text{var}$ であり、$V \\gt V_L$ であれば常に誘導性（遅れ $Q \\gt 0$）、$V \\lt V_L$ であれば常に容量性（進み $Q \\lt 0$）と単独で確定できる",
+        "$S = V I = 170 \\times 5.00 = 850\\ \\text{VA}$、$|Q| = \\sqrt{850^2 - 750^2} = 400\\ \\text{var}$ であり、符号も $\\frac{V^2-V_R^2-V_L^2}{2R}$ の正負から確定する",
+        "$S = 500\\ \\text{VA}$、$|Q| = \\frac{\\Delta}{2R} = 100\\ \\text{var}$ となる"
+      ],
+      "answer": 0,
+      "noteLine": "電力三角形：$S=\\frac{V_R V_L}{R}=500\\,\\text{VA},\\ |Q|=\\frac{2\\Delta}{R}=400\\,\\text{var}$（ただし遅れ/進み符号は3V法単独で判別不可）",
+      "explanation": "【幾何学と物理の美しい繋がり】負荷の皮相電力は $S = V_L I = \\frac{V_R V_L}{R} = \\frac{90.0 \\times 100}{18.0} = 500\\ \\text{VA}$ です。すると電力三角形から $|Q| = \\sqrt{S^2 - P^2} = \\sqrt{500^2 - 300^2} = 400\\ \\text{var}$ が即座に出ます（3-4-5 の直角三角形！）。さらにこれを図形的に見ると、フェーザ三角形の底辺 $V_R$・高さ $V_L|\\sin\\theta|$ より面積は $\\Delta = \\frac{1}{2} V_R V_L |\\sin\\theta|$ ゆえ、$|Q| = V_L \\frac{V_R}{R}|\\sin\\theta| = \\frac{2\\Delta}{R}$ とヘロンの公式 $\\Delta = \\sqrt{s(s-V)(s-V_R)(s-V_L)}$（本問では $s=180,\\; \\Delta = \\sqrt{180\\times 90\\times 80\\times 10} = 3600\\ \\text{V}^2,\\; \\frac{2\\Delta}{18} = 400\\ \\text{var}$）に一致します！しかし「$\\dot{V}_L = V_L\\angle(+\\theta)$（遅れ）」を「$\\dot{V}_L = V_L\\angle(-\\theta)$（進み）」に変えても、三角形を実軸で折り返すだけで $3$ 辺の長さ $V, V_R, V_L$ は $1\\ \\text{mV}$ も変わりません！したがって遅れ・進みを見分けるには「負荷の事前情報（誘導性等）」か「並列コンデンサ追加／周波数変化／オシロ波形での位相比較」が必要です。"
+    },
+    {
+      "id": "ec-3m-01-q6",
+      "stepLabel": "Step 6 / 14：未知負荷の等価直列インピーダンス $\\dot{Z}_L = R_L + jX_L$ と $L_L$ の同定",
+      "question": "問題文の前提どおり負荷は誘導性（$X_L \\gt 0$）であり、電源周波数は $f = 50.0\\ \\text{Hz}$（$\\omega = 100\\pi\\ \\text{rad/s}$）とする。Step 4・5 の測定値（$R = 18.0\\ \\Omega,\\; V_R = 90.0\\ \\text{V},\\; V_L = 100\\ \\text{V},\\; V = 170\\ \\text{V}$）から同定される負荷インピーダンスの大きさ $Z_L$ [$\\Omega$]、直列等価抵抗 $R_L$ [$\\Omega$]、直列誘導リアクタンス $X_L$ [$\\Omega$]、およびインダクタンス $L_L$ [mH] の正しい組はどれ？",
+      "choices": [
+        "$Z_L = R\\frac{V_L}{V_R} = 20.0\\ \\Omega$、$R_L = R\\frac{V^2 - V_R^2 - V_L^2}{2 V_R^2} = 12.0\\ \\Omega$、$X_L = \\sqrt{Z_L^2 - R_L^2} = 16.0\\ \\Omega$、$L_L = \\frac{X_L}{100\\pi} \\approx 50.93\\ \\text{mH}$（ループ全インピーダンス $|R+\\dot{Z}_L| = |30+j16| = 34.0\\ \\Omega$、$34.0\\times 5.00 = 170\\ \\text{V}$ で検算一致）",
+        "$Z_L = R\\frac{V_R}{V_L} = 16.2\\ \\Omega$、$R_L = 9.72\\ \\Omega$、$X_L = 12.96\\ \\Omega$、$L_L \\approx 41.25\\ \\text{mH}$",
+        "$Z_L = 20.0\\ \\Omega$、$R_L = 16.0\\ \\Omega$、$X_L = 12.0\\ \\Omega$、$L_L \\approx 38.20\\ \\text{mH}$",
+        "$Z_L = \\frac{V}{I} = 34.0\\ \\Omega$、$R_L = 30.0\\ \\Omega$、$X_L = 16.0\\ \\Omega$、$L_L \\approx 50.93\\ \\text{mH}$"
+      ],
+      "answer": 0,
+      "noteLine": "負荷定数：$Z_L=R\\frac{V_L}{V_R}=20.0\\,\\Omega,\\ R_L=12.0\\,\\Omega,\\ X_L=16.0\\,\\Omega\\ (L_L\\approx 50.93\\,\\text{mH})$",
+      "explanation": "【途中式と直接検算】$I = \\frac{V_R}{R}$ を用いると負荷インピーダンスの大きさは $Z_L = \\frac{V_L}{I} = R\\frac{V_L}{V_R} = 18.0 \\times \\frac{100}{90.0} = 20.0\\ \\Omega$ です。等価直列抵抗は $R_L = \\frac{P}{I^2} = \\frac{300}{5.00^2} = 12.0\\ \\Omega$（一般式では $R_L = R\\frac{V^2 - V_R^2 - V_L^2}{2 V_R^2}$、また $Z_L\\cos\\theta = 20.0 \\times 0.600 = 12.0\\ \\Omega$ とも一致！）。リアクタンスは誘導性ゆえ正で $X_L = \\frac{Q}{I^2} = \\frac{400}{25.0} = 16.0\\ \\Omega$（$\\sqrt{20^2 - 12^2} = 16.0\\ \\Omega$）、したがって $L_L = \\frac{X_L}{2\\pi f} = \\frac{16.0}{100\\pi} \\approx 50.93\\ \\text{mH}$ となります。【KVL ループ直接検算】全インピーダンスは $R + \\dot{Z}_L = (18.0 + 12.0) + j16.0 = 30.0 + j16.0\\ \\Omega$、大きさは $\\sqrt{30^2 + 16^2} = \\sqrt{900 + 256} = \\sqrt{1156} = 34.0\\ \\Omega$ なので、電源電圧は $V = 34.0 \\times 5.00 = 170\\ \\text{V}$ と元の測定値にピタリと戻ります！"
+    },
+    {
+      "id": "ec-3m-01-q7",
+      "stepLabel": "Step 7 / 14：【三電流計法】並列回路構成・基準電圧 $\\dot{V}$ と KCL の立式",
+      "question": "次に、別の未知誘導性負荷 $\\dot{Z}_L'$（遅れ力率角 $\\theta \\in (0,\\, \\pi/2)$）に既知の純抵抗 $R'$ を並列に接続して単相交流電源に繋ぎ、$3$ 個の理想電流計で $R'$ 枝の電流 $I_R$、負荷枝の電流 $I_L$、電源からの全電流 $I$ の各実効値を同時測定する（三電流計法）。並列共通の電源電圧フェーザを位相基準 $\\dot{V} = V\\angle 0^\\circ$ [V] にとるとき、$V$・$\\dot{I}_R$・$\\dot{I}_L$・$\\dot{I}$ の正しい関係はどれ？",
+      "choices": [
+        "共通端子電圧は $V = I_R R'$（ゆえに電圧計が不要！）、抵抗枝電流は電圧と同相の $\\dot{I}_R = \\frac{\\dot{V}}{R'} = I_R\\angle 0^\\circ$、誘導性負荷電流は電圧より $\\theta$ 遅れる $\\dot{I}_L = I_L\\angle (-\\theta) = I_L(\\cos\\theta - j\\sin\\theta)$、全電流は KCL より $\\dot{I} = \\dot{I}_R + \\dot{I}_L$ となる",
+        "共通端子電圧は $V = I R'$ であり、負荷電流は電圧より $\\theta$ 進む $\\dot{I}_L = I_L\\angle (+\\theta)$ となる",
+        "並列回路でも電圧計 $V$ の測定が別途必須であり、電流実効値だけでは負荷電圧が定まらない",
+        "全電流はスカラ和 $I = I_R + I_L$ で与えられるため、$\\dot{I}_L$ と $\\dot{I}_R$ の位相差は常に $0^\\circ$ である"
+      ],
+      "answer": 0,
+      "noteLine": "三電流計法：$\\dot{V}=V\\angle 0^\\circ=I_R R',\\ \\dot{I}_R=I_R\\angle 0^\\circ,\\ \\dot{I}_L=I_L\\angle (-\\theta),\\ \\dot{I}=\\dot{I}_R+\\dot{I}_L$",
+      "explanation": "【方針・基準設定】並列回路ではすべての枝に加わる端子電圧 $\\dot{V}$ が共通なので、電圧フェーザを位相基準 $\\dot{V} = V\\angle 0^\\circ$ に置きます！すると既知の無誘導抵抗 $R'$ を流れる電流は $\\dot{I}_R = \\frac{\\dot{V}}{R'}$ より電圧と完全に同相（偏角 $0^\\circ$）になり、なんと電圧計を繋がなくても電流計の読み $I_R$ だけで電源電圧 $V = I_R R'$ が即座に判明します！一方、誘導性負荷の電流 $\\dot{I}_L$ は電圧より $\\theta$ 遅れるため $\\dot{I}_L = I_L\\angle (-\\theta)$ となり、KCL より $\\dot{I} = \\dot{I}_R + \\dot{I}_L$ が成り立ちます。"
+    },
+    {
+      "id": "ec-3m-01-q8",
+      "stepLabel": "Step 8 / 14：三電流計法の $P,\\; \\cos\\theta$ 導出と直並列の「完全双対性」",
+      "question": "Step 7 の KCL 式 $\\dot{I} = \\dot{I}_R + \\dot{I}_L$ から三電流計法における負荷力率 $\\cos\\theta$、負荷有効電力 $P$、および三電圧計法との双対変換の正しい組はどれ？",
+      "choices": [
+        "$I^2 = |\\dot{I}_R + \\dot{I}_L|^2 = I_R^2 + I_L^2 + 2 I_R I_L\\cos\\theta$ より $\\cos\\theta = \\frac{I^2 - I_R^2 - I_L^2}{2 I_R I_L}$、さらに $V = I_R R'$ を $P = V I_L\\cos\\theta$ に代入すると $P = \\frac{R'}{2}(I^2 - I_R^2 - I_L^2)$ となる（三電圧計法とは $(V, V_R, V_L, R) \\leftrightarrow (I, I_R, I_L, G'=1/R')$ の完全双対！）",
+        "$\\cos\\theta = \\frac{I^2 - I_R^2 - I_L^2}{2 I_R I_L}$ は同じだが、三電圧計法と同様に $R'$ で割って $P = \\frac{I^2 - I_R^2 - I_L^2}{2 R'}$ となる",
+        "$\\dot{I}_L$ は負の角度 $-\\theta$ にあるため、余弦定理の符号が逆になり $I^2 = I_R^2 + I_L^2 - 2 I_R I_L\\cos\\theta$ となる",
+        "$P = \\frac{R'}{2}(I^2 + I_R^2 - I_L^2)$ が負荷単体の有効電力になる"
+      ],
+      "answer": 0,
+      "noteLine": "双対公式：$\\cos\\theta = \\frac{I^2 - I_R^2 - I_L^2}{2 I_R I_L},\\quad P = \\frac{R'}{2}(I^2 - I_R^2 - I_L^2)$（$V\\leftrightarrow I,\\ R\\leftrightarrow G'=1/R'$ の双対）",
+      "explanation": "【途中式と双対性の威力】$\\dot{I} = (I_R + I_L\\cos\\theta) - j I_L\\sin\\theta$ の大きさの $2$ 乗をとると、$\\cos(-\\theta) = \\cos\\theta$ かつ $(-\\sin\\theta)^2 = \\sin^2\\theta$ ゆえ $I^2 = I_R^2 + I_L^2 + 2 I_R I_L\\cos\\theta$ となります（ここでも内角 $\\pi - \\theta$ のため $+2I_R I_L\\cos\\theta$！）。これを解けば $\\cos\\theta = \\frac{I^2 - I_R^2 - I_L^2}{2 I_R I_L}$。さらに $V = I_R R'$ を代入して $P = V I_L\\cos\\theta = (I_R R') I_L \\frac{I^2 - I_R^2 - I_L^2}{2 I_R I_L} = \\frac{R'}{2}(I^2 - I_R^2 - I_L^2)$ が導かれます！回路理論の直並列双対 $(V, V_R, V_L, R) \\leftrightarrow (I, I_R, I_L, G'=1/R')$ を適用すると、$\\frac{1}{2R}$ が $\\frac{1}{2G'} = \\frac{R'}{2}$ にそのまま化けるので、$2$ つの公式を丸暗記する必要も分母分子を取り違えるミスも完全になくなります！（なお $\\frac{R'}{2}(I^2 + I_R^2 - I_L^2)$ は電源の全供給電力 $P + I_R^2 R'$ です！）"
+    },
+    {
+      "id": "ec-3m-01-q9",
+      "stepLabel": "Step 9 / 14：【数値演習・三電流計法】$I, I_R, I_L, R'$ からの電力・電圧・負荷定数算出",
+      "question": "三電流計法（$R' = 25.0\\ \\Omega$）の同時測定で $I_R = 8.00\\ \\text{A}$、$I_L = 12.5\\ \\text{A}$、$I = 19.5\\ \\text{A}$ を得た。負荷有効電力 $P$ [W]、力率 $\\cos\\theta$、端子電圧 $V$ [V]、皮相電力 $S$ [VA]、誘導性無効電力 $Q$ [var]、および負荷等価アドミタンス $\\dot{Y}_L' = G_L - jB_L$ [S]・直列等価インピーダンス $\\dot{Z}_L'$ [$\\Omega$] の正しい組はどれ？",
+      "choices": [
+        "$P = 2000\\ \\text{W}$、$\\cos\\theta = 0.800$（$\\theta \\approx 36.87^\\circ$）、$V = 200\\ \\text{V}$、$S = 2500\\ \\text{VA}$、$Q = +1500\\ \\text{var}$、$\\dot{Y}_L' = 0.050 - j0.0375\\ \\text{S}$、$\\dot{Z}_L' = 12.8 + j9.6\\ \\Omega$",
+        "$P = 2000\\ \\text{W}$、$\\cos\\theta = 0.600$、$V = 200\\ \\text{V}$、$S = 2500\\ \\text{VA}$、$Q = +1500\\ \\text{var}$、$\\dot{Y}_L' = 0.0375 - j0.050\\ \\text{S}$",
+        "$P = 1600\\ \\text{W}$、$\\cos\\theta = 0.800$、$V = 200\\ \\text{V}$、$S = 2500\\ \\text{VA}$、$Q = +1920\\ \\text{var}$、$\\dot{Z}_L' = 16.0 + j12.0\\ \\Omega$",
+        "$P = 3600\\ \\text{W}$、$\\cos\\theta = 0.800$、$V = 487.5\\ \\text{V}$、$S = 6094\\ \\text{VA}$、$Q = +3656\\ \\text{var}$"
+      ],
+      "answer": 0,
+      "noteLine": "3A数値：$P=2000\\,\\text{W},\\ \\cos\\theta=0.800,\\ V=200\\,\\text{V},\\ S=2500\\,\\text{VA},\\ Q=+1500\\,\\text{var},\\ \\dot{Z}_L'=12.8+j9.6\\,\\Omega$",
+      "explanation": "【途中式と KCL 直接検算】まず $I^2 - I_R^2 - I_L^2 = 19.5^2 - 8.00^2 - 12.5^2 = 380.25 - 64.00 - 156.25 = 160.0\\ \\text{A}^2$。これより ① 負荷有効電力：$P = \\frac{25.0}{2}\\times 160.0 = 2000\\ \\text{W} = 2.00\\ \\text{kW}$、② 力率：$\\cos\\theta = \\frac{160.0}{2 \\times 8.00 \\times 12.5} = \\frac{160.0}{200.0} = 0.800$（$\\theta \\approx 36.87^\\circ$）、③ 端子電圧：$V = I_R R' = 8.00 \\times 25.0 = 200\\ \\text{V}$、④ 皮相・無効電力：$S = V I_L = 200 \\times 12.5 = 2500\\ \\text{VA}$、誘導性ゆえ $Q = +\\sqrt{2500^2 - 2000^2} = +1500\\ \\text{var}$（ちなみに $P_R = I_R^2 R' = 1600\\ \\text{W}$、全供給電力 $P_{\\text{total}} = 3600\\ \\text{W}$）。⑤ アドミタンスとインピーダンス：$G_L = \\frac{P}{V^2} = \\frac{2000}{40000} = 0.050\\ \\text{S}$、$B_L = \\frac{Q}{V^2} = \\frac{1500}{40000} = 0.0375\\ \\text{S}$ より $\\dot{Y}_L' = 0.050 - j0.0375\\ \\text{S}$（$Y_L' = \\frac{12.5}{200} = 0.0625\\ \\text{S}$）、逆数をとるか $Z_L' = \\frac{200}{12.5} = 16.0\\ \\Omega$ に $(0.800 + j0.600)$ を掛けて $\\dot{Z}_L' = 12.8 + j9.6\\ \\Omega$！KCL 検算：$\\dot{I} = 8.00 + (10.0 - j7.50) = 18.0 - j7.50\\ \\text{A} \\implies |\\dot{I}| = \\sqrt{18^2 + 7.5^2} = \\sqrt{324 + 56.25} = \\sqrt{380.25} = 19.5\\ \\text{A}$ で厳密一致！"
+    },
+    {
+      "id": "ec-3m-01-q10",
+      "stepLabel": "Step 10 / 14：三電圧計法 vs 三電流計法の使い分け・実在条件（三角不等式と受動境界）",
+      "question": "三電圧計法（3V法）と三電流計法（3A法）の実務上の使い分け、および測定値 $(V, V_R, V_L)$ が「物理的に実在する受動負荷（$P \\ge 0$）」を表すための必要十分条件（三角不等式と受動境界）として正しいものはどれ？",
+      "choices": [
+        "① 使い分け：3V法は配線を切断せず電圧計を並列当てするだけで測れるが直列抵抗 $R$ による電圧降下（$V \\gt V_L$）が生じる；3A法は負荷に定格電圧 $V$ をそのまま印加できるが電流計を直列挿入する必要があり電源電流が $I \\gt I_L$ へ増える。② 実在条件：三角形が閉じる条件 $|V_R - V_L| \\le V \\le V_R + V_L$（$|\\cos\\theta| \\le 1$）が必須で、特に受動負荷（$P \\ge 0 \\iff \\cos\\theta \\ge 0$）では $\\sqrt{V_R^2 + V_L^2} \\le V \\le V_R + V_L$ となる（もし $|V_R - V_L| \\le V \\lt \\sqrt{V_R^2 + V_L^2}$ なら $P \\lt 0$ で負荷が逆に電源へ電力を回生している！）",
+        "① 3V法は負荷に常に電源電圧 $V$ をそのまま供給でき、3A法は配線を一切切断せずに測定できる。② 実在条件は常に $V \\ge V_R + V_L$ である",
+        "② どんな正の実数 $V, V_R, V_L$ を測っても有効電力は必ず $P \\ge 0$ となるため、三角不等式が破れても計算値 $P$ は正しい",
+        "② 受動負荷で純リアクタンス（$\\theta = 90^\\circ$）のとき $V = V_R + V_L$ となるため、通常は $V \\lt V_R + V_L$ でなく $V \\gt V_R + V_L$ である"
+      ],
+      "answer": 0,
+      "noteLine": "比較・実在条件：受動負荷は $\\sqrt{V_R^2+V_L^2}\\le V\\le V_R+V_L$；3V法は非切断・電圧降下あり、3A法は定格電圧維持・電流増",
+      "explanation": "【試験で差がつく幾何チェック】① 実務選択：既設の実験回路で配線を切りたくない（電圧計を当てるだけ）なら 3V 法、逆に $200\\ \\text{V}$ 定格のモータやアンプなど負荷電圧を下げたくない（あるいは電源電圧に余裕がない）なら並列型の 3A 法を選びます。② 測定データ検算の極意：フェーザ三角形が閉じるためには三角不等式 $|V_R - V_L| \\le V \\le V_R + V_L$ が絶対条件です（たとえば $V_R=90, V_L=100, V=200$ だと $\\cos\\theta = 1.21 \\gt 1$ で測定ミス！）。さらに「受動負荷（$R_L \\ge 0 \\implies \\cos\\theta \\ge 0$）」ならば $V^2 = V_R^2 + V_L^2 + 2 V_R V_L\\cos\\theta \\ge V_R^2 + V_L^2$ ゆえ、必ず $\\sqrt{V_R^2 + V_L^2} \\le V \\le V_R + V_L$ の範囲に収まります！逆に $\\sqrt{V_R^2 + V_L^2} \\gt V \\ge |V_R - V_L|$ が出たときは「計算式が間違っていない限り、負荷（モータ発電機や回生インバータ等）が電源側へ有効電力を送り出している（$P \\lt 0$）」と診断できます！"
+    },
+    {
+      "id": "ec-3m-01-q11",
+      "stepLabel": "Step 11 / 14：相対誤差伝搬と標準抵抗 $R$ の最適選定（なぜ $V_R = V_L$ がベストか？）",
+      "question": "三電圧計法 $P = \\frac{V^2 - V_R^2 - V_L^2}{2R}$ において、$3$ 台の電圧計がそれぞれ指示値に対して同じ相対誤差限界 $|\\delta V_k|/V_k \\le \\varepsilon$（例：指示値の $\\pm 1\\%$）を持ち、標準抵抗 $R$ の誤差は無視できるとする。負荷の電圧・電流比 $x = \\frac{V_R}{V_L} = \\frac{R}{Z_L}$ に対する有効電力 $P$ の最悪相対誤差 $\\frac{|\\delta P|}{P}$ の式と、誤差最小化のための標準抵抗 $R$ の最適設計条件として正しいものはどれ？",
+      "choices": [
+        "$\\frac{|\\delta P|}{P} \\le \\frac{2\\varepsilon}{\\cos\\theta}\\left(\\frac{V_R}{V_L} + \\frac{V_L}{V_R} + \\cos\\theta\\right) = 2\\varepsilon\\left(\\frac{x + 1/x}{\\cos\\theta} + 1\\right)$ となり、相加相乗平均 $x + \\frac{1}{x} \\ge 2$ より $x = 1$、すなわち $V_R = V_L$（$R = Z_L$）に選ぶと誤差が最小（最小でも $2\\varepsilon\\!\\left(\\frac{2}{\\cos\\theta}+1\\right)$ 倍、低力率 $\\cos\\theta \\ll 1$ や極端な $R$ では桁落ちで急増）になる（3A法では双対に $I_R = I_L \\iff R' = Z_L'$）",
+        "$\\frac{|\\delta P|}{P} \\le \\varepsilon$ であり、標準抵抗 $R$ をできる限り小さく（$V_R \\ll V_L$）するほど誤差は常に小さくなる",
+        "$\\frac{|\\delta P|}{P}$ は $x = \\frac{V_R}{V_L}$ が大きいほど（$R \\gg Z_L$）単調減少するため、$R$ を無限大に近づけるほど精度が上がる",
+        "最適条件は $\\cos\\theta$ に依存し、$V_R = V_L\\cos\\theta$（$R = R_L$）に選んだときに常に最小となる"
+      ],
+      "answer": 0,
+      "noteLine": "誤差最小条件：相対誤差 $\\frac{|\\delta P|}{P}\\le 2\\varepsilon\\!\\left(\\frac{x+1/x}{\\cos\\theta}+1\\right)$ は $x=\\frac{V_R}{V_L}=1$（$R=Z_L$）で最小、低力率で誤差拡大",
+      "explanation": "【誤差伝搬の厳密導出】全微分より $|\\delta P| = \\frac{1}{2R}(2V|\\delta V| + 2V_R|\\delta V_R| + 2V_L|\\delta V_L|) \\le \\frac{\\varepsilon}{R}(V^2 + V_R^2 + V_L^2)$。ここで $V^2 = V_R^2 + V_L^2 + 2V_R V_L\\cos\\theta$ を代入すると分子は $2(V_R^2 + V_L^2 + V_R V_L\\cos\\theta)$ になります！これを $P = \\frac{V_R V_L\\cos\\theta}{R}$ で割ると：$\\frac{|\\delta P|}{P} \\le \\frac{2\\varepsilon}{\\cos\\theta}\\left(\\frac{V_R}{V_L} + \\frac{V_L}{V_R} + \\cos\\theta\\right) = 2\\varepsilon\\left(\\frac{x + 1/x}{\\cos\\theta} + 1\\right)$（$x = V_R/V_L = R/Z_L$）が得られます！相加相乗平均より $x + \\frac{1}{x} \\ge 2$ は $x = 1$（$V_R = V_L$ すなわち $R = Z_L$）で等号成立！たとえば本問の Step 4 では $x = 90/100 = 0.90,\\; \\cos\\theta = 0.60$ で倍率 $8.70\\varepsilon$（最適点 $8.67\\varepsilon$ のほぼ極小！）ですが、もし $R$ を小さくしすぎて $x = 0.1$ にすると倍率 $35.7\\varepsilon$、さらに $\\cos\\theta = 0.1$ の低力率なら最適でも $42\\varepsilon$ と「引き算 $V^2 - V_R^2 - V_L^2$ の桁落ち」が直撃します！（なお独立正規誤差 $\\sigma_P/P$ でも $\\frac{\\varepsilon}{\\cos\\theta}\\sqrt{(x+1/x+2\\cos\\theta)^2 - 2}$ となり、やはり $x=1$ が厳密最小点です！）"
+    },
+    {
+      "id": "ec-3m-01-q12",
+      "stepLabel": "Step 12 / 14：計器の有限内部抵抗 $r_V,\\; r_A$ による系統誤差の厳密補正",
+      "question": "実際の計器には有限の内部抵抗がある。① 三電圧計法で $3$ 個の電圧計がすべて同じ純内部抵抗 $r_V$ [$\\Omega$]（$\\lt \\infty$）を持つ場合、同時測定値 $(V, V_R, V_L)$ から真の負荷有効電力 $P_{\\text{true}}$ を求める厳密補正式と、② 三電流計法で $3$ 個の電流計がすべて同じ純内部抵抗 $r_A$ [$\\Omega$]（$\\gt 0$）を持つ場合の厳密補正式（および Step 4 の読み値 $170, 90, 100\\ \\text{V},\\; R=18\\ \\Omega$ に $r_V = 1000\\ \\Omega$ を入れたときの $P_{\\text{true}}$）の正しい組はどれ？",
+      "choices": [
+        "① 3V法：$R$ の実効並列抵抗が $R_{\\text{eff}} = \\frac{R r_V}{R + r_V}$ となり、負荷並列電圧計が $\\frac{V_L^2}{r_V}$ を消費するため $P_{\\text{true}} = \\frac{V^2 - V_R^2 - V_L^2}{2 R_{\\text{eff}}} - \\frac{V_L^2}{r_V} = \\frac{V^2 - V_R^2 - V_L^2}{2R}\\left(1 + \\frac{R}{r_V}\\right) - \\frac{V_L^2}{r_V}$（数値：$300\\times 1.018 - 10.00 = 295.40\\ \\text{W}$）。② 3A法：$R'$ 枝の実効直列抵抗が $R'+r_A$ となり負荷枝電流計が $I_L^2 r_A$ を消費するため $P_{\\text{true}} = \\frac{R' + r_A}{2}(I^2 - I_R^2 - I_L^2) - I_L^2 r_A$ となる",
+        "① 3V法は電圧計に電流が流れても $\\dot{V} = \\dot{V}_R + \\dot{V}_L$ が成り立つため補正不要であり、$P_{\\text{true}} = 300\\ \\text{W}$ のままである",
+        "① 3V法は負荷並列電圧計が電力を消費する分だけ足す必要があり、$P_{\\text{true}} = \\frac{V^2 - V_R^2 - V_L^2}{2R} + \\frac{V_L^2}{r_V} = 310.00\\ \\text{W}$ となる",
+        "② 3A法では電流計の内部抵抗 $r_A$ により電源電圧が下がるため、主幹電流計の損失 $I^2 r_A$ を引く $P_{\\text{true}} = \\frac{R'}{2}(I^2 - I_R^2 - I_L^2) - I^2 r_A$ となる"
+      ],
+      "answer": 0,
+      "noteLine": "計器補正：3V法 $P=\\frac{V^2-V_R^2-V_L^2}{2(R//r_V)}-\\frac{V_L^2}{r_V}$；3A法 $P=\\frac{R'+r_A}{2}(I^2-I_R^2-I_L^2)-I_L^2 r_A$",
+      "explanation": "【大学の実験レポート・院試レベルの厳密補正】① 3V法：$3$ 台同時に繋ぐと KVL $\\dot{V} = \\dot{V}_R + \\dot{V}_L$ は崩れません！ただし「$R$ の枝」には $R$ と電圧計 $r_V$ が並列に入るため、$R$ 枝を流れる全電流は $\\dot{I}_{\\text{tot}} = \\frac{\\dot{V}_R}{R_{\\text{eff}}}$（$R_{\\text{eff}} = R // r_V$）になります。この全電流 $\\dot{I}_{\\text{tot}}$ が「負荷 $\\dot{Z}_L$ と負荷電圧計 $r_V$ の並列組」へ流れ込むので、$\\frac{V^2 - V_R^2 - V_L^2}{2 R_{\\text{eff}}}$ が表す電力は「負荷の真の電力 $P_{\\text{true}}$ ＋負荷電圧計が食った電力 $\\frac{V_L^2}{r_V}$」です！（電源端の電圧計 $V$ の電流は分岐の外なので影響しません。）ゆえに $P_{\\text{true}} = \\frac{V^2 - V_R^2 - V_L^2}{2R}\\left(1 + \\frac{R}{r_V}\\right) - \\frac{V_L^2}{r_V}$ となり、数値では $300\\times\\left(1 + \\frac{18}{1000}\\right) - \\frac{100^2}{1000} = 305.40 - 10.00 = 295.40\\ \\text{W}$ と算出されます！② 3A法（双対！）：$R'$ 枝は直列合成 $R' + r_A$（共通ノード電圧 $\\dot{V}_{\\text{node}} = (R'+r_A)\\dot{I}_R$）となり、負荷枝の消費電力は $P_{\\text{true}} + I_L^2 r_A$ となるため、主幹電流計の $r_A$ は無関係で $P_{\\text{true}} = \\frac{R'+r_A}{2}(I^2 - I_R^2 - I_L^2) - I_L^2 r_A$ が厳密成立します！"
+    },
+    {
+      "id": "ec-3m-01-q13",
+      "stepLabel": "Step 13 / 14：非正弦波（高調波歪み・DC 重畳）における成立条件と「真の実効値計」の必須性",
+      "question": "もし電源電圧や負荷が非線形（例：オーディオアンプのクロスオーバ歪み、整流器・スイッチング電源、DC オフセット重畳など）で波形が正弦波ではなく周期 $T$ の一般の歪み波であるとき、三電圧計法の公式 $P = \\frac{V^2 - V_R^2 - V_L^2}{2R}$ と $\\lambda = \\frac{V^2 - V_R^2 - V_L^2}{2 V_R V_L}$ は引き続き成り立つか？その時間領域からの証明と計測器側の条件として正しいものはどれ？",
+      "choices": [
+        "瞬時 KVL $v(t) = v_R(t) + v_L(t)$ と $i(t) = v_R(t)/R$ の両辺を $2$ 乗すると $v(t)^2 = v_R(t)^2 + v_L(t)^2 + 2R\\,v_L(t)i(t)$ となり、$1$ 周期 $T$ で平均すれば $V_{\\text{rms}}^2 = V_{R,\\text{rms}}^2 + V_{L,\\text{rms}}^2 + 2RP$ が得られるため、無誘導純抵抗 $R$ かつ $3$ 台が「真の実効値計（True-RMS）」であれば、高調波・DC を含む任意の周期波でも $P$ および総合力率 $\\lambda = \\frac{P}{V_L I}$ は厳密に成り立つ（ただし平均値応答・正弦波換算型の計器では破綻する）",
+        "フェーザ法と余弦定理は単一角周波数 $\\omega$ の正弦波専用であるため、高調波や直流成分が少しでも含まれると $P = \\frac{V^2 - V_R^2 - V_L^2}{2R}$ は完全に破綻する",
+        "任意の歪み波でも $P = \\frac{V^2 - V_R^2 - V_L^2}{2R}$ は成り立つが、直流成分（DC）が重畳されている場合だけは別公式が必要になる",
+        "平均値整流型（AVE 応答）のテスタを使えば、高調波を含む歪み波でも True-RMS 計器と同じ正しい $P$ が得られる"
+      ],
+      "answer": 0,
+      "noteLine": "時間領域恒等式：$v(t)^2=v_R(t)^2+v_L(t)^2+2Rv_L(t)i(t)$ の周期平均より歪み波・DCでも真の実効値計なら $P$ 厳密成立",
+      "explanation": "【時間領域からの驚異の一般証明】フェーザ図や余弦定理は「単一周波数の正弦波」を前提に導きましたが、実は時間領域で直接 $2$ 乗して平均するとより強力な定理が得られます！任意の時刻 $t$ で $v(t) = v_R(t) + v_L(t)$ かつ無誘導抵抗 $R$ で $v_R(t) = R\\,i(t)$ が成り立つので、両辺を $2$ 乗すると：$v(t)^2 = v_R(t)^2 + v_L(t)^2 + 2 v_R(t) v_L(t) = v_R(t)^2 + v_L(t)^2 + 2R\\,v_L(t)i(t)$。これを $1$ 周期 $T$ で時間平均 $\\frac{1}{T}\\int_0^T (\\cdots)\\,dt$ すると、左辺は $V_{\\text{rms}}^2$、右辺第 $1, 2$ 項は $V_{R,\\text{rms}}^2,\\; V_{L,\\text{rms}}^2$、第 $3$ 項の $\\frac{1}{T}\\int_0^T v_L(t)i(t)\\,dt$ は定義そのものの有効電力 $P$（直流＋基本波＋全高調波の総電力！）になります！ゆえに $P = \\frac{V^2 - V_R^2 - V_L^2}{2R}$ および総合力率 $\\lambda = \\frac{P}{V_L I} = \\frac{V^2 - V_R^2 - V_L^2}{2 V_R V_L}$ は波形を一切問わず厳密成立します（三電流計法も $i(t)^2 = i_R(t)^2 + i_L(t)^2 + \\frac{2}{R}v(t)i_L(t)$ より同様に成立）！ただし「真の実効値（DC 結合 True-RMS）計」を使うことと、標準抵抗 $R$ の寄生インダクタンス $L_{\\text{para}}$ が高調波帯域で効かないことが必須条件です！"
+    },
+    {
+      "id": "ec-3m-01-q14",
+      "stepLabel": "Step 14 / 14：単位・次元および全極限条件（$\\theta\\to 0,\\, \\pm 90^\\circ,\\, Z_L\\to 0,\\, \\infty,\\, \\omega\\to 0$）の総検算",
+      "question": "本セットで導いた全公式に対する単位・次元チェックおよび全境界極限条件での挙動確認として、すべて正しい記述の組はどれ？",
+      "choices": [
+        "① 次元：$[P_{\\text{3V}}] = \\frac{\\text{V}^2}{\\Omega} = \\text{W}$、$[P_{\\text{3A}}] = \\Omega\\cdot\\text{A}^2 = \\text{W}$、$[\\cos\\theta] = \\frac{\\text{V}^2}{\\text{V}^2} = 1$（無次元）、$[|Q|] = [\\frac{2\\Delta}{R}] = \\frac{\\text{V}^2}{\\Omega} = \\text{var}$ で完全整合。② 純抵抗負荷（$\\theta \\to 0$）：$V = V_R + V_L$ より $\\cos\\theta = 1,\\; P = \\frac{V_R V_L}{R} = V_L I,\\; |Q| = 0$。③ 純リアクタンス負荷（$\\theta \\to \\pm 90^\\circ$）：$V = \\sqrt{V_R^2 + V_L^2}$ より $\\cos\\theta = 0,\\; P = 0,\\; |Q| = \\frac{V_R V_L}{R} = S$。④ 短絡・開放極限：$Z_L \\to 0$ で $V_L \\to 0,\\; V \\to V_R \\implies P = 0$；$Z_L \\to \\infty$ で $V_R \\to 0,\\; V \\to V_L \\implies P = 0$（3A法では $I_L \\to 0,\\; I \\to I_R \\implies P = 0$）。⑤ DC 極限（$\\omega \\to 0$）：同極性直流 $V = V_R + V_L$ なら $P = V_L \\frac{V_R}{R} = V_L I$ に一致する",
+        "① 次元検算において $|Q| = \\frac{2\\Delta}{R}$ の単位は $\\text{V}\\cdot\\Omega$ となり var と一致しない",
+        "③ 純リアクタンス負荷（$\\theta = 90^\\circ$）のとき $V = V_R + V_L$ となり $P = \\frac{V_R V_L}{R}$ が最大になる",
+        "④ 負荷短絡（$Z_L \\to 0$）のとき $V \\to V_R,\\; V_L \\to 0$ となるため、3V法の公式では分母がゼロになり発散する"
+      ],
+      "answer": 0,
+      "noteLine": "総検算：次元 $\\text{V}^2/\\Omega=\\Omega\\text{A}^2=\\text{W}$；極限 $\\theta=0\\to V_L I,\\ \\theta=\\pm 90^\\circ\\to 0,\\ Z_L=0,\\infty\\to 0,\\ \\text{DC}\\to V_L I$",
+      "explanation": "【完璧な検算チェックリスト】① 次元：3V 法 $\\frac{\\text{V}^2}{\\Omega} = \\text{V}\\cdot\\text{A} = \\text{W}$、3A 法 $\\Omega\\cdot\\text{A}^2 = \\text{W}$、面積 $\\Delta$ は $\\text{V}^2$（3A 法は $\\text{A}^2$）ゆえ $\\frac{2\\Delta}{R}$ は $\\frac{\\text{V}^2}{\\Omega} = \\text{var}$、$2R\\Delta$ は $\\Omega\\cdot\\text{A}^2 = \\text{var}$ と全式で矛盾ゼロ！② $\\theta \\to 0$（純抵抗）：$V^2 - V_R^2 - V_L^2 = (V_R+V_L)^2 - V_R^2 - V_L^2 = 2 V_R V_L \\implies \\cos\\theta = 1,\\; P = \\frac{V_R V_L}{R} = V_L I$。③ $\\theta \\to \\pm 90^\\circ$（無損失 $L$ や $C$）：ピタゴラスの定理 $V^2 = V_R^2 + V_L^2$ より分子 $0 \\implies P = 0$、直角三角形の面積 $\\Delta = \\frac{1}{2}V_R V_L \\implies |Q| = \\frac{2\\Delta}{R} = \\frac{V_R V_L}{R} = S$！④ $Z_L \\to 0$（短絡） では $V_L = 0,\\; V = V_R$ ゆえ $P = \\frac{V_R^2 - V_R^2 - 0}{2R} = 0$（$\\cos\\theta$ は $0/0$ 不定形）、$Z_L \\to \\infty$（開放） でも $I = 0 \\implies V_R = 0,\\; V = V_L$ ゆえ $P = \\frac{V_L^2 - 0 - V_L^2}{2R} = 0$ と破綻せずゼロへ収束します！⑤ DC 極限でも Step 13 の通り $P = V_L I$ と寸分違わず一致します！"
+    }
+  ]
+}
