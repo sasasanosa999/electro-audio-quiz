@@ -329,7 +329,9 @@
       "category": "circuits",
       "topic": "回路網の諸定理：網目電流法・ループ解析",
       "detail": "2〜3網目交流回路でインピーダンス行列方程式 ZI=V を立てクラメルの公式等で各枝電流を導出",
-      "status": "pending"
+      "status": "done",
+      "setFile": "./data/sets/basic-circuits-mesh-loop-analysis.json",
+      "completedAt": "2026-12-14"
     },
     {
       "id": "em-2-9",
