@@ -1,0 +1,223 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 256" width="100%" height="auto">
+  <defs>
+    <marker id="arr-cyan" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#22c55e"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#c084fc"/>
+    </marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fb7185"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="640" height="256" rx="14" fill="#0f172a"/>
+  <text x="16" y="20" fill="#38bdf8" font-family="sans-serif" font-size="10.8" font-weight="bold">回路網の諸定理：網目電流法・ループ解析（2網目・3網目交流ブリッジ・超網目）</text>
+
+  <!-- ==================== Panel 1: 2-Mesh AC Circuit ==================== -->
+  <rect x="14" y="29" width="204" height="170" rx="10" fill="#111b2e" stroke="#334155"/>
+  <text x="116" y="42" text-anchor="middle" fill="#38bdf8" font-family="sans-serif" font-size="8.6" font-weight="bold">① (A) 2網目交流回路（CW統一）</text>
+
+  <!-- Outer loop coordinates: Left x=44, Center x=115, Right x=186, Top y=64, Bottom y=131 -->
+  <!-- Top and bottom rails -->
+  <line x1="44" y1="64" x2="65" y2="64" stroke="#cbd5e1" stroke-width="1.5"/>
+  <line x1="95" y1="64" x2="135" y2="64" stroke="#cbd5e1" stroke-width="1.5"/>
+  <line x1="165" y1="64" x2="186" y2="64" stroke="#cbd5e1" stroke-width="1.5"/>
+  <line x1="44" y1="131" x2="186" y2="131" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Left branch: AC source E1 at x=44, cy=97.5 -->
+  <line x1="44" y1="64" x2="44" y2="87" stroke="#cbd5e1" stroke-width="1.5"/>
+  <circle cx="44" cy="97.5" r="10.5" fill="#0f172a" stroke="#38bdf8" stroke-width="1.7"/>
+  <path d="M 38.2 97.5 Q 41.1 92.5, 44 97.5 T 49.8 97.5" fill="none" stroke="#38bdf8" stroke-width="1.4"/>
+  <line x1="44" y1="108" x2="44" y2="131" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="36" y="83.5" text-anchor="end" fill="#38bdf8" font-family="sans-serif" font-size="7.5" font-weight="bold">+</text>
+  <text x="36" y="116.5" text-anchor="end" fill="#94a3b8" font-family="sans-serif" font-size="7.5" font-weight="bold">−</text>
+  <text x="31" y="95.5" text-anchor="end" fill="#38bdf8" font-family="serif" font-size="7.4" font-weight="bold" font-style="italic">E<tspan dy="1.0" font-size="5.2">1</tspan></text>
+  <text x="31" y="105.5" text-anchor="end" fill="#7dd3fc" font-family="sans-serif" font-size="5.5">100V</text>
+
+  <!-- Right branch: AC source E2 at x=186, cy=97.5 (+ at top -> gives -E2 for CW Mesh 2!) -->
+  <line x1="186" y1="64" x2="186" y2="87" stroke="#cbd5e1" stroke-width="1.5"/>
+  <circle cx="186" cy="97.5" r="10.5" fill="#0f172a" stroke="#fb7185" stroke-width="1.7"/>
+  <path d="M 180.2 97.5 Q 183.1 92.5, 186 97.5 T 191.8 97.5" fill="none" stroke="#fb7185" stroke-width="1.4"/>
+  <line x1="186" y1="108" x2="186" y2="131" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="194" y="83.5" fill="#fb7185" font-family="sans-serif" font-size="7.5" font-weight="bold">+</text>
+  <text x="194" y="116.5" fill="#94a3b8" font-family="sans-serif" font-size="7.5" font-weight="bold">−</text>
+  <text x="199" y="95.5" fill="#fb7185" font-family="serif" font-size="7.4" font-weight="bold" font-style="italic">E<tspan dy="1.0" font-size="5.2">2</tspan></text>
+  <text x="199" y="105.5" fill="#fda4af" font-family="sans-serif" font-size="5.5">50V</text>
+
+  <!-- Z1 box on top-left [65..95, y=58.5..69.5] -->
+  <rect x="65" y="58.5" width="30" height="11" rx="2" fill="#1e293b" stroke="#38bdf8" stroke-width="1.3"/>
+  <text x="80" y="66.2" text-anchor="middle" fill="#e0f2fe" font-family="serif" font-size="6.4" font-weight="bold" font-style="italic">Z<tspan dy="0.9" font-size="4.6">1</tspan></text>
+  <text x="80" y="55" text-anchor="middle" fill="#7dd3fc" font-family="sans-serif" font-size="5.7" font-weight="bold">3+j3 Ω</text>
+
+  <!-- Z2 box on top-right [135..165, y=58.5..69.5] -->
+  <rect x="135" y="58.5" width="30" height="11" rx="2" fill="#1e293b" stroke="#fbbf24" stroke-width="1.3"/>
+  <text x="150" y="66.2" text-anchor="middle" fill="#fef3c7" font-family="serif" font-size="6.4" font-weight="bold" font-style="italic">Z<tspan dy="0.9" font-size="4.6">2</tspan></text>
+  <text x="150" y="55" text-anchor="middle" fill="#fde68a" font-family="sans-serif" font-size="5.7" font-weight="bold">2−j2 Ω</text>
+
+  <!-- Center branch Z3 at x=115, y=64..131 -->
+  <circle cx="115" cy="64" r="2.2" fill="#22c55e"/>
+  <circle cx="115" cy="131" r="2.0" fill="#cbd5e1"/>
+  <text x="115" y="55.5" text-anchor="middle" fill="#22c55e" font-family="sans-serif" font-size="5.8" font-weight="bold">A (V<tspan dy="0.8" font-size="4.4">A</tspan><tspan dy="-0.8">)</tspan></text>
+  <line x1="115" y1="64" x2="115" y2="82" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="108.5" y="82" width="13" height="28" rx="2" fill="#1e293b" stroke="#c084fc" stroke-width="1.3"/>
+  <text x="115" y="98.5" text-anchor="middle" fill="#f3e8ff" font-family="serif" font-size="6.4" font-weight="bold" font-style="italic">Z<tspan dy="0.9" font-size="4.6">3</tspan></text>
+  <line x1="115" y1="110" x2="115" y2="131" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- I3 downward arrow next to Z3 -->
+  <line x1="103.5" y1="75" x2="103.5" y2="93" stroke="#c084fc" stroke-width="1.2" marker-end="url(#arr-purple)"/>
+  <text x="101" y="85" text-anchor="end" fill="#d8b4fe" font-family="serif" font-size="6.2" font-weight="bold" font-style="italic">I<tspan dy="0.8" font-size="4.4">3</tspan></text>
+  <text x="124" y="96" fill="#d8b4fe" font-family="sans-serif" font-size="5.5" font-weight="bold">2−j4Ω</text>
+  <text x="124" y="105" fill="#94a3b8" font-family="sans-serif" font-size="4.9">I₁−I₂</text>
+  <text x="115" y="140" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="5.2">基準 0V</text>
+
+  <!-- Mesh 1 CW loop arrow (cx=76, cy=99) -->
+  <path d="M 65 94 A 12 12 0 1 1 70 109" fill="none" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#arr-cyan)"/>
+  <text x="76" y="101" text-anchor="middle" fill="#38bdf8" font-family="serif" font-size="7.4" font-weight="bold" font-style="italic">I<tspan dy="1.0" font-size="5.2">1</tspan></text>
+
+  <!-- Mesh 2 CW loop arrow (cx=155, cy=98) -->
+  <path d="M 144 93 A 12 12 0 1 1 149 108" fill="none" stroke="#fbbf24" stroke-width="1.5" marker-end="url(#arr-amber)"/>
+  <text x="155" y="100" text-anchor="middle" fill="#fbbf24" font-family="serif" font-size="7.4" font-weight="bold" font-style="italic">I<tspan dy="1.0" font-size="5.2">2</tspan></text>
+  <text x="155" y="123" text-anchor="middle" fill="#fda4af" font-family="sans-serif" font-size="5.1" font-weight="bold">CWで+→−: −E₂</text>
+
+  <!-- Panel 1 formula box -->
+  <rect x="21" y="147" width="190" height="45" rx="6" fill="#0f172a" stroke="#1e293b"/>
+  <text x="116" y="160" text-anchor="middle" fill="#e2e8f0" font-family="sans-serif" font-size="6.2" font-weight="bold">[Z<tspan dy="0.8" font-size="4.4">1</tspan><tspan dy="-0.8">+Z</tspan><tspan dy="0.8" font-size="4.4">3</tspan><tspan dy="-0.8">, −Z</tspan><tspan dy="0.8" font-size="4.4">3</tspan><tspan dy="-0.8"> ; −Z</tspan><tspan dy="0.8" font-size="4.4">3</tspan><tspan dy="-0.8">, Z</tspan><tspan dy="0.8" font-size="4.4">2</tspan><tspan dy="-0.8">+Z</tspan><tspan dy="0.8" font-size="4.4">3</tspan><tspan dy="-0.8">][I</tspan><tspan dy="0.8" font-size="4.4">1</tspan><tspan dy="-0.8">,I</tspan><tspan dy="0.8" font-size="4.4">2</tspan><tspan dy="-0.8">]ᵀ = [E</tspan><tspan dy="0.8" font-size="4.4">1</tspan><tspan dy="-0.8">, −E</tspan><tspan dy="0.8" font-size="4.4">2</tspan><tspan dy="-0.8">]ᵀ</tspan></text>
+  <text x="116" y="173" text-anchor="middle" fill="#38bdf8" font-family="sans-serif" font-size="6.3" font-weight="bold">I<tspan dy="0.8" font-size="4.4">1</tspan><tspan dy="-0.8">=15−j5 A,  I</tspan><tspan dy="0.8" font-size="4.4">2</tspan><tspan dy="-0.8">=5−j10 A</tspan></text>
+  <text x="116" y="185" text-anchor="middle" fill="#22c55e" font-family="sans-serif" font-size="6.2" font-weight="bold">I<tspan dy="0.8" font-size="4.4">3</tspan><tspan dy="-0.8">=10+j5 A,  V</tspan><tspan dy="0.8" font-size="4.4">A</tspan><tspan dy="-0.8">=40−j30 V (50V)</tspan></text>
+
+  <!-- ==================== Panel 2: 3-Mesh AC Bridge ==================== -->
+  <rect x="224" y="29" width="212" height="170" rx="10" fill="#111b2e" stroke="#334155"/>
+  <text x="330" y="42" text-anchor="middle" fill="#22c55e" font-family="sans-serif" font-size="8.6" font-weight="bold">② (B) 3網目交流ブリッジ（N=4, B=6）</text>
+
+  <!-- Bridge geometry:
+       A = (352, 53), D = (352, 133)
+       B = (296, 93), C = (408, 93)
+       Source E at x=248 between y=53 and y=133
+  -->
+  <!-- Top rail E-top to A, Bottom rail E-bot to D -->
+  <line x1="248" y1="53" x2="352" y2="53" stroke="#cbd5e1" stroke-width="1.4"/>
+  <line x1="248" y1="133" x2="352" y2="133" stroke="#cbd5e1" stroke-width="1.4"/>
+
+  <!-- Left Source E at x=248, cy=93 -->
+  <line x1="248" y1="53" x2="248" y2="82" stroke="#cbd5e1" stroke-width="1.4"/>
+  <circle cx="248" cy="93" r="10.0" fill="#0f172a" stroke="#38bdf8" stroke-width="1.7"/>
+  <path d="M 242.5 93 Q 245.2 88, 248 93 T 253.5 93" fill="none" stroke="#38bdf8" stroke-width="1.3"/>
+  <line x1="248" y1="104" x2="248" y2="133" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="240" y="79" text-anchor="end" fill="#38bdf8" font-family="sans-serif" font-size="7.2" font-weight="bold">+</text>
+  <text x="240" y="112" text-anchor="end" fill="#94a3b8" font-family="sans-serif" font-size="7.2" font-weight="bold">−</text>
+  <text x="236" y="91" text-anchor="end" fill="#38bdf8" font-family="serif" font-size="7.2" font-weight="bold" font-style="italic">E</text>
+  <text x="236" y="101" text-anchor="end" fill="#7dd3fc" font-family="sans-serif" font-size="5.3">20V</text>
+
+  <!-- Bridge arms lines: A(352,53)-B(296,93), B(296,93)-D(352,133), A(352,53)-C(408,93), C(408,93)-D(352,133), B(296,93)-C(408,93) -->
+  <line x1="352" y1="53" x2="296" y2="93" stroke="#cbd5e1" stroke-width="1.4"/>
+  <line x1="296" y1="93" x2="352" y2="133" stroke="#cbd5e1" stroke-width="1.4"/>
+  <line x1="352" y1="53" x2="408" y2="93" stroke="#cbd5e1" stroke-width="1.4"/>
+  <line x1="408" y1="93" x2="352" y2="133" stroke="#cbd5e1" stroke-width="1.4"/>
+  <line x1="296" y1="93" x2="408" y2="93" stroke="#cbd5e1" stroke-width="1.4"/>
+
+  <!-- Impedance boxes along each arm (slope +-40/56 => atan(40/56)=35.54 deg) -->
+  <!-- Z1 on A-B midpoint (324, 73), angle -35.54 deg -->
+  <g transform="translate(324,73) rotate(-35.54)">
+    <rect x="-12" y="-4.5" width="24" height="9" rx="1.6" fill="#1e293b" stroke="#38bdf8" stroke-width="1.2"/>
+    <text x="0" y="2.2" text-anchor="middle" fill="#e0f2fe" font-family="serif" font-size="5.8" font-weight="bold" font-style="italic">Z<tspan dy="0.8" font-size="4.2">1</tspan></text>
+  </g>
+  <text x="309" y="66" text-anchor="end" fill="#7dd3fc" font-family="sans-serif" font-size="5.3" font-weight="bold">2+j2</text>
+
+  <!-- Z3 on B-D midpoint (324, 113), angle +35.54 deg -->
+  <g transform="translate(324,113) rotate(35.54)">
+    <rect x="-12" y="-4.5" width="24" height="9" rx="1.6" fill="#1e293b" stroke="#c084fc" stroke-width="1.2"/>
+    <text x="0" y="2.2" text-anchor="middle" fill="#f3e8ff" font-family="serif" font-size="5.8" font-weight="bold" font-style="italic">Z<tspan dy="0.8" font-size="4.2">3</tspan></text>
+  </g>
+  <text x="309" y="123" text-anchor="end" fill="#d8b4fe" font-family="sans-serif" font-size="5.3" font-weight="bold">2−j2</text>
+
+  <!-- Z2 on A-C midpoint (380, 73), angle +35.54 deg -->
+  <g transform="translate(380,73) rotate(35.54)">
+    <rect x="-12" y="-4.5" width="24" height="9" rx="1.6" fill="#1e293b" stroke="#fbbf24" stroke-width="1.2"/>
+    <text x="0" y="2.2" text-anchor="middle" fill="#fef3c7" font-family="serif" font-size="5.8" font-weight="bold" font-style="italic">Z<tspan dy="0.8" font-size="4.2">2</tspan></text>
+  </g>
+  <text x="396" y="66" fill="#fde68a" font-family="sans-serif" font-size="5.3" font-weight="bold">+j4</text>
+
+  <!-- Z4 on C-D midpoint (380, 113), angle -35.54 deg -->
+  <g transform="translate(380,113) rotate(-35.54)">
+    <rect x="-12" y="-4.5" width="24" height="9" rx="1.6" fill="#1e293b" stroke="#fb7185" stroke-width="1.2"/>
+    <text x="0" y="2.2" text-anchor="middle" fill="#ffe4e6" font-family="serif" font-size="5.8" font-weight="bold" font-style="italic">Z<tspan dy="0.8" font-size="4.2">4</tspan></text>
+  </g>
+  <text x="396" y="123" fill="#fda4af" font-family="sans-serif" font-size="5.3" font-weight="bold">2−j2</text>
+
+  <!-- Z5 detector on B-C shifted slightly left (337, 93) so I5 arrow sits cleanly at x=356..380 -->
+  <rect x="323" y="88.2" width="28" height="9.6" rx="1.8" fill="#1e293b" stroke="#22c55e" stroke-width="1.3"/>
+  <text x="337" y="95.0" text-anchor="middle" fill="#dcfce7" font-family="serif" font-size="5.8" font-weight="bold" font-style="italic">Z<tspan dy="0.8" font-size="4.2">5</tspan><tspan dy="-0.8" font-style="normal" font-size="5.0">=4Ω</tspan></text>
+  <!-- I5 arrow from B to C -->
+  <line x1="358" y1="89.5" x2="380" y2="89.5" stroke="#22c55e" stroke-width="1.2" marker-end="url(#arr-green)"/>
+  <text x="369" y="86.5" text-anchor="middle" fill="#22c55e" font-family="sans-serif" font-size="5.0" font-weight="bold">I₅=I₃−I₂</text>
+
+  <!-- Bridge Nodes A, B, C, D -->
+  <circle cx="352" cy="53" r="2.2" fill="#f8fafc"/>
+  <text x="358" y="51.5" fill="#f8fafc" font-family="sans-serif" font-size="6.0" font-weight="bold">A</text>
+  <circle cx="296" cy="93" r="2.2" fill="#f8fafc"/>
+  <text x="289" y="95" text-anchor="end" fill="#f8fafc" font-family="sans-serif" font-size="6.0" font-weight="bold">B</text>
+  <circle cx="408" cy="93" r="2.2" fill="#f8fafc"/>
+  <text x="414" y="95" fill="#f8fafc" font-family="sans-serif" font-size="6.0" font-weight="bold">C</text>
+  <circle cx="352" cy="133" r="2.2" fill="#f8fafc"/>
+  <text x="358" y="139" fill="#f8fafc" font-family="sans-serif" font-size="6.0" font-weight="bold">D(0V)</text>
+
+  <!-- Mesh 1 CW loop (cx=275, cy=93) -->
+  <path d="M 266 89 A 9.5 9.5 0 1 1 270 101" fill="none" stroke="#38bdf8" stroke-width="1.4" marker-end="url(#arr-cyan)"/>
+  <text x="275" y="95" text-anchor="middle" fill="#38bdf8" font-family="serif" font-size="6.8" font-weight="bold" font-style="italic">I<tspan dy="0.9" font-size="4.8">1</tspan></text>
+
+  <!-- Mesh 2 CW loop (cx=352, cy=73) -->
+  <path d="M 344 70 A 8.0 8.0 0 1 1 348 80" fill="none" stroke="#fbbf24" stroke-width="1.3" marker-end="url(#arr-amber)"/>
+  <text x="352" y="75" text-anchor="middle" fill="#fbbf24" font-family="serif" font-size="6.6" font-weight="bold" font-style="italic">I<tspan dy="0.9" font-size="4.6">2</tspan></text>
+
+  <!-- Mesh 3 CW loop (cx=352, cy=113) -->
+  <path d="M 344 110 A 8.0 8.0 0 1 1 348 120" fill="none" stroke="#c084fc" stroke-width="1.3" marker-end="url(#arr-purple)"/>
+  <text x="352" y="115" text-anchor="middle" fill="#c084fc" font-family="serif" font-size="6.6" font-weight="bold" font-style="italic">I<tspan dy="0.9" font-size="4.6">3</tspan></text>
+
+  <!-- Panel 2 formula box -->
+  <rect x="231" y="147" width="198" height="45" rx="6" fill="#0f172a" stroke="#1e293b"/>
+  <text x="330" y="160" text-anchor="middle" fill="#e2e8f0" font-family="sans-serif" font-size="6.1" font-weight="bold">Z<tspan dy="0.8" font-size="4.4">ij</tspan><tspan dy="-0.8">=Z</tspan><tspan dy="0.8" font-size="4.4">ji</tspan><tspan dy="-0.8"> (複素対称),  Δ=80(1+j) Ω³</tspan></text>
+  <text x="330" y="173" text-anchor="middle" fill="#fbbf24" font-family="sans-serif" font-size="6.2" font-weight="bold">I<tspan dy="0.8" font-size="4.4">1</tspan><tspan dy="-0.8">=10−j4,  I</tspan><tspan dy="0.8" font-size="4.4">2</tspan><tspan dy="-0.8">=4−j4,  I</tspan><tspan dy="0.8" font-size="4.4">3</tspan><tspan dy="-0.8">=5−j3 A</tspan></text>
+  <text x="330" y="185" text-anchor="middle" fill="#22c55e" font-family="sans-serif" font-size="6.2" font-weight="bold">検出枝 I<tspan dy="0.8" font-size="4.4">5</tspan><tspan dy="-0.8"> = 1+j1 A  (平衡: Z</tspan><tspan dy="0.8" font-size="4.4">1</tspan><tspan dy="-0.8">Z</tspan><tspan dy="0.8" font-size="4.4">4</tspan><tspan dy="-0.8">=Z</tspan><tspan dy="0.8" font-size="4.4">2</tspan><tspan dy="-0.8">Z</tspan><tspan dy="0.8" font-size="4.4">3</tspan><tspan dy="-0.8">)</tspan></text>
+
+  <!-- ==================== Panel 3: Inspection Rules, Supermesh, Topology ==================== -->
+  <rect x="442" y="29" width="184" height="170" rx="10" fill="#111b2e" stroke="#334155"/>
+  <text x="534" y="42" text-anchor="middle" fill="#fbbf24" font-family="sans-serif" font-size="8.4" font-weight="bold">③ 目視構成則・超網目・拡張</text>
+
+  <!-- Box 3.1: Inspection Rule -->
+  <rect x="448" y="49" width="172" height="45" rx="6" fill="#0f172a" stroke="#1e293b"/>
+  <text x="454" y="60" fill="#38bdf8" font-family="sans-serif" font-size="5.9" font-weight="bold">1. 目視による Z·I = V 構成則（CW統一）</text>
+  <text x="454" y="70.5" fill="#e2e8f0" font-family="sans-serif" font-size="5.5">・対角 Z<tspan dy="0.7" font-size="4.1">kk</tspan><tspan dy="-0.7">：網目k周上の全インピーダンス和</tspan></text>
+  <text x="454" y="80" fill="#e2e8f0" font-family="sans-serif" font-size="5.5">・非対角 Z<tspan dy="0.7" font-size="4.1">km</tspan><tspan dy="-0.7">：共有枝の負値 −Z</tspan><tspan dy="0.7" font-size="4.1">共有</tspan><tspan dy="-0.7"> (向き逆相殺)</tspan></text>
+  <text x="454" y="89.5" fill="#cbd5e1" font-family="sans-serif" font-size="5.5">・右辺 V<tspan dy="0.7" font-size="4.1">k</tspan><tspan dy="-0.7">：CWに沿う電位上昇和 (+:−→+)</tspan></text>
+
+  <!-- Box 3.2: Supermesh -->
+  <rect x="448" y="99" width="172" height="43" rx="6" fill="#0f172a" stroke="#334155"/>
+  <text x="454" y="110" fill="#c084fc" font-family="sans-serif" font-size="5.9" font-weight="bold">2. 超網目 (Supermesh：共有枝に電流源Iₛ)</text>
+  <!-- Mini dashed supermesh icon on left -->
+  <rect x="455" y="115" width="36" height="21" rx="3" fill="none" stroke="#c084fc" stroke-width="1.0" stroke-dasharray="2.2,1.5"/>
+  <line x1="473" y1="115" x2="473" y2="136" stroke="#475569" stroke-width="0.9"/>
+  <circle cx="473" cy="125.5" r="4.2" fill="#0f172a" stroke="#c084fc" stroke-width="1.0"/>
+  <line x1="473" y1="128" x2="473" y2="123" stroke="#c084fc" stroke-width="0.9" marker-end="url(#arr-purple)"/>
+  <text x="497" y="123" fill="#e2e8f0" font-family="sans-serif" font-size="5.5" font-weight="bold">① 拘束式: I₂ − I₁ = Iₛ</text>
+  <text x="497" y="133.5" fill="#22c55e" font-family="sans-serif" font-size="5.5" font-weight="bold">② 外周KVL: Z₁I₁+Z₂I₂ = E₁−E₂</text>
+
+  <!-- Box 3.3: Asymmetry & Topology -->
+  <rect x="448" y="147" width="172" height="45" rx="6" fill="#0f172a" stroke="#1e293b"/>
+  <text x="454" y="158" fill="#fb7185" font-family="sans-serif" font-size="5.9" font-weight="bold">3. 対称性の有無 &amp; 独立ループ数</text>
+  <text x="454" y="168.5" fill="#fda4af" font-family="sans-serif" font-size="5.5">・従属電源(CCVS): Z<tspan dy="0.7" font-size="4.1">21</tspan><tspan dy="-0.7">=−Z</tspan><tspan dy="0.7" font-size="4.1">3</tspan><tspan dy="-0.7">−rₘ ≠ Z</tspan><tspan dy="0.7" font-size="4.1">12</tspan><tspan dy="-0.7"> (非対称)</tspan></text>
+  <text x="454" y="178" fill="#fde68a" font-family="sans-serif" font-size="5.5">・相互誘導 M: 受動で対称保持 (±jωM)</text>
+  <text x="454" y="187.5" fill="#7dd3fc" font-family="sans-serif" font-size="5.5">・M = B − N + 1 (非平面は木と補木のループ法)</text>
+
+  <!-- ==================== Bottom Verification Strip ==================== -->
+  <rect x="14" y="206" width="612" height="40" rx="8" fill="#111b2e" stroke="#334155"/>
+  <text x="320" y="222" text-anchor="middle" fill="#38bdf8" font-family="sans-serif" font-size="6.8" font-weight="bold">2網目検算: Δ=26−j18 Ω² (|Δ|²=1000) ｜ KVL残差=0 ｜ 複素電力 S(E₁)+S(E₂)=(1500+j500)+(−250−j500)=1250+j0 VA = ΣS負荷</text>
+  <text x="320" y="238" text-anchor="middle" fill="#22c55e" font-family="sans-serif" font-size="6.8" font-weight="bold">3網目検算: Z₁Z₄=8 ≠ Z₂Z₃=8+j8 → I₅=E(Z₂Z₃−Z₁Z₄)/Δ=1+j1 A ｜ 電力 200+j80 VA一致 ｜ 平衡条件 Z₁Z₄=Z₂Z₃ (Z₄=4ΩでI₅=0)</text>
+</svg>
