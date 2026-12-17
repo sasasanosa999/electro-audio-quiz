@@ -1,0 +1,242 @@
+{
+  "id": "basic-circuits-mesh-analysis-01",
+  "mode": "basic",
+  "category": "circuits",
+  "title": "EC-3-1：回路網の諸定理（網目電流法・ループ解析）",
+  "createdAt": "2026-12-17",
+  "diagram": "./assets/diagrams/basic-circuits-mesh-analysis.svg",
+  "examPrompt": "定常正弦波交流回路（角周波数 $\\omega = \\omega_0 \\gt 0$ [rad/s]、虚数単位 $j$、$j^2 = -1$、複素共役 $*$、受動符号規約に従う複素電力 $\\dot{S} = \\dot{V}\\dot{I}^* = P + jQ$）における網目電流法および一般ループ解析を問う。(A)【2網目交流回路】図①のように、左端電圧源 $\\dot{E}_1 = 100\\angle 0^\\circ = 100$ [V]（上が正 $+$）、右端電圧源 $\\dot{E}_2 = 50\\angle 90^\\circ = j50$ [V]（上が正 $+$）、左枝 $\\dot{Z}_a = 2 + j4\\ \\Omega$、右枝 $\\dot{Z}_b = 1 - j8\\ \\Omega$、左右の網目に共有される中央縦枝 $\\dot{Z}_c = +j4\\ \\Omega$ からなる 2 網目回路において、両網目の電流 $\\dot{I}_1, \\dot{I}_2$ [A] を時計回りに定義する。(1) 視察法によりインピーダンス行列方程式 $\\mathbf{Z}\\dot{\\mathbf{I}} = \\dot{\\mathbf{V}}$ を立てよ。(2) 行列式 $\\Delta$ とクラメルの公式により $\\dot{I}_1, \\dot{I}_2$ [A] を求めよ。(3) 中央枝の下向き電流 $\\dot{I}_c = \\dot{I}_1 - \\dot{I}_2$、上側共有節点電位 $\\dot{V}_x$（下側基準）、および全電源供給複素電力 $\\sum \\dot{S}_{\\text{src}}$ と全受動素子消費複素電力 $\\sum |\\dot{I}|^2\\dot{Z}$ の保存を検算せよ。(4) $\\dot{I}_2$ を反時計回り $\\dot{I}_2'$ に反転させたときの行列の対称性・不変量を確認せよ。(B)【3網目非平衡交流ブリッジ】図②のように、理想交流電圧源 $\\dot{E} = 100\\angle 0^\\circ = 100$ [V]（上が正 $+$）に 5 本の受動枝 $\\dot{Z}_1 = 4\\ \\Omega$（左上部）、$\\dot{Z}_3 = -j4\\ \\Omega$（左下部）、$\\dot{Z}_2 = +j4\\ \\Omega$（右上部）、$\\dot{Z}_4 = 8\\ \\Omega$（右下部）、および中央橋絡検流計枝 $\\dot{Z}_g = +j4\\ \\Omega$ を接続した 3 網目平面ブリッジ回路を考える。網目 1（左ループ：$\\dot{E}, \\dot{Z}_1, \\dot{Z}_3$）、網目 2（右上：$\\dot{Z}_1, \\dot{Z}_2, \\dot{Z}_g$）、網目 3（右下：$\\dot{Z}_3, \\dot{Z}_g, \\dot{Z}_4$）の網目電流 $\\dot{I}_1, \\dot{I}_2, \\dot{I}_3$ をすべて時計回りに定義するとき、(5) $3\\times 3$ 行列方程式 $\\mathbf{Z}\\dot{\\mathbf{I}} = \\dot{\\mathbf{V}}$、第 1 列余因子 $\\Delta_{11}, \\Delta_{12}, \\Delta_{13}$、行列式 $\\Delta$ を求めよ。(6) クラメルの公式で $\\dot{I}_1, \\dot{I}_2, \\dot{I}_3$、検流計電流 $\\dot{I}_g = \\dot{I}_2 - \\dot{I}_3$（$D \\to C$ 向き）、入力インピーダンス $\\dot{Z}_{\\text{in}}$ を求め、さらに記号余因子差 $\\Delta_{12} - \\Delta_{13}$ からブリッジ平衡条件 $\\dot{Z}_1\\dot{Z}_4 = \\dot{Z}_2\\dot{Z}_3$ と平衡抵抗値 $Z_{4,\\text{bal}}$ を導け。(C)【特殊技法・一般理論・総検算】(7) Part A の共有枝を独立電流源 $\\dot{J}_s = 5\\angle 0^\\circ$ [A]（下向き）に置換したときの超網目（Supermesh）解析、(8) 従属電源（CCVS）導入による非対称化 $\\dot{Z}_{21} \\neq \\dot{Z}_{12}$、(9) 木と補木・基本閉路行列 $\\mathbf{B}_f$ を用いる一般ループ解析と非平面回路への拡張、節点電位法との方程式数比較、ならびに単位・次元と全極限条件（$\\dot{Z}_c\\to 0,\\; \\infty,\\; \\omega\\to 0,\\; \\infty$）を検証せよ。",
+  "audioTip": "アナログミキサーのパッシブ加算マトリクス、エレキギター用マルチバンドトーン回路（Baxandall／Fender 型トーンスタック）、およびスピーカ用マルチウェイクロスオーバーは、縦続と橋絡が入り組む 2〜3 網目回路の塊です。網目電流法で対称行列 $\\mathbf{Z}(\\omega)$ を立てて $\\det(\\mathbf{Z})$ の根や分子余因子を調べることは、SPICE などの回路シミュレータが内部で自動実行している線形方程式ソルバや感度解析そのものに直結します！",
+  "lesson": {
+    "headline": "時計回り統一の視察法 $\\mathbf{Z}\\dot{\\mathbf{I}}=\\dot{\\mathbf{V}}$ とクラメルの公式で、2〜3網目交流回路を一網打尽",
+    "summary": "直列・並列の簡単化だけでは解けない多ループ回路やブリッジ回路を機械的に解く最強の武器が「網目電流法（Mesh Analysis）」です。各窓（網目）を周回する仮想電流 $\\dot{I}_1, \\dot{I}_2, \\dots, \\dot{I}_M$ を設定すると節点の KCL が自動的に満たされ、あとは $M = B - N + 1$ 本の KVL を視察法で行列 $\\mathbf{Z}\\dot{\\mathbf{I}} = \\dot{\\mathbf{V}}$ に並べるだけで完了します。共有枝のマイナス符号、電源の起電力向き、3×3 余因子の交互符号 $(-1)^{i+j}$、さらに電流源を含む「超網目（Supermesh）」と非平面回路向けの「一般ループ解析」まで一気に攻略しましょう。",
+    "keyPoints": [
+      {
+        "title": "独立方程式数 $M = B - N + 1$ と視察法（時計回り統一）",
+        "formula": "$\\dot{Z}_{kk} = +\\sum_{\\text{mesh }k} \\dot{Z},\\qquad \\dot{Z}_{jk} = -\\sum_{\\text{shared }j,k} \\dot{Z}\\ (j\\neq k),\\qquad \\dot{V}_k = \\sum_{\\text{mesh }k} \\dot{E}_{\\text{rise}}$",
+        "body": "枝数 $B$・節点数 $N$ の連結平面回路には独立な網目が $M = B - N + 1$ 個あります。すべて同じ向き（時計回り）に網目電流をとれば、対角項は「自分の網目の全インピーダンス和（正）」、非対角項は「共有枝のインピーダンス和にマイナスを付けた値」となり、受動素子のみなら $\\mathbf{Z} = \\mathbf{Z}^T$ の対称行列になります。"
+      },
+      {
+        "title": "クラメルの公式と $3\\times 3$ 余因子展開の符号則",
+        "formula": "$\\dot{I}_k = \\frac{\\Delta_k}{\\Delta},\\qquad \\Delta = \\det(\\mathbf{Z}),\\qquad \\Delta_{1j} = (-1)^{1+j} M_{1j}$",
+        "body": "2×2 では $\\Delta = \\dot{Z}_{11}\\dot{Z}_{22} - \\dot{Z}_{12}^2$、3×3 で電源ベクトルが $(\\dot{E}, 0, 0)^T$ のときは第 1 列余因子 $\\Delta_{11}, \\Delta_{12}, \\Delta_{13}$ を求めるだけで $\\dot{I}_1, \\dot{I}_2, \\dot{I}_3$ と $\\Delta$ が同時に求まります。特に $\\Delta_{12} = -M_{12}$ のマイナス符号落ちに細心の注意を払います。"
+      },
+      {
+        "title": "独立電流源（超網目）と従属電源（非対称化）の扱い",
+        "formula": "共有電流源：$\\text{超網目 KVL} + (\\dot{I}_a - \\dot{I}_b = \\dot{J}_s)$　／　従属電源：$\\dot{Z}_{jk} \\neq \\dot{Z}_{kj}$",
+        "body": "2 つの網目の共有枝に独立電流源 $\\dot{J}_s$ があるときは、未知端子電圧を持つ電流源を迂回して 2 網目の外周を 1 周する「超網目（Supermesh）KVL」と、電流源枝の「拘束式 $\\dot{I}_a - \\dot{I}_b = \\dot{J}_s$」を連立させます。一方、従属電源が入ると制御変数を網目電流で書き換えて左辺へ移すため、行列の対称性が崩れます。"
+      },
+      {
+        "title": "網目法（平面限定）vs 一般ループ解析（木・補木と $\\mathbf{B}_f$）",
+        "formula": "$\\mathbf{B}_f \\mathbf{Z}_b \\mathbf{B}_f^T \\dot{\\mathbf{I}}_l = \\mathbf{B}_f \\dot{\\mathbf{E}}_b\\qquad (\\text{一般閉路数 } L = B - N + 1)$",
+        "body": "網目（窓）は立体交差のない「平面回路」でしか定義できませんが、グラフの「木（Tree：閉路を含まず全節点を結ぶ $N-1$ 本）」と「補木（Cotree：残りの $B-N+1$ 本のリンク）」を選び、各リンクに 1 個の独立閉路電流を割り当てる一般ループ解析は、非平面回路にも 100% 適用できます。"
+      }
+    ],
+    "roadmap": [
+      "Step 1：【基礎原理】グラフ理論式 $M = B - N + 1$、KCL 自動充足、および平面限定（網目法）vs 非平面対応（ループ解析）を整理する",
+      "Step 2〜4：【Part A：2網目交流回路】視察法で $\\mathbf{Z}\\dot{\\mathbf{I}}=\\dot{\\mathbf{V}}$ を立て、クラメルの公式で $\\dot{I}_1, \\dot{I}_2, \\dot{I}_c, \\dot{V}_x$ を求め、複素電力保存で検算する",
+      "Step 5：【向き反転と相反対称性】網目 2 を反時計回りに反転したときの行列要素と $\\Delta$・枝電流の不変性を確認する",
+      "Step 6〜9：【Part B：3網目交流ブリッジ】$3\\times 3$ 行列と余因子 $\\Delta_{11}, \\Delta_{12}, \\Delta_{13}$ から $\\dot{I}_1, \\dot{I}_2, \\dot{I}_3, \\dot{I}_g, \\dot{Z}_{\\text{in}}$ を求め、$\\Delta_{12}-\\Delta_{13}=0$ から平衡条件 $\\dot{Z}_1\\dot{Z}_4=\\dot{Z}_2\\dot{Z}_3$ を導く",
+      "Step 10〜11：【重要技法】共有電流源に対する「超網目（Supermesh）」と、従属電源（CCVS）による非対称化 $\\dot{Z}_{21} \\neq \\dot{Z}_{12}$ をマスターする",
+      "Step 12〜14：【一般ループ・手法比較・総検算】基本閉路行列 $\\mathbf{B}_f \\mathbf{Z}_b \\mathbf{B}_f^T$、網目法 vs 節点法の比較、次元と極限条件（$\\dot{Z}_c\\to 0, \\infty$、$\\omega\\to 0, \\infty$）を総検算する"
+    ]
+  },
+  "questions": [
+    {
+      "id": "ec-mesh-01-q1",
+      "stepLabel": "Step 1 / 14：【基礎原理】独立網目数 $M = B - N + 1$・KCL 自動充足と網目法／ループ解析の違い",
+      "question": "枝数 $B$、節点数 $N$ の連結回路（電圧源は内部インピーダンス付きまたは枝の一部と数える基本グラフ）において、網目電流法（Mesh Analysis）と一般のループ解析（Loop Analysis）のグラフ理論的根拠に関する記述として正しいものはどれ？",
+      "choices": [
+        "すべての節点で KCL が自動的に満たされるため、必要な独立 KVL 方程式数は補木枝数に等しい $M = B - N + 1$ 本となる。網目電流法は「窓（内側に枝を含まない領域）」を用いるため平面回路にしか適用できないが、木と補木に基づく一般のループ解析は非平面回路にも適用できる",
+        "KVL が自動的に満たされるため、必要な独立方程式数は $M = N - 1$ 本となり、網目電流法も平面回路・非平面回路を問わずそのまま適用できる",
+        "網目電流の定義により各枝の電圧が自動決定されるため、独立方程式数は $M = B - N$ 本である",
+        "任意の閉路を $B$ 個選べば常に正則なインピーダンス行列が得られるため、線形独立性やグラフの平面性は一切気にする必要がない"
+      ],
+      "answer": 0,
+      "noteLine": "基礎原理：独立網目数 $M = B - N + 1$（KCL 自動充足・$M$ 本の KVL；網目法は平面限定、ループ解析は非平面対応）",
+      "explanation": "【方針・グラフ理論の根拠】① KCL 自動充足：1 つの閉路を周回する仮想電流 $\\dot{I}_k$ は、通る各節点に「流入した分だけ必ず流出する」ため、節点における流出入の和は恒等的にゼロとなり、$N - 1$ 本の独立 KCL が一切の式を立てずに自動成立します！② 独立数：未知の枝電流は $B$ 個あり、独立な KCL は $N - 1$ 本あるので、残る独立な閉路（KVL）の個数は $M = B - (N - 1) = B - N + 1$ 本です（例えば Part A は $B=3, N=2 \\implies M=3-2+1=2$、Part B のブリッジは $B=6, N=4 \\implies M=6-4+1=3$）。③ 網目 vs ループ：「網目（Mesh）」は平面図上で他の枝を横切らない最小の窓を指すため「平面回路専用」ですが、立体交差を含む非平面回路でも、木（$N-1$ 本）と補木（$B-N+1$ 本）による基本閉路（Fundamental Loops）を使えば同じ $M$ 本の独立方程式が立てられます！"
+    },
+    {
+      "id": "ec-mesh-01-q2",
+      "stepLabel": "Step 2 / 14：【Part A：2網目交流回路①】視察法による行列方程式 $\\mathbf{Z}\\dot{\\mathbf{I}} = \\dot{\\mathbf{V}}$ の構築",
+      "question": "Part A（左枝 $\\dot{Z}_a = 2 + j4\\ \\Omega$・左端 $\\dot{E}_1 = 100\\angle 0^\\circ$ [V] 上正、右枝 $\\dot{Z}_b = 1 - j8\\ \\Omega$・右端 $\\dot{E}_2 = j50$ [V] 上正、共有中央縦枝 $\\dot{Z}_c = +j4\\ \\Omega$）で、網目電流 $\\dot{I}_1, \\dot{I}_2$ をともに時計回りに定義するとき、KVL から導かれる行列方程式 $\\mathbf{Z}\\dot{\\mathbf{I}} = \\dot{\\mathbf{V}}$ として正しいものはどれ？",
+      "choices": [
+        "$\\begin{pmatrix} 2+j8 & -j4 \\\\ -j4 & 1-j4 \\end{pmatrix} \\begin{pmatrix} \\dot{I}_1 \\\\ \\dot{I}_2 \\end{pmatrix} = \\begin{pmatrix} 100 \\\\ -j50 \\end{pmatrix}$（自己インピーダンス $\\dot{Z}_{11}=\\dot{Z}_a+\\dot{Z}_c,\\; \\dot{Z}_{22}=\\dot{Z}_b+\\dot{Z}_c$、相互項 $\\dot{Z}_{12}=\\dot{Z}_{21}=-\\dot{Z}_c$、網目 2 は $\\dot{E}_2$ を $+$ から $-$ へ抜けるため右辺が $-\\dot{E}_2$）",
+        "$\\begin{pmatrix} 2+j8 & +j4 \\\\ +j4 & 1-j4 \\end{pmatrix} \\begin{pmatrix} \\dot{I}_1 \\\\ \\dot{I}_2 \\end{pmatrix} = \\begin{pmatrix} 100 \\\\ -j50 \\end{pmatrix}$（両電流を時計回りにとったため共有枝 $\\dot{Z}_{12}$ は $+\\dot{Z}_c$ となる）",
+        "$\\begin{pmatrix} 2+j8 & -j4 \\\\ -j4 & 1-j4 \\end{pmatrix} \\begin{pmatrix} \\dot{I}_1 \\\\ \\dot{I}_2 \\end{pmatrix} = \\begin{pmatrix} 100 \\\\ +j50 \\end{pmatrix}$（両電源とも上が $+$ なので右辺はともに正になる）",
+        "$\\begin{pmatrix} 2+j4 & -j4 \\\\ -j4 & 1-j8 \\end{pmatrix} \\begin{pmatrix} \\dot{I}_1 \\\\ \\dot{I}_2 \\end{pmatrix} = \\begin{pmatrix} 100 \\\\ -j50 \\end{pmatrix}$（共有枝 $\\dot{Z}_c$ は対角項に含めず非対角項だけに入れる）"
+      ],
+      "answer": 0,
+      "noteLine": "2網目行列：$\\begin{pmatrix}2+j8 & -j4 \\\\ -j4 & 1-j4\\end{pmatrix}\\begin{pmatrix}\\dot{I}_1 \\\\ \\dot{I}_2\\end{pmatrix} = \\begin{pmatrix}100 \\\\ -j50\\end{pmatrix}$",
+      "explanation": "【途中式と符号規約の鉄則】時計回りに 1 周しながら「電圧降下の和 ＝ 起電力（電位上昇）の和」を立てます。① 網目 1（左）：$\\dot{Z}_a \\dot{I}_1 + \\dot{Z}_c(\\dot{I}_1 - \\dot{I}_2) = +\\dot{E}_1 \\implies (\\dot{Z}_a + \\dot{Z}_c)\\dot{I}_1 - \\dot{Z}_c\\dot{I}_2 = \\dot{E}_1$。ここで $\\dot{Z}_{11} = (2+j4) + j4 = 2 + j8\\ \\Omega$、$\\dot{Z}_{12} = -j4\\ \\Omega$、$\\dot{V}_1 = 100\\ \\text{V}$。② 網目 2（右）：時計回りに下端から中央枝 $\\dot{Z}_c$ を上向きに通り、$\\dot{Z}_b$ を通って、右端の電源 $\\dot{E}_2$ を 「上($+$)から下($-$)へ抜ける」 ため電位上昇は $-\\dot{E}_2$ です！よって $\\dot{Z}_c(\\dot{I}_2 - \\dot{I}_1) + \\dot{Z}_b\\dot{I}_2 = -\\dot{E}_2 \\implies -\\dot{Z}_c\\dot{I}_1 + (\\dot{Z}_b + \\dot{Z}_c)\\dot{I}_2 = -\\dot{E}_2$。ここで $\\dot{Z}_{22} = (1-j8) + j4 = 1 - j4\\ \\Omega$、$\\dot{Z}_{21} = -j4\\ \\Omega$、$\\dot{V}_2 = -j50\\ \\text{V}$。【よくあるミス】① 両網目を同じ向き（時計回り）にとると共有枝では必ず逆向きにすれ違うため、非対角項は必ず $-\\dot{Z}_c$ です！② $\\dot{E}_2$ が「上が $+$」のとき時計回りの $\\dot{I}_2$ は $+$ 端子から入るため右辺は必ず $-\\dot{E}_2$ になります！"
+    },
+    {
+      "id": "ec-mesh-01-q3",
+      "stepLabel": "Step 3 / 14：【Part A：2網目交流回路②】行列式 $\\Delta$ とクラメルの公式による $\\dot{I}_1, \\dot{I}_2$ の導出",
+      "question": "Step 2 で得た行列方程式 $\\begin{pmatrix} 2+j8 & -j4 \\\\ -j4 & 1-j4 \\end{pmatrix}\\begin{pmatrix} \\dot{I}_1 \\\\ \\dot{I}_2 \\end{pmatrix} = \\begin{pmatrix} 100 \\\\ -j50 \\end{pmatrix}$ に対して、行列式 $\\Delta = \\det(\\mathbf{Z})$ [$\\Omega^2$]、分子行列式 $\\Delta_1, \\Delta_2$ [$\\text{V}\\cdot\\Omega$]、および網目電流 $\\dot{I}_1, \\dot{I}_2$ [A]（直交形式・極形式）を求めた正しい組はどれ？",
+      "choices": [
+        "$\\Delta = (2+j8)(1-j4) - (-j4)^2 = 34 + 16 = 50\\ \\Omega^2$、$\\Delta_1 = 300 - j400\\ \\text{V}\\cdot\\Omega$、$\\Delta_2 = 400 + j300\\ \\text{V}\\cdot\\Omega$ より、$\\dot{I}_1 = 6 - j8\\ \\text{A}\\ (10\\angle -53.13^\\circ\\ \\text{A})$、$\\dot{I}_2 = 8 + j6\\ \\text{A}\\ (10\\angle +36.87^\\circ\\ \\text{A})$",
+        "$\\Delta = (2+j8)(1-j4) - (-j4)^2 = 34 - 16 = 18\\ \\Omega^2$ より、$\\dot{I}_1 = \\frac{300-j400}{18}$、$\\dot{I}_2 = \\frac{400+j300}{18}$",
+        "$\\Delta = 50\\ \\Omega^2$ だが $\\Delta_1 = 100(1-j4) - (-j4)(-j50) = -100 - j400$ となるため、$\\dot{I}_1 = -2 - j8\\ \\text{A}$ である",
+        "$\\Delta = 50\\ \\Omega^2$、$\\Delta_1 = 300 - j400$ だが、$\\Delta_2 = (2+j8)(-j50) - 100(-j4) = -400 + j300$ となるため、$\\dot{I}_2 = -8 + j6\\ \\text{A}$ である"
+      ],
+      "answer": 0,
+      "noteLine": "クラメル解：$\\Delta = 50\\,\\Omega^2,\\; \\dot{I}_1 = 6-j8\\,\\text{A}\\ (10\\angle -53.13^\\circ),\\; \\dot{I}_2 = 8+j6\\,\\text{A}\\ (10\\angle +36.87^\\circ)$",
+      "explanation": "【途中式と $j^2=-1$ の徹底チェック】① 行列式：$\\Delta = (2+j8)(1-j4) - (-j4)^2 = 2(1+j4)(1-j4) - 16j^2 = 2(1+16) - (-16) = 34 + 16 = 50\\ \\Omega^2$（複素インピーダンスの積から実数 50 が綺麗に出ます！ここで $(-j4)^2 = +16 j^2 = -16$ を $+16$ と誤って $34-16=18$ にする符号ミスが最頻出です）。② $\\Delta_1$：第 1 列を $\\dot{\\mathbf{V}}$ に置換して $\\Delta_1 = \\det\\begin{pmatrix} 100 & -j4 \\\\ -j50 & 1-j4 \\end{pmatrix} = 100(1-j4) - (-j4)(-j50) = 100 - j400 - (200 j^2) = 100 + 200 - j400 = 300 - j400$。よって $\\dot{I}_1 = \\frac{300-j400}{50} = 6 - j8 = 10\\angle -53.13^\\circ\\ \\text{A}$！③ $\\Delta_2$：第 2 列を置換して $\\Delta_2 = \\det\\begin{pmatrix} 2+j8 & 100 \\\\ -j4 & -j50 \\end{pmatrix} = (2+j8)(-j50) - 100(-j4) = (-j100 - 400j^2) + j400 = 400 + j300$。よって $\\dot{I}_2 = \\frac{400+j300}{50} = 8 + j6 = 10\\angle +36.87^\\circ\\ \\text{A}$！（注目：$\\dot{I}_2 = j\\dot{I}_1$ であり、2 つの網目電流がちょうど $90^\\circ$ 直交しています！）"
+    },
+    {
+      "id": "ec-mesh-01-q4",
+      "stepLabel": "Step 4 / 14：【Part A：2網目交流回路③】共有枝電流 $\\dot{I}_c$・節点電位 $\\dot{V}_x$ と複素電力保存検算",
+      "question": "Step 3 で得た $\\dot{I}_1 = 6 - j8$ [A]、$\\dot{I}_2 = 8 + j6$ [A] を用いて、中央縦枝 $\\dot{Z}_c = +j4\\ \\Omega$ の下向き電流 $\\dot{I}_c$ [A]、下側母線を $0\\ \\text{V}$ とした上側共有節点電位 $\\dot{V}_x$ [V]、および両電源が供給する複素電力 $\\dot{S}_{E1}, \\dot{S}_{E2}$・合計 $\\dot{S}_{\\text{src}}$ [VA] を求め、素子消費複素電力 $\\sum |\\dot{I}|^2\\dot{Z}$ と照合した正しい結果はどれ？",
+      "choices": [
+        "$\\dot{I}_c = \\dot{I}_1 - \\dot{I}_2 = -2 - j14\\ \\text{A}\\ (|\\dot{I}_c| = 10\\sqrt{2}\\ \\text{A})$、$\\dot{V}_x = \\dot{Z}_c\\dot{I}_c = 56 - j8\\ \\text{V}$（$\\dot{E}_1 - \\dot{Z}_a\\dot{I}_1 = \\dot{E}_2 + \\dot{Z}_b\\dot{I}_2$ と一致）。複素電力は $\\dot{S}_{E1} = \\dot{E}_1\\dot{I}_1^* = 600 + j800\\ \\text{VA}$、$\\dot{S}_{E2} = \\dot{E}_2(-\\dot{I}_2)^* = -300 - j400\\ \\text{VA}$（$\\dot{E}_2$ は $300\\ \\text{W}$ 吸収！）で合計 $\\dot{S}_{\\text{src}} = 300 + j400\\ \\text{VA} = \\sum |\\dot{I}|^2\\dot{Z}$ と厳密一致",
+        "$\\dot{I}_c = \\dot{I}_1 + \\dot{I}_2 = 14 - j2\\ \\text{A}$、$\\dot{V}_x = 8 + j56\\ \\text{V}$ であり、電源 2 の供給電力は $\\dot{S}_{E2} = \\dot{E}_2\\dot{I}_2^* = 300 + j400\\ \\text{VA}$ である",
+        "$\\dot{I}_c = -2 - j14\\ \\text{A}$、$\\dot{V}_x = 56 - j8\\ \\text{V}$ だが、全受動素子消費電力は $\\dot{S}_{\\text{elem}} = 900 + j1200\\ \\text{VA}$ となり一致しない",
+        "$\\dot{I}_c = \\dot{I}_2 - \\dot{I}_1 = 2 + j14\\ \\text{A}$ が下向き電流であり、電源 2 も常に正の有効電力 $+300\\ \\text{W}$ を供給する"
+      ],
+      "answer": 0,
+      "noteLine": "枝電流・電力検算：$\\dot{I}_c=-2-j14\\,\\text{A},\\; \\dot{V}_x=56-j8\\,\\text{V},\\; \\sum\\dot{S}_{\\text{src}}=300+j400\\,\\text{VA}=\\sum|\\dot{I}|^2\\dot{Z}$",
+      "explanation": "【途中式と 2 重・3 重検算】① 中央枝の下向き電流：時計回りの $\\dot{I}_1$ が下向き、$\\dot{I}_2$ が上向きに通るため $\\dot{I}_c = \\dot{I}_1 - \\dot{I}_2 = (6-j8)-(8+j6) = -2 - j14\\ \\text{A}$（$|\\dot{I}_c|^2 = 4 + 196 = 200$）。② 節点電位 3 通り検算：$\\dot{V}_x = \\dot{Z}_c\\dot{I}_c = (j4)(-2-j14) = 56 - j8\\ \\text{V}$。左辺から $\\dot{E}_1 - \\dot{Z}_a\\dot{I}_1 = 100 - (2+j4)(6-j8) = 100 - (44+j8) = 56 - j8\\ \\text{V}$、右辺から $\\dot{E}_2 + \\dot{Z}_b\\dot{I}_2 = j50 + (1-j8)(8+j6) = j50 + (56-j58) = 56 - j8\\ \\text{V}$ と 3 経路で 100% 一致！③ 複素電力保存検算：$\\dot{E}_1$ から流れ出す電流は $+\\dot{I}_1$ ゆえ $\\dot{S}_{E1} = 100(6+j8) = 600 + j800\\ \\text{VA}$。一方、$\\dot{E}_2$ の $+$ 端子から流れ出る電流は $-\\dot{I}_2 = -8-j6$ ゆえ $\\dot{S}_{E2} = (j50)(-8+j6) = -300 - j400\\ \\text{VA}$（有効電力が負＝$\\dot{E}_2$ は電力を受け取る側！）。合計 $\\dot{S}_{\\text{src}} = 300 + j400\\ \\text{VA}$。素子側は $|\\dot{I}_1|^2\\dot{Z}_a + |\\dot{I}_2|^2\\dot{Z}_b + |\\dot{I}_c|^2\\dot{Z}_c = 100(2+j4) + 100(1-j8) + 200(j4) = 300 + j400\\ \\text{VA}$ で完全一致します！"
+    },
+    {
+      "id": "ec-mesh-01-q5",
+      "stepLabel": "Step 5 / 14：【向き反転・対称性】網目 2 を反時計回り $\\dot{I}_2'$ に反転させたときの行列と物理的不変性",
+      "question": "もし Part A で網目 1 は時計回り $\\dot{I}_1$ のまま、網目 2 だけ向きを 「反時計回り」 $\\dot{I}_2' = -\\dot{I}_2$ に設定し直した場合、行列方程式 $\\mathbf{Z}'\\dot{\\mathbf{I}}' = \\dot{\\mathbf{V}}'$、行列の対称性、行列式 $\\Delta'$、および解 $\\dot{I}_2'$・下向き枝電流 $\\dot{I}_c$ はどう変化するか？",
+      "choices": [
+        "共有枝 $\\dot{Z}_c$ を $\\dot{I}_1$ と $\\dot{I}_2'$ がともに下向きに貫き、網目 2 は $\\dot{E}_2$ を $-$ から $+$ へ抜けるため、$\\mathbf{Z}' = \\begin{pmatrix} 2+j8 & +j4 \\\\ +j4 & 1-j4 \\end{pmatrix}$、$\\dot{\\mathbf{V}}' = \\begin{pmatrix} 100 \\\\ +j50 \\end{pmatrix}$ となる。依然として相反対称性 $(\\mathbf{Z}')^T = \\mathbf{Z}'$ と行列式 $\\Delta' = 50\\ \\Omega^2$ は保たれ、$\\dot{I}_2' = -8-j6 = -\\dot{I}_2$ かつ $\\dot{I}_c = \\dot{I}_1 + \\dot{I}_2' = -2-j14\\ \\text{A}$ で物理量は何一つ変わらない",
+        "網目 1 と網目 2 の向きが逆になると非対角要素が $\\dot{Z}_{12}' = +j4,\\; \\dot{Z}_{21}' = -j4$ の反対称行列になり、$\\det(\\mathbf{Z}') = 34 - 16 = 18\\ \\Omega^2$ へ変化する",
+        "網目 2 を反時計回りにすると $\\dot{Z}_{22}'$ の符号も負になり、$\\dot{Z}_{22}' = -(1-j4)$ となる",
+        "網目電流の向きはすべて必ず時計回りに統一しなければならず、反時計回りを混ぜると間違った枝電流 $\\dot{I}_c$ が出る"
+      ],
+      "answer": 0,
+      "noteLine": "向き反転則：反時計回り $\\dot{I}_2'=-\\dot{I}_2$ なら $\\dot{Z}_{12}'=\\dot{Z}_{21}'=+\\dot{Z}_c,\\; \\dot{V}_2'=+\\dot{E}_2$（$\\Delta'=50$・対称性・全枝電流不変）",
+      "explanation": "【線形代数の美しい不変性】向き反転は $\\mathbf{P} = \\text{diag}(1, -1)$ による合同変換 $\\mathbf{Z}' = \\mathbf{P}^T \\mathbf{Z} \\mathbf{P}$、$\\dot{\\mathbf{V}}' = \\mathbf{P}^T \\dot{\\mathbf{V}}$ に相当します！$\\mathbf{P}^T = \\mathbf{P}$ なので $\\mathbf{Z}'$ は必ず対称行列のまま（$\\dot{Z}_{12}'$ と $\\dot{Z}_{21}'$ が両方とも $+j4$ に反転します！）、$\\det(\\mathbf{Z}') = (\\det\\mathbf{P})^2\\det(\\mathbf{Z}) = (+1)\\Delta = 50$ も不変です。物理的にも、両網目電流が中央枝を同じ下向きに通るなら全電流は $\\dot{I}_1 + \\dot{I}_2' = (6-j8)+(-8-j6) = -2-j14\\ \\text{A}$ と完全に一致します。ただし、人間が検算ミスを防ぐ実務上の理由から「最初はすべて時計回りに統一し、非対角項は機械的に $-\\dot{Z}_{\\text{shared}}$ とする」のが鉄則です！"
+    },
+    {
+      "id": "ec-mesh-01-q6",
+      "stepLabel": "Step 6 / 14：【Part B：3網目交流ブリッジ①】$3\\times 3$ インピーダンス行列 $\\mathbf{Z}\\dot{\\mathbf{I}} = \\dot{\\mathbf{V}}$ の立式",
+      "question": "Part B の 3 網目交流ブリッジ（理想電圧源 $\\dot{E} = 100\\angle 0^\\circ$ [V] 上正、左上部 $\\dot{Z}_1 = 4\\ \\Omega$、左下部 $\\dot{Z}_3 = -j4\\ \\Omega$、右上部 $\\dot{Z}_2 = +j4\\ \\Omega$、右下部 $\\dot{Z}_4 = 8\\ \\Omega$、中央橋絡枝 $\\dot{Z}_g = +j4\\ \\Omega$）において、網目 1（$\\dot{E}, \\dot{Z}_1, \\dot{Z}_3$）、網目 2（$\\dot{Z}_1, \\dot{Z}_2, \\dot{Z}_g$）、網目 3（$\\dot{Z}_3, \\dot{Z}_g, \\dot{Z}_4$）の電流 $\\dot{I}_1, \\dot{I}_2, \\dot{I}_3$ をすべて時計回りにとったときの $3\\times 3$ 行列方程式 $\\mathbf{Z}\\dot{\\mathbf{I}} = \\dot{\\mathbf{V}}$ はどれ？",
+      "choices": [
+        "$\\begin{pmatrix} 4-j4 & -4 & +j4 \\\\ -4 & 4+j8 & -j4 \\\\ +j4 & -j4 & 8 \\end{pmatrix} \\begin{pmatrix} \\dot{I}_1 \\\\ \\dot{I}_2 \\\\ \\dot{I}_3 \\end{pmatrix} = \\begin{pmatrix} 100 \\\\ 0 \\\\ 0 \\end{pmatrix}$",
+        "$\\begin{pmatrix} 4-j4 & -4 & -j4 \\\\ -4 & 4+j8 & -j4 \\\\ -j4 & -j4 & 8 \\end{pmatrix} \\begin{pmatrix} \\dot{I}_1 \\\\ \\dot{I}_2 \\\\ \\dot{I}_3 \\end{pmatrix} = \\begin{pmatrix} 100 \\\\ 0 \\\\ 0 \\end{pmatrix}$",
+        "$\\begin{pmatrix} 4-j4 & -4 & +j4 \\\\ -4 & 4+j4 & -j4 \\\\ +j4 & -j4 & 8+j8 \\end{pmatrix} \\begin{pmatrix} \\dot{I}_1 \\\\ \\dot{I}_2 \\\\ \\dot{I}_3 \\end{pmatrix} = \\begin{pmatrix} 100 \\\\ 100 \\\\ 100 \\end{pmatrix}$",
+        "$\\begin{pmatrix} 4-j4 & 4 & -j4 \\\\ 4 & 4+j8 & j4 \\\\ -j4 & j4 & 8 \\end{pmatrix} \\begin{pmatrix} \\dot{I}_1 \\\\ \\dot{I}_2 \\\\ \\dot{I}_3 \\end{pmatrix} = \\begin{pmatrix} 100 \\\\ 0 \\\\ 0 \\end{pmatrix}$"
+      ],
+      "answer": 0,
+      "noteLine": "3網目ブリッジ：$\\mathbf{Z}=\\begin{pmatrix}4-j4 & -4 & +j4 \\\\ -4 & 4+j8 & -j4 \\\\ +j4 & -j4 & 8\\end{pmatrix},\\; \\dot{\\mathbf{V}}=\\begin{pmatrix}100 \\\\ 0 \\\\ 0\\end{pmatrix}$",
+      "explanation": "【視察法による機械的立式】① 対角要素（各網目の全インピーダンス和）：$\\dot{Z}_{11} = \\dot{Z}_1 + \\dot{Z}_3 = 4 - j4\\ \\Omega$、$\\dot{Z}_{22} = \\dot{Z}_1 + \\dot{Z}_2 + \\dot{Z}_g = 4 + j4 + j4 = 4 + j8\\ \\Omega$、$\\dot{Z}_{33} = \\dot{Z}_3 + \\dot{Z}_4 + \\dot{Z}_g = -j4 + 8 + j4 = 8\\ \\Omega$（$-j4$ と $+j4$ が相殺して純実数 8 になります！）。② 非対角要素（共有枝の負値）：$\\dot{Z}_{12} = \\dot{Z}_{21} = -\\dot{Z}_1 = -4\\ \\Omega$、$\\dot{Z}_{13} = \\dot{Z}_{31} = -\\dot{Z}_3 = -(-j4) = +j4\\ \\Omega$（マイナス同士でプラス $+j4$ になるのが最大の引っ掛けポイント！）、$\\dot{Z}_{23} = \\dot{Z}_{32} = -\\dot{Z}_g = -j4\\ \\Omega$。③ 右辺電源ベクトル：電源 $\\dot{E}=100\\ \\text{V}$ を含むのは網目 1 のみゆえ $\\dot{\\mathbf{V}} = (100,\\; 0,\\; 0)^T$ です！"
+    },
+    {
+      "id": "ec-mesh-01-q7",
+      "stepLabel": "Step 7 / 14：【Part B：3網目交流ブリッジ②】第 1 列余因子 $\\Delta_{11}, \\Delta_{12}, \\Delta_{13}$ と行列式 $\\Delta$",
+      "question": "Step 6 の $3\\times 3$ 行列 $\\mathbf{Z} = \\begin{pmatrix} 4-j4 & -4 & +j4 \\\\ -4 & 4+j8 & -j4 \\\\ +j4 & -j4 & 8 \\end{pmatrix}$ について、第 1 列（電源が $\\dot{V}_1 = 100$ のみであるため第 1 行・第 1 列対称性より $\\Delta_{1k}$）の余因子 $\\Delta_{11}, \\Delta_{12}, \\Delta_{13}$ [$\\Omega^2$] と行列式 $\\Delta = \\det(\\mathbf{Z})$ [$\\Omega^3$] を計算した正しい組はどれ？（余因子符号 $(-1)^{1+j}$ に注意せよ）",
+      "choices": [
+        "$\\Delta_{11} = +48 + j64\\ \\Omega^2$、$\\Delta_{12} = -(-32 - 16) = +48\\ \\Omega^2$、$\\Delta_{13} = +32\\ \\Omega^2$、および $\\Delta = (4-j4)(48+j64) + (-4)(48) + (j4)(32) = 256 + j192 = 64(4 + j3)\\ \\Omega^3$（$|\\Delta| = 320\\ \\Omega^3$）",
+        "$\\Delta_{11} = 48 + j64$、$\\Delta_{12} = -48$（小行列式のまま負号を落とす）、$\\Delta_{13} = 32$、および $\\Delta = 640 + j192$",
+        "$\\Delta_{11} = 16 + j64$、$\\Delta_{12} = 48$、$\\Delta_{13} = -32$、および $\\Delta = 128 - j192$",
+        "$\\Delta_{11} = 48 + j64$、$\\Delta_{12} = 16$、$\\Delta_{13} = -j32$、および $\\Delta = 384 + j64$"
+      ],
+      "answer": 0,
+      "noteLine": "余因子展開：$\\Delta_{11}=48+j64,\\; \\Delta_{12}=48,\\; \\Delta_{13}=32,\\; \\Delta=256+j192=64(4+j3)$",
+      "explanation": "【途中式と符号の完全確認】$\\mathbf{Z}$ は対称行列（$\\mathbf{Z} = \\mathbf{Z}^T$）で $\\dot{\\mathbf{V}} = (\\dot{E}, 0, 0)^T$ なので、クラメルの公式の分子 $\\Delta_k$ は $\\dot{E}\\,\\Delta_{1k}$（$= \\dot{E}\\,\\Delta_{k1}$）になります！① $\\Delta_{11} = +\\det\\begin{pmatrix}4+j8 & -j4 \\\\ -j4 & 8\\end{pmatrix} = (4+j8)8 - (-j4)^2 = 32+j64 - (-16) = 48+j64 = 16(3+j4)$。② $\\Delta_{12} = -\\det\\begin{pmatrix}-4 & -j4 \\\\ +j4 & 8\\end{pmatrix} = -[(-4)8 - (-j4)(+j4)] = -[-32 - (+16)] = -(-48) = +48$！（ここで小行列式は $-32 - 16 = -48$、余因子符号 $(-1)^{1+2}=-1$ を掛けて $+48$ という綺麗な実数になります！）③ $\\Delta_{13} = +\\det\\begin{pmatrix}-4 & 4+j8 \\\\ +j4 & -j4\\end{pmatrix} = (-4)(-j4) - (4+j8)(+j4) = j16 - (j16 + 32j^2) = j16 - j16 + 32 = +32$！（これも純実数 32！）④ 第 1 行での余因子展開：$\\Delta = (4-j4)(48+j64) + (-4)(48) + (j4)(32) = (192 + 256 + j256 - j192) - 192 + j128 = 256 + j192 = 64(4+j3)$（$|\\Delta| = 64\\times 5 = 320\\ \\Omega^3$）！"
+    },
+    {
+      "id": "ec-mesh-01-q8",
+      "stepLabel": "Step 8 / 14：【Part B：3網目交流ブリッジ③】各網目電流 $\\dot{I}_1, \\dot{I}_2, \\dot{I}_3$・検流計電流 $\\dot{I}_g$・入力インピーダンス $\\dot{Z}_{\\text{in}}$",
+      "question": "Step 7 の余因子と行列式 $\\Delta = 64(4 + j3)\\ \\Omega^3$（$\\dot{E} = 100\\angle 0^\\circ$ [V]）から求まる 3 つの網目電流 $\\dot{I}_1, \\dot{I}_2, \\dot{I}_3$ [A]、検流計枝を $D \\to C$ 向きに流れる電流 $\\dot{I}_g = \\dot{I}_2 - \\dot{I}_3$ [A]、および電源から見た入力インピーダンス $\\dot{Z}_{\\text{in}} = \\dot{E}/\\dot{I}_1$ [$\\Omega$] の正しい組はどれ？",
+      "choices": [
+        "$\\dot{I}_1 = 24 + j7\\ \\text{A}\\ (|\\dot{I}_1|=25\\ \\text{A})$、$\\dot{I}_2 = 12 - j9\\ \\text{A}\\ (|\\dot{I}_2|=15\\ \\text{A})$、$\\dot{I}_3 = 8 - j6\\ \\text{A}\\ (|\\dot{I}_3|=10\\ \\text{A})$、$\\dot{I}_g = 4 - j3\\ \\text{A}\\ (|\\dot{I}_g|=5\\ \\text{A})$、$\\dot{Z}_{\\text{in}} = \\frac{\\Delta}{\\Delta_{11}} = 3.84 - j1.12\\ \\Omega$（供給複素電力 $\\dot{S}_E = 2400 - j700\\ \\text{VA}$）",
+        "$\\dot{I}_1 = 24 - j7\\ \\text{A}$、$\\dot{I}_2 = 12 + j9\\ \\text{A}$、$\\dot{I}_3 = 8 + j6\\ \\text{A}$、$\\dot{I}_g = 4 + j3\\ \\text{A}$、$\\dot{Z}_{\\text{in}} = 3.84 + j1.12\\ \\Omega$",
+        "$\\dot{I}_1 = 24 + j7\\ \\text{A}$、$\\dot{I}_2 = -12 + j9\\ \\text{A}$、$\\dot{I}_3 = 8 - j6\\ \\text{A}$、$\\dot{I}_g = -20 + j15\\ \\text{A}$",
+        "$\\dot{I}_1 = 25\\ \\text{A}$、$\\dot{I}_2 = 15\\ \\text{A}$、$\\dot{I}_3 = 10\\ \\text{A}$、$\\dot{I}_g = 5\\ \\text{A}$、$\\dot{Z}_{\\text{in}} = 4.00\\ \\Omega$"
+      ],
+      "answer": 0,
+      "noteLine": "3網目解：$\\dot{I}_1=24+j7\\,\\text{A},\\; \\dot{I}_2=12-j9\\,\\text{A},\\; \\dot{I}_3=8-j6\\,\\text{A},\\; \\dot{I}_g=4-j3\\,\\text{A},\\; \\dot{Z}_{\\text{in}}=3.84-j1.12\\,\\Omega$",
+      "explanation": "【途中式と KVL・ノード電位検算】$\\frac{1}{4+j3} = \\frac{4-j3}{25}$ に着目すると、なんと 3 つとも暗算で解けます！① $\\dot{I}_1 = \\frac{100\\cdot 16(3+j4)}{64(4+j3)} = 25\\frac{(3+j4)(4-j3)}{25} = (3+j4)(4-j3) = 24 + j7\\ \\text{A}$（$|\\dot{I}_1| = \\sqrt{24^2+7^2} = 25\\ \\text{A}$！）。② $\\dot{I}_2 = \\frac{100\\cdot 48}{64(4+j3)} = 75\\frac{4-j3}{25} = 3(4-j3) = 12 - j9\\ \\text{A}$（$15\\ \\text{A}$）。③ $\\dot{I}_3 = \\frac{100\\cdot 32}{64(4+j3)} = 50\\frac{4-j3}{25} = 2(4-j3) = 8 - j6\\ \\text{A}$（$10\\ \\text{A}$）。④ $\\dot{I}_g = \\dot{I}_2 - \\dot{I}_3 = 4 - j3\\ \\text{A}$（$5\\ \\text{A}$）。⑤ 入力インピーダンス：$\\dot{Z}_{\\text{in}} = \\frac{\\Delta}{\\Delta_{11}} = \\frac{64(4+j3)}{16(3+j4)} = \\frac{4(4+j3)(3-j4)}{25} = \\frac{4(24-j7)}{25} = 3.84 - j1.12\\ \\Omega$。【節点電位での検算】$\\dot{V}_C = \\dot{Z}_3(\\dot{I}_1-\\dot{I}_3) = (-j4)(16+j13) = 52-j64\\ \\text{V}$、$\\dot{V}_D = \\dot{Z}_4\\dot{I}_3 = 8(8-j6) = 64-j48\\ \\text{V}$ ゆえ $(\\dot{V}_D - \\dot{V}_C)/\\dot{Z}_g = (12+j16)/(j4) = 4 - j3\\ \\text{A} = \\dot{I}_g$ で完璧に一致！"
+    },
+    {
+      "id": "ec-mesh-01-q9",
+      "stepLabel": "Step 9 / 14：【Part B：3網目交流ブリッジ④】余因子差 $\\Delta_{12} - \\Delta_{13}$ からのブリッジ平衡条件導出",
+      "question": "Part B のブリッジ回路の一般記号 $(\\dot{Z}_1, \\dot{Z}_2, \\dot{Z}_3, \\dot{Z}_4, \\dot{Z}_g)$ において、第 1 列余因子の差 $\\Delta_{12} - \\Delta_{13}$ から検流計電流 $\\dot{I}_g = \\dot{E}\\frac{\\Delta_{12}-\\Delta_{13}}{\\Delta}$ がゼロになる条件を導き、Part B の値（$\\dot{Z}_1=4,\\; \\dot{Z}_2=j4,\\; \\dot{Z}_3=-j4$）で平衡させる $\\dot{Z}_{4,\\text{bal}}$ および平衡時の $\\dot{Z}_{\\text{in}}$ を求めた正しいものはどれ？",
+      "choices": [
+        "$\\Delta_{12} = \\dot{Z}_1(\\dot{Z}_3+\\dot{Z}_4+\\dot{Z}_g) + \\dot{Z}_3\\dot{Z}_g$、$\\Delta_{13} = \\dot{Z}_1\\dot{Z}_g + \\dot{Z}_3(\\dot{Z}_1+\\dot{Z}_2+\\dot{Z}_g)$ より $\\Delta_{12} - \\Delta_{13} = \\dot{Z}_1\\dot{Z}_4 - \\dot{Z}_2\\dot{Z}_3$（$\\dot{Z}_g$ が相殺！）。よって $\\dot{I}_g = 0 \\iff \\dot{Z}_1\\dot{Z}_4 = \\dot{Z}_2\\dot{Z}_3$。本問では $Z_{4,\\text{bal}} = \\frac{(j4)(-j4)}{4} = 4\\ \\Omega$（全周波数で平衡！）、そのとき $\\dot{Z}_{\\text{in}} = (4+j4)//(4-j4) = 4\\ \\Omega$ となる",
+        "$\\Delta_{12} - \\Delta_{13} = \\dot{Z}_1\\dot{Z}_2 - \\dot{Z}_3\\dot{Z}_4$ より平衡条件は $\\dot{Z}_1\\dot{Z}_2 = \\dot{Z}_3\\dot{Z}_4$ であり、$Z_{4,\\text{bal}} = -4\\ \\Omega$（負性抵抗）が必要になる",
+        "$\\Delta_{12} - \\Delta_{13} = \\dot{Z}_1\\dot{Z}_4 - \\dot{Z}_2\\dot{Z}_3 + \\dot{Z}_g(\\dot{Z}_1-\\dot{Z}_3)$ となるため、平衡条件は検流計インピーダンス $\\dot{Z}_g$ に依存する",
+        "$Z_{4,\\text{bal}} = 4\\ \\Omega$ のとき $\\dot{Z}_2\\dot{Z}_3 = 16$ のため $\\dot{Z}_{\\text{in}} = 16\\ \\Omega$ となる"
+      ],
+      "answer": 0,
+      "noteLine": "ブリッジ平衡：$\\Delta_{12}-\\Delta_{13} = \\dot{Z}_1\\dot{Z}_4 - \\dot{Z}_2\\dot{Z}_3 = 0 \\implies Z_{4,\\text{bal}}=4\\,\\Omega,\\; \\dot{Z}_{\\text{in}}=4\\,\\Omega$",
+      "explanation": "【$3\\times 3$ 行列から直導される平衡条件】一般の $\\mathbf{Z} = \\begin{pmatrix} \\dot{Z}_1+\\dot{Z}_3 & -\\dot{Z}_1 & -\\dot{Z}_3 \\\\ -\\dot{Z}_1 & \\dot{Z}_1+\\dot{Z}_2+\\dot{Z}_g & -\\dot{Z}_g \\\\ -\\dot{Z}_3 & -\\dot{Z}_g & \\dot{Z}_3+\\dot{Z}_4+\\dot{Z}_g \\end{pmatrix}$ から直接計算します：$\\Delta_{12} = -[-\\dot{Z}_1(\\dot{Z}_3+\\dot{Z}_4+\\dot{Z}_g) - \\dot{Z}_g\\dot{Z}_3] = \\dot{Z}_1\\dot{Z}_3 + \\dot{Z}_1\\dot{Z}_4 + \\dot{Z}_1\\dot{Z}_g + \\dot{Z}_3\\dot{Z}_g$、$\\Delta_{13} = \\dot{Z}_1\\dot{Z}_g + \\dot{Z}_3(\\dot{Z}_1+\\dot{Z}_2+\\dot{Z}_g) = \\dot{Z}_1\\dot{Z}_g + \\dot{Z}_1\\dot{Z}_3 + \\dot{Z}_2\\dot{Z}_3 + \\dot{Z}_3\\dot{Z}_g$。引き算すると $\\dot{Z}_1\\dot{Z}_3,\\; \\dot{Z}_1\\dot{Z}_g,\\; \\dot{Z}_3\\dot{Z}_g$ が一斉に消えて、わずか $\\dot{Z}_1\\dot{Z}_4 - \\dot{Z}_2\\dot{Z}_3$ だけが残ります！（実際 Part B の数値では $\\Delta_{12}-\\Delta_{13} = 48 - 32 = 16 = 4\\times 8 - (j4)(-j4)$ で一致！）しかも $\\dot{Z}_2 = j\\omega L_2$、$\\dot{Z}_3 = 1/(j\\omega C_3)$ の対向積 $\\dot{Z}_2\\dot{Z}_3 = L_2/C_3 = 16$ は $\\omega$ によらず一定なので、$R_4 = 4\\ \\Omega$ にすれば全周波数で平衡し、$\\dot{I}_g = 0$ ゆえ $\\dot{Z}_{\\text{in}} = (4+j4)//(4-j4) = \\frac{32}{8} = 4\\ \\Omega$ となります！"
+    },
+    {
+      "id": "ec-mesh-01-q10",
+      "stepLabel": "Step 10 / 14：【重要技法①】独立電流源を含む回路：超網目（Supermesh）と拘束方程式",
+      "question": "Part A の回路（$\\dot{E}_1=100\\ \\text{V},\\; \\dot{Z}_a=2+j4\\ \\Omega,\\; \\dot{E}_2=j50\\ \\text{V},\\; \\dot{Z}_b=1-j8\\ \\Omega$）において、中央の共有縦枝 $\\dot{Z}_c$ を 下向きの独立電流源 $\\dot{J}_s = 5\\angle 0^\\circ$ [A] に置き換えたとき、この回路の正しい超網目（Supermesh）解析式・網目電流 $\\dot{I}_1, \\dot{I}_2$ [A]、および電流源両端の未知電圧 $\\dot{V}_{Js}$（上側マイナス下側） [V] はどれ？",
+      "choices": [
+        "電流源の端子電圧が未知のため各網目単独では KVL を書けず、① 電流源枝を除く外周の超網目 KVL：$\\dot{Z}_a\\dot{I}_1 + \\dot{Z}_b\\dot{I}_2 = \\dot{E}_1 - \\dot{E}_2$ すなわち $(2+j4)\\dot{I}_1 + (1-j8)\\dot{I}_2 = 100 - j50$ と、② 電流源枝の拘束式：$\\dot{I}_1 - \\dot{I}_2 = 5$ を連立して $(3-j4)\\dot{I}_1 = 105 - j90$ を得る。これより $\\dot{I}_1 = 27 + j6\\ \\text{A}$、$\\dot{I}_2 = 22 + j6\\ \\text{A}$、電流源電圧 $\\dot{V}_{Js} = \\dot{E}_1 - \\dot{Z}_a\\dot{I}_1 = 70 - j120\\ \\text{V}$ となる",
+        "理想電流源の端子電圧は $0\\ \\text{V}$ とみなせるため、網目 1 は $(2+j4)\\dot{I}_1 = 100$、網目 2 は $(1-j8)\\dot{I}_2 = -j50$ とそれぞれ独立に解ける",
+        "超網目 KVL は $(2+j4)\\dot{I}_1 + (1-j8)\\dot{I}_2 = 100 + j50$ であり、拘束式は $\\dot{I}_1 + \\dot{I}_2 = 5$ である",
+        "電流源に直列なインピーダンス $\\dot{Z}_c$ が残っていればそのインピーダンスが超網目 KVL に加わるため、$\\dot{I}_1, \\dot{I}_2$ が変化する"
+      ],
+      "answer": 0,
+      "noteLine": "超網目：KVL $(2+j4)\\dot{I}_1+(1-j8)\\dot{I}_2=100-j50$ と拘束 $\\dot{I}_1-\\dot{I}_2=5$ ⇒ $\\dot{I}_1=27+j6\\,\\text{A},\\; \\dot{I}_2=22+j6\\,\\text{A},\\; \\dot{V}_{Js}=70-j120\\,\\text{V}$",
+      "explanation": "【方針と頻出の落とし穴】理想電流源 $\\dot{J}_s$ は電流を $5\\ \\text{A}$ に強制する一方、両端電圧 $\\dot{V}_{Js}$ は回路の負荷に応じていくらでも変化する未知変数です（絶対に $0\\ \\text{V}$ ではありません！）。したがって ① KVL が書ける「電流源を避けて両網目の外周を 1 周する超網目」を立てると $(2+j4)\\dot{I}_1 + (1-j8)\\dot{I}_2 = 100 - j50$、② 電流源枝で $\\dot{I}_1 - \\dot{I}_2 = 5$（よって $\\dot{I}_2 = \\dot{I}_1 - 5$）と置けます。【途中式】代入すると $(2+j4)\\dot{I}_1 + (1-j8)(\\dot{I}_1-5) = 100-j50 \\implies (3-j4)\\dot{I}_1 = 105 - j90$。両辺を $3-j4$ で割ると $\\dot{I}_1 = \\frac{(105-j90)(3+j4)}{25} = \\frac{(21-j18)(3+j4)}{5} = \\frac{135+j30}{5} = 27 + j6\\ \\text{A}$、$\\dot{I}_2 = 22 + j6\\ \\text{A}$。検算：$\\dot{V}_{Js} = 100 - (2+j4)(27+j6) = 70 - j120\\ \\text{V}$ であり、右側からも $j50 + (1-j8)(22+j6) = 70 - j120\\ \\text{V}$ で完全一致！（なお $\\dot{J}_s$ に直列な素子は $\\dot{V}_{Js}$ を変えますが、$\\dot{I}_1, \\dot{I}_2$ は不変です。また電流源が外周の非共有枝にある場合は、その網目電流が即 $\\pm\\dot{J}_s$ に確定し未知数が 1 つ減ります！）"
+    },
+    {
+      "id": "ec-mesh-01-q11",
+      "stepLabel": "Step 11 / 14：【重要技法②】従属電源（CCVS・VCVS）および相互誘導が網目行列 $\\mathbf{Z}$ に与える影響",
+      "question": "Part A の 2 網目回路（元の受動回路：$\\mathbf{Z} = \\begin{pmatrix} 2+j8 & -j4 \\\\ -j4 & 1-j4 \\end{pmatrix}$）の網目 2 に、新たに「電流制御電圧源（CCVS）$\\dot{E}_{\\text{dep}} = r_m \\dot{I}_1$（$r_m = 4\\ \\Omega$、時計回り電流 $\\dot{I}_2$ に対して $+$ から $-$ へ向かう電圧降下向き）」を直列挿入したとする。このときの修正行列 $\\mathbf{Z}'$ と行列式 $\\Delta'$ の変化、ならびに受動相互誘導 $M$ との本質的な違いとして正しいものはどれ？",
+      "choices": [
+        "従属電圧源の項 $+4\\dot{I}_1$ を右辺から左辺の $\\mathbf{Z}'\\dot{\\mathbf{I}}$ へ移項するため、$\\mathbf{Z}' = \\begin{pmatrix} 2+j8 & -j4 \\\\ 4-j4 & 1-j4 \\end{pmatrix}$ となり $\\dot{Z}_{21}' = 4 - j4 \\neq \\dot{Z}_{12}' = -j4$（相反対称性が崩れる！）、行列式は $\\Delta' = 34 - (-j4)(4-j4) = 50 + j16\\ \\Omega^2$ に変わる。一方、受動相互インダクタンス $M$ のみでは $\\pm j\\omega M$ が $\\dot{Z}_{12}, \\dot{Z}_{21}$ 両方に同じ符号で加わるため $\\mathbf{Z} = \\mathbf{Z}^T$ の対称性が保たれる",
+        "従属電圧源はそのまま右辺の $\\dot{\\mathbf{V}}$ に残せるため、行列 $\\mathbf{Z}'$ は対称行列のままであり $\\Delta' = 50\\ \\Omega^2$ も変化しない",
+        "CCVS の項 $+4\\dot{I}_1$ は $\\dot{Z}_{12}'$ と $\\dot{Z}_{21}'$ の両方に $+4$ として対称に加わるため、相反対称性は常に保たれる",
+        "電圧制御電源（VCVS）$\\mu\\dot{V}_x$ が入った場合だけは、$\\dot{V}_x$ を網目電流で表せないため網目電流法そのものが使用不能になる"
+      ],
+      "answer": 0,
+      "noteLine": "従属電源：制御量を網目電流で表し左辺へ移項 ⇒ $\\mathbf{Z}'=\\begin{pmatrix}2+j8 & -j4 \\\\ 4-j4 & 1-j4\\end{pmatrix}$（$\\dot{Z}_{21}'\\neq\\dot{Z}_{12}'$ 非対称・$\\Delta'=50+j16$）",
+      "explanation": "【従属電源の鉄則：絶対に右辺に残さない！】独立電源だけであれば右辺 $\\dot{\\mathbf{V}}$ に置けますが、従属電源 $\\dot{E}_{\\text{dep}} = r_m \\dot{I}_1$ は未知数 $\\dot{I}_1$ に比例するため、「必ず未知変数（網目電流）で表現して左辺 $\\mathbf{Z}'\\dot{\\mathbf{I}}$ へ移項」します（VCVS $\\mu\\dot{V}_x$ でも $\\dot{V}_x = \\dot{Z}_c(\\dot{I}_1 - \\dot{I}_2)$ のように網目電流で書き換えて移項すれば OK です！）。すると網目 2 の KVL は $-j4\\dot{I}_1 + (1-j4)\\dot{I}_2 + 4\\dot{I}_1 = -j50 \\implies (4-j4)\\dot{I}_1 + (1-j4)\\dot{I}_2 = -j50$ となり、非対角項が $\\dot{Z}_{21}' = 4-j4 \\neq \\dot{Z}_{12}' = -j4$ へと非対称化し、$\\Delta' = (2+j8)(1-j4) - (-j4)(4-j4) = 34 - (-16-j16) = 50 + j16\\ \\Omega^2$ になります。トランジスタやオペアンプ等の能動回路ではまさにこの非対称性（順方向伝達インピーダンス $\\neq$ 逆方向伝達インピーダンス）により一方向増幅が可能になります！"
+    },
+    {
+      "id": "ec-mesh-01-q12",
+      "stepLabel": "Step 12 / 14：【一般ループ解析】木・補木（Link）と基本閉路行列 $\\mathbf{B}_f$ による非平面回路の定式化",
+      "question": "立体交差を含む非平面回路（例：完全 2 部グラフ $K_{3,3}$ 型回路網）に対して、網目電流法の一般化である「木（Tree）と補木（Cotree）に基づくループ解析」を行うとき、枝インピーダンス対角行列 $\\mathbf{Z}_b$、枝独立電圧源ベクトル $\\dot{\\mathbf{E}}_b$、基本閉路行列 $\\mathbf{B}_f$（$M \\times B$ 行列、各行が 1 本の補木リンクで閉じる閉路を表す）、および閉路電流ベクトル $\\dot{\\mathbf{I}}_l$（$M$ 次元）の間で成り立つ行列方程式と数学的性質はどれ？",
+      "choices": [
+        "枝電流は $\\dot{\\mathbf{I}}_b = \\mathbf{B}_f^T \\dot{\\mathbf{I}}_l$、KVL は $\\mathbf{B}_f \\dot{\\mathbf{V}}_b = \\mathbf{0}$ となるため、$\\mathbf{B}_f \\mathbf{Z}_b \\mathbf{B}_f^T \\dot{\\mathbf{I}}_l = \\mathbf{B}_f \\dot{\\mathbf{E}}_b$ が成立する（ループインピーダンス行列 $\\mathbf{Z}_{\\text{loop}} = \\mathbf{B}_f \\mathbf{Z}_b \\mathbf{B}_f^T$）。すべて正の純抵抗（$\\mathbf{Z}_b = \\mathbf{R}_b \\succ 0$）なら、$\\mathbf{B}_f$ が行フルランクであるため $\\mathbf{R}_{\\text{loop}}$ は必ず対称かつ正定値（常に一意可解）となる",
+        "枝電流は $\\dot{\\mathbf{I}}_b = \\mathbf{B}_f \\dot{\\mathbf{I}}_l$ であり、ループインピーダンス行列は $\\mathbf{B}_f^T \\mathbf{Z}_b \\mathbf{B}_f$ となる",
+        "木の本数は $B - N + 1$ 本、補木リンクの本数は $N - 1$ 本であるため、基本閉路行列 $\\mathbf{B}_f$ の行数は $N - 1$ になる",
+        "非平面回路であっても、任意の閉路を $M = B - N + 1$ 個適当に選べば木・補木を考えなくても必ず独立な行列方程式が得られる"
+      ],
+      "answer": 0,
+      "noteLine": "一般ループ解析：$\\dot{\\mathbf{I}}_b=\\mathbf{B}_f^T\\dot{\\mathbf{I}}_l,\\; \\mathbf{B}_f\\mathbf{Z}_b\\mathbf{B}_f^T\\dot{\\mathbf{I}}_l = \\mathbf{B}_f\\dot{\\mathbf{E}}_b$（$\\mathbf{R}_b\\succ 0 \\implies \\mathbf{R}_{\\text{loop}}$ 正定値・非平面対応）",
+      "explanation": "【SPICE 等ソルバの理論的基盤】非平面回路では「窓」が存在しませんが、全節点を閉路なしで結ぶ「木（Tree、枝数 $N-1$）」を 1 つ選ぶと、残りの「補木（Cotree、リンク数 $L = B - N + 1$）」の各リンク $k$ を木に戻したときに「ただ 1 つの基本閉路（第 $k$ 行の $\\mathbf{B}_f$）」が定義されます！$\\mathbf{B}_f$ のリンク部分は単位行列 $\\mathbf{1}_L$ を含むため自動的に行フルランク（線形独立！）が保証され、KVL $\\mathbf{B}_f \\dot{\\mathbf{V}}_b = \\mathbf{0}$ と KCL を自動充足する $\\dot{\\mathbf{I}}_b = \\mathbf{B}_f^T \\dot{\\mathbf{I}}_l$、枝特性 $\\dot{\\mathbf{V}}_b = \\mathbf{Z}_b \\dot{\\mathbf{I}}_b - \\dot{\\mathbf{E}}_b$ を組み合わせると、直ちに $\\mathbf{B}_f \\mathbf{Z}_b \\mathbf{B}_f^T \\dot{\\mathbf{I}}_l = \\mathbf{B}_f \\dot{\\mathbf{E}}_b$ が得られます！正の抵抗回路なら任意の $\\mathbf{x}\\neq\\mathbf{0}$ で $\\mathbf{x}^T (\\mathbf{B}_f \\mathbf{R}_b \\mathbf{B}_f^T) \\mathbf{x} = (\\mathbf{B}_f^T\\mathbf{x})^T \\mathbf{R}_b (\\mathbf{B}_f^T\\mathbf{x}) \\gt 0$ ゆえ正定値対称行列となり、必ずただ 1 つの解が存在します！（平面回路の時計回り網目行列は、この一般式の特別な 1 ケースに過ぎません。）"
+    },
+    {
+      "id": "ec-mesh-01-q13",
+      "stepLabel": "Step 13 / 14：【手法比較】網目電流法 vs 節点電位法（未知数の数と回路構造による最適選択）",
+      "question": "実戦の定期試験や回路設計で「網目電流法（ループ解析）」と「節点電位法（ノード解析）」のどちらを選ぶべきかを判断する際、方程式の次元数・電源種別・素子結合の観点から最も適切な判断基準はどれ？",
+      "choices": [
+        "基本的には独立閉路数 $M = B - N + 1$ と独立節点数 $N - 1$（既知電圧源による縮約も考慮）を比べ、少ない方を選ぶ。さらに ① 電圧源・直列素子・磁気結合（相互誘導 $M$）が多い平面回路では網目電流法が圧倒的に有利、② 多並列枝・電流源（トランジスタ小信号 $g_m$ モデル等）・非平面立体回路・接地基準オペアンプ回路では節点電位法が有利になる",
+        "どのような回路であっても必ず網目電流法の方が方程式数が少なくなり、相互誘導の有無にかかわらず常に節点電位法より優れている",
+        "独立電圧源のみを含む回路では節点電位法は適用できず、独立電流源のみを含む回路では網目電流法が適用できない",
+        "Part B の 3 網目ブリッジ（$N=4,\\; B=6$）では網目方程式が 3 本であるのに対し、節点方程式は必ず 6 本必要になる"
+      ],
+      "answer": 0,
+      "noteLine": "手法選択：$M=B-N+1$ vs $N-1$；電圧源・直列・相互誘導は網目法有利、並列・電流源・非平面・能動素子は節点法有利",
+      "explanation": "【試験時間短縮の最適戦略】回路網解析では双対関係にある 2 手法の使い分けが命です！① 未知数カウント：たとえば 5 本の並列枝が 2 節点間にある回路（$N=2, B=5$）では、節点電位法なら未知数わずか $N-1 = 1$ 個（即答！）ですが、網目電流法だと $M = 5 - 2 + 1 = 4$ 本も連立する羽目になります。逆に直列素子が多い多段ラダーや変圧器（相互誘導 $\\dot{Z}_{12}=\\pm j\\omega M$ はインピーダンス行列にそのまま入るがアドミタンス行列では逆行列が必要！）では網目電流法が圧勝します。② 電源との相性：網目法では独立電圧源がそのまま右辺に入り、電流源は超網目になります（節点法では逆に電流源がそのまま右辺に入り、理想電圧源は超節点または接地基準なら未知数 1 つ削減になります—Part B の理想電圧源 $\\dot{E}$ なら $N-1=3$ のうち 1 節点が $\\dot{E}$ に固定されて未知節点は実質 2 個に減ります！）。"
+    },
+    {
+      "id": "ec-mesh-01-q14",
+      "stepLabel": "Step 14 / 14：【総検算】単位・次元チェックおよび全極限条件（$\\dot{Z}_c\\to 0,\\; \\infty$、$\\omega\\to 0,\\; \\infty$）の検証",
+      "question": "本セット（Part A・Part B）で導出した全公式に対する単位・次元チェック、および極限条件での挙動検算として、すべて正しい記述の組はどれ？",
+      "choices": [
+        "① 次元：$M$ 網目の行列式 $[\\Delta] = \\Omega^M$、クラメル分子 $[\\Delta_k] = \\text{V}\\cdot\\Omega^{M-1}$ より $[\\dot{I}_k] = \\frac{\\text{V}\\cdot\\Omega^{M-1}}{\\Omega^M} = \\text{A}$ で一致。② Part A で $\\dot{Z}_c \\to 0$（中央短絡）：$\\mathbf{Z}$ が対角行列 $\\text{diag}(\\dot{Z}_a, \\dot{Z}_b)$ になり両網目が分離し、$\\dot{I}_1 \\to \\frac{100}{2+j4} = 10-j20\\ \\text{A}$、$\\dot{I}_2 \\to \\frac{-j50}{1-j8} = \\frac{80-j10}{13}\\ \\text{A}$。③ Part A で $\\dot{Z}_c \\to \\infty$（中央開放）：単一外周閉路となり $\\dot{I}_c \\to 0,\\; \\dot{I}_1 = \\dot{I}_2 \\to \\frac{\\dot{E}_1 - \\dot{E}_2}{\\dot{Z}_a + \\dot{Z}_b} = \\frac{100-j50}{3-j4} = 20 + j10\\ \\text{A}$。④ Part B の周波数極限：$L_2, L_g$ 短絡・$C_3$ 開放となる $\\omega \\to 0^+$ で $A=C=D$ が短絡し $\\dot{Z}_{\\text{in}}(0^+) = R_4 = 8\\ \\Omega$、$L_2, L_g$ 開放・$C_3$ 短絡となる $\\omega \\to \\infty$ で $C=B$ が短絡し $\\dot{Z}_{\\text{in}}(\\infty) = R_1 = 4\\ \\Omega$ へ収束する",
+        "① $3\\times 3$ 行列式 $\\Delta$ の単位は $\\Omega^2$、分子 $\\Delta_k$ の単位は $\\text{V}\\cdot\\Omega$ である",
+        "③ Part A で $\\dot{Z}_c \\to \\infty$ の極限では分母 $\\Delta = \\dot{Z}_a\\dot{Z}_b + \\dot{Z}_c(\\dot{Z}_a+\\dot{Z}_b) \\to \\infty$ となるため、網目電流 $\\dot{I}_1, \\dot{I}_2$ はともに $0\\ \\text{A}$ へ収束する",
+        "④ Part B で $\\omega \\to 0^+$ のとき $L_2, L_g$ は短絡し $C_3$ は開放するため、$R_1$ と $R_4$ が並列接続されて $\\dot{Z}_{\\text{in}}(0^+) = R_1 // R_4 = \\frac{8}{3}\\ \\Omega$ になる"
+      ],
+      "answer": 0,
+      "noteLine": "総検算：次元 $\\text{V}\\Omega^{M-1}/\\Omega^M=\\text{A}$；Part A $\\dot{Z}_c\\to\\infty \\implies \\dot{I}_1=\\dot{I}_2=20+j10\\,\\text{A}$；Part B $\\dot{Z}_{\\text{in}}(0^+)=8\\,\\Omega,\\; \\dot{Z}_{\\text{in}}(\\infty)=4\\,\\Omega$",
+      "explanation": "【物理直感と代数の完璧な一致】① 次元：$M\\times M$ 行列 $\\mathbf{Z}$ の各要素は $\\Omega$ ゆえ $[\\Delta]=\\Omega^M$、1 列を電圧 $\\text{V}$ で置換した $[\\Delta_k]=\\text{V}\\cdot\\Omega^{M-1}$、よって商は厳密に $\\text{A}$。② Part A で $\\dot{Z}_c \\to 0$ なら $\\dot{Z}_{12} = 0$ で左右の網目が独立ループに分離します。③ Part A で $\\dot{Z}_c \\to \\infty$ の極限は「$\\Delta_1 = \\dot{E}_1(\\dot{Z}_b+\\dot{Z}_c) - \\dot{E}_2\\dot{Z}_c \\sim (\\dot{E}_1 - \\dot{E}_2)\\dot{Z}_c$」も「$\\Delta \\sim (\\dot{Z}_a+\\dot{Z}_b)\\dot{Z}_c$」も同じ $\\dot{Z}_c^1$ の速さで無限大へ行くため、比 $\\frac{\\Delta_1}{\\Delta}$ は $\\frac{\\dot{E}_1-\\dot{E}_2}{\\dot{Z}_a+\\dot{Z}_b} = \\frac{100-j50}{3-j4} = 20+j10\\ \\text{A}$ に綺麗に収束し、$0$ にはなりません！④ Part B の極限罠：$\\omega \\to 0^+$ で $L_2$（$A\\text{--}D$）と $L_g$（$C\\text{--}D$）が両方短絡すると、なんと $A = C = D$ がすべて同電位になり 「$R_1$（$A\\text{--}C$ 間）は両端短絡されて無効化」 されます！残るのは $C_3$ 開放のもとで $D$（$=A$）と $B$ を結ぶ $R_4 = 8\\ \\Omega$ だけなので $\\dot{Z}_{\\text{in}}(0^+) = 8\\ \\Omega$（$8/3\\ \\Omega$ と早合点しないのが超重要チェック！）であり、$\\omega \\to \\infty$ では $C_3$ が $C\\text{--}B$ を短絡し $L_2, L_g$ が開放するため $\\dot{Z}_{\\text{in}}(\\infty) = R_1 = 4\\ \\Omega$ に一致します！"
+    }
+  ]
+}
