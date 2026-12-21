@@ -1,0 +1,208 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 256" width="100%" height="auto">
+  <defs>
+    <marker id="arr-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#22c55e"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#94a3b8"/>
+    </marker>
+    <radialGradient id="coax-gap" cx="50%" cy="50%" r="50%">
+      <stop offset="30%" stop-color="#fbbf24" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.08"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="640" height="256" rx="14" fill="#0f172a"/>
+  <text x="16" y="21" fill="#38bdf8" font-family="sans-serif" font-size="11.0" font-weight="bold">静電界：各種基本構造の静電容量 C の導出（平板・同軸・同心球・孤立球・平行2導線）</text>
+
+  <!-- ==================== Panel 1: Plate / Coax / Concentric Sphere / Isolated ==================== -->
+  <rect x="14" y="30" width="196" height="170" rx="10" fill="#111b2e" stroke="#334155"/>
+  <text x="112" y="44" text-anchor="middle" fill="#38bdf8" font-family="sans-serif" font-size="8.4" font-weight="bold">① 平板・同軸円筒・同心球・孤立球</text>
+
+  <!-- Left sub-diagram: Parallel plates -->
+  <text x="61" y="57" text-anchor="middle" fill="#cbd5e1" font-family="sans-serif" font-size="6.0" font-weight="bold">平行平板 (面積 S)</text>
+  <!-- Top plate +Q -->
+  <rect x="26" y="64" width="66" height="7" rx="1.5" fill="#422006" stroke="#fbbf24" stroke-width="1.3"/>
+  <text x="59" y="69.8" text-anchor="middle" fill="#fef3c7" font-family="sans-serif" font-size="5.6" font-weight="bold">+Q  (+σ)</text>
+  <!-- E arrows downward -->
+  <line x1="36" y1="73" x2="36" y2="100" stroke="#22c55e" stroke-width="1.2" marker-end="url(#arr-green)"/>
+  <line x1="51" y1="73" x2="51" y2="100" stroke="#22c55e" stroke-width="1.2" marker-end="url(#arr-green)"/>
+  <line x1="66" y1="73" x2="66" y2="100" stroke="#22c55e" stroke-width="1.2" marker-end="url(#arr-green)"/>
+  <line x1="81" y1="73" x2="81" y2="100" stroke="#22c55e" stroke-width="1.2" marker-end="url(#arr-green)"/>
+  <rect x="52" y="83" width="11" height="9" rx="1.5" fill="#111b2e"/>
+  <text x="57.5" y="89.8" text-anchor="middle" fill="#22c55e" font-family="serif" font-size="6.5" font-weight="bold">E</text>
+  <!-- Bottom plate -Q -->
+  <rect x="26" y="102" width="66" height="7" rx="1.5" fill="#082f49" stroke="#38bdf8" stroke-width="1.3"/>
+  <text x="59" y="107.8" text-anchor="middle" fill="#e0f2fe" font-family="sans-serif" font-size="5.6" font-weight="bold">−Q  (−σ)</text>
+  <!-- Gap dimension d -->
+  <line x1="97" y1="71" x2="97" y2="102" stroke="#94a3b8" stroke-width="0.85" marker-start="url(#arr-slate)" marker-end="url(#arr-slate)"/>
+  <text x="101" y="89" fill="#cbd5e1" font-family="serif" font-size="6.4" font-style="italic" font-weight="bold">d</text>
+  <text x="59" y="121" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="5.2">E = σ/ε₀ (外側は 0)</text>
+  <text x="59" y="131" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="5.0">√S ≫ d (端効果無視)</text>
+
+  <!-- Divider -->
+  <line x1="112" y1="53" x2="112" y2="136" stroke="#1e293b" stroke-width="1.0" stroke-dasharray="2.2,2"/>
+
+  <!-- Right sub-diagram: Coaxial cylinder / Concentric spheres cross-section -->
+  <text x="160" y="57" text-anchor="middle" fill="#cbd5e1" font-family="sans-serif" font-size="6.0" font-weight="bold">同軸円筒・同心球</text>
+  <!-- Outer shell radius 32 centered at (160, 91) -->
+  <circle cx="160" cy="91" r="30" fill="#1e293b" stroke="#38bdf8" stroke-width="1.7"/>
+  <circle cx="160" cy="91" r="27" fill="url(#coax-gap)" stroke="none"/>
+  <!-- Inner conductor radius 11 -->
+  <circle cx="160" cy="91" r="10.5" fill="#422006" stroke="#fbbf24" stroke-width="1.4"/>
+  <text x="160" y="93.2" text-anchor="middle" fill="#fef3c7" font-family="sans-serif" font-size="5.8" font-weight="bold">+Q</text>
+  <!-- Radial E arrows -->
+  <line x1="170.5" y1="91" x2="185.5" y2="91" stroke="#22c55e" stroke-width="1.2" marker-end="url(#arr-green)"/>
+  <line x1="160" y1="80.5" x2="160" y2="65.5" stroke="#22c55e" stroke-width="1.2" marker-end="url(#arr-green)"/>
+  <line x1="149.5" y1="91" x2="134.5" y2="91" stroke="#22c55e" stroke-width="1.2" marker-end="url(#arr-green)"/>
+  <line x1="160" y1="101.5" x2="160" y2="116.5" stroke="#22c55e" stroke-width="1.2" marker-end="url(#arr-green)"/>
+  <!-- Radii a and b labels -->
+  <line x1="160" y1="91" x2="167.4" y2="83.6" stroke="#fbbf24" stroke-width="0.9"/>
+  <text x="171.5" y="81.5" fill="#fbbf24" font-family="serif" font-size="6.2" font-style="italic" font-weight="bold">a</text>
+  <line x1="160" y1="91" x2="139" y2="112" stroke="#38bdf8" stroke-width="0.95" marker-end="url(#arr-cyan)"/>
+  <text x="142" y="106.5" fill="#38bdf8" font-family="serif" font-size="6.3" font-style="italic" font-weight="bold">b</text>
+  <!-- Redraw inner conductor badge cleanly over radius line origins -->
+  <circle cx="160" cy="91" r="10.0" fill="#422006" stroke="#fbbf24" stroke-width="1.4"/>
+  <text x="160" y="93.2" text-anchor="middle" fill="#fef3c7" font-family="sans-serif" font-size="5.8" font-weight="bold">+Q</text>
+  <text x="193" y="71" text-anchor="middle" fill="#38bdf8" font-family="sans-serif" font-size="5.6" font-weight="bold">−Q</text>
+  <text x="160" y="129" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="5.0">孤立球は b→∞ 極限</text>
+
+  <!-- Panel 1 formula box -->
+  <rect x="20" y="140" width="184" height="54" rx="6" fill="#0f172a" stroke="#1e293b"/>
+  <text x="27" y="153" fill="#22c55e" font-family="serif" font-size="6.6" font-weight="bold">平板: C = ε<tspan dy="1.1" font-size="4.6">0</tspan><tspan dy="-1.1">S / d</tspan></text>
+  <text x="111" y="153" fill="#fbbf24" font-family="serif" font-size="6.6" font-weight="bold">孤立球: C = 4πε<tspan dy="1.1" font-size="4.6">0</tspan><tspan dy="-1.1">a</tspan></text>
+  <text x="27" y="170" fill="#38bdf8" font-family="serif" font-size="6.6" font-weight="bold">同軸円筒: C / L = 2πε<tspan dy="1.1" font-size="4.6">0</tspan><tspan dy="-1.1"> / ln(b/a)</tspan></text>
+  <text x="27" y="186" fill="#c084fc" font-family="serif" font-size="6.6" font-weight="bold">同心球: C = 4πε<tspan dy="1.1" font-size="4.6">0</tspan><tspan dy="-1.1">ab / (b − a)  (E∝1/r</tspan><tspan dy="-2.0" font-size="4.6">2</tspan><tspan dy="2.0">)</tspan></text>
+
+  <!-- ==================== Panel 2: Parallel Two-Wire & Wire-Over-Ground ==================== -->
+  <rect x="218" y="30" width="204" height="170" rx="10" fill="#111b2e" stroke="#334155"/>
+  <text x="320" y="44" text-anchor="middle" fill="#c084fc" font-family="sans-serif" font-size="8.3" font-weight="bold">② 平行2導線（D≫a）と接地平面上1導線</text>
+
+  <!-- Midplane V=0 (symmetry / image plane) at x=320 -->
+  <line x1="320" y1="53" x2="320" y2="128" stroke="#22c55e" stroke-width="1.2" stroke-dasharray="3.0,2.0"/>
+  <text x="320" y="135" text-anchor="middle" fill="#22c55e" font-family="sans-serif" font-size="5.3" font-weight="bold">対称面 V=0 (接地平面相当)</text>
+
+  <!-- x-axis -->
+  <line x1="230" y1="86" x2="408" y2="86" stroke="#64748b" stroke-width="0.9" stroke-dasharray="2.2,1.8" marker-end="url(#arr-slate)"/>
+  <text x="411" y="88.5" fill="#94a3b8" font-family="serif" font-size="6.4" font-style="italic">x</text>
+
+  <!-- Left wire (+lambda) centered at (262, 86), r=12 -->
+  <circle cx="262" cy="86" r="12" fill="#422006" stroke="#fbbf24" stroke-width="1.6"/>
+  <line x1="255" y1="79" x2="250" y2="74" stroke="#fbbf24" stroke-width="0.9"/>
+  <text x="247" y="74" text-anchor="end" fill="#fbbf24" font-family="serif" font-size="6.4" font-style="italic" font-weight="bold">a</text>
+  <text x="259.5" y="88.3" text-anchor="middle" fill="#fef3c7" font-family="serif" font-size="6.6" font-weight="bold">+λ</text>
+  <!-- Exact shifted image line cue dot (slightly right of center) -->
+  <circle cx="269" cy="86" r="1.4" fill="#fb7185"/>
+
+  <!-- Right wire (-lambda) centered at (378, 86), r=12 -->
+  <circle cx="378" cy="86" r="12" fill="#082f49" stroke="#38bdf8" stroke-width="1.6"/>
+  <text x="380.5" y="88.3" text-anchor="middle" fill="#e0f2fe" font-family="serif" font-size="6.6" font-weight="bold">−λ</text>
+  <!-- Exact shifted image line cue dot (slightly left of center) -->
+  <circle cx="371" cy="86" r="1.4" fill="#fb7185"/>
+  <text x="394" y="76" fill="#38bdf8" font-family="sans-serif" font-size="5.0">(像導線)</text>
+
+  <!-- Electric field lines from +lambda to -lambda -->
+  <line x1="276" y1="86" x2="363" y2="86" stroke="#22c55e" stroke-width="1.3" marker-end="url(#arr-green)"/>
+  <path d="M 272 78 Q 320 55 366 78" fill="none" stroke="#22c55e" stroke-width="1.15" marker-end="url(#arr-green)"/>
+  <path d="M 272 94 Q 320 117 366 94" fill="none" stroke="#22c55e" stroke-width="1.15" marker-end="url(#arr-green)"/>
+  <rect x="299" y="53" width="42" height="10" rx="2" fill="#111b2e"/>
+  <text x="320" y="60.5" text-anchor="middle" fill="#22c55e" font-family="serif" font-size="6.1" font-weight="bold">E<tspan dy="1.0" font-size="4.3">x</tspan><tspan dy="-1.0"> = E</tspan><tspan dy="1.0" font-size="4.3">+</tspan><tspan dy="-1.0"> + E</tspan><tspan dy="1.0" font-size="4.3">−</tspan></text>
+
+  <!-- Dimension D between centers (y=114) and h=D/2 (y=103) -->
+  <line x1="262" y1="99" x2="262" y2="120" stroke="#64748b" stroke-width="0.7"/>
+  <line x1="378" y1="99" x2="378" y2="120" stroke="#64748b" stroke-width="0.7"/>
+  <line x1="263" y1="118" x2="377" y2="118" stroke="#94a3b8" stroke-width="0.9" marker-start="url(#arr-slate)" marker-end="url(#arr-slate)"/>
+  <rect x="307" y="113" width="26" height="9" fill="#111b2e"/>
+  <text x="320" y="120" text-anchor="middle" fill="#cbd5e1" font-family="serif" font-size="6.3" font-style="italic" font-weight="bold">D = 2h</text>
+
+  <!-- h arrow on left half -->
+  <line x1="263" y1="106" x2="319" y2="106" stroke="#22c55e" stroke-width="0.85" marker-start="url(#arr-green)" marker-end="url(#arr-green)"/>
+  <rect x="285" y="101.5" width="12" height="8" fill="#111b2e"/>
+  <text x="291" y="107.8" text-anchor="middle" fill="#22c55e" font-family="serif" font-size="6.0" font-style="italic" font-weight="bold">h</text>
+
+  <!-- Small legend note for shifted dots -->
+  <circle cx="231" cy="129" r="1.4" fill="#fb7185"/>
+  <text x="235" y="131" fill="#fb7185" font-family="sans-serif" font-size="4.8">厳密線電荷位置(±c)</text>
+
+  <!-- Panel 2 formula box -->
+  <rect x="224" y="140" width="192" height="54" rx="6" fill="#0f172a" stroke="#1e293b"/>
+  <text x="320" y="153" text-anchor="middle" fill="#fbbf24" font-family="serif" font-size="6.5" font-weight="bold">2導線(近似): C<tspan dy="1.1" font-size="4.5">2w</tspan><tspan dy="-1.1">/L ≈ πε</tspan><tspan dy="1.1" font-size="4.5">0</tspan><tspan dy="-1.1"> / ln(D/a)  (D≫a)</tspan></text>
+  <text x="320" y="169" text-anchor="middle" fill="#38bdf8" font-family="serif" font-size="6.5" font-weight="bold">2導線(厳密): C<tspan dy="1.1" font-size="4.5">2w</tspan><tspan dy="-1.1">/L = πε</tspan><tspan dy="1.1" font-size="4.5">0</tspan><tspan dy="-1.1"> / arcosh(D/2a)</tspan></text>
+  <text x="320" y="185" text-anchor="middle" fill="#22c55e" font-family="serif" font-size="6.5" font-weight="bold">平面上1導線: C<tspan dy="1.1" font-size="4.5">wg</tspan><tspan dy="-1.1">/L ≈ 2πε</tspan><tspan dy="1.1" font-size="4.5">0</tspan><tspan dy="-1.1"> / ln(2h/a) (= 2C</tspan><tspan dy="1.1" font-size="4.5">2w</tspan><tspan dy="-1.1">)</tspan></text>
+
+  <!-- ==================== Panel 3: Two-Wire Capacitance Curve ==================== -->
+  <rect x="430" y="30" width="196" height="170" rx="10" fill="#111b2e" stroke="#334155"/>
+  <text x="528" y="44" text-anchor="middle" fill="#fbbf24" font-family="sans-serif" font-size="8.2" font-weight="bold">③ 平行2導線 C/(πε₀L) の厳密 vs 近似</text>
+
+  <!-- Plot axes: x=460 (D/a=2) .. 612 (D/a=12), y=140 (0) .. 56 (1.6) -->
+  <!-- Grid lines -->
+  <line x1="460" y1="113.8" x2="612" y2="113.8" stroke="#1e293b" stroke-width="0.7"/>
+  <line x1="460" y1="87.5" x2="612" y2="87.5" stroke="#1e293b" stroke-width="0.7"/>
+  <line x1="460" y1="61.2" x2="612" y2="61.2" stroke="#1e293b" stroke-width="0.7"/>
+  <!-- Axes -->
+  <line x1="460" y1="140" x2="460" y2="52" stroke="#64748b" stroke-width="1.0" marker-end="url(#arr-slate)"/>
+  <line x1="460" y1="140" x2="618" y2="140" stroke="#94a3b8" stroke-width="1.0" marker-end="url(#arr-slate)"/>
+  <text x="456" y="142" text-anchor="end" fill="#94a3b8" font-family="serif" font-size="5.6">0</text>
+  <text x="456" y="115.8" text-anchor="end" fill="#94a3b8" font-family="serif" font-size="5.6">0.5</text>
+  <text x="456" y="89.5" text-anchor="end" fill="#94a3b8" font-family="serif" font-size="5.6">1.0</text>
+  <text x="456" y="63.2" text-anchor="end" fill="#94a3b8" font-family="serif" font-size="5.6">1.5</text>
+  <text x="617" y="135" text-anchor="end" fill="#cbd5e1" font-family="serif" font-size="6.0" font-style="italic" font-weight="bold">D/a</text>
+
+  <!-- x ticks -->
+  <line x1="490.4" y1="138" x2="490.4" y2="142" stroke="#64748b" stroke-width="0.8"/>
+  <line x1="520.8" y1="138" x2="520.8" y2="142" stroke="#64748b" stroke-width="0.8"/>
+  <line x1="551.2" y1="138" x2="551.2" y2="142" stroke="#64748b" stroke-width="0.8"/>
+  <line x1="581.6" y1="138" x2="581.6" y2="142" stroke="#64748b" stroke-width="0.8"/>
+  <line x1="612.0" y1="138" x2="612.0" y2="142" stroke="#64748b" stroke-width="0.8"/>
+  <text x="460.0" y="149" text-anchor="middle" fill="#94a3b8" font-family="serif" font-size="5.5">2</text>
+  <text x="490.4" y="149" text-anchor="middle" fill="#fbbf24" font-family="serif" font-size="5.5" font-weight="bold">4</text>
+  <text x="520.8" y="149" text-anchor="middle" fill="#94a3b8" font-family="serif" font-size="5.5">6</text>
+  <text x="551.2" y="149" text-anchor="middle" fill="#94a3b8" font-family="serif" font-size="5.5">8</text>
+  <text x="581.6" y="149" text-anchor="middle" fill="#94a3b8" font-family="serif" font-size="5.5">10</text>
+  <text x="612.0" y="149" text-anchor="middle" fill="#94a3b8" font-family="serif" font-size="5.5">12</text>
+
+  <!-- Vertical comparison guide at D/a=4 -->
+  <line x1="490.4" y1="90" x2="490.4" y2="140" stroke="#fbbf24" stroke-width="0.7" stroke-dasharray="1.8,1.8"/>
+
+  <!-- Curves -->
+  <!-- Naive 1/ln((D-a)/a) (rose dotted) -->
+  <path d="M 474.4 61.4 L 476.7 69.2 L 478.2 73.4 L 484.3 85.1 L 490.4 92.2 L 496.5 97.1 L 502.6 100.7 L 508.6 103.4 L 514.7 105.6 L 520.8 107.4 L 526.9 108.9 L 533.0 110.1 L 539.0 111.2 L 545.1 112.2 L 551.2 113.0 L 557.3 113.8 L 563.4 114.4 L 569.4 115.0 L 575.5 115.6 L 581.6 116.1 L 587.7 116.6 L 593.8 117.0 L 599.8 117.4 L 605.9 117.8 L 612.0 118.1" fill="none" stroke="#fb7185" stroke-width="1.35" stroke-dasharray="1.8,1.8"/>
+  <!-- Exact 1/arcosh(D/2a) (cyan solid) -->
+  <path d="M 467.6 64.3 L 469.9 73.2 L 472.2 79.4 L 474.4 84.1 L 476.7 87.8 L 478.2 89.9 L 484.3 96.0 L 490.4 100.1 L 496.5 103.2 L 502.6 105.5 L 508.6 107.4 L 514.7 108.9 L 520.8 110.2 L 526.9 111.3 L 533.0 112.3 L 539.0 113.1 L 545.1 113.9 L 551.2 114.6 L 557.3 115.2 L 563.4 115.7 L 569.4 116.2 L 575.5 116.7 L 581.6 117.1 L 587.7 117.5 L 593.8 117.9 L 599.8 118.2 L 605.9 118.5 L 612.0 118.8" fill="none" stroke="#38bdf8" stroke-width="1.9"/>
+  <!-- Thin-wire 1/ln(D/a) (amber dashed) -->
+  <path d="M 465.3 78.6 L 467.6 82.7 L 469.9 86.1 L 472.2 89.0 L 474.4 91.5 L 476.7 93.6 L 478.2 94.9 L 484.3 99.0 L 490.4 102.1 L 496.5 104.6 L 502.6 106.5 L 508.6 108.2 L 514.7 109.5 L 520.8 110.7 L 526.9 111.7 L 533.0 112.6 L 539.0 113.4 L 545.1 114.1 L 551.2 114.8 L 557.3 115.3 L 563.4 115.9 L 569.4 116.3 L 575.5 116.8 L 581.6 117.2 L 587.7 117.6 L 593.8 117.9 L 599.8 118.3 L 605.9 118.6 L 612.0 118.9" fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="3.5,1.9"/>
+
+  <!-- Markers at D/a=4 -->
+  <circle cx="490.4" cy="92.2" r="2.0" fill="#fb7185"/>
+  <circle cx="490.4" cy="100.1" r="2.1" fill="#38bdf8"/>
+  <circle cx="490.4" cy="102.1" r="1.9" fill="#fbbf24"/>
+  <text x="494" y="89.5" fill="#fb7185" font-family="sans-serif" font-size="4.9" font-weight="bold">+19.9%</text>
+  <rect x="493" y="109.5" width="20" height="7.5" rx="1.5" fill="#111b2e"/>
+  <text x="494" y="115" fill="#fbbf24" font-family="sans-serif" font-size="4.9" font-weight="bold">−5.0%</text>
+
+  <!-- Legend box in upper-right -->
+  <rect x="518" y="54" width="98" height="36" rx="4" fill="rgba(15,23,42,0.86)" stroke="#334155" stroke-width="0.8"/>
+  <line x1="523" y1="63" x2="537" y2="63" stroke="#38bdf8" stroke-width="1.9"/>
+  <text x="541" y="65" fill="#38bdf8" font-family="sans-serif" font-size="5.4" font-weight="bold">厳密 1/arcosh(D/2a)</text>
+  <line x1="523" y1="73" x2="537" y2="73" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="3.2,1.6"/>
+  <text x="541" y="75" fill="#fbbf24" font-family="sans-serif" font-size="5.4" font-weight="bold">近似 1/ln(D/a)</text>
+  <line x1="523" y1="83" x2="537" y2="83" stroke="#fb7185" stroke-width="1.35" stroke-dasharray="1.6,1.6"/>
+  <text x="541" y="85" fill="#fb7185" font-family="sans-serif" font-size="5.4" font-weight="bold">素朴 1/ln((D−a)/a)</text>
+
+  <!-- Panel 3 formula box -->
+  <rect x="436" y="154" width="184" height="40" rx="6" fill="#0f172a" stroke="#1e293b"/>
+  <text x="528" y="168" text-anchor="middle" fill="#38bdf8" font-family="serif" font-size="6.4" font-weight="bold">arcosh(D/2a) = ln(D/a) − (a/D)<tspan dy="-2.0" font-size="4.4">2</tspan><tspan dy="2.0"> − …</tspan></text>
+  <text x="528" y="184" text-anchor="middle" fill="#22c55e" font-family="sans-serif" font-size="5.9" font-weight="bold">1次誤差 O(a/D) が相殺し D/a=20 で誤差 −0.08%</text>
+
+  <!-- ==================== Bottom Verification Strip ==================== -->
+  <rect x="14" y="207" width="612" height="42" rx="8" fill="#111b2e" stroke="#334155"/>
+  <text x="320" y="222" text-anchor="middle" fill="#fbbf24" font-family="sans-serif" font-size="7.2" font-weight="bold">極限・エネルギー検算：d=b−a≪a で同軸・同心球→ε₀S/d ｜ b→∞ で同心球→孤立球 4πε₀a ｜ U=Q²/(2C)=½ε₀∫E²dτ</text>
+  <text x="320" y="238" text-anchor="middle" fill="#22c55e" font-family="sans-serif" font-size="7.1" font-weight="bold">数値(ε₀=8.85pF/m)：平板 177pF｜同軸 40.1pF/m｜同心球 10.0pF｜孤立球(4.5cm) 5.00pF｜地球 708μF｜2導線 9.28pF/m</text>
+</svg>
