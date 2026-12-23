@@ -1,0 +1,242 @@
+{
+  "id": "basic-em-capacitance-structures-01",
+  "mode": "basic",
+  "category": "electromagnetism",
+  "title": "EM-2-9：静電界（各種基本構造の静電容量）",
+  "createdAt": "2026-12-23",
+  "diagram": "./assets/diagrams/basic-em-capacitance-structures.svg",
+  "examPrompt": "真空中（真空の誘電率 $\\varepsilon_0$ [F/m]、$k_e = \\frac{1}{4\\pi\\varepsilon_0}$ [$\\text{N}\\cdot\\text{m}^2/\\text{C}^2$]）における静電界 $\\mathbf{E}$ [V/m] と電位差 $V = V_+ - V_- \\gt 0$ [V] の関係から、以下の $5$ つの基本導体構造の静電容量 $C = Q/V$ [F]（および単位長さあたり静電容量 $C/L$ [F/m]）を導出し、検算せよ。特に断らない限り正電極に電荷 $+Q \\gt 0$ [C]、負電極に $-Q$ [C] を与え、端効果は無視し、無限遠基準を $V(\\infty) = 0$ [V] とする。(1)【平行平板コンデンサ】対向面積 $S$ [m$^2$]、極板間隔 $d$ [m]（$d \\ll \\sqrt{S}$、$x$ 軸を正極板 $x=0$ から負極板 $x=d$ へ向かう向きを正とする）について、ガウスの法則より $E_x$、電位差 $V$、静電容量 $C_{\\text{pp}}$（および比誘電率 $\\varepsilon_r$ の均一誘電体充填時の倍率）、静電エネルギー $U = \\frac{1}{2}CV^2 = \\frac{Q^2}{2C} = \\frac{1}{2}\\varepsilon_0 E^2(Sd)$ の一致を求めよ。(2)【同軸円筒コンデンサ】円筒座標系 $(r,\\varphi,z)$ において、内導体半径 $a$ [m]（$+Q$）、外導体内半径 $b$ [m]（$-Q$、$0 \\lt a \\lt b$）、長さ $L \\gg b$（単位長さ電荷 $\\lambda = Q/L$）について、$a \\lt r \\lt b$ および $r \\gt b$ の電界 $E_r(r)$、電位差 $V$、静電容量 $C_{\\text{coax}}$・$C_{\\text{coax}}/L$、ならびに狭隙極限 $b = a + d$（$d \\ll a$）を示せ。(3)【同心球コンデンサと孤立導体球】球座標系 $(r,\\theta,\\varphi)$ において、内導体球半径 $a$（$+Q$）と外導体球殻内半径 $b$（$-Q$、$0 \\lt a \\lt b$）の $E_r(r)$、$V$、$C_{\\text{sph}}$、狭隙極限 $d \\ll a$ を導き、さらに $b \\to \\infty$ の極限から孤立導体球の静電容量 $C_{\\text{iso}}$（および有限外球での $a/b$ 補正と地球半径 $R_E = 6.37\\times 10^6\\,\\text{m}$ の静電容量）を求めよ。(4)【平行2導線と単線対地】半径 $a$ [m]、中心間距離 $D \\gt 2a$ [m]、長さ $L \\gg D$ の平行 $2$ 円柱導線（線電荷密度 $+\\lambda$ と $-\\lambda$、$x$ 軸を正線側から負線側へ正）について、(a) 細線近似 $D \\gg a$ での軸上電界 $E_x(x)$、電位差 $V$、$C_{\\text{2w}}/L \\approx \\frac{\\pi\\varepsilon_0}{\\ln(D/a)}$（および中性面 $V=0$ を介した直列接続との関係）、(b) 等電位円柱条件（等価線電荷位置 $\\pm c = \\pm\\sqrt{(D/2)^2 - a^2}$）による厳密解 $C_{\\text{2w,exact}}/L = \\frac{\\pi\\varepsilon_0}{\\operatorname{arcosh}(D/(2a))}$、近似誤差の次数比較、接触極限 $D \\to 2a^+$、および地上高 $h = D/2$ の単線対地静電容量 $C_{\\text{wg}}/L$ を導出せよ。(5)【数値＆総検算】$\\varepsilon_0 = \\frac{1}{36\\pi\\times 10^9}\\,\\text{F/m}$（$k_e = 9.0\\times 10^9\\,\\text{N}\\cdot\\text{m}^2/\\text{C}^2$）のもと、平行平板（半径 $6.0\\,\\text{cm}$ 円形 $S=36\\pi\\,\\text{cm}^2,\\; d=1.0\\,\\text{mm},\\; V=100\\,\\text{V}$）、同軸円筒（$a=1.0\\,\\text{mm},\\; b=e\\,\\text{mm},\\; L=1.8\\,\\text{m}$）、同心球（$a=9.0\\,\\text{cm},\\; b=18.0\\,\\text{cm}$）、孤立球（$a=9.0\\,\\text{cm}$）、平行 $2$ 導線（$a=1.0\\,\\text{mm}$ に対して $D=20\\,\\text{mm}$ と $D=2.5\\,\\text{mm}$）の各数値を算出し、全 $5$ 構造の単位・次元・係数・極限を検証せよ。",
+  "audioTip": "コンデンサマイクや静電型スピーカの感度はまさに平行平板の $C = \\varepsilon_0 S/d$ の微小変位 $\\Delta d$ を拾う仕組みで、ギター用シールド線や同軸 S/PDIF ケーブルの「$1\\,\\text{m}$ あたり静電容量 $C/L = 2\\pi\\varepsilon_0\\varepsilon_r/\\ln(b/a)$」は高域減衰（ロールオフ）や特性インピーダンスを決める最重要パラメータです。さらに基板上の差動オーディオ配線やリボンケーブルは平行 $2$ 導線の $\\pi\\varepsilon_0/\\ln(D/a)$、ゲーム機の静電タッチやテルミンで扱う人体容量は孤立導体球の $4\\pi\\varepsilon_0 a$ がすべての出発点になっています！",
+  "lesson": {
+    "headline": "5つの基本構造を「$Q$ 仮定 → ガウスの法則で $E$ → 線積分で $V$ → $C=Q/V$ → 狭隙/遠方検算」の黄金4手順で完全制覇",
+    "summary": "静電容量 $C = Q/V$ は電荷量 $Q$ や電圧 $V$ に依存せず、誘電率 $\\varepsilon_0$ と「導体の形・配置（長さの次元）」だけで決まる幾何学的定数です。対称性の高い平行平板・同軸円筒・同心球（および $b\\to\\infty$ の孤立球）はガウスの法則から一発で導け、狭隙極限 $d \\ll a$ ではすべて平行平板 $\\varepsilon_0 S/d$ へ帰着します。一方、平行 $2$ 導線は $D \\gg a$ の細線近似 $\\pi\\varepsilon_0/\\ln(D/a)$ が定番ですが、近接効果まで織り込んだ厳密解 $\\pi\\varepsilon_0/\\operatorname{arcosh}(D/2a)$ を知っておくと「なぜ $\\ln(D/2a)$ ではなく $\\ln(D/a)$ なのか」「なぜ $\\ln((D-a)/a)$ より $\\ln(D/a)$ の方が高精度なのか」がスッキリ氷解します。",
+    "keyPoints": [
+      {
+        "title": "静電容量の黄金4手順と基本次元",
+        "formula": "$C = \\frac{Q}{V} \\quad \\Big(\\text{① }+Q,-Q\\text{ 仮定} \\to \\text{② }\\mathbf{E}\\text{ 導出} \\to \\text{③ }V=\\int_+^- \\mathbf{E}\\cdot d\\boldsymbol{\\ell} \\to \\text{④ }C=\\frac{Q}{V}\\Big)$",
+        "body": "必ず $C$ は正の値になるよう $V = V_+ - V_- \\gt 0$ と定義します。また次元は常に $[C] = [\\varepsilon_0][\\text{L}]$（単位長さ容量は $[C/L] = [\\varepsilon_0]$）、均一誘電体（比誘電率 $\\varepsilon_r$）で満たせば全構造で一律 $\\varepsilon_r$ 倍になります。"
+      },
+      {
+        "title": "対称3構造＋孤立導体球の公式と狭隙帰着",
+        "formula": "$C_{\\text{pp}}=\\frac{\\varepsilon_0 S}{d},\\quad \\frac{C_{\\text{coax}}}{L}=\\frac{2\\pi\\varepsilon_0}{\\ln(b/a)},\\quad C_{\\text{sph}}=\\frac{4\\pi\\varepsilon_0 ab}{b-a} \\xrightarrow{b\\to\\infty} C_{\\text{iso}}=4\\pi\\varepsilon_0 a$",
+        "body": "隙間 $d = b - a \\ll a$ にすると、曲率が無視できて同軸円筒は $S=2\\pi aL$、同心球は $S=4\\pi a^2$ の平行平板 $\\varepsilon_0 S/d$ にピタリと一致します！また $C_{\\text{iso}}=4\\pi\\varepsilon_0 a$ は地球規模（$6370\\,\\text{km}$）でもわずか約 $708\\,\\mu\\text{F}$ です。"
+      },
+      {
+        "title": "平行2導線の細線近似と厳密解（近接効果と $\\ln(D/a)$ の謎）",
+        "formula": "厳密：$\\frac{C_{\\text{2w}}}{L}=\\frac{\\pi\\varepsilon_0}{\\operatorname{arcosh}(D/2a)}$ ／ 近似($D\\gg a$)：$\\frac{C_{\\text{2w}}}{L}\\approx\\frac{\\pi\\varepsilon_0}{\\ln(D/a)}$",
+        "body": "$\\operatorname{arcosh}(x)=\\ln(x+\\sqrt{x^2-1})$ は $x=D/(2a)\\gg 1$ で $\\ln(2x)=\\ln(D/a)$ に漸近します（誤差はなんと $O((a/D)^2)$ の $2$ 次！）。近接すると異符号電荷が向き合う側へ寄るため、等価線電荷間隔 $2c=2\\sqrt{(D/2)^2-a^2}$ が縮み、必ず $C_{\\text{exact}} \\gt \\pi\\varepsilon_0 L/\\ln(D/a)$ になります。"
+      },
+      {
+        "title": "単線対地（接地平面上）との $2$ 倍関係と直列理解",
+        "formula": "$\\frac{C_{\\text{wg}}}{L} = 2\\cdot\\frac{C_{\\text{2w}}}{L} = \\frac{2\\pi\\varepsilon_0}{\\operatorname{arcosh}(h/a)} \\approx \\frac{2\\pi\\varepsilon_0}{\\ln(2h/a)}\\quad (h=D/2)$",
+        "body": "平行 $2$ 導線の中間面は対称性より等電位 $V=0$ となり、接地平面（イメージ法）そのものです。したがって「導体 $1$—中性面」と「中性面—導体 $2$」の $2$ つの $C_{\\text{wg}}$ が直列につながっているため、$C_{\\text{2w}} = C_{\\text{wg}}/2$ が厳密に成り立ちます。"
+      }
+    ],
+    "roadmap": [
+      "Step 1〜3：【平行平板と定義】$C=Q/V$ の手順とガウスの法則から $E, V, C_{\\text{pp}}$ を導き、静電エネルギー $U$ で二重検算する",
+      "Step 4〜5：【同軸円筒】ガウス円筒面で $E_r$（外部遮蔽 $E=0$ 確認）→ 対数積分 $V$ → $C_{\\text{coax}}/L$ と狭隙極限を示す",
+      "Step 6〜8：【同心球＆孤立球】球対称 $E_r \\propto r^{-2}$ から $C_{\\text{sph}}$ を導き、$b\\to\\infty$ で孤立導体球 $C_{\\text{iso}}=4\\pi\\varepsilon_0 a$ と地球容量へ繋げる",
+      "Step 9〜10：【平行2導線①：細線近似】$\\pm\\lambda$ の重ね合わせ電界を積分して $C_{\\text{2w}}/L \\approx \\pi\\varepsilon_0/\\ln(D/a)$ と対中性面直列接続を示す",
+      "Step 11：【平行2導線②：厳密解＆単線対地】等価線電荷 $\\pm c$ で $\\operatorname{arcosh}(D/2a)$ を導き、$D\\gg a$ 漸近・単線対地 $2$ 倍関係・接触発散を確認する",
+      "Step 12〜14：【数値＆総検算】きれいな数値（$100\\,\\text{pF}, 20\\,\\text{pF}, 10\\,\\text{pF}$ とピタゴラス数 $D/a=2.5$）を計算し、全 $5$ 構造の次元・係数・極限を総検証する"
+    ]
+  },
+  "questions": [
+    {
+      "id": "em-cap-01-q1",
+      "stepLabel": "Step 1 / 14：【平行平板①】静電容量の定義 $C = Q/V$ とガウスの法則による内部電界 $E_x$",
+      "question": "静電容量 $C = Q/V$ [F] の基本性質と、対向面積 $S$・間隔 $d$（$d \\ll \\sqrt{S}$、端効果無視）の真空平行平板コンデンサ（$x=0$ に $+Q$、$x=d$ に $-Q$）内部 $0 \\lt x \\lt d$ における電界 $E_x$ [V/m] の導出として正しいものはどれ？",
+      "choices": [
+        "$C = Q/V$ は $Q, V$ に依らない幾何学的定数（次元 $[\\varepsilon_0][\\text{L}]$）である。正極板を貫く円柱ガウス閉曲面（端面積 $A$、極板内部 $E=0$、間隙側のみ電界貫通）にガウスの法則を適用すると $E_x A = \\frac{\\sigma A}{\\varepsilon_0}$ となり、面電荷密度 $\\sigma = Q/S$ より間隙全体に一様電界 $E_x = \\frac{\\sigma}{\\varepsilon_0} = \\frac{Q}{\\varepsilon_0 S}$ が生じる",
+        "正極板単独の電界が $\\frac{\\sigma}{2\\varepsilon_0}$ なので、正負の極板を重ね合わせると向きが打ち消し合い、内部の電界は $E_x = 0$ となる",
+        "正極板の表裏 $2$ 面に均等に電荷が分布するため、ガウス閉曲面の両端から電束が飛び出し $E_x = \\frac{Q}{2\\varepsilon_0 S}$ となる",
+        "静電容量は定義式 $C = Q/V$ からわかるように、印加電圧 $V$ を $2$ 倍にすると $C$ は半分になり、電荷 $Q$ を $2$ 倍にすると $C$ は $2$ 倍になる"
+      ],
+      "answer": 0,
+      "noteLine": "定義 $C=Q/V$（幾何学定数、$[C]=[\\varepsilon_0][\\text{L}]$）｜ 平行平板：$E_x = \\frac{\\sigma}{\\varepsilon_0} = \\frac{Q}{\\varepsilon_0 S}$（$0\\lt x\\lt d$）",
+      "explanation": "【方針：黄金4手順の Step 1〜2】静電容量を求める際はまず正負導体に $+Q, -Q$ を仮定し、ガウスの法則 $\\oint_S \\mathbf{E}\\cdot d\\mathbf{S} = Q_{\\text{in}}/\\varepsilon_0$ で電界を求めます。【途中式】正極板の対向面（$x=0^+$）に面電荷密度 $+\\sigma = +Q/S$ が集まり、導体内部（$x\\lt 0$）と外部（$x\\lt 0,\\, x\\gt d$）の電界は負極板との相殺により $0$ です（端効果無視）。別解として重ね合わせで見ると、$+\\sigma$ 平面が間隙に $+\\frac{\\sigma}{2\\varepsilon_0}$、$-\\sigma$ 平面が同じく $+x$ 向きに $+\\frac{\\sigma}{2\\varepsilon_0}$ を作るため、合計は $E_x = \\frac{\\sigma}{2\\varepsilon_0} + \\frac{\\sigma}{2\\varepsilon_0} = \\frac{\\sigma}{\\varepsilon_0} = \\frac{Q}{\\varepsilon_0 S}$ と一致します！【よくあるミス】$\\frac{\\sigma}{2\\varepsilon_0}$ と $2$ で割る誤答が非常に多いので注意。また線形系では $Q \\propto V$ なので、$C=Q/V$ は $Q$ にも $V$ にも依存しません。単位確認：$[Q/(\\varepsilon_0 S)] = \\text{C}/[(\\text{C}/(\\text{V}\\cdot\\text{m}))\\cdot\\text{m}^2] = \\text{V/m}$。"
+    },
+    {
+      "id": "em-cap-01-q2",
+      "stepLabel": "Step 2 / 14：【平行平板②】電位差 $V$ の積分と静電容量 $C_{\\text{pp}}$・誘電率 $\\varepsilon_r$ の効果",
+      "question": "Step 1 の一様電界 $E_x = \\frac{Q}{\\varepsilon_0 S}$ から両極板間の電位差 $V = V_+ - V_- = \\int_0^d E_x\\,dx$ を計算して得られる平行平板コンデンサの静電容量 $C_{\\text{pp}}$ [F]、ならびに極板間を比誘電率 $\\varepsilon_r$ の均一等方誘電体で満たしたときの変化と端効果無視条件として正しいものはどれ？",
+      "choices": [
+        "$V = \\int_0^d \\frac{Q}{\\varepsilon_0 S}\\,dx = \\frac{Qd}{\\varepsilon_0 S}$ より $C_{\\text{pp}} = \\frac{Q}{V} = \\frac{\\varepsilon_0 S}{d}$。均一誘電体（誘電率 $\\varepsilon = \\varepsilon_0\\varepsilon_r$）で満たすと $C = \\frac{\\varepsilon_0\\varepsilon_r S}{d}$ と $\\varepsilon_r$ 倍になり、端効果（フリンジング）を無視できる条件は $d \\ll \\sqrt{S}$ である",
+        "$V = -\\int_0^d E_x\\,dx = -\\frac{Qd}{\\varepsilon_0 S}$ より $C_{\\text{pp}} = -\\frac{\\varepsilon_0 S}{d}$ となり、比誘電率 $\\varepsilon_r$ を入れると分極が電界を強めるため $C = \\frac{\\varepsilon_0 S}{\\varepsilon_r d}$ に減少する",
+        "$C_{\\text{pp}} = \\frac{\\varepsilon_0 d}{S}$ であり、極板間隔 $d$ を大きくするほど蓄えられる静電容量は大きくなる",
+        "$C_{\\text{pp}} = \\frac{\\varepsilon_0 S}{d}$ であるが、端効果（フリンジング）があると実効対向面積が減るため、実際の静電容量は常に理想式 $\\varepsilon_0 S/d$ より小さくなる"
+      ],
+      "answer": 0,
+      "noteLine": "平行平板：$V = \\frac{Qd}{\\varepsilon_0 S} \\implies C_{\\text{pp}} = \\frac{\\varepsilon_0 S}{d}$（誘電体充填時 $\\varepsilon_r$ 倍、端効果無視 $d \\ll \\sqrt{S}$）",
+      "explanation": "【途中式】$V_+ - V_- = -\\int_d^0 E_x\\,dx = +\\int_0^d E_x\\,dx = E_x d = \\frac{Qd}{\\varepsilon_0 S} \\gt 0$。したがって $C_{\\text{pp}} = \\frac{Q}{V} = \\frac{\\varepsilon_0 S}{d}$ です（単位面積あたり $C_{\\text{pp}}/S = \\varepsilon_0/d$ [F/m$^2$]）。【誘電体・フリンジング検算】比誘電率 $\\varepsilon_r$ の均一誘電体では電束密度 $D = \\sigma = Q/S$ が不変のまま内部電界が $E = D/(\\varepsilon_0\\varepsilon_r)$ へ $1/\\varepsilon_r$ 倍に弱まる（分極電荷が逆向き電界を作るため）結果、同じ $Q$ で $V$ が $1/\\varepsilon_r$ 倍に下がり、容量は $\\varepsilon_r$ 倍になります。また現実の有限平板では端のフリンジング電界が追加の電束を蓄えるため、実容量は理想式 $\\varepsilon_0 S/d$ よりわずかに大きくなります（$d \\ll \\sqrt{S}$ で無視可能）。次元：$[\\varepsilon_0][\\text{m}^2]/[\\text{m}] = [\\text{F/m}][\\text{m}] = \\text{F}$。"
+    },
+    {
+      "id": "em-cap-01-q3",
+      "stepLabel": "Step 3 / 14：【平行平板③】静電エネルギー $U$ とエネルギー密度積分の二重検算",
+      "question": "平行平板コンデンサ（$C_{\\text{pp}} = \\frac{\\varepsilon_0 S}{d}$）に電荷 $Q$（極板間電圧 $V$、内部一様電界 $E = V/d$）を蓄えたとき、充電仕事から求まる静電エネルギー $U = \\frac{1}{2}CV^2 = \\frac{Q^2}{2C}$ と、間隙体積 $\\mathcal{V} = Sd$ にわたる電界エネルギー密度積分 $U_E = \\int_{\\mathcal{V}} \\frac{1}{2}\\varepsilon_0 E^2\\,d\\mathcal{V}$ の関係として正しいものはどれ？",
+      "choices": [
+        "$U_E = \\left(\\frac{1}{2}\\varepsilon_0 E^2\\right)(Sd) = \\frac{1}{2}\\varepsilon_0\\left(\\frac{V}{d}\\right)^2 Sd = \\frac{1}{2}\\left(\\frac{\\varepsilon_0 S}{d}\\right)V^2 = \\frac{1}{2}C_{\\text{pp}}V^2 = \\frac{Q^2}{2C_{\\text{pp}}}$ となり完全に一致する（逆にエネルギー法から $C = \\frac{Q^2}{2U}$ でも静電容量を導出できる）",
+        "一様電界の体積積分では係数 $\\frac{1}{2}$ が不要なので $U_E = \\varepsilon_0 E^2 Sd = CV^2$ となり、電源がする仕事 $QV$ に等しい",
+        "充電仕事は $U = \\frac{1}{2}QV$ だが、電界エネルギー密度は $\\frac{1}{2}\\varepsilon_0 E^2$ ではなく $\\varepsilon_0 E$ の $1$ 乗に比例するため $U_E = \\frac{1}{2}\\varepsilon_0 E Sd$ となる",
+        "誘電体（比誘電率 $\\varepsilon_r$）を極板間に満たすと、電圧 $V$ 一定時のエネルギー密度は $u_e = \\frac{1}{2}\\frac{\\varepsilon_0}{\\varepsilon_r}E^2$ と減少する"
+      ],
+      "answer": 0,
+      "noteLine": "エネルギー検算：$U = \\frac{1}{2}CV^2 = \\frac{Q^2}{2C} = \\frac{1}{2}\\varepsilon_0 E^2(Sd)$（エネルギー法 $C = \\frac{Q^2}{2U}$）",
+      "explanation": "【途中式と二重検算】電荷 $0 \\to Q$ まで準静的に運ぶ仕事は $U = \\int_0^Q v(q)\\,dq = \\int_0^Q \\frac{q}{C}\\,dq = \\frac{Q^2}{2C} = \\frac{1}{2}QV = \\frac{1}{2}CV^2$。一方、電界エネルギー密度 $u_e = \\frac{1}{2}\\mathbf{E}\\cdot\\mathbf{D} = \\frac{1}{2}\\varepsilon_0 E^2$ を間隙体積 $Sd$ で積分すると $\\frac{1}{2}\\varepsilon_0\\left(\\frac{Q}{\\varepsilon_0 S}\\right)^2 (Sd) = \\frac{Q^2 d}{2\\varepsilon_0 S} = \\frac{Q^2}{2C_{\\text{pp}}}$！両者が厳密に一致します（この「エネルギー法」$C = Q^2/(2U)$ や $C = 2U/V^2$ は複雑な構造の容量計算や検算の強力な武器です）。【よくあるミス】電源がする全仕事 $QV = CV^2$ のうち半分 $\\frac{1}{2}CV^2$ が静電エネルギーに蓄えられ、残り半分は抵抗損失や放射になります。次元：$[\\varepsilon_0 E^2 V] = (\\text{F/m})(\\text{V}^2/\\text{m}^2)(\\text{m}^3) = \\text{F}\\cdot\\text{V}^2 = \\text{J}$。"
+    },
+    {
+      "id": "em-cap-01-q4",
+      "stepLabel": "Step 4 / 14：【同軸円筒①】ガウスの法則による動径電界 $E_r(r)$ と外部静電遮蔽",
+      "question": "円筒座標系 $(r, \\varphi, z)$ において、半径 $a$ の内導体円柱（電荷 $+Q$）と内半径 $b$ の同軸外導体円筒（電荷 $-Q$、$0 \\lt a \\lt b$、長さ $L \\gg b$、単位長さ電荷 $\\lambda = Q/L$）があるとき、半径 $r$・長さ $L$ の同軸円筒ガウス面を用いて求まる動径電界 $E_r(r)$ [V/m]（間隙 $a \\lt r \\lt b$ および外導体外 $r \\gt b$）はどれ？",
+      "choices": [
+        "軸対称より $\\mathbf{E} = E_r(r)\\mathbf{e}_r$、両底面からの電束は $0$。側面面積 $2\\pi r L$ へのガウスの法則より、間隙 $a \\lt r \\lt b$ では $E_r(r)\\cdot 2\\pi r L = \\frac{Q}{\\varepsilon_0} \\implies E_r(r) = \\frac{\\lambda}{2\\pi\\varepsilon_0 r} = \\frac{Q}{2\\pi\\varepsilon_0 L r}$、外導体外 $r \\gt b$ では包囲電荷が $+Q + (-Q) = 0$ より $E_r(r) = 0$（静電遮蔽）",
+        "円筒の側面積を $4\\pi r L$ として計算するため、間隙では $E_r(r) = \\frac{\\lambda}{4\\pi\\varepsilon_0 r}$、外導体外でも $+Q$ の影響が残り $E_r(r) = \\frac{\\lambda}{4\\pi\\varepsilon_0 r}$ となる",
+        "間隙の電界は平行平板と同様に距離に依存しない一様電界 $E_r(r) = \\frac{\\lambda}{2\\pi\\varepsilon_0 a}$ となる",
+        "間隙の電界は球対称と同じく距離の $2$ 乗に反比例して $E_r(r) = \\frac{\\lambda}{2\\pi\\varepsilon_0 r^2}$ となる"
+      ],
+      "answer": 0,
+      "noteLine": "同軸円筒：$E_r(r) = \\frac{\\lambda}{2\\pi\\varepsilon_0 r} = \\frac{Q}{2\\pi\\varepsilon_0 L r}$（$a\\lt r\\lt b$）、$E_r(r)=0$（$r\\gt b$）",
+      "explanation": "【方針：軸対称ガウスの法則】$L \\gg b$ として端効果を無視すると、円筒対称性により電界は動径方向のみ $\\mathbf{E} = E_r(r)\\mathbf{e}_r$ となります。【途中式】① 間隙 $a \\lt r \\lt b$: 半径 $r$・長さ $L$ の閉円筒面は内導体の $+Q = \\lambda L$ のみを囲み、両底面は $\\mathbf{E}\\perp d\\mathbf{S}$ より寄与 $0$。よって $\\oint \\mathbf{E}\\cdot d\\mathbf{S} = E_r(r)(2\\pi r L) = \\frac{\\lambda L}{\\varepsilon_0} \\implies E_r(r) = \\frac{\\lambda}{2\\pi\\varepsilon_0 r}$。② 内導体内 $r \\lt a$ は導体平衡で $E=0$。③ 外導体外 $r \\gt b$: 外導体内面に $-Q$ が誘導され、総包囲電荷が $+Q - Q = 0$ となるため $E_r(r) = 0$（理想同軸ケーブルは外部に電界が漏れない静電遮蔽構造！）。単位：$[\\lambda/(\\varepsilon_0 r)] = (\\text{C/m})/[(\\text{C}/(\\text{V}\\cdot\\text{m}))\\cdot\\text{m}] = \\text{V/m}$。"
+    },
+    {
+      "id": "em-cap-01-q5",
+      "stepLabel": "Step 5 / 14：【同軸円筒②】電位差 $V$・静電容量 $C_{\\text{coax}}/L$ と狭隙極限",
+      "question": "Step 4 の $E_r(r) = \\frac{\\lambda}{2\\pi\\varepsilon_0 r}$ を $r = a$ から $r = b$ まで積分して求まる電位差 $V$、同軸円筒コンデンサの単位長さ静電容量 $C_{\\text{coax}}/L$ [F/m]、および狭隙極限 $b = a + d$（$d \\ll a$）の結果として正しいものはどれ？",
+      "choices": [
+        "$V = \\int_a^b \\frac{\\lambda}{2\\pi\\varepsilon_0 r}\\,dr = \\frac{\\lambda}{2\\pi\\varepsilon_0}\\ln\\left(\\frac{b}{a}\\right)$ より $C_{\\text{coax}} = \\frac{2\\pi\\varepsilon_0 L}{\\ln(b/a)}$（$\\frac{C_{\\text{coax}}}{L} = \\frac{2\\pi\\varepsilon_0}{\\ln(b/a)}$）。狭隙極限 $b=a+d\\ (d\\ll a)$ では $\\ln(1+d/a) \\approx d/a$ より $C_{\\text{coax}} \\approx \\frac{\\varepsilon_0(2\\pi a L)}{d}$ と面積 $S=2\\pi aL$ の平行平板へ帰着する",
+        "$V = \\frac{\\lambda}{2\\pi\\varepsilon_0}\\ln\\left(\\frac{a}{b}\\right)$ より $C_{\\text{coax}}/L = \\frac{2\\pi\\varepsilon_0}{\\ln(a/b)} \\lt 0$ となり、狭隙極限では $0$ に収束する",
+        "$V = \\frac{\\lambda}{2\\pi\\varepsilon_0}\\left(\\frac{1}{a} - \\frac{1}{b}\\right)$ より $C_{\\text{coax}}/L = \\frac{2\\pi\\varepsilon_0 ab}{b - a}$ である",
+        "$C_{\\text{coax}}/L = \\frac{2\\pi\\varepsilon_0}{\\ln(b/a)}$ であり、内半径 $a$ と外半径 $b$ を両方とも $2$ 倍に拡大すると静電容量も $2$ 倍になる"
+      ],
+      "answer": 0,
+      "noteLine": "同軸円筒：$V = \\frac{\\lambda}{2\\pi\\varepsilon_0}\\ln\\frac{b}{a} \\implies \\frac{C_{\\text{coax}}}{L} = \\frac{2\\pi\\varepsilon_0}{\\ln(b/a)}$（$d\\ll a$ で $\\frac{\\varepsilon_0(2\\pi aL)}{d}$）",
+      "explanation": "【途中式】$V = V(a) - V(b) = \\int_a^b E_r(r)\\,dr = \\frac{\\lambda}{2\\pi\\varepsilon_0}\\left[\\ln r\\right]_a^b = \\frac{\\lambda}{2\\pi\\varepsilon_0}\\ln\\left(\\frac{b}{a}\\right) \\gt 0$（$b \\gt a$）。$Q = \\lambda L$ より $C_{\\text{coax}} = \\frac{Q}{V} = \\frac{2\\pi\\varepsilon_0 L}{\\ln(b/a)}$（EM-2-5 のラプラス方程式解 $V(r) = V_0\\frac{\\ln(b/r)}{\\ln(b/a)}$ とも完全一致！）。【重要性質と極限検算】① スケール不変性：$a, b$ を両方とも $k$ 倍しても比 $b/a$ が不変なため $C_{\\text{coax}}/L$ は変わりません（同軸ケーブルは太くしても細くしても径比が同じなら $C/L$ も特性インピーダンス $Z_0 = 60\\ln(b/a)/\\sqrt{\\varepsilon_r}$ も同一！）。② 狭隙極限：$b = a + d$（$\\epsilon = d/a \\ll 1$）では $\\ln(1+\\epsilon) = \\epsilon - \\frac{\\epsilon^2}{2} + \\cdots$ より $C_{\\text{coax}} \\approx \\frac{2\\pi\\varepsilon_0 L}{d/a}\\left(1 + \\frac{d}{2a}\\right) = \\frac{\\varepsilon_0 \\cdot 2\\pi(a + d/2)L}{d}$ となり、平均周長面積 $2\\pi r_{\\text{avg}}L$ の平行平板へ滑らかに一致！③ 次元：$[2\\pi\\varepsilon_0/\\ln(b/a)] = \\text{F/m}$。"
+    },
+    {
+      "id": "em-cap-01-q6",
+      "stepLabel": "Step 6 / 14：【同心球①】ガウスの法則による電界 $E_r(r)$ と電位差 $V$",
+      "question": "球座標系 $(r, \\theta, \\varphi)$ において、半径 $a$ の内導体球（$+Q$）と内半径 $b$ の同心外導体球殻（$-Q$、$0 \\lt a \\lt b$）の間の真空領域（$a \\lt r \\lt b$）における動径電界 $E_r(r)$ [V/m] と、両導体間の電位差 $V = V(a) - V(b)$ [V] の正しい導出はどれ？",
+      "choices": [
+        "半径 $r$ の同心ガウス球面（表面積 $4\\pi r^2$）より $E_r(r)\\cdot 4\\pi r^2 = \\frac{Q}{\\varepsilon_0} \\implies E_r(r) = \\frac{Q}{4\\pi\\varepsilon_0 r^2}$（$r\\gt b$ は $E_r=0$）。積分すると $V = \\int_a^b \\frac{Q}{4\\pi\\varepsilon_0 r^2}\\,dr = \\frac{Q}{4\\pi\\varepsilon_0}\\left[-\\frac{1}{r}\\right]_a^b = \\frac{Q}{4\\pi\\varepsilon_0}\\left(\\frac{1}{a} - \\frac{1}{b}\\right) = \\frac{Q(b - a)}{4\\pi\\varepsilon_0 ab}$",
+        "球の表面積が $2\\pi r^2$ なので $E_r(r) = \\frac{Q}{2\\pi\\varepsilon_0 r^2}$ となり、$V = \\frac{Q}{2\\pi\\varepsilon_0}\\left(\\frac{1}{a} - \\frac{1}{b}\\right)$ である",
+        "$\\int_a^b \\frac{1}{r^2}\\,dr = \\ln\\left(\\frac{b}{a}\\right)$ より $V = \\frac{Q}{4\\pi\\varepsilon_0}\\ln\\left(\\frac{b}{a}\\right)$ となる",
+        "$V = \\frac{Q}{4\\pi\\varepsilon_0}\\left(\\frac{1}{b} - \\frac{1}{a}\\right)$ となり、$b \\gt a$ のとき負の電位差 $V \\lt 0$ となる"
+      ],
+      "answer": 0,
+      "noteLine": "同心球：$E_r(r) = \\frac{Q}{4\\pi\\varepsilon_0 r^2} \\implies V = \\frac{Q}{4\\pi\\varepsilon_0}\\left(\\frac{1}{a} - \\frac{1}{b}\\right) = \\frac{Q(b-a)}{4\\pi\\varepsilon_0 ab}$",
+      "explanation": "【途中式と符号確認】① 球対称より $\\mathbf{E} = E_r(r)\\mathbf{e}_r$、半径 $r$（$a\\lt r\\lt b$）のガウス球面の表面積は $4\\pi r^2$ なので $E_r(r)(4\\pi r^2) = Q/\\varepsilon_0 \\implies E_r(r) = \\frac{Q}{4\\pi\\varepsilon_0 r^2}$（内球 $+Q$ を中心点電荷に置き換えたクーロン電界に一致！）。② 球殻外 $r \\gt b$ は包囲電荷 $+Q-Q=0$ で $E_r = 0$。③ 線積分：$V = V(a) - V(b) = \\int_a^b E_r(r)\\,dr = \\frac{Q}{4\\pi\\varepsilon_0}\\left[-\\frac{1}{r}\\right]_a^b = \\frac{Q}{4\\pi\\varepsilon_0}\\left(-\\frac{1}{b} + \\frac{1}{a}\\right) = \\frac{Q}{4\\pi\\varepsilon_0}\\left(\\frac{1}{a} - \\frac{1}{b}\\right) = \\frac{Q(b-a)}{4\\pi\\varepsilon_0 ab} \\gt 0$（$b \\gt a$ ゆえ正！）。【よくあるミス】$-1/r$ の原始関数のマイナス符号を落として $\\frac{1}{b}-\\frac{1}{a}$ と逆転させるミスに注意。単位：$[Q/(\\varepsilon_0\\text{m})] = \\text{V}$。"
+    },
+    {
+      "id": "em-cap-01-q7",
+      "stepLabel": "Step 7 / 14：【同心球②】静電容量 $C_{\\text{sph}}$ の導出と狭隙極限・スケール則",
+      "question": "Step 6 の電位差 $V = \\frac{Q(b-a)}{4\\pi\\varepsilon_0 ab}$ から求まる同心球コンデンサの静電容量 $C_{\\text{sph}}$ [F] と、その狭隙極限 $b = a + d$（$d \\ll a$）およびスケール則（$a, b$ を両方 $k$ 倍）として正しいものはどれ？",
+      "choices": [
+        "$C_{\\text{sph}} = \\frac{Q}{V} = \\frac{4\\pi\\varepsilon_0 ab}{b - a} = \\frac{4\\pi\\varepsilon_0}{\\frac{1}{a} - \\frac{1}{b}}$。狭隙極限 $b=a+d\\ (d\\ll a)$ では $C_{\\text{sph}} = \\frac{\\varepsilon_0(4\\pi ab)}{d} \\approx \\frac{\\varepsilon_0(4\\pi a^2)}{d}$ と表面積 $S=4\\pi a^2$ の平行平板へ帰着し、$a, b$ を共に $k$ 倍すると $C_{\\text{sph}}$ は $k$ 倍になる",
+        "$C_{\\text{sph}} = \\frac{4\\pi\\varepsilon_0(b - a)}{ab}$ であり、隙間 $d = b - a$ を小さくするほど容量が $0$ へ近づく",
+        "$C_{\\text{sph}} = \\frac{4\\pi\\varepsilon_0 ab}{b - a}$ は同軸円筒と同じく無次元比 $b/a$ のみの関数なので、$a, b$ を共に $k$ 倍しても容量は変化しない",
+        "狭隙極限 $b = a + d$ では $C_{\\text{sph}} \\approx \\frac{\\varepsilon_0(2\\pi a^2)}{d}$ と半球面積の平行平板に帰着する"
+      ],
+      "answer": 0,
+      "noteLine": "同心球：$C_{\\text{sph}} = \\frac{4\\pi\\varepsilon_0 ab}{b-a}$（$d\\ll a$ で $\\frac{\\varepsilon_0(4\\pi a^2)}{d}$、$k$ 倍相似で $k$ 倍）",
+      "explanation": "【途中式と極限検算】$C_{\\text{sph}} = \\frac{Q}{V} = \\frac{Q}{\\frac{Q(b-a)}{4\\pi\\varepsilon_0 ab}} = \\frac{4\\pi\\varepsilon_0 ab}{b - a}$。面白いことに分子の $4\\pi ab = \\sqrt{(4\\pi a^2)(4\\pi b^2)} = \\sqrt{S_a S_b}$ は内球と外球の表面積の相乗平均そのものなので、$C_{\\text{sph}} = \\frac{\\varepsilon_0 \\sqrt{S_a S_b}}{b - a}$ が狭隙だけでなく任意の $a, b$ で厳密に成り立ちます！① 狭隙極限 $b = a + d$（$d \\ll a$）：$ab = a^2(1 + d/a) \\approx a^2$ より $C_{\\text{sph}} \\approx \\frac{\\varepsilon_0(4\\pi a^2)}{d}$。② 相似則：$a \\to ka,\\; b \\to kb$ とすると $\\frac{(ka)(kb)}{kb - ka} = k\\frac{ab}{b-a}$ で容量は $k$ 倍（同軸円筒の単位長さ容量は不変だが、同軸円筒も $L$ を含めた全次元を $k$ 倍すれば $k$ 倍になる！）。③ $b \\to a^+$ で $C_{\\text{sph}} \\to +\\infty$。次元：$[\\varepsilon_0][\\text{m}^2/\\text{m}] = \\text{F}$。"
+    },
+    {
+      "id": "em-cap-01-q8",
+      "stepLabel": "Step 8 / 14：【孤立導体球】$b \\to \\infty$ 極限の $C_{\\text{iso}}$ と有限外球補正・地球容量",
+      "question": "Step 7 の同心球 $C_{\\text{sph}} = \\frac{4\\pi\\varepsilon_0 ab}{b-a}$ において外導体球殻を無限遠へ遠ざけた極限（$b \\to \\infty$、無限遠を基準電位 $V(\\infty)=0$）で得られる孤立導体球（半径 $a$）の静電容量 $C_{\\text{iso}}$ [F]、有限な $b \\gg a$ での $1$ 次補正、および地球（半径 $R_E = 6.37\\times 10^6\\,\\text{m}$）を孤立導体球とみなした静電容量として正しいものはどれ？",
+      "choices": [
+        "$C_{\\text{iso}} = \\lim_{b\\to\\infty} \\frac{4\\pi\\varepsilon_0 a}{1 - a/b} = 4\\pi\\varepsilon_0 a$（直接導出でも $V(a)=\\frac{Q}{4\\pi\\varepsilon_0 a}$ より $C_{\\text{iso}}=Q/V(a)=4\\pi\\varepsilon_0 a$）。有限外球 $b \\gg a$ では $C_{\\text{sph}} \\approx 4\\pi\\varepsilon_0 a\\left(1 + \\frac{a}{b}\\right)$ とわずかに増加し、地球の静電容量は約 $708\\,\\mu\\text{F}$（厳密 $\\varepsilon_0$ で $709\\,\\mu\\text{F}$）と $1\\,\\text{mF}$ にも満たない",
+        "孤立導体球には対向電極が存在しないため、$b \\to \\infty$ の極限をとると静電容量は $C_{\\text{iso}} = 0$ となる",
+        "$C_{\\text{iso}} = 4\\pi\\varepsilon_0 a^2$（表面積に比例）であり、地球の静電容量は数メガファラド（$10^6\\,\\text{F}$）に達する",
+        "$b \\gg a$ の外球殻が存在すると電位差が増えるため、$C_{\\text{sph}} \\approx 4\\pi\\varepsilon_0 a\\left(1 - \\frac{a}{b}\\right)$ と孤立導体球より減少する"
+      ],
+      "answer": 0,
+      "noteLine": "孤立導体球：$C_{\\text{iso}} = \\lim_{b\\to\\infty} C_{\\text{sph}} = 4\\pi\\varepsilon_0 a$（$b\\gg a$: $\\approx 4\\pi\\varepsilon_0 a(1+a/b)$、地球 $\\approx 708\\,\\mu\\text{F}$）",
+      "explanation": "【途中式と物理的意味】$C_{\\text{sph}} = \\frac{4\\pi\\varepsilon_0 ab}{b - a} = \\frac{4\\pi\\varepsilon_0 a}{1 - a/b}$。$b \\to \\infty$ で $a/b \\to 0$ となるため、なんと対向電極を無限遠まで離しても容量は $0$ にならず有限値 $C_{\\text{iso}} = 4\\pi\\varepsilon_0 a$ に収束します！（電気力線が $3$ 次元空間で $1/r^2$ で速く減衰するため $\\int_a^\\infty r^{-2}\\,dr = 1/a$ が収束するからです。対照的に無限長円柱は $\\int_a^\\infty r^{-1}\\,dr = \\infty$ と発散するため単位長さ孤立円柱容量は $0$！）。【補正と地球検算】$b \\gg a$ では $(1 - a/b)^{-1} = 1 + a/b + (a/b)^2 + \\cdots \\gt 1$ なので、接地外球（相手の $-Q$）が近づくほど電位が下がって容量が増えます。地球半径 $R_E = 6.37\\times 10^6\\,\\text{m}$ では $C_E = 4\\pi\\varepsilon_0 R_E = \\frac{6.37\\times 10^6}{9.0\\times 10^9} \\approx 7.078\\times 10^{-4}\\,\\text{F} \\approx 708\\,\\mu\\text{F}$（厳密 $\\varepsilon_0 = 8.854\\times 10^{-12}$ なら $709\\,\\mu\\text{F}$）！$1\\,\\text{F}$ の孤立導体球には地球の約 $1410$ 倍の半径（太陽半径の約 $13$ 倍）が必要です。だから電気回路の $1000\\,\\mu\\text{F}$ 電解コンデンサがいかに凄いか実感できます！"
+    },
+    {
+      "id": "em-cap-01-q9",
+      "stepLabel": "Step 9 / 14：【平行2導線①】細線近似 $D \\gg a$ での線電荷重ね合わせ電界 $E_x(x)$",
+      "question": "半径 $a$ の平行 $2$ 円柱導線が中心間距離 $D$（$D \\gg a$、長さ $L \\gg D$）を隔てて配置され、導線 $1$（中心 $x = 0, y = 0$）に $+\\lambda = +Q/L$、導線 $2$（中心 $x = D, y = 0$）に $-\\lambda$ の電荷が与えられている。細線近似として各導線をそれぞれの中心軸上の均一線電荷とみなすとき、$2$ 導線を結ぶ $x$ 軸上の間隙領域 $a \\le x \\le D - a$ における合成電界 $E_x(x)$ [V/m]（$+x$ 向きを正）はどれ？",
+      "choices": [
+        "導線 $1$（$+\\lambda$）の電界 $+\\frac{\\lambda}{2\\pi\\varepsilon_0 x}$ と、導線 $2$（$-\\lambda$）の引き寄せる電界 $+\\frac{\\lambda}{2\\pi\\varepsilon_0(D - x)}$ が共に $+x$ 向きに強め合うため、$E_x(x) = \\frac{\\lambda}{2\\pi\\varepsilon_0}\\left(\\frac{1}{x} + \\frac{1}{D - x}\\right)$ となる",
+        "導線 $1$ と導線 $2$ が逆符号電荷なので電界も逆向きとなり、$E_x(x) = \\frac{\\lambda}{2\\pi\\varepsilon_0}\\left(\\frac{1}{x} - \\frac{1}{D - x}\\right)$（中間点 $x=D/2$ で $E_x = 0$）となる",
+        "導線 $2$ からの距離は $x + D$ なので、$E_x(x) = \\frac{\\lambda}{2\\pi\\varepsilon_0}\\left(\\frac{1}{x} + \\frac{1}{x + D}\\right)$ となる",
+        "円柱導線なのでガウスの法則の係数に $4\\pi$ が入り、$E_x(x) = \\frac{\\lambda}{4\\pi\\varepsilon_0}\\left(\\frac{1}{x} + \\frac{1}{D - x}\\right)$ となる"
+      ],
+      "answer": 0,
+      "noteLine": "平行2導線（$D\\gg a$）：$E_x(x) = \\frac{\\lambda}{2\\pi\\varepsilon_0}\\left(\\frac{1}{x} + \\frac{1}{D-x}\\right)$（$a \\le x \\le D-a$）",
+      "explanation": "【方針：重ね合わせの理】$D \\gg a$ のもとでは、互いの静電誘導による表面電荷の偏り（近接効果）が小さいため、各円柱の電荷を中心軸上の均一線電荷 $\\pm\\lambda$ で近似できます。【途中式と符号確認】間隙 $a \\le x \\le D-a$ 上の点 $(x, 0)$ において：① $x=0$ の $+\\lambda$ は遠ざかる向き（$+x$ 向き）に $E_+ = +\\frac{\\lambda}{2\\pi\\varepsilon_0 x}$。② $x=D$ の $-\\lambda$ は引き寄せる向き（やはり $+x$ 向き！）に $E_- = +\\frac{\\lambda}{2\\pi\\varepsilon_0 (D-x)}$。したがって和は $E_x(x) = \\frac{\\lambda}{2\\pi\\varepsilon_0}\\left(\\frac{1}{x} + \\frac{1}{D-x}\\right) \\gt 0$！【極限・対称チェック】中間点 $x = D/2$ で電界は $0$ ではなく最小値 $E_x(D/2) = \\frac{2\\lambda}{\\pi\\varepsilon_0 D} \\gt 0$ をとり、$x \\to a$ や $x \\to D-a$ で導線表面の電界が最大 $\\approx \\frac{\\lambda}{2\\pi\\varepsilon_0 a}$ へ急増します。もしマイナス符号で引いてしまうと $x=D/2$ で $E=0$ になってしまい明らかに物理的に誤りです！"
+    },
+    {
+      "id": "em-cap-01-q10",
+      "stepLabel": "Step 10 / 14：【平行2導線②】電位差 $V$ の積分・細線近似 $C_{\\text{2w}}/L$ と中性面の直列接続",
+      "question": "Step 9 の $E_x(x)$ を $x = a$ から $x = D - a$ まで線積分して求まる電位差 $V$ [V]、細線近似 $D \\gg a$ での単位長さ静電容量 $C_{\\text{2w}}/L$ [F/m]、および中間対称面 $x = D/2$（$V=0$）との関係として正しいものはどれ？",
+      "choices": [
+        "$V = \\frac{\\lambda}{2\\pi\\varepsilon_0}\\left[\\ln\\frac{x}{D-x}\\right]_a^{D-a} = \\frac{\\lambda}{\\pi\\varepsilon_0}\\ln\\left(\\frac{D - a}{a}\\right) \\approx \\frac{\\lambda}{\\pi\\varepsilon_0}\\ln\\left(\\frac{D}{a}\\right)$ より $\\frac{C_{\\text{2w}}}{L} = \\frac{\\lambda}{V} \\approx \\frac{\\pi\\varepsilon_0}{\\ln(D/a)}$。これは各導線と中性面 $x=D/2$（$V=0$）間の容量 $\\frac{C_{\\text{wg}}}{L} \\approx \\frac{2\\pi\\varepsilon_0}{\\ln(D/a)}$ を $2$ 個直列接続した値 $\\frac{1}{2}\\frac{C_{\\text{wg}}}{L}$ に等しい",
+        "$V = \\frac{\\lambda}{2\\pi\\varepsilon_0}\\ln\\left(\\frac{D - a}{a}\\right)$ となるため、係数は同軸円筒と同じく $\\frac{C_{\\text{2w}}}{L} \\approx \\frac{2\\pi\\varepsilon_0}{\\ln(D/a)}$ となる",
+        "導線中心間距離 $D$ をそのまま使って積分範囲を $[a, D-a]$ ではなく $[a, D/2]$ にすればよいため、$\\frac{C_{\\text{2w}}}{L} \\approx \\frac{\\pi\\varepsilon_0}{\\ln(D/(2a))}$ となる",
+        "同軸円筒（$2\\pi\\varepsilon_0/\\ln(b/a)$）との違いは対数の中身だけであり、分子の $\\pi\\varepsilon_0$ が $\\frac{\\pi}{2}\\varepsilon_0$ に減る"
+      ],
+      "answer": 0,
+      "noteLine": "細線近似（$D\\gg a$）：$V \\approx \\frac{\\lambda}{\\pi\\varepsilon_0}\\ln\\frac{D}{a} \\implies \\frac{C_{\\text{2w}}}{L} \\approx \\frac{\\pi\\varepsilon_0}{\\ln(D/a)}$（対中性面容量の直列半分）",
+      "explanation": "【途中式の完全導出】$V = V_1 - V_2 = \\int_a^{D-a} \\frac{\\lambda}{2\\pi\\varepsilon_0}\\left(\\frac{1}{x} + \\frac{1}{D-x}\\right)dx$。ここで $\\int \\frac{dx}{D-x} = -\\ln(D-x)$ に注意（符号ミス頻出！）すると、$V = \\frac{\\lambda}{2\\pi\\varepsilon_0}\\left[\\ln x - \\ln(D-x)\\right]_a^{D-a} = \\frac{\\lambda}{2\\pi\\varepsilon_0}\\left[\\ln\\frac{D-a}{a} - \\ln\\frac{a}{D-a}\\right] = \\frac{\\lambda}{2\\pi\\varepsilon_0}\\cdot 2\\ln\\frac{D-a}{a} = \\frac{\\lambda}{\\pi\\varepsilon_0}\\ln\\frac{D-a}{a}$！$2$ と $1/2$ が約分されて係数 $\\frac{1}{\\pi\\varepsilon_0}$ が現れます。さらに $D \\gg a$ より $\\frac{D-a}{a} = \\frac{D}{a} - 1 \\approx \\frac{D}{a}$ と近似して $\\frac{C_{\\text{2w}}}{L} \\approx \\frac{\\pi\\varepsilon_0}{\\ln(D/a)}$（別法：電位係数 $V_1 = +\\frac{\\lambda}{2\\pi\\varepsilon_0}\\ln\\frac{D}{a},\\; V_2 = -\\frac{\\lambda}{2\\pi\\varepsilon_0}\\ln\\frac{D}{a}$ より $V = V_1 - V_2 = \\frac{\\lambda}{\\pi\\varepsilon_0}\\ln\\frac{D}{a}$ でも即導出！）。また中性面 $x=D/2$ は $V=0$ なので、片線—中性面容量 $C_{\\text{wg}}/L \\approx \\frac{2\\pi\\varepsilon_0}{\\ln(D/a)}$ の直列合成 $1/C = 1/C_{\\text{wg}} + 1/C_{\\text{wg}} \\implies C_{\\text{2w}} = C_{\\text{wg}}/2$ となります！"
+    },
+    {
+      "id": "em-cap-01-q11",
+      "stepLabel": "Step 11 / 14：【平行2導線③】等電位円柱による厳密解 $\\operatorname{arcosh}(D/2a)$ と単線対地・近接極限",
+      "question": "中心が $x = \\pm D/2$・半径 $a$ の平行 $2$ 円柱導線（任意の $D \\gt 2a$）において、等価線電荷 $\\pm\\lambda$ を中心より内側の $x = \\mp c$（$c = \\sqrt{(D/2)^2 - a^2}$）に置くと両円柱表面が厳密な等電位面（アポロニウスの円柱）になる。このとき得られる厳密解 $C_{\\text{2w,exact}}/L$、$D \\gg a$ でなぜ $\\ln(D/2a)$ ではなく $\\ln(D/a)$ になるか、誤差の次数、および単線対地（高さ $h=D/2$）の静電容量として正しいものはどれ？",
+      "choices": [
+        "$\\frac{C_{\\text{2w,exact}}}{L} = \\frac{\\pi\\varepsilon_0}{\\operatorname{arcosh}(D/(2a))} = \\frac{\\pi\\varepsilon_0}{\\ln\\!\\left(\\frac{D}{2a} + \\sqrt{\\left(\\frac{D}{2a}\\right)^2 - 1}\\right)}$。$x=\\frac{D}{2a}\\gg 1$ で $x + \\sqrt{x^2-1} = 2x\\left(1 - \\frac{1}{4x^2}+\\cdots\\right) \\approx \\frac{D}{a}$ となり、$\\operatorname{arcosh}(D/(2a)) = \\ln(D/a) - (a/D)^2 + O((a/D)^4)$ と $2$ 次誤差で $\\ln(D/a)$ へ収束する（一方 $\\ln((D-a)/a)$ は $1$ 次誤差 $-a/D$ が残り過大評価になる）。また単線対地は $\\frac{C_{\\text{wg}}}{L} = \\frac{2\\pi\\varepsilon_0}{\\operatorname{arcosh}(h/a)} \\approx \\frac{2\\pi\\varepsilon_0}{\\ln(2h/a)}$（$2$ 導線の $2$ 倍）である",
+        "厳密解は $\\frac{\\pi\\varepsilon_0}{\\operatorname{arsinh}(D/(2a))}$ であり、近接時（$D\\to 2a^+$）でも $C_{\\text{2w,exact}}/L \\to \\frac{\\pi\\varepsilon_0}{\\ln(1+\\sqrt{2})}$ と有限値に留まる",
+        "等価線電荷の位置は近接効果により外側へ押し出されるため $c = \\sqrt{(D/2)^2 + a^2} \\gt D/2$ であり、常に $C_{\\text{2w,exact}} \\lt \\frac{\\pi\\varepsilon_0 L}{\\ln(D/a)}$ となる",
+        "単線と接地平面（高さ $h=D/2$）の静電容量は平行 $2$ 導線の半分になり、$\\frac{C_{\\text{wg}}}{L} \\approx \\frac{\\pi\\varepsilon_0}{2\\ln(2h/a)}$ である"
+      ],
+      "answer": 0,
+      "noteLine": "厳密解：$\\frac{C_{\\text{2w,exact}}}{L} = \\frac{\\pi\\varepsilon_0}{\\operatorname{arcosh}(D/2a)}$ ｜ 単線対地：$\\frac{C_{\\text{wg}}}{L} = \\frac{2\\pi\\varepsilon_0}{\\operatorname{arcosh}(h/a)} \\approx \\frac{2\\pi\\varepsilon_0}{\\ln(2h/a)}$",
+      "explanation": "【厳密導出（アポロニウスの円柱）】右円柱 $(x-D/2)^2+y^2=a^2$ 上で $\\pm\\lambda$（位置 $x=\\mp c$）からの距離比 $r_+/r_-$ を一定にする条件は $(D/2 - c)(D/2 + c) = a^2 \\implies c = \\sqrt{(D/2)^2 - a^2} \\lt D/2$（内側へシフト！）。このとき $r_+/r_-$ の定数値は最遠点 $x=D/2+a$ で $\\frac{D/2+a+c}{D/2+a-c} = \\frac{D/2+c}{a} = \\frac{D}{2a} + \\sqrt{\\left(\\frac{D}{2a}\\right)^2 - 1} = e^{\\operatorname{arcosh}(D/2a)}$！よって両円柱間の電位差は $V = 2\\cdot\\frac{\\lambda}{2\\pi\\varepsilon_0}\\ln(r_+/r_-) = \\frac{\\lambda}{\\pi\\varepsilon_0}\\operatorname{arcosh}\\left(\\frac{D}{2a}\\right)$ となり厳密解が即得られます。【大小比較と極限検算】すべての $D\\gt 2a$ で $\\ln\\frac{D-a}{a} \\lt \\operatorname{arcosh}\\frac{D}{2a} \\lt \\ln\\frac{D}{a}$ が厳密に成立するため、$\\frac{\\pi\\varepsilon_0}{\\ln(D/a)} \\lt \\frac{C_{\\text{2w,exact}}}{L} \\lt \\frac{\\pi\\varepsilon_0}{\\ln((D-a)/a)}$！接触極限 $D = 2a + d\\ (d\\ll a)$ では $\\operatorname{arcosh}(1+d/(2a)) \\approx \\sqrt{d/a}$ より $C_{\\text{2w,exact}}/L \\approx \\pi\\varepsilon_0\\sqrt{a/d} \\to +\\infty$ と正しく発散します！"
+    },
+    {
+      "id": "em-cap-01-q12",
+      "stepLabel": "Step 12 / 14：【数値計算①】平行平板・同軸円筒・同心球・孤立導体球の具体的静電容量",
+      "question": "$\\varepsilon_0 = \\frac{1}{36\\pi\\times 10^9}\\,\\text{F/m}$（$k_e = \\frac{1}{4\\pi\\varepsilon_0} = 9.0\\times 10^9\\,\\text{N}\\cdot\\text{m}^2/\\text{C}^2$）のもとで、(i) 平行平板（半径 $6.0\\,\\text{cm}$ の円形極板 $S=36\\pi\\,\\text{cm}^2$、$d=1.0\\,\\text{mm}$、印加電圧 $V=100\\,\\text{V}$）、(ii) 同軸円筒（$a=1.0\\,\\text{mm}$、$b=e\\,\\text{mm} \\approx 2.718\\,\\text{mm}$、長さ $L=1.8\\,\\text{m}$）、(iii) 同心球（$a=9.0\\,\\text{cm}$、$b=18.0\\,\\text{cm}$）、(iv) 孤立導体球（$a=9.0\\,\\text{cm}$）の静電容量（および (i) のエネルギー $U$）の組み合わせとして正しいものはどれ？",
+      "choices": [
+        "(i) $C_{\\text{pp}} = 100\\,\\text{pF}$（$Q=10\\,\\text{nC},\\; U=0.50\\,\\mu\\text{J}$）、(ii) $C_{\\text{coax}}/L = \\frac{500}{9}\\,\\text{pF/m} \\approx 55.6\\,\\text{pF/m}$ より $C_{\\text{coax}} = 100\\,\\text{pF}$、(iii) $C_{\\text{sph}} = 20.0\\,\\text{pF}$、(iv) $C_{\\text{iso}} = 10.0\\,\\text{pF}$",
+        "(i) $C_{\\text{pp}} = 10.0\\,\\text{pF}$（$U=5.0\\,\\mu\\text{J}$）、(ii) $C_{\\text{coax}} = 200\\,\\text{pF}$、(iii) $C_{\\text{sph}} = 10.0\\,\\text{pF}$、(iv) $C_{\\text{iso}} = 20.0\\,\\text{pF}$",
+        "(i) $C_{\\text{pp}} = 100\\,\\text{pF}$（$U=1.0\\,\\mu\\text{J}$）、(ii) $C_{\\text{coax}}/L = 27.8\\,\\text{pF/m}$ より $C_{\\text{coax}} = 50.0\\,\\text{pF}$、(iii) $C_{\\text{sph}} = 40.0\\,\\text{pF}$、(iv) $C_{\\text{iso}} = 10.0\\,\\text{pF}$",
+        "(i) $C_{\\text{pp}} = 1.00\\,\\text{nF}$（$U=5.0\\,\\mu\\text{J}$）、(ii) $C_{\\text{coax}}/L = 111\\,\\text{pF/m}$ より $C_{\\text{coax}} = 200\\,\\text{pF}$、(iii) $C_{\\text{sph}} = 20.0\\,\\text{pF}$、(iv) $C_{\\text{iso}} = 5.0\\,\\text{pF}$"
+      ],
+      "answer": 0,
+      "noteLine": "数値①：$C_{\\text{pp}}=100\\,\\text{pF}$($U=0.50\\,\\mu\\text{J}$), $C_{\\text{coax}}=100\\,\\text{pF}$($55.6\\,\\text{pF/m}\\times 1.8\\,\\text{m}$), $C_{\\text{sph}}=20.0\\,\\text{pF}$, $C_{\\text{iso}}=10.0\\,\\text{pF}$",
+      "explanation": "【途中式（単位は必ず SI の m に揃える！）】① 平行平板：$S = 36\\pi\\times 10^{-4}\\,\\text{m}^2,\\; d = 1.0\\times 10^{-3}\\,\\text{m}$ より $C_{\\text{pp}} = \\frac{1}{36\\pi\\times 10^9}\\cdot\\frac{36\\pi\\times 10^{-4}}{10^{-3}} = 1.0\\times 10^{-10}\\,\\text{F} = 100\\,\\text{pF}$（$d/\\sqrt{S} \\approx 0.0094 \\ll 1$ ゆえ端効果無視妥当）。$V=100\\,\\text{V}$ で $Q=CV=10\\,\\text{nC}$、$E=100\\,\\text{kV/m}$、$U=\\frac{1}{2}CV^2=\\frac{1}{2}(10^{-10})(10^4)=0.50\\,\\mu\\text{J}$（エネルギー密度 $\\frac{1}{2}\\varepsilon_0 E^2 Sd$ もピタリ $0.50\\,\\mu\\text{J}$！）。② 同軸円筒：$2\\pi\\varepsilon_0 = \\frac{1}{18\\times 10^9}\\,\\text{F/m}$、$\\ln(b/a)=\\ln e = 1$ より $C_{\\text{coax}}/L = \\frac{1}{18\\times 10^9} = \\frac{500}{9}\\,\\text{pF/m} \\approx 55.6\\,\\text{pF/m}$（真空最適耐圧比 $b/a=e$ では特性インピーダンス $60\\,\\Omega$！）。$L=1.8\\,\\text{m}$ で $C_{\\text{coax}} = \\frac{1.8}{18\\times 10^9} = 100\\,\\text{pF}$。③ 同心球：$4\\pi\\varepsilon_0 = \\frac{1}{9\\times 10^9}$、$a=0.09\\,\\text{m},\\; b=0.18\\,\\text{m}$ より $C_{\\text{sph}} = \\frac{0.09\\times 0.18}{9\\times 10^9\\times(0.18-0.09)} = \\frac{0.18}{9\\times 10^9} = 20.0\\,\\text{pF}$。④ 孤立球：$C_{\\text{iso}} = \\frac{0.09}{9\\times 10^9} = 10.0\\,\\text{pF}$（$b=2a$ なので $C_{\\text{sph}} = 2 C_{\\text{iso}}$ を厳密確認！）。"
+    },
+    {
+      "id": "em-cap-01-q13",
+      "stepLabel": "Step 13 / 14：【数値計算②】平行2導線の細線（$D/a=20$）と近接（$D/a=2.5$：3-4-5 比）の誤差比較",
+      "question": "同じく $\\pi\\varepsilon_0 = \\frac{1}{36\\times 10^9}\\,\\text{F/m} \\approx 27.78\\,\\text{pF/m}$ のもとで、半径 $a = 1.0\\,\\text{mm}$ の平行 $2$ 導線について、Case 1（細線）：$D = 20\\,\\text{mm}$（$D/a = 20$）と Case 2（近接）：$D = 2.5\\,\\text{mm}$（$D/a = 2.5$、$D/(2a) = 5/4$）の厳密解 $C_{\\text{exact}}/L$、細線近似 $\\frac{\\pi\\varepsilon_0}{\\ln(D/a)}$、および相対誤差を比較した正しい結果はどれ？（必要なら $\\ln 2 \\approx 0.6931,\\; \\ln 2.5 \\approx 0.9163,\\; \\ln 20 \\approx 2.9957,\\; \\operatorname{arcosh}(10) \\approx 2.9932$ を用いよ）",
+      "choices": [
+        "Case 1（$D/a=20$）：厳密 $9.28\\,\\text{pF/m}$ に対し $\\ln(D/a)$ 近似 $9.27\\,\\text{pF/m}$（誤差 $-0.08\\%$、実用上ほぼ完全一致！）。Case 2（$D/a=2.5$）：$c = \\sqrt{(5/4)^2-1}\\,a = 0.75\\,\\text{mm}$ より $\\operatorname{arcosh}(5/4) = \\ln(5/4+3/4) = \\ln 2$ となり厳密 $40.1\\,\\text{pF/m}$ に対し、$\\ln(D/a)$ 近似は $30.3\\,\\text{pF/m}$（誤差 $-24.4\\%$ の過小評価）、$\\ln((D-a)/a)$ は $68.5\\,\\text{pF/m}$（$+71.0\\%$ の過大評価）",
+        "Case 1（$D/a=20$）：厳密 $9.28\\,\\text{pF/m}$ に対し $\\ln(D/2a)$ を用いると $9.27\\,\\text{pF/m}$ となる。Case 2（$D/a=2.5$）：$\\ln(D/a)$ 近似は厳密解より大きくなり $+24.4\\%$ の過大評価となる",
+        "Case 2（$D/a=2.5$）では $\\ln((D-a)/a) = \\ln 1.5$ の方が近接効果を考慮しているため $\\ln(D/a)$ より厳密解 $40.1\\,\\text{pF/m}$ に近い",
+        "細線近似 $\\ln(D/a)$ は $D/a = 20$ でも約 $-10\\%$ の誤差が残り、実用には $D/a \\gt 1000$ が必須である"
+      ],
+      "answer": 0,
+      "noteLine": "数値②：$D/a=20$ で厳密 $9.28$ vs 近似 $9.27\\,\\text{pF/m}$（$-0.08\\%$）｜ $D/a=2.5$ で厳密 $40.1$($\\ln 2$) vs 近似 $30.3\\,\\text{pF/m}$（$-24.4\\%$）",
+      "explanation": "【途中式とピタゴラス数の美しさ】① $\\pi\\varepsilon_0 = \\frac{10^{12}}{36\\times 10^9} = \\frac{250}{9}\\,\\text{pF/m} \\approx 27.778\\,\\text{pF/m}$。② Case 1（$D/a=20$）：$\\operatorname{arcosh}(10) = \\ln(10 + \\sqrt{99}) \\approx 2.99322 \\implies C_{\\text{exact}}/L = 9.280\\,\\text{pF/m}$。細線近似 $\\ln 20 \\approx 2.99573 \\implies 9.273\\,\\text{pF/m}$（誤差 $-0.08\\%$！$1/(D/a)^2 = 0.0025$、相対誤差 $\\approx -0.0025/3 \\approx -0.08\\%$ と理論通り！）。なお誤答 $\\ln(D/2a)=\\ln 10 \\approx 2.303$ は $12.06\\,\\text{pF/m}$ と $+30\\%$ もズレます！また $\\ln((D-a)/a)=\\ln 19 \\approx 2.944$ も $9.43\\,\\text{pF/m}$（$+1.66\\%$）と $\\ln(D/a)$ より $20$ 倍悪いです。③ Case 2（$D/a=2.5$）：$D/(2a)=5/4$ ゆえ $3$-$4$-$5$ の直角三角形から $c = \\frac{3}{4}a = 0.75\\,\\text{mm}$、$\\operatorname{arcosh}(5/4) = \\ln\\left(\\frac{5}{4}+\\frac{3}{4}\\right) = \\ln 2 \\approx 0.69315$！よって $C_{\\text{exact}}/L = \\frac{27.778}{0.69315} \\approx 40.07\\,\\text{pF/m}$。一方 $\\ln 2.5 \\approx 0.91629 \\implies 30.32\\,\\text{pF/m}$（$-24.4\\%$）、$\\ln 1.5 \\approx 0.40547 \\implies 68.51\\,\\text{pF/m}$（$+71.0\\%$）。近接配線では必ず厳密解を使いましょう！"
+    },
+    {
+      "id": "em-cap-01-q14",
+      "stepLabel": "Step 14 / 14：【総検算】全5構造の単位・次元・係数比・極限条件の横断チェック",
+      "question": "ここまで導出した全 $5$ 構造（平行平板・同軸円筒・同心球・孤立導体球・平行 $2$ 導線）の公式を、① 単位・次元、② 構造間の係数関係、③ 狭隙極限・遠方極限のすべてについて横断的に総検算した記述のうち、完全に正しいものはどれ？",
+      "choices": [
+        "全 $5$ 構造はすべて $[C]=[\\varepsilon_0][\\text{L}]$（単位長さ容量は $[C/L]=[\\varepsilon_0]$）を満たし、均一誘電体で一律 $\\varepsilon_r$ 倍となる。狭隙極限 $d=b-a\\ll a$ では同軸・同心球ともに $\\varepsilon_0 S/d$ へ帰着し、$b\\to\\infty$ では同心球が $4\\pi\\varepsilon_0 a$ へ収束（同軸は $0$ へ対数減衰）する。平行 $2$ 導線は対中性面（単線対地）容量のちょうど半分であり、接触極限 $D=2a+d\\ (d\\ll a)$ では厳密解が $\\pi\\varepsilon_0\\sqrt{a/d}\\to\\infty$ と発散する",
+        "同軸円筒 $C_{\\text{coax}}/L$ は $2\\pi\\varepsilon_0/\\ln(b/a)$、平行 $2$ 導線 $C_{\\text{2w}}/L$ は $\\pi\\varepsilon_0/\\ln(D/a)$ であるため、両者の $b/a = D/a$ 時の比は $4$ 倍であり、さらに平行 $2$ 導線の細線近似でも $D\\to 2a^+$ で $+\\infty$ に発散する",
+        "同心球 $C_{\\text{sph}} = \\frac{4\\pi\\varepsilon_0 ab}{b-a}$ と孤立球 $C_{\\text{iso}} = 4\\pi\\varepsilon_0 a$ の比は $b/a$ が大きくなるほど無限大へ増大するため、$b\\to\\infty$ では $C_{\\text{sph}} \\to \\infty$ となる",
+        "静電容量は $Q, V$ を与えて $C=Q/V$ で計算するが、$5$ 構造のうち平行平板と平行 $2$ 導線は非線形となり、電圧 $V$ に依存して容量が変化する"
+      ],
+      "answer": 0,
+      "noteLine": "総検算：全5構造 $[C]=[\\varepsilon_0][\\text{L}]$・狭隙で平板帰着・$b\\to\\infty$ で球は有限/円筒は $0$・$C_{\\text{2w}}=\\frac{1}{2}C_{\\text{wg}}$・接触極限 $C_{\\text{2w}}\\sim\\pi\\varepsilon_0\\sqrt{a/d}$",
+      "explanation": "【全項目マトリクス総検算】① 次元：平板 $\\varepsilon_0 S/d\\ [\\text{F}]$、同軸 $2\\pi\\varepsilon_0 L/\\ln(b/a)\\ [\\text{F}]$、同心球 $4\\pi\\varepsilon_0 ab/(b-a)\\ [\\text{F}]$、孤立球 $4\\pi\\varepsilon_0 a\\ [\\text{F}]$、平行 $2$ 導線 $\\pi\\varepsilon_0 L/\\operatorname{arcosh}(D/2a)\\ [\\text{F}]$ — すべて $[\\varepsilon_0][\\text{L}]$ で完全一致！② 係数比：同じ径比 $b/a = D/a$ なら、同軸円筒 $2\\pi\\varepsilon_0/\\ln(b/a)$ は平行 $2$ 導線（近似）$\\pi\\varepsilon_0/\\ln(D/a)$ のちょうど $2$ 倍（$4$ 倍ではない！）。また単線対地 $C_{\\text{wg}}/L = 2\\pi\\varepsilon_0/\\operatorname{arcosh}(h/a)$ は平行 $2$ 導線（$D=2h$）のちょうど $2$ 倍。③ 極限整合：狭隙 $d\\ll a$ で同軸→$\\varepsilon_0(2\\pi aL)/d$、同心球→$\\varepsilon_0(4\\pi a^2)/d$。遠方 $b\\to\\infty$ で同心球→$4\\pi\\varepsilon_0 a$、同軸→$0$（$1/\\ln(b/a)\\to 0$）。平行 $2$ 導線の接触極限 $D=2a+d\\ (d\\ll a)$ では厳密解が $\\pi\\varepsilon_0/\\sqrt{d/a} = \\pi\\varepsilon_0\\sqrt{a/d} \\to +\\infty$（細線近似 $\\pi\\varepsilon_0/\\ln 2$ は有限で誤り！）。④ 線形性：真空・均一線形誘電体中であれば、全 $5$ 構造とも $Q, V$ に依らない純粋な幾何学定数です！"
+    }
+  ]
+}
