@@ -340,7 +340,9 @@
       "category": "electromagnetism",
       "topic": "静電界：各種基本構造の静電容量",
       "detail": "平行平板・同軸円筒・同心球・孤立導体球・平行2導線（D>>a）の静電容量 C の導出",
-      "status": "pending"
+      "status": "done",
+      "setFile": "./data/sets/basic-em-capacitance-structures.json",
+      "completedAt": "2026-12-23"
     },
     {
       "id": "ec-3-2",
